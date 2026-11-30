@@ -1,0 +1,140 @@
+{
+	"connections": [
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "shift",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "cut",
+			"to_port": 0
+		},
+		{
+			"from": "shift",
+			"from_port": 0,
+			"to": "cut",
+			"to_port": 1
+		},
+		{
+			"from": "cut",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		}
+	],
+	"label": "Masks Inner Rim v1",
+	"longdesc": "A thin band along one edge of a shape (the shape minus a shifted copy of itself). Use for the light rim under a dark gap. Negative thickness flips the side.",
+	"name": "masks_inner_rim_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Mask: 1 inside the shape",
+					"name": "port0",
+					"shortdesc": "Shape",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 520,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Thin band at the edge",
+					"name": "out0",
+					"shortdesc": "Rim",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"thickness": 0.008
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Thickness",
+					"linked_widgets": [
+						{
+							"node": "shift",
+							"widget": "translate_y"
+						}
+					],
+					"longdesc": "Offset in texture height (0.008 is about 4 px at 512). Negative = other side",
+					"name": "thickness",
+					"shortdesc": "Thickness",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "shift",
+			"node_position": {
+				"x": 0,
+				"y": 0.0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 0,
+				"scale_x": 1,
+				"scale_y": 1,
+				"translate_x": 0,
+				"translate_y": 0.008
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "cut",
+			"node_position": {
+				"x": 260,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		}
+	],
+	"parameters": {
+		"thickness": 0.008
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Masks Inner Rim v1",
+	"type": "graph"
+}

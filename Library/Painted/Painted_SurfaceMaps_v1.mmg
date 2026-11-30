@@ -1,0 +1,152 @@
+{
+	"connections": [
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "normals",
+			"to_port": 0
+		},
+		{
+			"from": "normals",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "rough",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		}
+	],
+	"label": "Surface Maps",
+	"longdesc": "The normal map from the final height and a flat roughness.",
+	"name": "painted_surface_maps_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -300,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "",
+					"name": "port0",
+					"shortdesc": "Final height",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 2480.0,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "",
+					"name": "out0",
+					"shortdesc": "Normal map",
+					"type": "rgb"
+				},
+				{
+					"longdesc": "",
+					"name": "out1",
+					"shortdesc": "Roughness",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"normal": 1.0,
+				"rough": 0.8
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Normal str.",
+					"linked_widgets": [
+						{
+							"node": "normals",
+							"widget": "strength"
+						}
+					],
+					"longdesc": "Strength of the normal map",
+					"name": "normal",
+					"shortdesc": "Normal str.",
+					"type": "linked_control"
+				},
+				{
+					"label": "Roughness",
+					"linked_widgets": [
+						{
+							"node": "rough",
+							"widget": "color"
+						}
+					],
+					"longdesc": "Roughness value (0 = glossy, 1 = matte)",
+					"name": "rough",
+					"shortdesc": "Roughness",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "normals",
+			"node_position": {
+				"x": 2080.0,
+				"y": 0.0
+			},
+			"parameters": {
+				"buffer": 1.0,
+				"param2": 0.0,
+				"size": 9.0,
+				"strength": 1.0
+			},
+			"seed": 56182.0,
+			"type": "normal_map2"
+		},
+		{
+			"name": "rough",
+			"node_position": {
+				"x": 0.0,
+				"y": 150.0
+			},
+			"parameters": {
+				"color": 0.8
+			},
+			"seed": 300.0,
+			"type": "uniform_greyscale"
+		}
+	],
+	"parameters": {
+		"normal": 1.0,
+		"rough": 0.8
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Surface Maps",
+	"type": "graph"
+}

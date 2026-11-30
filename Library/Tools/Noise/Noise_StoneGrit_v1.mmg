@@ -1,0 +1,217 @@
+{
+	"connections": [
+		{
+			"from": "grit_noise",
+			"from_port": 0,
+			"to": "paint",
+			"to_port": 0
+		},
+		{
+			"from": "paint",
+			"from_port": 0,
+			"to": "soften",
+			"to_port": 0
+		},
+		{
+			"from": "soften",
+			"from_port": 0,
+			"to": "tile_offset",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "tile_offset",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "tile_offset",
+			"to_port": 2
+		},
+		{
+			"from": "tile_offset",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		}
+	],
+	"label": "Noise Stone Grit v1",
+	"longdesc": "Painterly stone/brick grit: soft fractal noise smoothed into paint-like blobs, offset per tile so neighbours differ. Technique from the CC0 community material np_stylized_brick_01. Use as the surface detail of a brick or stone height.",
+	"name": "noise_stone_grit_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "A random grey per brick (Fill to Random Gray of the brick fill)",
+					"name": "port0",
+					"shortdesc": "Tile random",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 1040,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Grit pattern",
+					"name": "out0",
+					"shortdesc": "Grit",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"paint": 20,
+				"scale": 6,
+				"softness": 3
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Grit scale",
+					"linked_widgets": [
+						{
+							"node": "grit_noise",
+							"widget": "scale_x"
+						},
+						{
+							"node": "grit_noise",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Size of the grit blobs (whole numbers keep it tileable)",
+					"name": "scale",
+					"shortdesc": "Grit scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Painterly",
+					"linked_widgets": [
+						{
+							"node": "paint",
+							"widget": "size"
+						}
+					],
+					"longdesc": "Smoothing size of the paint filter",
+					"name": "paint",
+					"shortdesc": "Painterly",
+					"type": "linked_control"
+				},
+				{
+					"label": "Softness",
+					"linked_widgets": [
+						{
+							"node": "soften",
+							"widget": "param1"
+						}
+					],
+					"longdesc": "Blur after the paint filter: higher = softer, less sharp edges in the surface detail",
+					"name": "softness",
+					"shortdesc": "Softness",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "grit_noise",
+			"node_position": {
+				"x": 0,
+				"y": 0.0
+			},
+			"parameters": {
+				"folds": 0,
+				"iterations": 5,
+				"noise": 1,
+				"offset": 0,
+				"persistence": 0.5,
+				"scale_x": 6,
+				"scale_y": 6
+			},
+			"type": "fbm3"
+		},
+		{
+			"name": "paint",
+			"node_position": {
+				"x": 260,
+				"y": 0.0
+			},
+			"parameters": {
+				"buffer": 1,
+				"resolution": 10,
+				"size": 20
+			},
+			"type": "classic_kuwahara"
+		},
+		{
+			"name": "soften",
+			"node_position": {
+				"x": 520,
+				"y": 0.0
+			},
+			"parameters": {
+				"param0": 9,
+				"param1": 3,
+				"param2": 0,
+				"param3": true
+			},
+			"type": "gaussian_blur"
+		},
+		{
+			"generic_size": 1,
+			"name": "tile_offset",
+			"node_position": {
+				"x": 780,
+				"y": 0.0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 0,
+				"scale_x": 1,
+				"scale_y": 1,
+				"translate_x": 0.64,
+				"translate_y": 0.22
+			},
+			"type": "transform2"
+		}
+	],
+	"parameters": {
+		"paint": 20,
+		"scale": 6,
+		"softness": 3
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Noise Stone Grit v1",
+	"type": "graph"
+}

@@ -1,0 +1,878 @@
+{
+	"connections": [
+		{
+			"from": "upright_random",
+			"from_port": 0,
+			"to": "color_height",
+			"to_port": 1
+		},
+		{
+			"from": "color_height",
+			"from_port": 0,
+			"to": "wood_color",
+			"to_port": 0
+		},
+		{
+			"from": "fibre_upright",
+			"from_port": 0,
+			"to": "fibre_hue",
+			"to_port": 0
+		},
+		{
+			"from": "wood_color",
+			"from_port": 0,
+			"to": "hue_mix",
+			"to_port": 0
+		},
+		{
+			"from": "fibre_hue",
+			"from_port": 0,
+			"to": "hue_mix",
+			"to_port": 1
+		},
+		{
+			"from": "edge_glow",
+			"from_port": 0,
+			"to": "albedo_final",
+			"to_port": 1
+		},
+		{
+			"from": "albedo_final",
+			"from_port": 0,
+			"to": "outline_paint",
+			"to_port": 0
+		},
+		{
+			"from": "outline_color",
+			"from_port": 0,
+			"to": "outline_paint",
+			"to_port": 1
+		},
+		{
+			"from": "gap_color",
+			"from_port": 0,
+			"to": "gap_darken",
+			"to_port": 1
+		},
+		{
+			"from": "outline_paint",
+			"from_port": 0,
+			"to": "crevice_paint",
+			"to_port": 0
+		},
+		{
+			"from": "crevice_color",
+			"from_port": 0,
+			"to": "crevice_paint",
+			"to_port": 1
+		},
+		{
+			"from": "crevice_paint",
+			"from_port": 0,
+			"to": "gap_darken",
+			"to_port": 0
+		},
+		{
+			"from": "hue_mix",
+			"from_port": 0,
+			"to": "albedo_final",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "fibre_upright",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "upright_random",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 2,
+			"to": "color_height",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 3,
+			"to": "edge_glow",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 3,
+			"to": "albedo_final",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 4,
+			"to": "outline_paint",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 5,
+			"to": "gap_darken",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 6,
+			"to": "crevice_paint",
+			"to_port": 2
+		},
+		{
+			"from": "gap_darken",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		}
+	],
+	"label": "Painted Colour",
+	"longdesc": "ALL the colours in one place: the wood ramp, the fibre hue ramp, the edge glow, the outline, the crevice and the gap colours, with their strengths.",
+	"name": "painted_colour_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -300,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "",
+					"name": "port0",
+					"shortdesc": "Detail",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "",
+					"name": "port1",
+					"shortdesc": "Tile random",
+					"type": "f"
+				},
+				{
+					"longdesc": "",
+					"name": "port2",
+					"shortdesc": "Final height",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "",
+					"name": "port3",
+					"shortdesc": "Edge mask",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "",
+					"name": "port4",
+					"shortdesc": "Outline mask",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "",
+					"name": "port5",
+					"shortdesc": "Gap mask",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "",
+					"name": "port6",
+					"shortdesc": "Crevice mask",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 3145.4193725586,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "",
+					"name": "out0",
+					"shortdesc": "Albedo",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"crev_col": {
+					"a": 1.0,
+					"b": 0.0399999991059303,
+					"g": 0.0700000002980232,
+					"r": 0.140000000596046,
+					"type": "Color"
+				},
+				"crev_str": 0.8,
+				"edge_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 1.0,
+							"pos": 0.0,
+							"r": 1.0
+						},
+						{
+							"a": 1.0,
+							"b": 0.490000009536743,
+							"g": 0.810000002384186,
+							"pos": 1.0,
+							"r": 1.0
+						}
+					],
+					"type": "Gradient"
+				},
+				"edge_str": 0.11,
+				"gap_col": {
+					"a": 1.0,
+					"b": 0.025000000372529,
+					"g": 0.0450000017881393,
+					"r": 0.0900000035762787,
+					"type": "Color"
+				},
+				"gap_str": 0.85,
+				"hue_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.0900000035762787,
+							"g": 0.180000007152557,
+							"pos": 0.0,
+							"r": 0.5
+						},
+						{
+							"a": 1.0,
+							"b": 0.159999996423721,
+							"g": 0.449999988079071,
+							"pos": 0.5,
+							"r": 0.860000014305115
+						},
+						{
+							"a": 1.0,
+							"b": 0.319999992847443,
+							"g": 0.720000028610229,
+							"pos": 1.0,
+							"r": 0.959999978542328
+						}
+					],
+					"type": "Gradient"
+				},
+				"hue_str": 0.5,
+				"outline_col": {
+					"a": 1.0,
+					"b": 0.0599999986588955,
+					"g": 0.100000001490116,
+					"r": 0.219999998807907,
+					"type": "Color"
+				},
+				"outline_str": 0.23,
+				"plank_var": 0.45,
+				"wood_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.0799999982118607,
+							"g": 0.140000000596046,
+							"pos": 0.0,
+							"r": 0.300000011920929
+						},
+						{
+							"a": 1.0,
+							"b": 0.170000001788139,
+							"g": 0.379999995231628,
+							"pos": 0.45,
+							"r": 0.720000028610229
+						},
+						{
+							"a": 1.0,
+							"b": 0.300000011920929,
+							"g": 0.620000004768372,
+							"pos": 0.83,
+							"r": 0.949999988079071
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Wood ramp",
+					"linked_widgets": [
+						{
+							"node": "wood_color",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "Colours from the height (gaps to ridges)",
+					"name": "wood_ramp",
+					"shortdesc": "Wood ramp",
+					"type": "linked_control"
+				},
+				{
+					"label": "Hue ramp",
+					"linked_widgets": [
+						{
+							"node": "fibre_hue",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "Hue shift along the fibres",
+					"name": "hue_ramp",
+					"shortdesc": "Hue ramp",
+					"type": "linked_control"
+				},
+				{
+					"label": "Hue strength",
+					"linked_widgets": [
+						{
+							"node": "hue_mix",
+							"widget": "amount1"
+						}
+					],
+					"longdesc": "How much the fibre hue ramp shows",
+					"name": "hue_str",
+					"shortdesc": "Hue strength",
+					"type": "linked_control"
+				},
+				{
+					"label": "Tile variety",
+					"linked_widgets": [
+						{
+							"node": "color_height",
+							"widget": "amount1"
+						}
+					],
+					"longdesc": "Brightness difference between planks",
+					"name": "plank_var",
+					"shortdesc": "Tile variety",
+					"type": "linked_control"
+				},
+				{
+					"label": "Edge ramp",
+					"linked_widgets": [
+						{
+							"node": "edge_glow",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "Colours of the lit edges",
+					"name": "edge_ramp",
+					"shortdesc": "Edge ramp",
+					"type": "linked_control"
+				},
+				{
+					"label": "Edge strength",
+					"linked_widgets": [
+						{
+							"node": "albedo_final",
+							"widget": "amount1"
+						}
+					],
+					"longdesc": "Opacity of the edge glow",
+					"name": "edge_str",
+					"shortdesc": "Edge strength",
+					"type": "linked_control"
+				},
+				{
+					"label": "Outline col.",
+					"linked_widgets": [
+						{
+							"node": "outline_color",
+							"widget": "color"
+						}
+					],
+					"longdesc": "Colour of the outline on the unlit edges",
+					"name": "outline_col",
+					"shortdesc": "Outline col.",
+					"type": "linked_control"
+				},
+				{
+					"label": "Outline str.",
+					"linked_widgets": [
+						{
+							"node": "outline_paint",
+							"widget": "amount1"
+						}
+					],
+					"longdesc": "Opacity of the outline",
+					"name": "outline_str",
+					"shortdesc": "Outline str.",
+					"type": "linked_control"
+				},
+				{
+					"label": "Crevice col.",
+					"linked_widgets": [
+						{
+							"node": "crevice_color",
+							"widget": "color"
+						}
+					],
+					"longdesc": "Colour of the crevice darkening",
+					"name": "crev_col",
+					"shortdesc": "Crevice col.",
+					"type": "linked_control"
+				},
+				{
+					"label": "Crevice str.",
+					"linked_widgets": [
+						{
+							"node": "crevice_paint",
+							"widget": "amount1"
+						}
+					],
+					"longdesc": "Opacity of the crevice darkening",
+					"name": "crev_str",
+					"shortdesc": "Crevice str.",
+					"type": "linked_control"
+				},
+				{
+					"label": "Gap colour",
+					"linked_widgets": [
+						{
+							"node": "gap_color",
+							"widget": "color"
+						}
+					],
+					"longdesc": "Colour in the deepest gaps",
+					"name": "gap_col",
+					"shortdesc": "Gap colour",
+					"type": "linked_control"
+				},
+				{
+					"label": "Gap darkness",
+					"linked_widgets": [
+						{
+							"node": "gap_darken",
+							"widget": "amount1"
+						}
+					],
+					"longdesc": "Opacity of the gap colour",
+					"name": "gap_str",
+					"shortdesc": "Gap darkness",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"generic_size": 1,
+			"name": "upright_random",
+			"node_position": {
+				"x": 0.0,
+				"y": 300.0
+			},
+			"parameters": {
+				"mode": 1.0,
+				"rotate": 0.0,
+				"scale_x": 1.0,
+				"scale_y": 1.0,
+				"translate_x": 0.0,
+				"translate_y": 0.0
+			},
+			"seed": 13934.0,
+			"type": "transform2"
+		},
+		{
+			"generic_size": 1,
+			"name": "color_height",
+			"node_position": {
+				"x": 1560.0000000000002,
+				"y": 0.0
+			},
+			"parameters": {
+				"amount1": 0.45,
+				"blend_type1": 0.0
+			},
+			"seed": -56182.0,
+			"type": "blend2"
+		},
+		{
+			"name": "wood_color",
+			"node_position": {
+				"x": 1820.0000000000002,
+				"y": 75.0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.0799999982118607,
+							"g": 0.140000000596046,
+							"pos": 0.0,
+							"r": 0.300000011920929
+						},
+						{
+							"a": 1.0,
+							"b": 0.170000001788139,
+							"g": 0.379999995231628,
+							"pos": 0.45,
+							"r": 0.720000028610229
+						},
+						{
+							"a": 1.0,
+							"b": 0.300000011920929,
+							"g": 0.620000004768372,
+							"pos": 0.83,
+							"r": 0.949999988079071
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed": -30487.0,
+			"type": "colorize"
+		},
+		{
+			"generic_size": 1,
+			"name": "fibre_upright",
+			"node_position": {
+				"x": 514.355224609375,
+				"y": 1200.90905761719
+			},
+			"parameters": {
+				"mode": 1.0,
+				"rotate": 0.0,
+				"scale_x": 1.0,
+				"scale_y": 1.0,
+				"translate_x": 0.0,
+				"translate_y": 0.0
+			},
+			"seed": 46892.0,
+			"type": "transform2"
+		},
+		{
+			"name": "fibre_hue",
+			"node_position": {
+				"x": 774.355224609375,
+				"y": 1200.90905761719
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.0900000035762787,
+							"g": 0.180000007152557,
+							"pos": 0.0,
+							"r": 0.5
+						},
+						{
+							"a": 1.0,
+							"b": 0.159999996423721,
+							"g": 0.449999988079071,
+							"pos": 0.5,
+							"r": 0.860000014305115
+						},
+						{
+							"a": 1.0,
+							"b": 0.319999992847443,
+							"g": 0.720000028610229,
+							"pos": 1.0,
+							"r": 0.959999978542328
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed": 19112.0,
+			"type": "colorize"
+		},
+		{
+			"generic_size": 1,
+			"name": "hue_mix",
+			"node_position": {
+				"x": 2080.0,
+				"y": 410.0
+			},
+			"parameters": {
+				"amount1": 0.5,
+				"blend_type1": 0.0
+			},
+			"seed": 5084.0,
+			"type": "blend2"
+		},
+		{
+			"name": "edge_glow",
+			"node_position": {
+				"x": 2485.4193725586,
+				"y": 722.916198730471
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 1.0,
+							"pos": 0.0,
+							"r": 1.0
+						},
+						{
+							"a": 1.0,
+							"b": 0.490000009536743,
+							"g": 0.810000002384186,
+							"pos": 1.0,
+							"r": 1.0
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed": 4824.0,
+			"type": "colorize"
+		},
+		{
+			"generic_size": 1,
+			"name": "albedo_final",
+			"node_position": {
+				"x": 2745.4193725586,
+				"y": 722.916198730471
+			},
+			"parameters": {
+				"amount1": 0.11,
+				"blend_type1": 0.0
+			},
+			"seed": 44628.0,
+			"type": "blend2"
+		},
+		{
+			"name": "outline_color",
+			"node_position": {
+				"x": 139.774627685548,
+				"y": 1872.9161987304713
+			},
+			"parameters": {
+				"color": {
+					"a": 1.0,
+					"b": 0.0599999986588955,
+					"g": 0.100000001490116,
+					"r": 0.219999998807907,
+					"type": "Color"
+				}
+			},
+			"seed": 58556.0,
+			"type": "uniform"
+		},
+		{
+			"generic_size": 1,
+			"name": "outline_paint",
+			"node_position": {
+				"x": 399.77465820312614,
+				"y": 1722.9161987304713
+			},
+			"parameters": {
+				"amount1": 0.23,
+				"blend_type1": 0.0
+			},
+			"seed": 32726.0,
+			"type": "blend2"
+		},
+		{
+			"name": "crevice_color",
+			"node_position": {
+				"x": 919.7745971679699,
+				"y": 2902.9161987304715
+			},
+			"parameters": {
+				"color": {
+					"a": 1.0,
+					"b": 0.0399999991059303,
+					"g": 0.0700000002980232,
+					"r": 0.140000000596046,
+					"type": "Color"
+				}
+			},
+			"seed": 25972.0,
+			"type": "uniform"
+		},
+		{
+			"generic_size": 1,
+			"name": "crevice_paint",
+			"node_position": {
+				"x": 1179.77459716797,
+				"y": 2602.9161987304715
+			},
+			"parameters": {
+				"amount1": 0.8,
+				"blend_type1": 0.0
+			},
+			"seed": 3636.0,
+			"type": "blend2"
+		},
+		{
+			"name": "gap_color",
+			"node_position": {
+				"x": 659.7746582031261,
+				"y": 2172.9161987304715
+			},
+			"parameters": {
+				"color": {
+					"a": 1.0,
+					"b": 0.025000000372529,
+					"g": 0.0450000017881393,
+					"r": 0.0900000035762787,
+					"type": "Color"
+				}
+			},
+			"seed": 4624.0,
+			"type": "uniform"
+		},
+		{
+			"generic_size": 1,
+			"name": "gap_darken",
+			"node_position": {
+				"x": 919.7745971679699,
+				"y": 2022.9161987304713
+			},
+			"parameters": {
+				"amount1": 0.85,
+				"blend_type1": 0.0
+			},
+			"seed": 46626.0,
+			"type": "blend2"
+		}
+	],
+	"parameters": {
+		"crev_col": {
+			"a": 1.0,
+			"b": 0.0399999991059303,
+			"g": 0.0700000002980232,
+			"r": 0.140000000596046,
+			"type": "Color"
+		},
+		"crev_str": 0.8,
+		"edge_ramp": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1.0,
+					"b": 1.0,
+					"g": 1.0,
+					"pos": 0.0,
+					"r": 1.0
+				},
+				{
+					"a": 1.0,
+					"b": 0.490000009536743,
+					"g": 0.810000002384186,
+					"pos": 1.0,
+					"r": 1.0
+				}
+			],
+			"type": "Gradient"
+		},
+		"edge_str": 0.11,
+		"gap_col": {
+			"a": 1.0,
+			"b": 0.025000000372529,
+			"g": 0.0450000017881393,
+			"r": 0.0900000035762787,
+			"type": "Color"
+		},
+		"gap_str": 0.85,
+		"hue_ramp": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1.0,
+					"b": 0.0900000035762787,
+					"g": 0.180000007152557,
+					"pos": 0.0,
+					"r": 0.5
+				},
+				{
+					"a": 1.0,
+					"b": 0.159999996423721,
+					"g": 0.449999988079071,
+					"pos": 0.5,
+					"r": 0.860000014305115
+				},
+				{
+					"a": 1.0,
+					"b": 0.319999992847443,
+					"g": 0.720000028610229,
+					"pos": 1.0,
+					"r": 0.959999978542328
+				}
+			],
+			"type": "Gradient"
+		},
+		"hue_str": 0.5,
+		"outline_col": {
+			"a": 1.0,
+			"b": 0.0599999986588955,
+			"g": 0.100000001490116,
+			"r": 0.219999998807907,
+			"type": "Color"
+		},
+		"outline_str": 0.23,
+		"plank_var": 0.45,
+		"wood_ramp": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1.0,
+					"b": 0.0799999982118607,
+					"g": 0.140000000596046,
+					"pos": 0.0,
+					"r": 0.300000011920929
+				},
+				{
+					"a": 1.0,
+					"b": 0.170000001788139,
+					"g": 0.379999995231628,
+					"pos": 0.45,
+					"r": 0.720000028610229
+				},
+				{
+					"a": 1.0,
+					"b": 0.300000011920929,
+					"g": 0.620000004768372,
+					"pos": 0.83,
+					"r": 0.949999988079071
+				}
+			],
+			"type": "Gradient"
+		}
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Painted Colour",
+	"type": "graph"
+}

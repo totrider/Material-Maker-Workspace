@@ -1,0 +1,483 @@
+{
+	"connections": [
+		{
+			"from": "wavelet",
+			"from_port": 0,
+			"to": "fibre_mix",
+			"to_port": 0
+		},
+		{
+			"from": "streaks",
+			"from_port": 0,
+			"to": "fibre_mix",
+			"to_port": 1
+		},
+		{
+			"from": "fibre_mix",
+			"from_port": 0,
+			"to": "fibre_tones",
+			"to_port": 0
+		},
+		{
+			"from": "knot_shape",
+			"from_port": 0,
+			"to": "knot_scatter",
+			"to_port": 0
+		},
+		{
+			"from": "knot_mask",
+			"from_port": 0,
+			"to": "knot_scatter",
+			"to_port": 1
+		},
+		{
+			"from": "knot_scatter",
+			"from_port": 0,
+			"to": "knot_blur",
+			"to_port": 0
+		},
+		{
+			"from": "fibre_tones",
+			"from_port": 0,
+			"to": "knot_bend",
+			"to_port": 0
+		},
+		{
+			"from": "knot_blur",
+			"from_port": 0,
+			"to": "knot_bend",
+			"to_port": 1
+		},
+		{
+			"from": "knot_bend",
+			"from_port": 0,
+			"to": "fibre_soft",
+			"to_port": 0
+		},
+		{
+			"from": "fibre_soft",
+			"from_port": 0,
+			"to": "wander",
+			"to_port": 0
+		},
+		{
+			"from": "wander_noise",
+			"from_port": 0,
+			"to": "wander",
+			"to_port": 1
+		},
+		{
+			"from": "wander",
+			"from_port": 0,
+			"to": "plank_offset",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "plank_offset",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "plank_offset",
+			"to_port": 2
+		},
+		{
+			"from": "plank_offset",
+			"from_port": 0,
+			"to": "knot_blur_2",
+			"to_port": 0
+		},
+		{
+			"from": "knot_blur_2",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		}
+	],
+	"label": "Noise Wood Fibres v1",
+	"longdesc": "Fine lengthwise wood fibres with knots: a screen of wavelet and stretched noise, bent around soft blobs (the knots) and offset per plank so neighbours differ. Technique from the CC0 community material stylized_plank_5. Multiply it into a plank height map.",
+	"name": "noise_wood_fibres_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260.0,
+				"y": 0.0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "A random grey per plank (Fill to Random Gray of the plank fill)",
+					"name": "port0",
+					"shortdesc": "Plank random",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 2106.36376953125,
+				"y": -5.45454597473145
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Fibre and knot pattern",
+					"name": "out0",
+					"shortdesc": "Fibres",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0.0,
+				"y": -300.0
+			},
+			"parameters": {
+				"fibre_density": 146.0,
+				"fibre_length": 4.0,
+				"knot_bend": 0.18,
+				"knot_count": 4.0
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Knot bend",
+					"linked_widgets": [
+						{
+							"node": "knot_bend",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "How strongly the fibres curl around knots",
+					"name": "knot_bend",
+					"shortdesc": "Knot bend",
+					"type": "linked_control"
+				},
+				{
+					"label": "Knots",
+					"linked_widgets": [
+						{
+							"node": "knot_scatter",
+							"widget": "count"
+						}
+					],
+					"longdesc": "Number of knot blobs per tile",
+					"name": "knot_count",
+					"shortdesc": "Knots",
+					"type": "linked_control"
+				},
+				{
+					"label": "Fibre length",
+					"linked_widgets": [
+						{
+							"node": "streaks",
+							"widget": "scale_x"
+						}
+					],
+					"longdesc": "Lower = longer fibres",
+					"name": "fibre_length",
+					"shortdesc": "Fibre length",
+					"type": "linked_control"
+				},
+				{
+					"label": "Fibre density",
+					"linked_widgets": [
+						{
+							"node": "streaks",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Fibres per tile across their width",
+					"name": "fibre_density",
+					"shortdesc": "Fibre density",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "wavelet",
+			"node_position": {
+				"x": 0.0,
+				"y": -300.0
+			},
+			"parameters": {
+				"frequency": 2.0,
+				"iterations": 2.0,
+				"offset": 0.0,
+				"persistence": 0.5,
+				"scale_x": 1.0,
+				"scale_y": 11.0,
+				"type": 1.0
+			},
+			"seed": -300.0,
+			"type": "wavelet_noise2"
+		},
+		{
+			"name": "streaks",
+			"node_position": {
+				"x": 0.0,
+				"y": -150.0
+			},
+			"parameters": {
+				"interpolation": 1.0,
+				"scale_x": 4.0,
+				"scale_y": 146.0,
+				"smoothness": 1.0
+			},
+			"seed": -150.0,
+			"type": "noise_anisotropic"
+		},
+		{
+			"generic_size": 1,
+			"name": "fibre_mix",
+			"node_position": {
+				"x": 260.0,
+				"y": -75.0
+			},
+			"parameters": {
+				"amount1": 1.0,
+				"blend_type1": 3.0
+			},
+			"seed": -39735.0,
+			"type": "blend2"
+		},
+		{
+			"name": "fibre_tones",
+			"node_position": {
+				"x": 520.0,
+				"y": -75.0
+			},
+			"parameters": {
+				"in_max": {
+					"a": 1.0,
+					"b": 1.0,
+					"g": 1.0,
+					"r": 1.0,
+					"type": "Color"
+				},
+				"in_mid": {
+					"a": 0.5,
+					"b": 0.5,
+					"g": 0.5,
+					"r": 0.5,
+					"type": "Color"
+				},
+				"in_min": {
+					"a": 0.0,
+					"b": 0.0,
+					"g": 0.0,
+					"r": 0.0,
+					"type": "Color"
+				},
+				"out_max": {
+					"a": 1.0,
+					"b": 0.841174125671387,
+					"g": 0.841174125671387,
+					"r": 0.841174125671387,
+					"type": "Color"
+				},
+				"out_min": {
+					"a": 0.0,
+					"b": 0.0,
+					"g": 0.0,
+					"r": 0.0,
+					"type": "Color"
+				}
+			},
+			"seed": -14003.0,
+			"type": "tones"
+		},
+		{
+			"name": "knot_shape",
+			"node_position": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"parameters": {
+				"edge": 0.1,
+				"radius": 0.6,
+				"shape": 0.0,
+				"sides": 11.0
+			},
+			"seed_int": 0,
+			"type": "shape"
+		},
+		{
+			"name": "knot_mask",
+			"node_position": {
+				"x": 0.0,
+				"y": 150.0
+			},
+			"parameters": {
+				"folds": 0.0,
+				"iterations": 5.0,
+				"noise": 0.0,
+				"offset": 0.0,
+				"persistence": 0.5,
+				"scale_x": 2.0,
+				"scale_y": 2.0
+			},
+			"seed": 150.0,
+			"type": "fbm3"
+		},
+		{
+			"name": "knot_scatter",
+			"node_position": {
+				"x": 260.0,
+				"y": 75.0
+			},
+			"parameters": {
+				"count": 4.0,
+				"inputs": 0.0,
+				"rotate": 138.4,
+				"scale": 0.0,
+				"scale_x": 0.14,
+				"scale_y": 0.12,
+				"value": 0.0,
+				"variations": false
+			},
+			"seed": 39735.0,
+			"type": "splatter"
+		},
+		{
+			"name": "knot_blur",
+			"node_position": {
+				"x": 511.818176269531,
+				"y": 112.272727966309
+			},
+			"parameters": {
+				"param0": 11.0,
+				"param1": 50.0,
+				"param2": 0.0,
+				"param3": true
+			},
+			"seed": 14003.0,
+			"type": "gaussian_blur"
+		},
+		{
+			"generic_size": 1,
+			"name": "knot_bend",
+			"node_position": {
+				"x": 780.0,
+				"y": 0.0
+			},
+			"parameters": {
+				"amount": 0.18,
+				"eps": 0.1,
+				"mode": 0.0
+			},
+			"seed": 53876.0,
+			"type": "warp"
+		},
+		{
+			"name": "fibre_soft",
+			"node_position": {
+				"x": 1040.0,
+				"y": 0.0
+			},
+			"parameters": {
+				"param0": 11.0,
+				"param1": 0.1,
+				"param2": 0.0,
+				"param3": true
+			},
+			"seed": 28144.0,
+			"type": "gaussian_blur"
+		},
+		{
+			"name": "wander_noise",
+			"node_position": {
+				"x": 0.0,
+				"y": 300.0
+			},
+			"parameters": {
+				"folds": 0.0,
+				"iterations": 4.0,
+				"noise": 1.0,
+				"offset": 0.0,
+				"persistence": 0.39,
+				"scale_x": 6.0,
+				"scale_y": 11.0
+			},
+			"seed": 300.0,
+			"type": "fbm3"
+		},
+		{
+			"generic_size": 1,
+			"name": "wander",
+			"node_position": {
+				"x": 1300.90905761719,
+				"y": 0.0
+			},
+			"parameters": {
+				"amount": 0.02,
+				"eps": 0.1,
+				"mode": 0.0
+			},
+			"seed": 2412.0,
+			"type": "warp"
+		},
+		{
+			"generic_size": 1,
+			"name": "plank_offset",
+			"node_position": {
+				"x": 1560.0,
+				"y": -0.909090995788574
+			},
+			"parameters": {
+				"mode": 2.0,
+				"rotate": 0.0,
+				"scale_x": 1.0,
+				"scale_y": 1.0,
+				"translate_x": -0.334238946437836,
+				"translate_y": 0.258899748325348
+			},
+			"seed": 42216.0,
+			"type": "transform2"
+		},
+		{
+			"name": "knot_blur_2",
+			"node_position": {
+				"x": 1805.49475097656,
+				"y": -3.67653131484985
+			},
+			"parameters": {
+				"param0": 11.0,
+				"param1": 7.0,
+				"param2": 0.0,
+				"param3": true
+			},
+			"seed": 14003.0,
+			"type": "gaussian_blur"
+		}
+	],
+	"parameters": {
+		"fibre_density": 146.0,
+		"fibre_length": 4.0,
+		"knot_bend": 0.18,
+		"knot_count": 4.0
+	},
+	"scroll_offset": {
+		"x": -369.248626708984,
+		"y": -666.932739257813
+	},
+	"seed_int": 3390626560,
+	"shortdesc": "Noise Wood Fibres v1",
+	"type": "graph"
+}

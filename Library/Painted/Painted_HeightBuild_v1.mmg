@@ -1,0 +1,455 @@
+{
+	"connections": [
+		{
+			"from": "warp_field",
+			"from_port": 0,
+			"to": "warped",
+			"to_port": 1
+		},
+		{
+			"from": "streak_blur",
+			"from_port": 0,
+			"to": "height_streaks",
+			"to_port": 1
+		},
+		{
+			"from": "height_streaks",
+			"from_port": 0,
+			"to": "height_fine",
+			"to_port": 0
+		},
+		{
+			"from": "streak_fine",
+			"from_port": 0,
+			"to": "height_fine",
+			"to_port": 1
+		},
+		{
+			"from": "height_grain",
+			"from_port": 0,
+			"to": "warped",
+			"to_port": 0
+		},
+		{
+			"from": "warped",
+			"from_port": 0,
+			"to": "height_streaks",
+			"to_port": 0
+		},
+		{
+			"from": "streak_soft",
+			"from_port": 0,
+			"to": "streak_blur",
+			"to_port": 0
+		},
+		{
+			"from": "height_fine",
+			"from_port": 0,
+			"to": "final_wobble",
+			"to_port": 0
+		},
+		{
+			"from": "final_wobble_noise",
+			"from_port": 0,
+			"to": "final_wobble",
+			"to_port": 1
+		},
+		{
+			"from": "final_wobble",
+			"from_port": 0,
+			"to": "upright",
+			"to_port": 0
+		},
+		{
+			"from": "warp_field",
+			"from_port": 0,
+			"to": "clean_warp1",
+			"to_port": 1
+		},
+		{
+			"from": "clean_warp1",
+			"from_port": 0,
+			"to": "clean_warp2",
+			"to_port": 0
+		},
+		{
+			"from": "final_wobble_noise",
+			"from_port": 0,
+			"to": "clean_warp2",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "height_grain",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "height_grain",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "height_grain",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "clean_warp1",
+			"to_port": 0
+		},
+		{
+			"from": "upright",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "clean_warp2",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		}
+	],
+	"label": "Height Build",
+	"longdesc": "Builds the final height: fibres and knots multiplied into the plank height, soft streaks, a gentle wobble. Also outputs a clean copy of the plank profile without fibres.",
+	"name": "painted_height_build_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -300,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "",
+					"name": "port0",
+					"shortdesc": "Detail",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "",
+					"name": "port1",
+					"shortdesc": "Base height",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 2220.0,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "",
+					"name": "out0",
+					"shortdesc": "Final height",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "",
+					"name": "out1",
+					"shortdesc": "Clean plank profile",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"fibre": 0.35,
+				"fine": 0.02,
+				"soft": 0.22,
+				"wobble": 0.08
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Detail amount",
+					"linked_widgets": [
+						{
+							"node": "height_grain",
+							"widget": "amount1"
+						}
+					],
+					"longdesc": "How strongly the fibres and knots shape the height",
+					"name": "fibre",
+					"shortdesc": "Detail amount",
+					"type": "linked_control"
+				},
+				{
+					"label": "Soft streaks",
+					"linked_widgets": [
+						{
+							"node": "height_streaks",
+							"widget": "amount1"
+						}
+					],
+					"longdesc": "Broad soft streaks across the planks",
+					"name": "soft",
+					"shortdesc": "Soft streaks",
+					"type": "linked_control"
+				},
+				{
+					"label": "Fine streaks",
+					"linked_widgets": [
+						{
+							"node": "height_fine",
+							"widget": "amount1"
+						}
+					],
+					"longdesc": "Very fine grain",
+					"name": "fine",
+					"shortdesc": "Fine streaks",
+					"type": "linked_control"
+				},
+				{
+					"label": "Wobble",
+					"linked_widgets": [
+						{
+							"node": "final_wobble",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "How much the whole height wobbles (hand-made look)",
+					"name": "wobble",
+					"shortdesc": "Wobble",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"generic_size": 1,
+			"name": "height_grain",
+			"node_position": {
+				"x": 779.999938964844,
+				"y": 150.826446533203
+			},
+			"parameters": {
+				"amount1": 0.35,
+				"blend_type1": 2.0
+			},
+			"seed": 53876.0,
+			"type": "blend2"
+		},
+		{
+			"name": "warp_field",
+			"node_position": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"parameters": {
+				"iterations": 2.0,
+				"persistence": 0.35,
+				"scale_x": 7.0,
+				"scale_y": 6.0
+			},
+			"seed": -150.0,
+			"type": "perlin"
+		},
+		{
+			"generic_size": 1,
+			"name": "warped",
+			"node_position": {
+				"x": 1040.0,
+				"y": 150.826446533203
+			},
+			"parameters": {
+				"amount": 0.04,
+				"eps": 0.01,
+				"mode": 0.0
+			},
+			"seed": 28144.0,
+			"type": "warp"
+		},
+		{
+			"name": "streak_soft",
+			"node_position": {
+				"x": 0.0,
+				"y": 150.826446533203
+			},
+			"parameters": {
+				"interpolation": 1.0,
+				"scale_x": 10.0,
+				"scale_y": 20.0,
+				"smoothness": 1.0
+			},
+			"seed_int": 0,
+			"type": "noise_anisotropic"
+		},
+		{
+			"name": "streak_blur",
+			"node_position": {
+				"x": 261.366027832031,
+				"y": 227.8054351806639
+			},
+			"parameters": {
+				"param0": 9.0,
+				"param1": 3.0,
+				"param2": 0.0,
+				"param3": false
+			},
+			"seed": 39735.0,
+			"type": "gaussian_blur"
+		},
+		{
+			"generic_size": 1,
+			"name": "height_streaks",
+			"node_position": {
+				"x": 1301.21008300781,
+				"y": 149.94066590070713
+			},
+			"parameters": {
+				"amount1": 0.22,
+				"blend_type1": 0.0
+			},
+			"seed": 2412.0,
+			"type": "blend2"
+		},
+		{
+			"name": "streak_fine",
+			"node_position": {
+				"x": 0.0,
+				"y": 300.826446533203
+			},
+			"parameters": {
+				"interpolation": 1.0,
+				"scale_x": 17.0,
+				"scale_y": 169.0,
+				"smoothness": 1.0
+			},
+			"seed": 150.0,
+			"type": "noise_anisotropic"
+		},
+		{
+			"generic_size": 1,
+			"name": "height_fine",
+			"node_position": {
+				"x": 1560.0,
+				"y": 226.1411056518553
+			},
+			"parameters": {
+				"amount1": 0.02,
+				"blend_type1": 0.0
+			},
+			"seed": 42216.0,
+			"type": "blend2"
+		},
+		{
+			"name": "final_wobble_noise",
+			"node_position": {
+				"x": 1475.29992675781,
+				"y": 773.941192626953
+			},
+			"parameters": {
+				"folds": 0.0,
+				"iterations": 5.0,
+				"noise": 0.0,
+				"offset": 0.0,
+				"persistence": 0.13,
+				"scale_x": 5.0,
+				"scale_y": 8.0
+			},
+			"seed": 42365.0,
+			"type": "fbm3"
+		},
+		{
+			"generic_size": 1,
+			"name": "final_wobble",
+			"node_position": {
+				"x": 1820.0,
+				"y": 556.14111328125
+			},
+			"parameters": {
+				"amount": 0.08,
+				"eps": 0.005,
+				"mode": 0.0
+			},
+			"seed": 16881.0,
+			"type": "warp"
+		},
+		{
+			"generic_size": 1,
+			"name": "clean_warp1",
+			"node_position": {
+				"x": 29.4163684844971,
+				"y": 1408.3279113769531
+			},
+			"parameters": {
+				"amount": 0.04,
+				"eps": 0.01,
+				"mode": 0.0
+			},
+			"seed": -54731.0,
+			"type": "warp"
+		},
+		{
+			"generic_size": 1,
+			"name": "clean_warp2",
+			"node_position": {
+				"x": 289.416381835938,
+				"y": 1408.3279113769531
+			},
+			"parameters": {
+				"amount": 0.08,
+				"eps": 0.005,
+				"mode": 0.0
+			},
+			"seed": -12367.0,
+			"type": "warp"
+		},
+		{
+			"generic_size": 1,
+			"name": "upright",
+			"node_position": {
+				"x": 1820.0,
+				"y": 150.826446533203
+			},
+			"parameters": {
+				"mode": 1.0,
+				"rotate": 0.0,
+				"scale_x": 1.0,
+				"scale_y": 1.0,
+				"translate_x": 0.0,
+				"translate_y": 0.0
+			},
+			"seed": 16484.0,
+			"type": "transform2"
+		}
+	],
+	"parameters": {
+		"fibre": 0.35,
+		"fine": 0.02,
+		"soft": 0.22,
+		"wobble": 0.08
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Height Build",
+	"type": "graph"
+}

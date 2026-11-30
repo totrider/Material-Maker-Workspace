@@ -1,0 +1,310 @@
+{
+	"connections": [
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "low",
+			"to_port": 0
+		},
+		{
+			"from": "low",
+			"from_port": 0,
+			"to": "stretch",
+			"to_port": 0
+		},
+		{
+			"from": "stretch",
+			"from_port": 0,
+			"to": "bands",
+			"to_port": 0
+		},
+		{
+			"from": "bands",
+			"from_port": 0,
+			"to": "ramp",
+			"to_port": 0
+		},
+		{
+			"from": "ramp",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		}
+	],
+	"label": "Ramps Banded v1",
+	"longdesc": "Greyscale in, painted colour bands out: stretches the tone range (Low/Width), steps it into a few flat tones, then maps them onto a gradient. Fewer steps = more cel-shaded / pixel-palette look.",
+	"name": "ramps_banded_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Greyscale value to colour",
+					"name": "port0",
+					"shortdesc": "Tone",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 1040,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Banded colour",
+					"name": "out0",
+					"shortdesc": "Colour",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.14,
+							"g": 0.26,
+							"pos": 0,
+							"r": 0.42
+						},
+						{
+							"a": 1,
+							"b": 0.18,
+							"g": 0.34,
+							"pos": 0.35,
+							"r": 0.55
+						},
+						{
+							"a": 1,
+							"b": 0.21,
+							"g": 0.4,
+							"pos": 0.7,
+							"r": 0.63
+						},
+						{
+							"a": 1,
+							"b": 0.26,
+							"g": 0.46,
+							"pos": 1,
+							"r": 0.7
+						}
+					],
+					"type": "Gradient"
+				},
+				"low": 0.3,
+				"steps": 6,
+				"width": 0.4
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Steps",
+					"linked_widgets": [
+						{
+							"node": "bands",
+							"widget": "steps"
+						}
+					],
+					"longdesc": "Number of flat tones",
+					"name": "steps",
+					"shortdesc": "Steps",
+					"type": "linked_control"
+				},
+				{
+					"label": "Low",
+					"linked_widgets": [
+						{
+							"node": "low",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Input value that maps to the first gradient colour (most noise sits around 0.3 to 0.7)",
+					"name": "low",
+					"shortdesc": "Low",
+					"type": "linked_control"
+				},
+				{
+					"label": "Width",
+					"linked_widgets": [
+						{
+							"node": "stretch",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Input range stretched across the whole gradient (smaller = more contrast)",
+					"name": "width",
+					"shortdesc": "Width",
+					"type": "linked_control"
+				},
+				{
+					"label": "Gradient",
+					"linked_widgets": [
+						{
+							"node": "ramp",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "Colours the tones are mapped onto",
+					"name": "gradient",
+					"shortdesc": "Gradient",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "low",
+			"node_position": {
+				"x": 0,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.3,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "stretch",
+			"node_position": {
+				"x": 260,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.4,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "bands",
+			"node_position": {
+				"x": 520,
+				"y": 0.0
+			},
+			"parameters": {
+				"steps": 6
+			},
+			"type": "quantize"
+		},
+		{
+			"name": "ramp",
+			"node_position": {
+				"x": 780,
+				"y": 0.0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.14,
+							"g": 0.26,
+							"pos": 0,
+							"r": 0.42
+						},
+						{
+							"a": 1,
+							"b": 0.18,
+							"g": 0.34,
+							"pos": 0.35,
+							"r": 0.55
+						},
+						{
+							"a": 1,
+							"b": 0.21,
+							"g": 0.4,
+							"pos": 0.7,
+							"r": 0.63
+						},
+						{
+							"a": 1,
+							"b": 0.26,
+							"g": 0.46,
+							"pos": 1,
+							"r": 0.7
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"type": "colorize"
+		}
+	],
+	"parameters": {
+		"gradient": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.14,
+					"g": 0.26,
+					"pos": 0,
+					"r": 0.42
+				},
+				{
+					"a": 1,
+					"b": 0.18,
+					"g": 0.34,
+					"pos": 0.35,
+					"r": 0.55
+				},
+				{
+					"a": 1,
+					"b": 0.21,
+					"g": 0.4,
+					"pos": 0.7,
+					"r": 0.63
+				},
+				{
+					"a": 1,
+					"b": 0.26,
+					"g": 0.46,
+					"pos": 1,
+					"r": 0.7
+				}
+			],
+			"type": "Gradient"
+		},
+		"low": 0.3,
+		"steps": 6,
+		"width": 0.4
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Ramps Banded v1",
+	"type": "graph"
+}

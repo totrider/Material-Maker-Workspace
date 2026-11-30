@@ -1,0 +1,293 @@
+{
+	"connections": [
+		{
+			"from": "plank_shade",
+			"from_port": 0,
+			"to": "height_shaped",
+			"to_port": 1
+		},
+		{
+			"from": "bricks",
+			"from_port": 1,
+			"to": "plank_random",
+			"to_port": 0
+		},
+		{
+			"from": "bricks",
+			"from_port": 0,
+			"to": "height_shaped",
+			"to_port": 0
+		},
+		{
+			"from": "bricks",
+			"from_port": 1,
+			"to": "plank_shade",
+			"to_port": 0
+		},
+		{
+			"from": "height_shaped",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "plank_random",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		}
+	],
+	"label": "Tile Layout",
+	"longdesc": "The plank pattern: how many planks, their size, bevel and gaps. Outputs the plank height and a random value per plank.",
+	"name": "painted_tile_layout_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -300,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 913.9376811981201,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "",
+					"name": "out0",
+					"shortdesc": "Base height",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "",
+					"name": "out1",
+					"shortdesc": "Tile random",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"bevel": 0.05,
+				"columns": 2.0,
+				"mortar": 0.012,
+				"offset": 0.5,
+				"round": 0.05,
+				"rows": 6.0,
+				"shade": 0.72
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Rows",
+					"linked_widgets": [
+						{
+							"node": "bricks",
+							"widget": "rows"
+						}
+					],
+					"longdesc": "Rows of planks per tile",
+					"name": "rows",
+					"shortdesc": "Rows",
+					"type": "linked_control"
+				},
+				{
+					"label": "Columns",
+					"linked_widgets": [
+						{
+							"node": "bricks",
+							"widget": "columns"
+						}
+					],
+					"longdesc": "Planks per row",
+					"name": "columns",
+					"shortdesc": "Columns",
+					"type": "linked_control"
+				},
+				{
+					"label": "Bevel",
+					"linked_widgets": [
+						{
+							"node": "bricks",
+							"widget": "bevel"
+						}
+					],
+					"longdesc": "Width of the rounded plank edge",
+					"name": "bevel",
+					"shortdesc": "Bevel",
+					"type": "linked_control"
+				},
+				{
+					"label": "Rounding",
+					"linked_widgets": [
+						{
+							"node": "bricks",
+							"widget": "round"
+						}
+					],
+					"longdesc": "Corner rounding",
+					"name": "round",
+					"shortdesc": "Rounding",
+					"type": "linked_control"
+				},
+				{
+					"label": "Gap width",
+					"linked_widgets": [
+						{
+							"node": "bricks",
+							"widget": "mortar"
+						}
+					],
+					"longdesc": "Width of the gaps between planks",
+					"name": "mortar",
+					"shortdesc": "Gap width",
+					"type": "linked_control"
+				},
+				{
+					"label": "Row offset",
+					"linked_widgets": [
+						{
+							"node": "bricks",
+							"widget": "row_offset"
+						}
+					],
+					"longdesc": "Shift of each row (0.5 = half a plank)",
+					"name": "offset",
+					"shortdesc": "Row offset",
+					"type": "linked_control"
+				},
+				{
+					"label": "Edge shading",
+					"linked_widgets": [
+						{
+							"node": "height_shaped",
+							"widget": "amount1"
+						}
+					],
+					"longdesc": "How strongly each plank is puffed up towards its middle",
+					"name": "shade",
+					"shortdesc": "Edge shading",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "bricks",
+			"node_position": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"parameters": {
+				"bevel": 0.05,
+				"columns": 2.0,
+				"corner": 0.0,
+				"mortar": 0.012,
+				"pattern": 0.0,
+				"repeat": 1.0,
+				"round": 0.05,
+				"row_offset": 0.5,
+				"rows": 6.0
+			},
+			"seed_int": 0,
+			"type": "bricks3"
+		},
+		{
+			"name": "plank_shade",
+			"node_position": {
+				"x": 258.7187786102291,
+				"y": 182.258819580078
+			},
+			"parameters": {
+				"grad": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.0,
+							"g": 0.0,
+							"pos": 0.0,
+							"r": 0.0
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 1.0,
+							"pos": 1.0,
+							"r": 1.0
+						}
+					],
+					"type": "Gradient"
+				},
+				"layers": 1.0,
+				"mode": 0.0,
+				"r_offset": 0.0,
+				"r_rotate": 0.0,
+				"rotate": 180.0
+			},
+			"seed": -39837.0,
+			"type": "fill_to_gradient2"
+		},
+		{
+			"generic_size": 1,
+			"name": "height_shaped",
+			"node_position": {
+				"x": 513.9376811981201,
+				"y": 315.997955322266
+			},
+			"parameters": {
+				"amount1": 0.72,
+				"blend_type1": 2.0
+			},
+			"seed": -13934.0,
+			"type": "blend2"
+		},
+		{
+			"name": "plank_random",
+			"node_position": {
+				"x": 254.76412773132313,
+				"y": 690.9979553222661
+			},
+			"parameters": {
+				"edgecolor": 1.0
+			},
+			"seed": 39837.0,
+			"type": "fill_to_random_grey2"
+		}
+	],
+	"parameters": {
+		"bevel": 0.05,
+		"columns": 2.0,
+		"mortar": 0.012,
+		"offset": 0.5,
+		"round": 0.05,
+		"rows": 6.0,
+		"shade": 0.72
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Tile Layout",
+	"type": "graph"
+}

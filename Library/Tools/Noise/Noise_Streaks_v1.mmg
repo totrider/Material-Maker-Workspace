@@ -1,0 +1,341 @@
+{
+	"connections": [
+		{
+			"from": "streak",
+			"from_port": 0,
+			"to": "wob",
+			"to_port": 0
+		},
+		{
+			"from": "wob",
+			"from_port": 0,
+			"to": "cut",
+			"to_port": 0
+		},
+		{
+			"from": "cut",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		}
+	],
+	"label": "Noise Streaks v1",
+	"longdesc": "Brushy grain strokes: long thin anisotropic noise, wobbled, then thresholded into soft strokes (1 = stroke). Horizontal strokes; rotate for vertical.",
+	"name": "noise_streaks_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 780,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Stroke mask",
+					"name": "out0",
+					"shortdesc": "Strokes",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"coverage": 0.62,
+				"density": 28,
+				"length": 3,
+				"wobble": 0.1
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Length",
+					"linked_widgets": [
+						{
+							"node": "streak",
+							"widget": "scale_x"
+						}
+					],
+					"longdesc": "Strokes per tile along their length (lower = longer)",
+					"name": "length",
+					"shortdesc": "Length",
+					"type": "linked_control"
+				},
+				{
+					"label": "Density",
+					"linked_widgets": [
+						{
+							"node": "streak",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Stroke rows per tile",
+					"name": "density",
+					"shortdesc": "Density",
+					"type": "linked_control"
+				},
+				{
+					"label": "Coverage",
+					"linked_widgets": [
+						{
+							"node": "cut",
+							"widget": "value"
+						}
+					],
+					"longdesc": "Threshold: higher = fewer strokes",
+					"name": "coverage",
+					"shortdesc": "Coverage",
+					"type": "linked_control"
+				},
+				{
+					"label": "Wobble",
+					"linked_widgets": [
+						{
+							"node": "wob",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "How curvy the strokes are",
+					"name": "wobble",
+					"shortdesc": "Wobble",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "streak",
+			"node_position": {
+				"x": 0,
+				"y": 0.0
+			},
+			"parameters": {
+				"interpolation": 1,
+				"scale_x": 3,
+				"scale_y": 28,
+				"smoothness": 1
+			},
+			"type": "noise_anisotropic"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 0
+				},
+				{
+					"from": "noise",
+					"from_port": 0,
+					"to": "strength",
+					"to_port": 0
+				},
+				{
+					"from": "strength",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 1
+				},
+				{
+					"from": "warp",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Warp Wobble v1",
+			"longdesc": "Hand-drawn wobble: bends the edges of any input with soft low-frequency noise. Tileable.",
+			"name": "wob",
+			"node_position": {
+				"x": 260,
+				"y": 0.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Image to wobble",
+							"name": "port0",
+							"shortdesc": "Image",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Wobbled image",
+							"name": "out0",
+							"shortdesc": "Wobbled",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"amount": 0.1,
+						"scale": 3
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Amount",
+							"linked_widgets": [
+								{
+									"node": "strength",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "How far edges are pushed (0 = straight; 0.12 is a visible hand-drawn wobble; 0.05 is subtle)",
+							"name": "amount",
+							"shortdesc": "Amount",
+							"type": "linked_control"
+						},
+						{
+							"label": "Scale",
+							"linked_widgets": [
+								{
+									"node": "noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Size of the wobbles (whole numbers keep it tileable; larger = tighter, and stronger)",
+							"name": "scale",
+							"shortdesc": "Scale",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "noise",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 2,
+						"noise": 1,
+						"offset": 0,
+						"persistence": 0.35,
+						"scale_x": 3,
+						"scale_y": 3
+					},
+					"type": "fbm2"
+				},
+				{
+					"name": "strength",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.1,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "warp",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount": 0.02,
+						"mode": 0
+					},
+					"type": "warp2"
+				}
+			],
+			"parameters": {
+				"amount": 0.1,
+				"scale": 3
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Warp Wobble v1",
+			"type": "graph"
+		},
+		{
+			"name": "cut",
+			"node_position": {
+				"x": 520,
+				"y": 0.0
+			},
+			"parameters": {
+				"invert": false,
+				"value": 0.62,
+				"width": 0.12
+			},
+			"type": "tones_step"
+		}
+	],
+	"parameters": {
+		"coverage": 0.62,
+		"density": 28,
+		"length": 3,
+		"wobble": 0.1
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Noise Streaks v1",
+	"type": "graph"
+}
