@@ -2578,19 +2578,13 @@
 				{
 					"from": "gen_inputs",
 					"from_port": 0,
-					"to": "opacity_into_colour",
+					"to": "export_color",
 					"to_port": 0
 				},
 				{
 					"from": "gen_inputs",
 					"from_port": 1,
-					"to": "opacity_into_colour",
-					"to_port": 1
-				},
-				{
-					"from": "opacity_into_colour",
-					"from_port": 0,
-					"to": "export_color",
+					"to": "export_opacity",
 					"to_port": 0
 				},
 				{
@@ -2625,7 +2619,7 @@
 				}
 			],
 			"label": "Export Standard",
-			"longdesc": "Export_Standard_v1. One PNG per connected input, unconnected write nothing: _Color (Opacity baked into its alpha when connected), _NormalGL (converted to OpenGL Y+, as the Material node's own Unity export), _Roughness, _Metallic, _Emission. Named after the saved project. File > Export with any target.",
+			"longdesc": "Export_Standard_v1. One PNG per connected input, unconnected write nothing: _Color (opaque; the Export node would blend alpha over white), _Opacity (only when connected; mm_bake_opacity folds it into Color's alpha), _NormalGL (OpenGL Y+), _Roughness, _Metallic, _Emission. Named after the saved project. File > Export with any target.",
 			"name": "export_standard",
 			"node_position": {
 				"x": 1300,
@@ -2647,7 +2641,7 @@
 							"type": "rgba"
 						},
 						{
-							"longdesc": "Optional opacity, baked into the alpha of the Color file",
+							"longdesc": "Optional opacity, exported as _Opacity (mm_bake_opacity folds it into Color's alpha)",
 							"name": "port1",
 							"shortdesc": "opacity",
 							"type": "f"
@@ -2711,6 +2705,10 @@
 									"widget": "size"
 								},
 								{
+									"node": "export_opacity",
+									"widget": "size"
+								},
+								{
 									"node": "export_normal",
 									"widget": "size"
 								},
@@ -2735,30 +2733,10 @@
 					]
 				},
 				{
-					"name": "opacity_into_colour",
-					"node_position": {
-						"x": 0,
-						"y": -300.0
-					},
-					"parameters": {},
-					"type": "set_alpha"
-				},
-				{
-					"name": "normal_to_opengl",
-					"node_position": {
-						"x": 0,
-						"y": -150.0
-					},
-					"parameters": {
-						"op": 0
-					},
-					"type": "normal_map_convert"
-				},
-				{
 					"name": "export_color",
 					"node_position": {
-						"x": 260,
-						"y": -75.0
+						"x": 0,
+						"y": -375.0
 					},
 					"parameters": {
 						"format": 0,
@@ -2768,10 +2746,34 @@
 					"type": "export"
 				},
 				{
+					"name": "export_opacity",
+					"node_position": {
+						"x": 0,
+						"y": -225.0
+					},
+					"parameters": {
+						"format": 0,
+						"size": 9,
+						"suffix": "$project_Opacity"
+					},
+					"type": "export"
+				},
+				{
+					"name": "normal_to_opengl",
+					"node_position": {
+						"x": 0,
+						"y": -75.0
+					},
+					"parameters": {
+						"op": 0
+					},
+					"type": "normal_map_convert"
+				},
+				{
 					"name": "export_normal",
 					"node_position": {
 						"x": 260,
-						"y": 75.0
+						"y": 0.0
 					},
 					"parameters": {
 						"format": 0,
@@ -2784,7 +2786,7 @@
 					"name": "export_roughness",
 					"node_position": {
 						"x": 0,
-						"y": 0.0
+						"y": 75.0
 					},
 					"parameters": {
 						"format": 0,
@@ -2797,7 +2799,7 @@
 					"name": "export_metallic",
 					"node_position": {
 						"x": 0,
-						"y": 150.0
+						"y": 225.0
 					},
 					"parameters": {
 						"format": 0,
@@ -2810,7 +2812,7 @@
 					"name": "export_emission",
 					"node_position": {
 						"x": 0,
-						"y": 300.0
+						"y": 375.0
 					},
 					"parameters": {
 						"format": 0,

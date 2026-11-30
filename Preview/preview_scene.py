@@ -100,6 +100,24 @@ def image_node(path, colorspace):
 
 col = image_node(maps['color'], 'sRGB')
 nt.links.new(col.outputs['Color'], bsdf.inputs['Base Color'])
+# glass mode: the Color map has real transparency (alpha < 1 somewhere) -> alpha drives the surface, a checkered floor shows through
+px = col.image.pixels[3::4]
+glass = min(px) < 0.98
+print('GLASS' if glass else 'OPAQUE', 'min alpha %.2f' % min(px))
+# back faces are culled, like the game's URP material (_Cull 2). Cycles ignores the material flag, so hide back faces with the alpha too.
+mat.use_backface_culling = True
+geo = nt.nodes.new('ShaderNodeNewGeometry')
+front = nt.nodes.new('ShaderNodeMath')
+front.operation = 'SUBTRACT'
+front.inputs[0].default_value = 1.0
+nt.links.new(geo.outputs['Backfacing'], front.inputs[1])
+if glass:
+    keep = nt.nodes.new('ShaderNodeMath')
+    keep.operation = 'MULTIPLY'
+    nt.links.new(col.outputs['Alpha'], keep.inputs[0])
+    nt.links.new(front.outputs['Value'], keep.inputs[1])
+    nt.links.new(keep.outputs['Value'], bsdf.inputs['Alpha'])
+    mat.blend_method = 'BLEND' if hasattr(mat, 'blend_method') else None
 if 'normal' in maps:
     nm = nt.nodes.new('ShaderNodeNormalMap')
     nm.space = 'TANGENT'
@@ -127,6 +145,20 @@ if 'emission' in maps:
     nt.links.new(e.outputs['Color'], bsdf.inputs['Emission Color'])
     bsdf.inputs['Emission Strength'].default_value = 1.0
 cube.data.materials.append(mat)
+if glass:
+    bpy.ops.mesh.primitive_plane_add(size=14, location=(0, 0, -1.02))
+    floor = bpy.context.active_object
+    fm = bpy.data.materials.new('Floor')
+    fm.use_nodes = True
+    ftree = fm.node_tree
+    fb = ftree.nodes['Principled BSDF']
+    chk = ftree.nodes.new('ShaderNodeTexChecker')
+    chk.inputs['Scale'].default_value = 14
+    chk.inputs['Color1'].default_value = (0.95, 0.88, 0.72, 1)
+    chk.inputs['Color2'].default_value = (0.55, 0.32, 0.18, 1)
+    ftree.links.new(chk.outputs['Color'], fb.inputs['Base Color'])
+    fb.inputs['Roughness'].default_value = 0.9
+    floor.data.materials.append(fm)
 
 # ---- light, camera, world (a 3/4 view like Material Maker's own cube)
 sun = bpy.data.objects.new('Sun', bpy.data.lights.new('Sun', 'SUN'))
@@ -163,6 +195,7 @@ scene.cycles.samples = samples
 scene.cycles.use_denoising = False
 scene.render.resolution_x = scene.render.resolution_y = size
 scene.render.film_transparent = False
+scene.cycles.transparent_max_bounces = 16
 scene.view_settings.view_transform = 'Standard'
 scene.render.image_settings.file_format = 'PNG'
 scene.render.filepath = out_path

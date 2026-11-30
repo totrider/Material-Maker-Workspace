@@ -1,0 +1,245 @@
+{
+	"connections": [
+		{
+			"from": "cells",
+			"from_port": 1,
+			"to": "lead_cut",
+			"to_port": 0
+		},
+		{
+			"from": "cells",
+			"from_port": 2,
+			"to": "pane_random",
+			"to_port": 0
+		},
+		{
+			"from": "lead_cut",
+			"from_port": 0,
+			"to": "pane_dome",
+			"to_port": 0
+		},
+		{
+			"from": "lead_cut",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "pane_random",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		},
+		{
+			"from": "pane_dome",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 2
+		}
+	],
+	"label": "Pane Layout",
+	"longdesc": "Glass_PaneLayout_v1. Voronoi panes with lead lines. Outputs the glass mask, a random value per pane and a soft dome height. Panes must be a whole number to tile.",
+	"name": "glass_pane_layout",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 780,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Glass mask: 1 inside a pane, 0 on the lead lines",
+					"name": "out0",
+					"shortdesc": "glass",
+					"type": "f"
+				},
+				{
+					"longdesc": "Random value per pane",
+					"name": "out1",
+					"shortdesc": "random",
+					"type": "f"
+				},
+				{
+					"longdesc": "Soft pane height: high in the pane centre, 0 on the lead",
+					"name": "out2",
+					"shortdesc": "dome",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"dome": 12,
+				"irregular": 0.85,
+				"lead": 0.05,
+				"panes": 6,
+				"soft": 0.02
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Panes",
+					"linked_widgets": [
+						{
+							"node": "cells",
+							"widget": "scale_x"
+						},
+						{
+							"node": "cells",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Panes per side (whole number so it tiles)",
+					"name": "panes",
+					"shortdesc": "Panes",
+					"type": "linked_control"
+				},
+				{
+					"label": "Irregular",
+					"linked_widgets": [
+						{
+							"node": "cells",
+							"widget": "randomness"
+						}
+					],
+					"longdesc": "0 = regular grid, 1 = fully irregular panes",
+					"name": "irregular",
+					"shortdesc": "Irregular",
+					"type": "linked_control"
+				},
+				{
+					"label": "Lead width",
+					"linked_widgets": [
+						{
+							"node": "lead_cut",
+							"widget": "value"
+						}
+					],
+					"longdesc": "Thickness of the lead lines",
+					"name": "lead",
+					"shortdesc": "Lead width",
+					"type": "linked_control"
+				},
+				{
+					"label": "Lead soft",
+					"linked_widgets": [
+						{
+							"node": "lead_cut",
+							"widget": "width"
+						}
+					],
+					"longdesc": "Softness of the lead edge",
+					"name": "soft",
+					"shortdesc": "Lead soft",
+					"type": "linked_control"
+				},
+				{
+					"label": "Dome",
+					"linked_widgets": [
+						{
+							"node": "pane_dome",
+							"widget": "param1"
+						}
+					],
+					"longdesc": "How far the pane dome reaches in from the lead",
+					"name": "dome",
+					"shortdesc": "Dome",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "cells",
+			"node_position": {
+				"x": 0,
+				"y": 0.0
+			},
+			"parameters": {
+				"intensity": 1.0,
+				"randomness": 0.85,
+				"scale_x": 6,
+				"scale_y": 6,
+				"stretch_x": 1,
+				"stretch_y": 1
+			},
+			"type": "voronoi2"
+		},
+		{
+			"name": "lead_cut",
+			"node_position": {
+				"x": 260,
+				"y": -75.0
+			},
+			"parameters": {
+				"invert": false,
+				"value": 0.05,
+				"width": 0.02
+			},
+			"type": "tones_step"
+		},
+		{
+			"name": "pane_random",
+			"node_position": {
+				"x": 260,
+				"y": 75.0
+			},
+			"parameters": {
+				"edgecolor": 1
+			},
+			"type": "fill_to_random_grey2"
+		},
+		{
+			"name": "pane_dome",
+			"node_position": {
+				"x": 520,
+				"y": 0.0
+			},
+			"parameters": {
+				"param0": 10,
+				"param1": 12,
+				"param2": 0,
+				"param3": false
+			},
+			"type": "gaussian_blur"
+		}
+	],
+	"parameters": {
+		"dome": 12,
+		"irregular": 0.85,
+		"lead": 0.05,
+		"panes": 6,
+		"soft": 0.02
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Pane Layout",
+	"type": "graph"
+}

@@ -1,0 +1,1616 @@
+{
+	"connections": [
+		{
+			"from": "pane_layout",
+			"from_port": 0,
+			"to": "glass_colour",
+			"to_port": 0
+		},
+		{
+			"from": "pane_layout",
+			"from_port": 1,
+			"to": "glass_colour",
+			"to_port": 1
+		},
+		{
+			"from": "pane_layout",
+			"from_port": 2,
+			"to": "glass_colour",
+			"to_port": 2
+		},
+		{
+			"from": "pane_layout",
+			"from_port": 0,
+			"to": "glass_surface",
+			"to_port": 0
+		},
+		{
+			"from": "pane_layout",
+			"from_port": 2,
+			"to": "glass_surface",
+			"to_port": 1
+		},
+		{
+			"from": "glass_colour",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 0
+		},
+		{
+			"from": "glass_surface",
+			"from_port": 1,
+			"to": "Material",
+			"to_port": 2
+		},
+		{
+			"from": "glass_surface",
+			"from_port": 2,
+			"to": "Material",
+			"to_port": 4
+		},
+		{
+			"from": "glass_colour",
+			"from_port": 0,
+			"to": "export_standard",
+			"to_port": 0
+		},
+		{
+			"from": "glass_surface",
+			"from_port": 0,
+			"to": "export_standard",
+			"to_port": 1
+		},
+		{
+			"from": "glass_surface",
+			"from_port": 2,
+			"to": "export_standard",
+			"to_port": 2
+		},
+		{
+			"from": "glass_surface",
+			"from_port": 1,
+			"to": "export_standard",
+			"to_port": 3
+		},
+		{
+			"from": "glass_surface",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 7
+		}
+	],
+	"label": "Graph",
+	"longdesc": "",
+	"name": "Glass_Stained_Stylized_01",
+	"node_position": {
+		"x": 0.0,
+		"y": 0.0
+	},
+	"nodes": [
+		{
+			"export_last_target": "Unity/URP",
+			"export_paths": {
+				"Unity/URP": "H:/Material Maker/Exports/Unity/Surfaces/Glass_Stained_Stylized_01/Glass_Stained_Stylized_01"
+			},
+			"name": "Material",
+			"node_position": {
+				"x": 785.259155273438,
+				"y": 7.51314878463745
+			},
+			"parameters": {
+				"albedo_color": {
+					"a": 1.0,
+					"b": 1.0,
+					"g": 1.0,
+					"r": 1.0,
+					"type": "Color"
+				},
+				"ao": 1.0,
+				"depth_scale": 0.5,
+				"emission_energy": 1.0,
+				"flags_transparent": true,
+				"metallic": 0.0,
+				"normal": 1.0,
+				"roughness": 1.0,
+				"size": 9.0,
+				"sss": 0.0
+			},
+			"seed": 53876.0,
+			"type": "material"
+		},
+		{
+			"connections": [
+				{
+					"from": "cells",
+					"from_port": 1,
+					"to": "lead_cut",
+					"to_port": 0
+				},
+				{
+					"from": "cells",
+					"from_port": 2,
+					"to": "pane_random",
+					"to_port": 0
+				},
+				{
+					"from": "lead_cut",
+					"from_port": 0,
+					"to": "pane_dome",
+					"to_port": 0
+				},
+				{
+					"from": "lead_cut",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "pane_random",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "pane_dome",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 2
+				}
+			],
+			"label": "Pane Layout",
+			"longdesc": "Glass_PaneLayout_v1. Voronoi panes with lead lines. Outputs the glass mask, a random value per pane and a soft dome height. Panes must be a whole number to tile.",
+			"name": "pane_layout",
+			"node_position": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Glass mask: 1 inside a pane, 0 on the lead lines",
+							"name": "out0",
+							"shortdesc": "glass",
+							"type": "f"
+						},
+						{
+							"longdesc": "Random value per pane",
+							"name": "out1",
+							"shortdesc": "random",
+							"type": "f"
+						},
+						{
+							"longdesc": "Soft pane height: high in the pane centre, 0 on the lead",
+							"name": "out2",
+							"shortdesc": "dome",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"dome": 9.0,
+						"irregular": 0.85,
+						"lead": 0.05,
+						"panes": 6.0,
+						"soft": 0.05
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Panes",
+							"linked_widgets": [
+								{
+									"node": "cells",
+									"widget": "scale_x"
+								},
+								{
+									"node": "cells",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Panes per side (whole number so it tiles)",
+							"name": "panes",
+							"shortdesc": "Panes",
+							"type": "linked_control"
+						},
+						{
+							"label": "Irregular",
+							"linked_widgets": [
+								{
+									"node": "cells",
+									"widget": "randomness"
+								}
+							],
+							"longdesc": "0 = regular grid, 1 = fully irregular panes",
+							"name": "irregular",
+							"shortdesc": "Irregular",
+							"type": "linked_control"
+						},
+						{
+							"label": "Lead width",
+							"linked_widgets": [
+								{
+									"node": "lead_cut",
+									"widget": "value"
+								}
+							],
+							"longdesc": "Thickness of the lead lines",
+							"name": "lead",
+							"shortdesc": "Lead width",
+							"type": "linked_control"
+						},
+						{
+							"label": "Lead soft",
+							"linked_widgets": [
+								{
+									"node": "lead_cut",
+									"widget": "width"
+								}
+							],
+							"longdesc": "Softness of the lead edge",
+							"name": "soft",
+							"shortdesc": "Lead soft",
+							"type": "linked_control"
+						},
+						{
+							"label": "Dome",
+							"linked_widgets": [
+								{
+									"node": "pane_dome",
+									"widget": "param1"
+								}
+							],
+							"longdesc": "How far the pane dome reaches in from the lead",
+							"name": "dome",
+							"shortdesc": "Dome",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "cells",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"intensity": 1.0,
+						"randomness": 0.85,
+						"scale_x": 6.0,
+						"scale_y": 6.0,
+						"stretch_x": 1,
+						"stretch_y": 1
+					},
+					"seed_int": 0,
+					"type": "voronoi2"
+				},
+				{
+					"name": "lead_cut",
+					"node_position": {
+						"x": 260,
+						"y": -75.0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.05,
+						"width": 0.05
+					},
+					"seed": -39735.0,
+					"type": "tones_step"
+				},
+				{
+					"name": "pane_random",
+					"node_position": {
+						"x": 260,
+						"y": 75.0
+					},
+					"parameters": {
+						"edgecolor": 1
+					},
+					"seed": 39735.0,
+					"type": "fill_to_random_grey2"
+				},
+				{
+					"name": "pane_dome",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"param0": 10,
+						"param1": 9.0,
+						"param2": 0,
+						"param3": false
+					},
+					"seed": 14072.0,
+					"type": "gaussian_blur"
+				}
+			],
+			"parameters": {
+				"dome": 9.0,
+				"irregular": 0.85,
+				"lead": 0.05,
+				"panes": 6.0,
+				"soft": 0.05
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Pane Layout",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "pane_colours",
+					"to_port": 0
+				},
+				{
+					"from": "pane_colours",
+					"from_port": 0,
+					"to": "mottle",
+					"to_port": 0
+				},
+				{
+					"from": "mottle_noise",
+					"from_port": 0,
+					"to": "mottle",
+					"to_port": 1
+				},
+				{
+					"from": "mottle",
+					"from_port": 0,
+					"to": "edge_shade",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 2,
+					"to": "edge_shade",
+					"to_port": 1
+				},
+				{
+					"from": "lead_colour",
+					"from_port": 0,
+					"to": "lead_over",
+					"to_port": 0
+				},
+				{
+					"from": "edge_shade",
+					"from_port": 0,
+					"to": "lead_over",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "lead_over",
+					"to_port": 2
+				},
+				{
+					"from": "lead_over",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Glass Colour",
+			"longdesc": "Glass_Colour_v1. Jewel colours per pane, mottled (Multiply), darkened toward the lead (Multiply with the pane dome), over dark lead lines.",
+			"name": "glass_colour",
+			"node_position": {
+				"x": 261.502624511719,
+				"y": -120.830200195313
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Glass mask",
+							"name": "port0",
+							"shortdesc": "glass",
+							"type": "f"
+						},
+						{
+							"longdesc": "Random value per pane",
+							"name": "port1",
+							"shortdesc": "random",
+							"type": "f"
+						},
+						{
+							"longdesc": "Soft pane height",
+							"name": "port2",
+							"shortdesc": "dome",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 1040,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Glass and lead colour",
+							"name": "out0",
+							"shortdesc": "colour",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"glow": 0.35,
+						"lead_col": {
+							"a": 1.0,
+							"b": 0.05078125,
+							"g": 0.0426452159881592,
+							"r": 0.040863037109375,
+							"type": "Color"
+						},
+						"mottle": 0.45,
+						"mottle_size": 8.0,
+						"palette": {
+							"interpolation": 0,
+							"points": [
+								{
+									"a": 1.0,
+									"b": 0.121568597853184,
+									"g": 0.0705882012844086,
+									"pos": 0,
+									"r": 0.701960802078247
+								},
+								{
+									"a": 1.0,
+									"b": 0.121568597853184,
+									"g": 0.0705882012844086,
+									"pos": 0.08499,
+									"r": 0.701960802078247
+								},
+								{
+									"a": 1.0,
+									"b": 0.062745101749897,
+									"g": 0.490196108818054,
+									"pos": 0.08501,
+									"r": 0.925490200519562
+								},
+								{
+									"a": 1.0,
+									"b": 0.062745101749897,
+									"g": 0.490196108818054,
+									"pos": 0.24999,
+									"r": 0.925490200519562
+								},
+								{
+									"a": 1.0,
+									"b": 0.109803900122643,
+									"g": 0.721568584442139,
+									"pos": 0.25001,
+									"r": 0.949019610881805
+								},
+								{
+									"a": 1.0,
+									"b": 0.109803900122643,
+									"g": 0.721568584442139,
+									"pos": 0.41499,
+									"r": 0.949019610881805
+								},
+								{
+									"a": 1.0,
+									"b": 0.247058793902397,
+									"g": 0.501960813999176,
+									"pos": 0.41501,
+									"r": 0.0705882012844086
+								},
+								{
+									"a": 1.0,
+									"b": 0.247058793902397,
+									"g": 0.501960813999176,
+									"pos": 0.58499,
+									"r": 0.0705882012844086
+								},
+								{
+									"a": 1.0,
+									"b": 0.690196096897125,
+									"g": 0.309803903102875,
+									"pos": 0.58501,
+									"r": 0.121568597853184
+								},
+								{
+									"a": 1.0,
+									"b": 0.690196096897125,
+									"g": 0.309803903102875,
+									"pos": 0.74999,
+									"r": 0.121568597853184
+								},
+								{
+									"a": 1.0,
+									"b": 0.603921592235565,
+									"g": 0.164705902338028,
+									"pos": 0.75001,
+									"r": 0.478431403636932
+								}
+							],
+							"type": "Gradient"
+						}
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Glass colours",
+							"linked_widgets": [
+								{
+									"node": "pane_colours",
+									"widget": "gradient"
+								}
+							],
+							"longdesc": "Colour of each pane, picked at random from this list",
+							"name": "palette",
+							"shortdesc": "Glass colours",
+							"type": "linked_control"
+						},
+						{
+							"label": "Lead colour",
+							"linked_widgets": [
+								{
+									"node": "lead_colour",
+									"widget": "color"
+								}
+							],
+							"longdesc": "Colour of the lead lines",
+							"name": "lead_col",
+							"shortdesc": "Lead colour",
+							"type": "linked_control"
+						},
+						{
+							"label": "Mottle",
+							"linked_widgets": [
+								{
+									"node": "mottle",
+									"widget": "amount1"
+								}
+							],
+							"longdesc": "Cloudy shade variation inside each pane (darkens in patches)",
+							"name": "mottle",
+							"shortdesc": "Mottle",
+							"type": "linked_control"
+						},
+						{
+							"label": "Mottle size",
+							"linked_widgets": [
+								{
+									"node": "mottle_noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "mottle_noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Scale of the mottling (whole number)",
+							"name": "mottle_size",
+							"shortdesc": "Mottle size",
+							"type": "linked_control"
+						},
+						{
+							"label": "Edge shade",
+							"linked_widgets": [
+								{
+									"node": "edge_shade",
+									"widget": "amount1"
+								}
+							],
+							"longdesc": "Darkens each pane toward the lead; 0 = flat colour, the pane centre always keeps its true colour",
+							"name": "glow",
+							"shortdesc": "Edge shade",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "pane_colours",
+					"node_position": {
+						"x": 0,
+						"y": -150.0
+					},
+					"parameters": {
+						"gradient": {
+							"interpolation": 0,
+							"points": [
+								{
+									"a": 1.0,
+									"b": 0.121568597853184,
+									"g": 0.0705882012844086,
+									"pos": 0,
+									"r": 0.701960802078247
+								},
+								{
+									"a": 1.0,
+									"b": 0.121568597853184,
+									"g": 0.0705882012844086,
+									"pos": 0.08499,
+									"r": 0.701960802078247
+								},
+								{
+									"a": 1.0,
+									"b": 0.062745101749897,
+									"g": 0.490196108818054,
+									"pos": 0.08501,
+									"r": 0.925490200519562
+								},
+								{
+									"a": 1.0,
+									"b": 0.062745101749897,
+									"g": 0.490196108818054,
+									"pos": 0.24999,
+									"r": 0.925490200519562
+								},
+								{
+									"a": 1.0,
+									"b": 0.109803900122643,
+									"g": 0.721568584442139,
+									"pos": 0.25001,
+									"r": 0.949019610881805
+								},
+								{
+									"a": 1.0,
+									"b": 0.109803900122643,
+									"g": 0.721568584442139,
+									"pos": 0.41499,
+									"r": 0.949019610881805
+								},
+								{
+									"a": 1.0,
+									"b": 0.247058793902397,
+									"g": 0.501960813999176,
+									"pos": 0.41501,
+									"r": 0.0705882012844086
+								},
+								{
+									"a": 1.0,
+									"b": 0.247058793902397,
+									"g": 0.501960813999176,
+									"pos": 0.58499,
+									"r": 0.0705882012844086
+								},
+								{
+									"a": 1.0,
+									"b": 0.690196096897125,
+									"g": 0.309803903102875,
+									"pos": 0.58501,
+									"r": 0.121568597853184
+								},
+								{
+									"a": 1.0,
+									"b": 0.690196096897125,
+									"g": 0.309803903102875,
+									"pos": 0.74999,
+									"r": 0.121568597853184
+								},
+								{
+									"a": 1.0,
+									"b": 0.603921592235565,
+									"g": 0.164705902338028,
+									"pos": 0.75001,
+									"r": 0.478431403636932
+								}
+							],
+							"type": "Gradient"
+						}
+					},
+					"seed": -150.0,
+					"type": "colorize"
+				},
+				{
+					"name": "mottle_noise",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 5,
+						"lacunarity": 2.0,
+						"noise": 1,
+						"offset": 0,
+						"persistence": 0.5,
+						"scale_x": 8.0,
+						"scale_y": 8.0
+					},
+					"seed_int": 0,
+					"type": "fbm4"
+				},
+				{
+					"generic_size": 1,
+					"name": "mottle",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount1": 0.45,
+						"blend_type1": 2
+					},
+					"seed": 39804.0,
+					"type": "blend2"
+				},
+				{
+					"generic_size": 1,
+					"name": "edge_shade",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount1": 0.35,
+						"blend_type1": 2
+					},
+					"type": "blend2"
+				},
+				{
+					"name": "lead_colour",
+					"node_position": {
+						"x": 0,
+						"y": 150.0
+					},
+					"parameters": {
+						"color": {
+							"a": 1.0,
+							"b": 0.05078125,
+							"g": 0.0426452159881592,
+							"r": 0.040863037109375,
+							"type": "Color"
+						}
+					},
+					"seed": 150.0,
+					"type": "uniform"
+				},
+				{
+					"generic_size": 1,
+					"name": "lead_over",
+					"node_position": {
+						"x": 780,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount1": 1.0,
+						"blend_type1": 0
+					},
+					"seed": 53876.0,
+					"type": "blend2"
+				}
+			],
+			"parameters": {
+				"glow": 0.35,
+				"lead_col": {
+					"a": 1.0,
+					"b": 0.05078125,
+					"g": 0.0426452159881592,
+					"r": 0.040863037109375,
+					"type": "Color"
+				},
+				"mottle": 0.45,
+				"mottle_size": 8.0,
+				"palette": {
+					"interpolation": 0,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.121568597853184,
+							"g": 0.0705882012844086,
+							"pos": 0,
+							"r": 0.701960802078247
+						},
+						{
+							"a": 1.0,
+							"b": 0.121568597853184,
+							"g": 0.0705882012844086,
+							"pos": 0.08499,
+							"r": 0.701960802078247
+						},
+						{
+							"a": 1.0,
+							"b": 0.062745101749897,
+							"g": 0.490196108818054,
+							"pos": 0.08501,
+							"r": 0.925490200519562
+						},
+						{
+							"a": 1.0,
+							"b": 0.062745101749897,
+							"g": 0.490196108818054,
+							"pos": 0.24999,
+							"r": 0.925490200519562
+						},
+						{
+							"a": 1.0,
+							"b": 0.109803900122643,
+							"g": 0.721568584442139,
+							"pos": 0.25001,
+							"r": 0.949019610881805
+						},
+						{
+							"a": 1.0,
+							"b": 0.109803900122643,
+							"g": 0.721568584442139,
+							"pos": 0.41499,
+							"r": 0.949019610881805
+						},
+						{
+							"a": 1.0,
+							"b": 0.247058793902397,
+							"g": 0.501960813999176,
+							"pos": 0.41501,
+							"r": 0.0705882012844086
+						},
+						{
+							"a": 1.0,
+							"b": 0.247058793902397,
+							"g": 0.501960813999176,
+							"pos": 0.58499,
+							"r": 0.0705882012844086
+						},
+						{
+							"a": 1.0,
+							"b": 0.690196096897125,
+							"g": 0.309803903102875,
+							"pos": 0.58501,
+							"r": 0.121568597853184
+						},
+						{
+							"a": 1.0,
+							"b": 0.690196096897125,
+							"g": 0.309803903102875,
+							"pos": 0.74999,
+							"r": 0.121568597853184
+						},
+						{
+							"a": 1.0,
+							"b": 0.603921592235565,
+							"g": 0.164705902338028,
+							"pos": 0.75001,
+							"r": 0.478431403636932
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Glass Colour",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "lead_alpha",
+					"from_port": 0,
+					"to": "opacity",
+					"to_port": 0
+				},
+				{
+					"from": "glass_alpha",
+					"from_port": 0,
+					"to": "opacity",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "opacity",
+					"to_port": 2
+				},
+				{
+					"from": "lead_rough",
+					"from_port": 0,
+					"to": "roughness",
+					"to_port": 0
+				},
+				{
+					"from": "glass_rough",
+					"from_port": 0,
+					"to": "roughness",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "roughness",
+					"to_port": 2
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "dome_normals",
+					"to_port": 0
+				},
+				{
+					"from": "ripple_noise",
+					"from_port": 0,
+					"to": "ripple_normals",
+					"to_port": 0
+				},
+				{
+					"from": "dome_normals",
+					"from_port": 0,
+					"to": "normals",
+					"to_port": 0
+				},
+				{
+					"from": "ripple_normals",
+					"from_port": 0,
+					"to": "normals",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "normals",
+					"to_port": 2
+				},
+				{
+					"from": "opacity",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "roughness",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "normals",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 2
+				}
+			],
+			"label": "Glass Surface",
+			"longdesc": "Glass_Surface_v1. Opacity, roughness and a normal map made of a pane dome (Dome str.) plus evenly spread ripples (Ripple str.), blended only on the glass, never on the lead.",
+			"name": "glass_surface",
+			"node_position": {
+				"x": 260.0,
+				"y": 74.3790817260742
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Glass mask",
+							"name": "port0",
+							"shortdesc": "glass",
+							"type": "f"
+						},
+						{
+							"longdesc": "Soft pane height",
+							"name": "port1",
+							"shortdesc": "dome",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Opacity (exported as _Opacity, baked into the Color alpha afterwards)",
+							"name": "out0",
+							"shortdesc": "opacity",
+							"type": "f"
+						},
+						{
+							"longdesc": "Roughness",
+							"name": "out1",
+							"shortdesc": "roughness",
+							"type": "f"
+						},
+						{
+							"longdesc": "Normal map",
+							"name": "out2",
+							"shortdesc": "normal",
+							"type": "rgb"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"bump": 0.8,
+						"lead_rough": 0.6,
+						"opacity": 0.6,
+						"ripple_size": 3.0,
+						"ripple_str": 0.21,
+						"rough": 0.12
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Glass opacity",
+							"linked_widgets": [
+								{
+									"node": "glass_alpha",
+									"widget": "color"
+								}
+							],
+							"longdesc": "How solid the coloured glass is (lead is always solid)",
+							"name": "opacity",
+							"shortdesc": "Glass opacity",
+							"type": "linked_control"
+						},
+						{
+							"label": "Glass rough",
+							"linked_widgets": [
+								{
+									"node": "glass_rough",
+									"widget": "color"
+								}
+							],
+							"longdesc": "0 = glossy, 1 = matte",
+							"name": "rough",
+							"shortdesc": "Glass rough",
+							"type": "linked_control"
+						},
+						{
+							"label": "Lead rough",
+							"linked_widgets": [
+								{
+									"node": "lead_rough",
+									"widget": "color"
+								}
+							],
+							"longdesc": "Roughness of the lead",
+							"name": "lead_rough",
+							"shortdesc": "Lead rough",
+							"type": "linked_control"
+						},
+						{
+							"label": "Dome str.",
+							"linked_widgets": [
+								{
+									"node": "dome_normals",
+									"widget": "strength"
+								}
+							],
+							"longdesc": "Strength of the pane dome (the shape of each pane), independent of the ripples",
+							"name": "bump",
+							"shortdesc": "Dome str.",
+							"type": "linked_control"
+						},
+						{
+							"label": "Ripple str.",
+							"linked_widgets": [
+								{
+									"node": "ripple_normals",
+									"widget": "strength"
+								}
+							],
+							"longdesc": "Strength of the hand-made ripples on the glass, independent of the dome",
+							"name": "ripple_str",
+							"shortdesc": "Ripple str.",
+							"type": "linked_control"
+						},
+						{
+							"label": "Ripple size",
+							"linked_widgets": [
+								{
+									"node": "ripple_noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "ripple_noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Scale of the ripples (whole number; higher = finer, more even)",
+							"name": "ripple_size",
+							"shortdesc": "Ripple size",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "lead_alpha",
+					"node_position": {
+						"x": 0,
+						"y": -375.0
+					},
+					"parameters": {
+						"color": 1.0
+					},
+					"seed": -300.0,
+					"type": "uniform_greyscale"
+				},
+				{
+					"name": "glass_alpha",
+					"node_position": {
+						"x": 0,
+						"y": -225.0
+					},
+					"parameters": {
+						"color": 0.6
+					},
+					"seed": -150.0,
+					"type": "uniform_greyscale"
+				},
+				{
+					"generic_size": 1,
+					"name": "opacity",
+					"node_position": {
+						"x": 260,
+						"y": -150.0
+					},
+					"parameters": {
+						"amount1": 1.0,
+						"blend_type1": 0
+					},
+					"seed": -39914.0,
+					"type": "blend2"
+				},
+				{
+					"name": "lead_rough",
+					"node_position": {
+						"x": 0,
+						"y": -75.0
+					},
+					"parameters": {
+						"color": 0.6
+					},
+					"seed_int": 0,
+					"type": "uniform_greyscale"
+				},
+				{
+					"name": "glass_rough",
+					"node_position": {
+						"x": 0,
+						"y": 75.0
+					},
+					"parameters": {
+						"color": 0.12
+					},
+					"seed": 150.0,
+					"type": "uniform_greyscale"
+				},
+				{
+					"generic_size": 1,
+					"name": "roughness",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount1": 1.0,
+						"blend_type1": 0
+					},
+					"seed": 39804.0,
+					"type": "blend2"
+				},
+				{
+					"name": "dome_normals",
+					"node_position": {
+						"x": 0,
+						"y": 225.0
+					},
+					"parameters": {
+						"buffer": 1.0,
+						"param2": 0.0,
+						"size": 9.0,
+						"strength": 0.8
+					},
+					"seed": 225.0,
+					"type": "normal_map2"
+				},
+				{
+					"name": "ripple_noise",
+					"node_position": {
+						"x": 0,
+						"y": 375.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 4,
+						"lacunarity": 2.0,
+						"noise": 2,
+						"offset": 0,
+						"persistence": 0.5,
+						"scale_x": 3.0,
+						"scale_y": 3.0
+					},
+					"seed": 300.0,
+					"type": "fbm4"
+				},
+				{
+					"name": "ripple_normals",
+					"node_position": {
+						"x": 260,
+						"y": 150.0
+					},
+					"parameters": {
+						"buffer": 1.0,
+						"param2": 0.0,
+						"size": 9.0,
+						"strength": 0.21
+					},
+					"seed": 39914.0,
+					"type": "normal_map2"
+				},
+				{
+					"generic_size": 1,
+					"name": "normals",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount1": 1.0
+					},
+					"seed": 14072.0,
+					"type": "normal_blend2"
+				}
+			],
+			"parameters": {
+				"bump": 0.8,
+				"lead_rough": 0.6,
+				"opacity": 0.6,
+				"ripple_size": 3.0,
+				"ripple_str": 0.21,
+				"rough": 0.12
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Glass Surface",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "export_color",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "export_opacity",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 2,
+					"to": "normal_to_opengl",
+					"to_port": 0
+				},
+				{
+					"from": "normal_to_opengl",
+					"from_port": 0,
+					"to": "export_normal",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 3,
+					"to": "export_roughness",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 4,
+					"to": "export_metallic",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 5,
+					"to": "export_emission",
+					"to_port": 0
+				}
+			],
+			"label": "Export Standard",
+			"longdesc": "Export_Standard_v1. One PNG per connected input, unconnected write nothing: _Color (opaque; the Export node would blend alpha over white), _Opacity (only when connected; mm_bake_opacity folds it into Color's alpha), _NormalGL (OpenGL Y+), _Roughness, _Metallic, _Emission. Named after the saved project. File > Export with any target.",
+			"name": "export_standard",
+			"node_position": {
+				"x": 606.929016113281,
+				"y": -262.649688720703
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Colour (albedo)",
+							"name": "port0",
+							"shortdesc": "colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Optional opacity, exported as _Opacity (mm_bake_opacity folds it into Color's alpha)",
+							"name": "port1",
+							"shortdesc": "opacity",
+							"type": "f"
+						},
+						{
+							"longdesc": "Normal map straight from the Normal map node",
+							"name": "port2",
+							"shortdesc": "normal",
+							"type": "rgb"
+						},
+						{
+							"longdesc": "Roughness",
+							"name": "port3",
+							"shortdesc": "roughness",
+							"type": "f"
+						},
+						{
+							"longdesc": "Optional metallic",
+							"name": "port4",
+							"shortdesc": "metallic",
+							"type": "f"
+						},
+						{
+							"longdesc": "Optional emission",
+							"name": "port5",
+							"shortdesc": "emission",
+							"type": "rgb"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 520,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"size": 9.0
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Size",
+							"linked_widgets": [
+								{
+									"node": "export_color",
+									"widget": "size"
+								},
+								{
+									"node": "export_opacity",
+									"widget": "size"
+								},
+								{
+									"node": "export_normal",
+									"widget": "size"
+								},
+								{
+									"node": "export_roughness",
+									"widget": "size"
+								},
+								{
+									"node": "export_metallic",
+									"widget": "size"
+								},
+								{
+									"node": "export_emission",
+									"widget": "size"
+								}
+							],
+							"longdesc": "Size of every exported map (512x512 by default)",
+							"name": "size",
+							"shortdesc": "Size",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "export_color",
+					"node_position": {
+						"x": 0,
+						"y": -375.0
+					},
+					"parameters": {
+						"format": 0,
+						"size": 9.0,
+						"suffix": "$project_Color"
+					},
+					"seed": -39735.0,
+					"type": "export"
+				},
+				{
+					"name": "export_opacity",
+					"node_position": {
+						"x": 0,
+						"y": -225.0
+					},
+					"parameters": {
+						"format": 0,
+						"size": 9.0,
+						"suffix": "$project_Opacity"
+					},
+					"seed": -225.0,
+					"type": "export"
+				},
+				{
+					"name": "normal_to_opengl",
+					"node_position": {
+						"x": 0,
+						"y": -75.0
+					},
+					"parameters": {
+						"op": 0
+					},
+					"seed": -150.0,
+					"type": "normal_map_convert"
+				},
+				{
+					"name": "export_normal",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"format": 0,
+						"size": 9.0,
+						"suffix": "$project_NormalGL"
+					},
+					"seed": 39735.0,
+					"type": "export"
+				},
+				{
+					"name": "export_roughness",
+					"node_position": {
+						"x": 0,
+						"y": 75.0
+					},
+					"parameters": {
+						"format": 0,
+						"size": 9.0,
+						"suffix": "$project_Roughness"
+					},
+					"seed_int": 0,
+					"type": "export"
+				},
+				{
+					"name": "export_metallic",
+					"node_position": {
+						"x": 0,
+						"y": 225.0
+					},
+					"parameters": {
+						"format": 0,
+						"size": 9.0,
+						"suffix": "$project_Metallic"
+					},
+					"seed": 150.0,
+					"type": "export"
+				},
+				{
+					"name": "export_emission",
+					"node_position": {
+						"x": 0,
+						"y": 375.0
+					},
+					"parameters": {
+						"format": 0,
+						"size": 9.0,
+						"suffix": "$project_Emission"
+					},
+					"seed": 300.0,
+					"type": "export"
+				}
+			],
+			"parameters": {
+				"size": 9.0
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Export Standard",
+			"type": "graph"
+		}
+	],
+	"parameters": {},
+	"project_thumbnail": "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",
+	"scroll_offset": {
+		"x": 206.060791015625,
+		"y": -477.492279052734
+	},
+	"seed_int": 0,
+	"shortdesc": "",
+	"type": "graph"
+}

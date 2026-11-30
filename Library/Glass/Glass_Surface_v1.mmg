@@ -1,0 +1,395 @@
+{
+	"connections": [
+		{
+			"from": "lead_alpha",
+			"from_port": 0,
+			"to": "opacity",
+			"to_port": 0
+		},
+		{
+			"from": "glass_alpha",
+			"from_port": 0,
+			"to": "opacity",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "opacity",
+			"to_port": 2
+		},
+		{
+			"from": "lead_rough",
+			"from_port": 0,
+			"to": "roughness",
+			"to_port": 0
+		},
+		{
+			"from": "glass_rough",
+			"from_port": 0,
+			"to": "roughness",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "roughness",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "dome_normals",
+			"to_port": 0
+		},
+		{
+			"from": "ripple_noise",
+			"from_port": 0,
+			"to": "ripple_normals",
+			"to_port": 0
+		},
+		{
+			"from": "dome_normals",
+			"from_port": 0,
+			"to": "normals",
+			"to_port": 0
+		},
+		{
+			"from": "ripple_normals",
+			"from_port": 0,
+			"to": "normals",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "normals",
+			"to_port": 2
+		},
+		{
+			"from": "opacity",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "roughness",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		},
+		{
+			"from": "normals",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 2
+		}
+	],
+	"label": "Glass Surface",
+	"longdesc": "Glass_Surface_v1. Opacity, roughness and a normal map made of a pane dome (Dome str.) plus evenly spread ripples (Ripple str.), blended only on the glass, never on the lead.",
+	"name": "glass_surface",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Glass mask",
+					"name": "port0",
+					"shortdesc": "glass",
+					"type": "f"
+				},
+				{
+					"longdesc": "Soft pane height",
+					"name": "port1",
+					"shortdesc": "dome",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 780,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Opacity (exported as _Opacity, baked into the Color alpha afterwards)",
+					"name": "out0",
+					"shortdesc": "opacity",
+					"type": "f"
+				},
+				{
+					"longdesc": "Roughness",
+					"name": "out1",
+					"shortdesc": "roughness",
+					"type": "f"
+				},
+				{
+					"longdesc": "Normal map",
+					"name": "out2",
+					"shortdesc": "normal",
+					"type": "rgb"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"bump": 0.8,
+				"lead_rough": 0.6,
+				"opacity": 0.6,
+				"ripple_size": 10,
+				"ripple_str": 0.6,
+				"rough": 0.12
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Glass opacity",
+					"linked_widgets": [
+						{
+							"node": "glass_alpha",
+							"widget": "color"
+						}
+					],
+					"longdesc": "How solid the coloured glass is (lead is always solid)",
+					"name": "opacity",
+					"shortdesc": "Glass opacity",
+					"type": "linked_control"
+				},
+				{
+					"label": "Glass rough",
+					"linked_widgets": [
+						{
+							"node": "glass_rough",
+							"widget": "color"
+						}
+					],
+					"longdesc": "0 = glossy, 1 = matte",
+					"name": "rough",
+					"shortdesc": "Glass rough",
+					"type": "linked_control"
+				},
+				{
+					"label": "Lead rough",
+					"linked_widgets": [
+						{
+							"node": "lead_rough",
+							"widget": "color"
+						}
+					],
+					"longdesc": "Roughness of the lead",
+					"name": "lead_rough",
+					"shortdesc": "Lead rough",
+					"type": "linked_control"
+				},
+				{
+					"label": "Dome str.",
+					"linked_widgets": [
+						{
+							"node": "dome_normals",
+							"widget": "strength"
+						}
+					],
+					"longdesc": "Strength of the pane dome (the shape of each pane), independent of the ripples",
+					"name": "bump",
+					"shortdesc": "Dome str.",
+					"type": "linked_control"
+				},
+				{
+					"label": "Ripple str.",
+					"linked_widgets": [
+						{
+							"node": "ripple_normals",
+							"widget": "strength"
+						}
+					],
+					"longdesc": "Strength of the hand-made ripples on the glass, independent of the dome",
+					"name": "ripple_str",
+					"shortdesc": "Ripple str.",
+					"type": "linked_control"
+				},
+				{
+					"label": "Ripple size",
+					"linked_widgets": [
+						{
+							"node": "ripple_noise",
+							"widget": "scale_x"
+						},
+						{
+							"node": "ripple_noise",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Scale of the ripples (whole number; higher = finer, more even)",
+					"name": "ripple_size",
+					"shortdesc": "Ripple size",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "lead_alpha",
+			"node_position": {
+				"x": 0,
+				"y": -375.0
+			},
+			"parameters": {
+				"color": 1.0
+			},
+			"type": "uniform_greyscale"
+		},
+		{
+			"name": "glass_alpha",
+			"node_position": {
+				"x": 0,
+				"y": -225.0
+			},
+			"parameters": {
+				"color": 0.6
+			},
+			"type": "uniform_greyscale"
+		},
+		{
+			"generic_size": 1,
+			"name": "opacity",
+			"node_position": {
+				"x": 260,
+				"y": -150.0
+			},
+			"parameters": {
+				"amount1": 1.0,
+				"blend_type1": 0
+			},
+			"type": "blend2"
+		},
+		{
+			"name": "lead_rough",
+			"node_position": {
+				"x": 0,
+				"y": -75.0
+			},
+			"parameters": {
+				"color": 0.6
+			},
+			"type": "uniform_greyscale"
+		},
+		{
+			"name": "glass_rough",
+			"node_position": {
+				"x": 0,
+				"y": 75.0
+			},
+			"parameters": {
+				"color": 0.12
+			},
+			"type": "uniform_greyscale"
+		},
+		{
+			"generic_size": 1,
+			"name": "roughness",
+			"node_position": {
+				"x": 260,
+				"y": 0.0
+			},
+			"parameters": {
+				"amount1": 1.0,
+				"blend_type1": 0
+			},
+			"type": "blend2"
+		},
+		{
+			"name": "dome_normals",
+			"node_position": {
+				"x": 0,
+				"y": 225.0
+			},
+			"parameters": {
+				"buffer": 1.0,
+				"param2": 0.0,
+				"size": 9.0,
+				"strength": 0.8
+			},
+			"type": "normal_map2"
+		},
+		{
+			"name": "ripple_noise",
+			"node_position": {
+				"x": 0,
+				"y": 375.0
+			},
+			"parameters": {
+				"folds": 0,
+				"iterations": 4,
+				"lacunarity": 2.0,
+				"noise": 2,
+				"offset": 0,
+				"persistence": 0.5,
+				"scale_x": 10,
+				"scale_y": 10
+			},
+			"type": "fbm4"
+		},
+		{
+			"name": "ripple_normals",
+			"node_position": {
+				"x": 260,
+				"y": 150.0
+			},
+			"parameters": {
+				"buffer": 1.0,
+				"param2": 0.0,
+				"size": 9.0,
+				"strength": 0.6
+			},
+			"type": "normal_map2"
+		},
+		{
+			"generic_size": 1,
+			"name": "normals",
+			"node_position": {
+				"x": 520,
+				"y": 0.0
+			},
+			"parameters": {
+				"amount1": 1.0
+			},
+			"type": "normal_blend2"
+		}
+	],
+	"parameters": {
+		"bump": 0.8,
+		"lead_rough": 0.6,
+		"opacity": 0.6,
+		"ripple_size": 10,
+		"ripple_str": 0.6,
+		"rough": 0.12
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Glass Surface",
+	"type": "graph"
+}
