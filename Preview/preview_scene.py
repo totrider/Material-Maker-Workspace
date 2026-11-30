@@ -5,7 +5,7 @@ Run by Blender in the background (the materialmaker server's `mm_preview` does t
 
 <maps> is a folder, or a path prefix such as ...\\Planks014 (files starting with it are used).
 Maps are found by name, case-insensitive: *_Color / *_albedo (sRGB), *_NormalGL / *_normal (OpenGL, Y up, as Unity expects),
-*_Roughness, *_Metalness, *_metal_smoothness (RGB metal, alpha smoothness), *_Emission.
+*_Roughness, *_Metalness / *_Metallic, *_Opacity (separate opacity map; otherwise the Color alpha is used), *_metal_smoothness (RGB metal, alpha smoothness), *_Emission.
 Every cube face shows `tiling` x `tiling` repeats (default 2) of the texture, so seams and repeats show.
 """
 import glob
@@ -35,7 +35,8 @@ def find_maps(arg):
              ('rough', ('_roughness.png', '_rough.png')),
              ('metal', ('_metalness.png', '_metallic.png', '_metal.png')),
              ('metal_smooth', ('_metal_smoothness.png',)),
-             ('emission', ('_emission.png', '_emissive.png'))]
+             ('emission', ('_emission.png', '_emissive.png')),
+             ('opacity', ('_opacity.png',))]
     for f in sorted(files):
         low = os.path.basename(f).lower()
         for key, sufs in rules:
@@ -101,9 +102,15 @@ def image_node(path, colorspace):
 col = image_node(maps['color'], 'sRGB')
 nt.links.new(col.outputs['Color'], bsdf.inputs['Base Color'])
 # glass mode: the Color map has real transparency (alpha < 1 somewhere) -> alpha drives the surface, a checkered floor shows through
-px = col.image.pixels[3::4]
+# opacity comes from a separate *_Opacity map when there is one (the standard), otherwise from the Color alpha
+op_node = None
+if 'opacity' in maps:
+    op_node = image_node(maps['opacity'], 'Non-Color')
+    px = op_node.image.pixels[0::4]
+else:
+    px = col.image.pixels[3::4]
 glass = min(px) < 0.98
-print('GLASS' if glass else 'OPAQUE', 'min alpha %.2f' % min(px))
+print('GLASS' if glass else 'OPAQUE', 'min opacity %.2f' % min(px), '(separate map)' if op_node else '(Color alpha)')
 # back faces are culled, like the game's URP material (_Cull 2). Cycles ignores the material flag, so hide back faces with the alpha too.
 mat.use_backface_culling = True
 geo = nt.nodes.new('ShaderNodeNewGeometry')
@@ -114,7 +121,12 @@ nt.links.new(geo.outputs['Backfacing'], front.inputs[1])
 if glass:
     keep = nt.nodes.new('ShaderNodeMath')
     keep.operation = 'MULTIPLY'
-    nt.links.new(col.outputs['Alpha'], keep.inputs[0])
+    if op_node:
+        bw = nt.nodes.new('ShaderNodeRGBToBW')
+        nt.links.new(op_node.outputs['Color'], bw.inputs['Color'])
+        nt.links.new(bw.outputs['Val'], keep.inputs[0])
+    else:
+        nt.links.new(col.outputs['Alpha'], keep.inputs[0])
     nt.links.new(front.outputs['Value'], keep.inputs[1])
     nt.links.new(keep.outputs['Value'], bsdf.inputs['Alpha'])
     mat.blend_method = 'BLEND' if hasattr(mat, 'blend_method') else None

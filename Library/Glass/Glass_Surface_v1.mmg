@@ -37,6 +37,24 @@
 			"to_port": 2
 		},
 		{
+			"from": "lead_metal",
+			"from_port": 0,
+			"to": "metallic",
+			"to_port": 0
+		},
+		{
+			"from": "glass_metal",
+			"from_port": 0,
+			"to": "metallic",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "metallic",
+			"to_port": 2
+		},
+		{
 			"from": "gen_inputs",
 			"from_port": 1,
 			"to": "dome_normals",
@@ -83,10 +101,16 @@
 			"from_port": 0,
 			"to": "gen_outputs",
 			"to_port": 2
+		},
+		{
+			"from": "metallic",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 3
 		}
 	],
 	"label": "Glass Surface",
-	"longdesc": "Glass_Surface_v1. Opacity, roughness and a normal map made of a pane dome (Dome str.) plus evenly spread ripples (Ripple str.), blended only on the glass, never on the lead.",
+	"longdesc": "Glass_Surface_v1. Opacity, roughness, metallic (the lead is metal) and a normal map made of a pane dome (Dome str.) plus evenly spread ripples (Ripple str.), blended only on the glass, never on the lead.",
 	"name": "glass_surface",
 	"node_position": {
 		"x": 0,
@@ -142,6 +166,12 @@
 					"name": "out2",
 					"shortdesc": "normal",
 					"type": "rgb"
+				},
+				{
+					"longdesc": "Metallic: the lead is metal, the glass is not",
+					"name": "out3",
+					"shortdesc": "metallic",
+					"type": "f"
 				}
 			],
 			"seed_int": 0,
@@ -155,6 +185,7 @@
 			},
 			"parameters": {
 				"bump": 0.8,
+				"lead_metal": 0.85,
 				"lead_rough": 0.6,
 				"opacity": 0.6,
 				"ripple_size": 10,
@@ -201,6 +232,19 @@
 					"longdesc": "Roughness of the lead",
 					"name": "lead_rough",
 					"shortdesc": "Lead rough",
+					"type": "linked_control"
+				},
+				{
+					"label": "Lead metal",
+					"linked_widgets": [
+						{
+							"node": "lead_metal",
+							"widget": "color"
+						}
+					],
+					"longdesc": "How metallic the lead lines are (the glass is never metallic)",
+					"name": "lead_metal",
+					"shortdesc": "Lead metal",
 					"type": "linked_control"
 				},
 				{
@@ -252,7 +296,7 @@
 			"name": "lead_alpha",
 			"node_position": {
 				"x": 0,
-				"y": -375.0
+				"y": -525.0
 			},
 			"parameters": {
 				"color": 1.0
@@ -263,7 +307,7 @@
 			"name": "glass_alpha",
 			"node_position": {
 				"x": 0,
-				"y": -225.0
+				"y": -375.0
 			},
 			"parameters": {
 				"color": 0.6
@@ -275,7 +319,7 @@
 			"name": "opacity",
 			"node_position": {
 				"x": 260,
-				"y": -150.0
+				"y": -225.0
 			},
 			"parameters": {
 				"amount1": 1.0,
@@ -287,7 +331,7 @@
 			"name": "lead_rough",
 			"node_position": {
 				"x": 0,
-				"y": -75.0
+				"y": -225.0
 			},
 			"parameters": {
 				"color": 0.6
@@ -298,7 +342,7 @@
 			"name": "glass_rough",
 			"node_position": {
 				"x": 0,
-				"y": 75.0
+				"y": -75.0
 			},
 			"parameters": {
 				"color": 0.12
@@ -310,7 +354,42 @@
 			"name": "roughness",
 			"node_position": {
 				"x": 260,
-				"y": 0.0
+				"y": -75.0
+			},
+			"parameters": {
+				"amount1": 1.0,
+				"blend_type1": 0
+			},
+			"type": "blend2"
+		},
+		{
+			"name": "lead_metal",
+			"node_position": {
+				"x": 0,
+				"y": 75.0
+			},
+			"parameters": {
+				"color": 0.85
+			},
+			"type": "uniform_greyscale"
+		},
+		{
+			"name": "glass_metal",
+			"node_position": {
+				"x": 0,
+				"y": 225.0
+			},
+			"parameters": {
+				"color": 0.0
+			},
+			"type": "uniform_greyscale"
+		},
+		{
+			"generic_size": 1,
+			"name": "metallic",
+			"node_position": {
+				"x": 260,
+				"y": 75.0
 			},
 			"parameters": {
 				"amount1": 1.0,
@@ -322,7 +401,7 @@
 			"name": "dome_normals",
 			"node_position": {
 				"x": 0,
-				"y": 225.0
+				"y": 375.0
 			},
 			"parameters": {
 				"buffer": 1.0,
@@ -336,7 +415,7 @@
 			"name": "ripple_noise",
 			"node_position": {
 				"x": 0,
-				"y": 375.0
+				"y": 525.0
 			},
 			"parameters": {
 				"folds": 0,
@@ -354,7 +433,7 @@
 			"name": "ripple_normals",
 			"node_position": {
 				"x": 260,
-				"y": 150.0
+				"y": 225.0
 			},
 			"parameters": {
 				"buffer": 1.0,
@@ -379,6 +458,7 @@
 	],
 	"parameters": {
 		"bump": 0.8,
+		"lead_metal": 0.85,
 		"lead_rough": 0.6,
 		"opacity": 0.6,
 		"ripple_size": 10,
