@@ -14,8 +14,9 @@ A reusable material pipeline: shared building blocks (`Library`), finished graph
 ## Status
 - Surfaces: `Planks_Wood_Stylized_01` and `Bricks_Clay_Stylized_01`, both chains of stage parts from `Library\Painted` (obsolete test: `Planks_Wood_Stylized_02`).
 - Cubemaps for the retro shaders: `Textures\Cubemaps\Cubemap_Retro_N64_Shine_01` and `..._Speckles_01` (custom GLSL graphs; export the square file, then `mm_cubemap` makes the 384x64 strip; `mm_cubemap_preview` checks it). Shine is in the game; Speckles strip is in `Exports`, not yet copied.
+- Export: part `Library\Tools\Export\Export_Standard_v1` writes the contract files (Color, NormalGL, Roughness at 512) from File > Export; wired into both surfaces (Color from Painted Colour, NormalGL and Roughness from Surface Maps). The app writes next to the .ptex, so pick `Exports\Unity\Surfaces\<Name>\` as the target folder. Bricks not yet export-tested.
 - Tools: test render, sync of parts, cubemap conversion and preview all work.
 
 ## Next steps
-1. Export contract (Color, NormalGL, Roughness at 512) as a repeatable step.
+1. (done) Export contract in both surfaces.
 2. More surfaces reusing the stage parts, and the model-texturing composer idea.
