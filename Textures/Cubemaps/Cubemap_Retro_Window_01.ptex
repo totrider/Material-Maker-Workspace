@@ -1,0 +1,298 @@
+{
+	"connections": [
+		{
+			"from": "window",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 0
+		},
+		{
+			"from": "window",
+			"from_port": 1,
+			"to": "export_cubemap",
+			"to_port": 0
+		}
+	],
+	"label": "Graph",
+	"longdesc": "",
+	"name": "Cubemap_Retro_Window_01",
+	"node_position": {
+		"x": 0.0,
+		"y": 0.0
+	},
+	"nodes": [
+		{
+			"export_paths": {},
+			"name": "Material",
+			"node_position": {
+				"x": 400.0,
+				"y": 0.0
+			},
+			"parameters": {
+				"albedo_color": {
+					"a": 1.0,
+					"b": 1.0,
+					"g": 1.0,
+					"r": 1.0,
+					"type": "Color"
+				},
+				"ao": 1.0,
+				"depth_scale": 0.0,
+				"emission_energy": 0.0,
+				"flags_transparent": false,
+				"metallic": 0.0,
+				"normal": 1.0,
+				"roughness": 1.0,
+				"size": 11.0,
+				"sss": 0.0
+			},
+			"seed": 41072.0,
+			"type": "material"
+		},
+		{
+			"name": "window",
+			"node_position": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"parameters": {
+				"face": 64.0,
+				"ground": 0.1,
+				"horizon": 0.6,
+				"size": 1.0,
+				"sky": 0.42,
+				"soft": 0.3,
+				"spin": 0.0,
+				"strength": 1.0
+			},
+			"seed_int": 0,
+			"shader_model": {
+				"code": "",
+				"global": "\nfloat cm_h(vec3 p3) {\n\tp3 = fract(p3 * 0.1031);\n\tp3 += dot(p3, p3.zyx + vec3(31.32));\n\treturn fract((p3.x + p3.y) * p3.z);\n}\nvec3 cm_h3(vec3 p) { return vec3(cm_h(p), cm_h(p + vec3(19.3, 7.1, 3.7)), cm_h(p + vec3(5.2, 11.9, 23.1))); }\nfloat cm_face(vec2 uv) {\n\tfloat cx = floor(uv.x * 4.0);\n\tfloat cy = floor(uv.y * 4.0);\n\tfloat f = -1.0;\n\tif (cy < 0.5) { if (cx > 0.5 && cx < 1.5) f = 2.0; }\n\telse if (cy < 1.5) { if (cx < 0.5) f = 1.0; else if (cx < 1.5) f = 4.0; else if (cx < 2.5) f = 0.0; else f = 5.0; }\n\telse if (cy < 2.5) { if (cx > 0.5 && cx < 1.5) f = 3.0; }\n\treturn f;\n}\nfloat cm_inface(vec2 uv) {\n\treturn step(-0.5, cm_face(uv));\n}\nvec3 cm_pos(vec2 uv) {\n\tfloat cell = cm_face(uv);\n\tfloat m = 0.0625;\n\tfloat s = ((fract(uv.x * 4.0) - m) / (1.0 - 2.0 * m)) * 2.0 - 1.0;\n\tfloat t = ((fract(uv.y * 4.0) - m) / (1.0 - 2.0 * m)) * 2.0 - 1.0;\n\tvec3 d = vec3(-s, -t, -1.0);\n\tif (cell < 0.5) d = vec3(1.0, -t, -s);\n\telse if (cell < 1.5) d = vec3(-1.0, -t, s);\n\telse if (cell < 2.5) d = vec3(s, 1.0, t);\n\telse if (cell < 3.5) d = vec3(s, -1.0, -t);\n\telse if (cell < 4.5) d = vec3(s, -t, 1.0);\n\treturn d;\n}\nvec3 cm_dir(vec2 uv) {\n\treturn normalize(cm_pos(uv));\n}\n\n\nvec3 cm_unit(float az, float el) {\n\tfloat a = radians(az);\n\tfloat e = radians(el);\n\treturn vec3(sin(a) * cos(e), sin(e), cos(a) * cos(e));\n}\nfloat cm_ss(float a, float b, float x) {\n\tfloat t = clamp((x - a) / (b - a), 0.0, 1.0);\n\treturn t * t * (3.0 - 2.0 * t);\n}\nfloat cm_box(vec3 d, float az, float el, float w, float h, float inten, float soft) {\n\tvec3 c = cm_unit(az, el);\n\tvec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), c));\n\tvec3 up2 = cross(c, right);\n\tfloat dc = dot(d, c);\n\tif (dc <= 0.05) {\n\t\treturn 0.0;\n\t}\n\tfloat x = dot(d, right) / dc;\n\tfloat y = dot(d, up2) / dc;\n\tfloat ex = 1.0 - cm_ss(1.0 - soft, 1.0, abs(x) / w);\n\tfloat ey = 1.0 - cm_ss(1.0 - soft, 1.0, abs(y) / h);\n\tfloat paint = 0.85 + 0.15 * clamp(y / h * 0.5 + 0.5, 0.0, 1.0);\n\treturn ex * ey * inten * paint;\n}\nfloat cm_window(vec3 d, float size, float soft, float sky, float ground, float horizon, float strength, float spin) {\n\tfloat y = d.y;\n\tfloat base = ground + (sky - ground) * cm_ss(-0.7, 0.9, y);\n\tfloat hz = y / 0.10;\n\tbase *= 1.0 - horizon * exp(-(hz * hz));\n\tfloat v = base;\n\tv += cm_box(d, 35.0 + spin, 12.0, 0.34 * size, 0.60 * size, 1.00 * strength, soft);\n\tv += cm_box(d, -80.0 + spin, 32.0, 0.55 * size, 0.30 * size, 0.90 * strength, soft);\n\tv += cm_box(d, 165.0 + spin, 62.0, 0.95 * size, 0.12 * size, 0.80 * strength, soft);\n\tv += cm_box(d, -150.0 + spin, 4.0, 0.07 * size, 0.75 * size, 1.00 * strength, soft);\n\treturn clamp(v, 0.0, 1.0);\n}\n\nvec3 cm_pos_strip(vec2 uv) {\n\tfloat fx = floor(uv.x * 6.0);\n\tfloat s = fract(uv.x * 6.0) * 2.0 - 1.0;\n\tfloat t = uv.y * 2.0 - 1.0;\n\tvec3 d = vec3(-s, -t, -1.0);\n\tif (fx < 0.5) {\n\t\td = vec3(1.0, -t, -s);\n\t} else if (fx < 1.5) {\n\t\td = vec3(-1.0, -t, s);\n\t} else if (fx < 2.5) {\n\t\td = vec3(s, 1.0, t);\n\t} else if (fx < 3.5) {\n\t\td = vec3(s, -1.0, -t);\n\t} else if (fx < 4.5) {\n\t\td = vec3(s, -t, 1.0);\n\t}\n\treturn d;\n}\n",
+				"inputs": [],
+				"instance": "",
+				"longdesc": "Studio-window reflections for glass: a few crisp soft-box highlights and a dark horizon band, in 3D so the six cube faces join seamlessly.",
+				"name": "Cubemap Window",
+				"outputs": [
+					{
+						"f": "cm_inface($(uv)) * cm_window(cm_dir($(uv)), $(size), $(soft), $(sky), $(ground), $(horizon), $(strength), $(spin))",
+						"longdesc": "Studio-window reflections for glass: a few crisp soft-box highlights and a dark horizon band, in 3D so the six cube faces join seamlessly.",
+						"shortdesc": "Output",
+						"type": "f"
+					},
+					{
+						"f": "(cm_window(normalize(cm_pos_strip($(uv) + vec2(-1.0 / 3.0 / (6.0 * $(face)), -1.0 / 3.0 / $(face)))), $(size), $(soft), $(sky), $(ground), $(horizon), $(strength), $(spin)) + cm_window(normalize(cm_pos_strip($(uv) + vec2(0.0 / 3.0 / (6.0 * $(face)), -1.0 / 3.0 / $(face)))), $(size), $(soft), $(sky), $(ground), $(horizon), $(strength), $(spin)) + cm_window(normalize(cm_pos_strip($(uv) + vec2(1.0 / 3.0 / (6.0 * $(face)), -1.0 / 3.0 / $(face)))), $(size), $(soft), $(sky), $(ground), $(horizon), $(strength), $(spin)) + cm_window(normalize(cm_pos_strip($(uv) + vec2(-1.0 / 3.0 / (6.0 * $(face)), 0.0 / 3.0 / $(face)))), $(size), $(soft), $(sky), $(ground), $(horizon), $(strength), $(spin)) + cm_window(normalize(cm_pos_strip($(uv) + vec2(0.0 / 3.0 / (6.0 * $(face)), 0.0 / 3.0 / $(face)))), $(size), $(soft), $(sky), $(ground), $(horizon), $(strength), $(spin)) + cm_window(normalize(cm_pos_strip($(uv) + vec2(1.0 / 3.0 / (6.0 * $(face)), 0.0 / 3.0 / $(face)))), $(size), $(soft), $(sky), $(ground), $(horizon), $(strength), $(spin)) + cm_window(normalize(cm_pos_strip($(uv) + vec2(-1.0 / 3.0 / (6.0 * $(face)), 1.0 / 3.0 / $(face)))), $(size), $(soft), $(sky), $(ground), $(horizon), $(strength), $(spin)) + cm_window(normalize(cm_pos_strip($(uv) + vec2(0.0 / 3.0 / (6.0 * $(face)), 1.0 / 3.0 / $(face)))), $(size), $(soft), $(sky), $(ground), $(horizon), $(strength), $(spin)) + cm_window(normalize(cm_pos_strip($(uv) + vec2(1.0 / 3.0 / (6.0 * $(face)), 1.0 / 3.0 / $(face)))), $(size), $(soft), $(sky), $(ground), $(horizon), $(strength), $(spin))) / 9.0",
+						"longdesc": "The same cubemap with the six faces side by side in a row (+X -X +Y -Y +Z -Z). Preview this output in Preview2D and export it at Custom 384 x 64 (width = 6 x Face size) to get the Unity strip directly.",
+						"shortdesc": "Strip",
+						"type": "f"
+					}
+				],
+				"parameters": [
+					{
+						"control": "None",
+						"default": 1.0,
+						"label": "Light size",
+						"longdesc": "Size of the window highlights",
+						"max": 2.0,
+						"min": 0.4,
+						"name": "size",
+						"shortdesc": "Light size",
+						"step": 0.05,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.3,
+						"label": "Edge soft",
+						"longdesc": "Softness of the highlight edges",
+						"max": 0.9,
+						"min": 0.05,
+						"name": "soft",
+						"shortdesc": "Edge soft",
+						"step": 0.05,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.42,
+						"label": "Sky",
+						"longdesc": "Brightness of the dim sky above the horizon",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "sky",
+						"shortdesc": "Sky",
+						"step": 0.02,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.1,
+						"label": "Ground",
+						"longdesc": "Brightness of the dark ground below the horizon",
+						"max": 0.6,
+						"min": 0.0,
+						"name": "ground",
+						"shortdesc": "Ground",
+						"step": 0.02,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.6,
+						"label": "Horizon",
+						"longdesc": "How dark the band at the horizon is",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "horizon",
+						"shortdesc": "Horizon",
+						"step": 0.05,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 1.0,
+						"label": "Light",
+						"longdesc": "Brightness of the window highlights",
+						"max": 1.5,
+						"min": 0.0,
+						"name": "strength",
+						"shortdesc": "Light",
+						"step": 0.05,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.0,
+						"label": "Spin",
+						"longdesc": "Turns the highlights around the vertical axis (a variation)",
+						"max": 360.0,
+						"min": 0.0,
+						"name": "spin",
+						"shortdesc": "Spin",
+						"step": 5.0,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 64.0,
+						"label": "Face size",
+						"longdesc": "Pixels per face of the Strip output: the shader averages 3 x 3 samples per pixel at this size",
+						"max": 512.0,
+						"min": 8.0,
+						"name": "face",
+						"shortdesc": "Face size",
+						"step": 8.0,
+						"type": "float"
+					}
+				],
+				"shortdesc": "Cubemap Window"
+			},
+			"type": "shader"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "export_strip",
+					"to_port": 0
+				}
+			],
+			"label": "Export Cubemap",
+			"longdesc": "Export_Cubemap_v1. Writes <project>.png at exactly 384 x 64: the six cubemap faces in a row (+X -X +Y -Y +Z -Z), ready for Unity. Connect the cubemap node's STRIP output (the second one) to it. Needs the patched Material Maker (Export node with Width and Height); export with the mm_export tool or the custom app.",
+			"name": "export_cubemap",
+			"node_position": {
+				"x": 300.0,
+				"y": 160.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "The cubemap node's Strip output (six faces in a row)",
+							"name": "port0",
+							"shortdesc": "strip",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"face": 384
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Face width",
+							"linked_widgets": [
+								{
+									"node": "export_strip",
+									"widget": "custom_width"
+								}
+							],
+							"longdesc": "Width of the export in pixels (6 x the face size; 384 for 64 px faces). Height is set to the face size by hand if you change this.",
+							"name": "face",
+							"shortdesc": "Face width",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "export_strip",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"custom_height": 64,
+						"custom_width": 384,
+						"format": 0,
+						"size": 6,
+						"suffix": "$project"
+					},
+					"type": "export"
+				}
+			],
+			"parameters": {
+				"face": 384
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Export Cubemap",
+			"type": "graph"
+		}
+	],
+	"parameters": {},
+	"project_thumbnail": "UklGRpQEAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSJQCAAANoCNteyJJevXrV9HAMpNX7Q9UrMd4gGEea5ksZmYGi3n3AG12ZIzVFT0X4BmrrOXdqqiUUlooyNIJImICmFOsBzh//bn89tcvAK6K1C9SVmbLdb1uM1Y0ZXysX6yVaIx1aRmvObyDqe3OZd3edRt/+PQkGmqR5K945gZIFWIwJFLELu3cv/LMWWPifFry8D0QxFomGoxAjK2Dj374ZtIwjxtd9BN4dcwrksL6lzZvGzg/mxtu+gavDeo0msLNn+xZdX4WN7z2PXyHuo36S5fvP+L8NB1teo/QZoEuNIv7VzVMkvKibwgtFqqhubxnIHFC4id8mwWrv/STbYn/q38Y32Hhzt+8+U0NIOUV96BkqLz04VmJSHwa38jB+PWPPCtRymtuQMlSObhyUmx1GN/Iw/jOvk+tNzuwZGrZ+UPJFlI2kpY2rnEdVTZU9rqCHln3+nSRfITusfObmHwMl43XR7LuyLkVJh9Du0n2vzXbyWSTzGj8l3TIeRh/GV+WTDbJDOBYN0o2UY5Bv0fOfSius/lYCljbuBQlk2iP/YErf9hZ2Uwq+z2u4tN9nWSySA3/FVXUkysHg2YR9HO0JPLsI+uTySA1xq8QIerZD18KmkHQx9ASCObNzTd7tzDfKY4az/9N2vbJpUEXFNo/34lJE6IO9iw3gy4ktKo70JLJwa3eXzS9W4BvV9fhRkz37sj9y5d6NTWl0Pn5DtyQWb1b3fPJzXg1NaTQ0OJO3JDZvQ62bX5pPUFkjhidjh87io6YN0h688NHD7ZIFWIwJFLEWgmfv4wxJfNH9OwzK/t3LlkmGozAse+/BPWJWoPIyU9/2Hhdr3tZp81oODjWL/4AjSV1xyi2XCv6x8bSZBz5v6tKZgdWUDgg2gEAAHAMAJ0BKjAAMAA+iTaXR6UioiEx1m34oBEJaQDOeAs9waYEqdbjHxAc8j68+3toVDXxnX4wtEUdzEl0rCDyq4tNWr/+tmtLJEpsO6FqKucOdt3lXWTFb7yIyT2O32D5O657Md2HgfMR49lgAAD+/KkLyobGr7PYT8NG1sWqfDXl3fNy9NaEUlDBrKFd6BRMG03YhS+EGXCmV+Lb/HrjFzr7dIn5BMX7ZIUQeGeah5p+GQGrW0Hjk6/iI32ASqLTbZ91SPvBT4gtzgU09Npo5o/n+CW4hXFASuUJ9A+XsM/B8tOc0IljmWZ5if+fcMZzO1JR9X41Xr6aLCdPaPUti7mGu30eFslnNbIXS6sNyaYjUW+pcfbn82u9ng0zrbxPE4mofLF5Vu0FCqMDD1njpVnGNsZ4hm+Zkzt7UOm4k59+YCW7jYq4aLIosF8WOQnfKna3jiUWNCNFzd/T5H/6QdpgCZsYjzf/Vl4+RqDbpTPfZNSxSJp7o8I//YwZIVvgNvSLxuAOyX9dVJwmBsvQAwPCXqoG3iak0y3LgSs+8Y54kyKeudPVy4xTYq6DqRv88Kkzixc21HOJz+coAdDpc4hM24JScBFBvQWuFipUQ75bIsq8pI7y+LAAAA==",
+	"seed_int": 0,
+	"shortdesc": "",
+	"type": "graph"
+}

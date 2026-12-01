@@ -1,0 +1,706 @@
+{
+	"connections": [
+		{
+			"from": "glass_rim",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 0
+		},
+		{
+			"from": "glass_rim",
+			"from_port": 0,
+			"to": "export_ramp",
+			"to_port": 0
+		},
+		{
+			"from": "glass_rim",
+			"from_port": 1,
+			"to": "export_ramp",
+			"to_port": 1
+		}
+	],
+	"label": "Graph",
+	"longdesc": "",
+	"name": "Ramp_Glass_Rim_01",
+	"node_position": {
+		"x": 0.0,
+		"y": 0.0
+	},
+	"nodes": [
+		{
+			"export_paths": {},
+			"name": "Material",
+			"node_position": {
+				"x": 520.0,
+				"y": 0.0
+			},
+			"parameters": {
+				"albedo_color": {
+					"a": 1.0,
+					"b": 1.0,
+					"g": 1.0,
+					"r": 1.0,
+					"type": "Color"
+				},
+				"ao": 1.0,
+				"depth_scale": 0.5,
+				"emission_energy": 1.0,
+				"flags_transparent": false,
+				"metallic": 0.0,
+				"normal": 1.0,
+				"roughness": 1.0,
+				"size": 8.0,
+				"sss": 0.0
+			},
+			"seed": 14072.0,
+			"type": "material"
+		},
+		{
+			"connections": [
+				{
+					"from": "u",
+					"from_port": 0,
+					"to": "bands",
+					"to_port": 0
+				},
+				{
+					"from": "bands",
+					"from_port": 0,
+					"to": "tint_ramp",
+					"to_port": 0
+				},
+				{
+					"from": "bands",
+					"from_port": 0,
+					"to": "opacity_ramp",
+					"to_port": 0
+				},
+				{
+					"from": "tint_ramp",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "opacity_ramp",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				}
+			],
+			"label": "Glass Rim Ramp",
+			"longdesc": "Ramps_GlassRim_v1. A fresnel lookup for glass: u = 0 where the surface faces the camera, 1 at the grazing rim. Outputs a tint multiplier and an opacity along u, optionally banded for a retro look. Sample with u = 1 - dot(normal, view) at v = 0.5.",
+			"name": "glass_rim",
+			"node_position": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260.0,
+						"y": 0.0
+					},
+					"parameters": {},
+					"ports": [],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 780.0,
+						"y": 0.0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Tint multiplier along the ramp",
+							"name": "out0",
+							"shortdesc": "tint",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Opacity along the ramp",
+							"name": "out1",
+							"shortdesc": "opacity",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0.0,
+						"y": -300.0
+					},
+					"parameters": {
+						"bands": 256.0,
+						"opacity": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 0.1803922,
+									"g": 0.1803922,
+									"pos": 0,
+									"r": 0.1803922
+								},
+								{
+									"a": 1,
+									"b": 0.3294118,
+									"g": 0.3294118,
+									"pos": 0.2,
+									"r": 0.3294118
+								},
+								{
+									"a": 1,
+									"b": 0.5294118,
+									"g": 0.5294118,
+									"pos": 0.4,
+									"r": 0.5294118
+								},
+								{
+									"a": 1,
+									"b": 0.7686275,
+									"g": 0.7686275,
+									"pos": 0.6,
+									"r": 0.7686275
+								},
+								{
+									"a": 1,
+									"b": 0.9294118,
+									"g": 0.9294118,
+									"pos": 0.8,
+									"r": 0.9294118
+								},
+								{
+									"a": 1,
+									"b": 1,
+									"g": 1,
+									"pos": 1,
+									"r": 1
+								}
+							],
+							"type": "Gradient"
+						},
+						"tint": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 1,
+									"g": 1,
+									"pos": 0,
+									"r": 1
+								},
+								{
+									"a": 1,
+									"b": 0.9607843,
+									"g": 0.9568627,
+									"pos": 0.25,
+									"r": 0.9411765
+								},
+								{
+									"a": 1,
+									"b": 0.8705882,
+									"g": 0.8509804,
+									"pos": 0.5,
+									"r": 0.8156863
+								},
+								{
+									"a": 1,
+									"b": 0.7254902,
+									"g": 0.6901961,
+									"pos": 0.75,
+									"r": 0.6235294
+								},
+								{
+									"a": 1,
+									"b": 0.5333333,
+									"g": 0.4901961,
+									"pos": 0.93,
+									"r": 0.4156863
+								},
+								{
+									"a": 1,
+									"b": 1,
+									"g": 0.9843137,
+									"pos": 0.965,
+									"r": 0.9568627
+								},
+								{
+									"a": 1,
+									"b": 1,
+									"g": 1,
+									"pos": 1,
+									"r": 1
+								}
+							],
+							"type": "Gradient"
+						}
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Bands",
+							"linked_widgets": [
+								{
+									"node": "bands",
+									"widget": "steps"
+								}
+							],
+							"longdesc": "Number of flat steps along the ramp (256 = smooth; 3 to 5 = banded, toon-like)",
+							"name": "bands",
+							"shortdesc": "Bands",
+							"type": "linked_control"
+						},
+						{
+							"label": "Tint ramp",
+							"linked_widgets": [
+								{
+									"node": "tint_ramp",
+									"widget": "gradient"
+								}
+							],
+							"longdesc": "Colour multiplier from face-on (left) to the rim (right)",
+							"name": "tint",
+							"shortdesc": "Tint ramp",
+							"type": "linked_control"
+						},
+						{
+							"label": "Opacity ramp",
+							"linked_widgets": [
+								{
+									"node": "opacity_ramp",
+									"widget": "gradient"
+								}
+							],
+							"longdesc": "Opacity from face-on (left, clear) to the rim (right, dense)",
+							"name": "opacity",
+							"shortdesc": "Opacity ramp",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "u",
+					"node_position": {
+						"x": 0.0,
+						"y": 0.0
+					},
+					"parameters": {
+						"gradient": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1.0,
+									"b": 0.0,
+									"g": 0.0,
+									"pos": 0.0,
+									"r": 0.0
+								},
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 1.0,
+									"pos": 1.0,
+									"r": 1.0
+								}
+							],
+							"type": "Gradient"
+						},
+						"mirror": false,
+						"repeat": 1.0,
+						"rotate": 0.0
+					},
+					"seed_int": 0,
+					"type": "gradient"
+				},
+				{
+					"generic_size": 1,
+					"name": "bands",
+					"node_position": {
+						"x": 260.0,
+						"y": 0.0
+					},
+					"parameters": {
+						"steps": 256.0
+					},
+					"seed": 39804.0,
+					"type": "quantize"
+				},
+				{
+					"name": "tint_ramp",
+					"node_position": {
+						"x": 520.0,
+						"y": -75.0
+					},
+					"parameters": {
+						"gradient": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 1,
+									"g": 1,
+									"pos": 0,
+									"r": 1
+								},
+								{
+									"a": 1,
+									"b": 0.9607843,
+									"g": 0.9568627,
+									"pos": 0.25,
+									"r": 0.9411765
+								},
+								{
+									"a": 1,
+									"b": 0.8705882,
+									"g": 0.8509804,
+									"pos": 0.5,
+									"r": 0.8156863
+								},
+								{
+									"a": 1,
+									"b": 0.7254902,
+									"g": 0.6901961,
+									"pos": 0.75,
+									"r": 0.6235294
+								},
+								{
+									"a": 1,
+									"b": 0.5333333,
+									"g": 0.4901961,
+									"pos": 0.93,
+									"r": 0.4156863
+								},
+								{
+									"a": 1,
+									"b": 1,
+									"g": 0.9843137,
+									"pos": 0.965,
+									"r": 0.9568627
+								},
+								{
+									"a": 1,
+									"b": 1,
+									"g": 1,
+									"pos": 1,
+									"r": 1
+								}
+							],
+							"type": "Gradient"
+						}
+					},
+					"seed": -14003.0,
+					"type": "colorize"
+				},
+				{
+					"name": "opacity_ramp",
+					"node_position": {
+						"x": 520.0,
+						"y": 75.0
+					},
+					"parameters": {
+						"gradient": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 0.1803922,
+									"g": 0.1803922,
+									"pos": 0,
+									"r": 0.1803922
+								},
+								{
+									"a": 1,
+									"b": 0.3294118,
+									"g": 0.3294118,
+									"pos": 0.2,
+									"r": 0.3294118
+								},
+								{
+									"a": 1,
+									"b": 0.5294118,
+									"g": 0.5294118,
+									"pos": 0.4,
+									"r": 0.5294118
+								},
+								{
+									"a": 1,
+									"b": 0.7686275,
+									"g": 0.7686275,
+									"pos": 0.6,
+									"r": 0.7686275
+								},
+								{
+									"a": 1,
+									"b": 0.9294118,
+									"g": 0.9294118,
+									"pos": 0.8,
+									"r": 0.9294118
+								},
+								{
+									"a": 1,
+									"b": 1,
+									"g": 1,
+									"pos": 1,
+									"r": 1
+								}
+							],
+							"type": "Gradient"
+						}
+					},
+					"seed": 14003.0,
+					"type": "colorize"
+				}
+			],
+			"parameters": {
+				"bands": 256.0,
+				"opacity": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.1803922,
+							"g": 0.1803922,
+							"pos": 0,
+							"r": 0.1803922
+						},
+						{
+							"a": 1,
+							"b": 0.3294118,
+							"g": 0.3294118,
+							"pos": 0.2,
+							"r": 0.3294118
+						},
+						{
+							"a": 1,
+							"b": 0.5294118,
+							"g": 0.5294118,
+							"pos": 0.4,
+							"r": 0.5294118
+						},
+						{
+							"a": 1,
+							"b": 0.7686275,
+							"g": 0.7686275,
+							"pos": 0.6,
+							"r": 0.7686275
+						},
+						{
+							"a": 1,
+							"b": 0.9294118,
+							"g": 0.9294118,
+							"pos": 0.8,
+							"r": 0.9294118
+						},
+						{
+							"a": 1,
+							"b": 1,
+							"g": 1,
+							"pos": 1,
+							"r": 1
+						}
+					],
+					"type": "Gradient"
+				},
+				"tint": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 1,
+							"g": 1,
+							"pos": 0,
+							"r": 1
+						},
+						{
+							"a": 1,
+							"b": 0.9607843,
+							"g": 0.9568627,
+							"pos": 0.25,
+							"r": 0.9411765
+						},
+						{
+							"a": 1,
+							"b": 0.8705882,
+							"g": 0.8509804,
+							"pos": 0.5,
+							"r": 0.8156863
+						},
+						{
+							"a": 1,
+							"b": 0.7254902,
+							"g": 0.6901961,
+							"pos": 0.75,
+							"r": 0.6235294
+						},
+						{
+							"a": 1,
+							"b": 0.5333333,
+							"g": 0.4901961,
+							"pos": 0.93,
+							"r": 0.4156863
+						},
+						{
+							"a": 1,
+							"b": 1,
+							"g": 0.9843137,
+							"pos": 0.965,
+							"r": 0.9568627
+						},
+						{
+							"a": 1,
+							"b": 1,
+							"g": 1,
+							"pos": 1,
+							"r": 1
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed_int": 0,
+			"shortdesc": "Glass Rim Ramp",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "ramp_rgba",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "ramp_rgba",
+					"to_port": 1
+				},
+				{
+					"from": "ramp_rgba",
+					"from_port": 0,
+					"to": "export_ramp",
+					"to_port": 0
+				}
+			],
+			"label": "Export Ramp",
+			"longdesc": "Export_Ramp_v1. Writes <project>.png at exactly 256 x 1: the tint in RGB and the opacity in the alpha channel (one RGBA strip, the game's ramp format). Needs the patched Material Maker (Export node with Width and Height).",
+			"name": "export_ramp",
+			"node_position": {
+				"x": 600,
+				"y": 0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Tint along the ramp (u = 0 left)",
+							"name": "port0",
+							"shortdesc": "tint",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Opacity along the ramp",
+							"name": "port1",
+							"shortdesc": "opacity",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 520,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"width": 256
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Width",
+							"linked_widgets": [
+								{
+									"node": "export_ramp",
+									"widget": "custom_width"
+								}
+							],
+							"longdesc": "Width of the ramp in pixels (height is 1)",
+							"name": "width",
+							"shortdesc": "Width",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "ramp_rgba",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {},
+					"type": "set_alpha"
+				},
+				{
+					"name": "export_ramp",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"custom_height": 1,
+						"custom_width": 256,
+						"format": 0,
+						"size": 8,
+						"suffix": "$project"
+					},
+					"type": "export"
+				}
+			],
+			"parameters": {
+				"width": 256
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Export Ramp",
+			"type": "graph"
+		}
+	],
+	"parameters": {},
+	"project_thumbnail": "UklGRiQFAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSJQCAAANoCNteyJJevXrV9HAMpNX7Q9UrMd4gGEea5ksZmYGi3n3AG12ZIzVFT0X4BmrrOXdqqiUUlooyNIJImICmFOsBzh//bn89tcvAK6K1C9SVmbLdb1uM1Y0ZXysX6yVaIx1aRmvObyDqe3OZd3edRt/+PQkGmqR5K945gZIFWIwJFLELu3cv/LMWWPifFry8D0QxFomGoxAjK2Dj374ZtIwjxtd9BN4dcwrksL6lzZvGzg/mxtu+gavDeo0msLNn+xZdX4WN7z2PXyHuo36S5fvP+L8NB1teo/QZoEuNIv7VzVMkvKibwgtFqqhubxnIHFC4id8mwWrv/STbYn/q38Y32Hhzt+8+U0NIOUV96BkqLz04VmJSHwa38jB+PWPPCtRymtuQMlSObhyUmx1GN/Iw/jOvk+tNzuwZGrZ+UPJFlI2kpY2rnEdVTZU9rqCHln3+nSRfITusfObmHwMl43XR7LuyLkVJh9Du0n2vzXbyWSTzGj8l3TIeRh/GV+WTDbJDOBYN0o2UY5Bv0fOfSius/lYCljbuBQlk2iP/YErf9hZ2Uwq+z2u4tN9nWSySA3/FVXUkysHg2YR9HO0JPLsI+uTySA1xq8QIerZD18KmkHQx9ASCObNzTd7tzDfKY4az/9N2vbJpUEXFNo/34lJE6IO9iw3gy4ktKo70JLJwa3eXzS9W4BvV9fhRkz37sj9y5d6NTWl0Pn5DtyQWb1b3fPJzXg1NaTQ0OJO3JDZvQ62bX5pPUFkjhidjh87io6YN0h688NHD7ZIFWIwJFLEWgmfv4wxJfNH9OwzK/t3LlkmGozAse+/BPWJWoPIyU9/2Hhdr3tZp81oODjWL/4AjSV1xyi2XCv6x8bSZBz5v6tKZgdWUDggagIAABAOAJ0BKjAAMAA+kTqXSCWjIiEuNA5gsBIJZwDHDaAIcHI1ySn+j5X/o72B/1F/5nWr/VX2AP2HJIvbrJbaOv4P/zmJ4vLwkpMU91Rcf4T0dxSetBdS9eV+6eHmi5RgfbO45hluN11/UNIzxtoLHhTynkgU2UCIHAAA/v2bmd5iVHnGzb1l3/Q5qfb6u//EiCuVeSN8cCmlBEHOZg/yct68py5CEDFYvad5cAdeU/SGCc8m2MhDc6vWaX9JgUVqGrUIgsW/jaFqUNvf2t/wpdZ+OoPBcH038kxdjvWueL429Gv9sFTeOrlh/8BuKvjmjaPpD5Qf4NFgtG6fxbkNP1WR5FZqFVE3rf4K8T2H50jyHd+cOefmxksnAEH9TfOdjpZLmvmpuKPWrjP+FWWILzXF428dTwl3iDBw0fUBbwxjd1lxAn0f9d/aLSzM+FKVe2ycmntQnWCFnEvgFpZmd9qYe2rlQ0aol+8DHoyxMZkMpXL+YoAvEUBAtNxBEzmyJp2H//Hb/af/i/xfSMeaI1c1H8v3OTw0bXxAOmb/INJDwEGYw03KjLZCvInXiDB+Bf/f6Gu38IQzuh5GcPSchiHC9gH8LOYQJdr8bQBBkL5MmfY7MkjxHJeWRbeOm9RL8PVntMetsY7aUYZQgoUYsQS02qtfVlawwudDv7RVmGx5UbHXXjGgQDRLyus/RKJ5v1CFPKj8v2B0QeY+qpe6Ujnly8BS/rWaPixYLH9XYUrddEJrnuI+Y1LU2TTdkFRwbwu89ZiSw240s4dl1dZWhi1ahaWujhNvX306+HrYxk4GMGxutdPowAAAAA==",
+	"seed_int": 0,
+	"shortdesc": "",
+	"type": "graph"
+}

@@ -1,0 +1,100 @@
+{
+	"connections": [
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "export_strip",
+			"to_port": 0
+		}
+	],
+	"label": "Export Cubemap",
+	"longdesc": "Export_Cubemap_v1. Writes <project>.png at exactly 384 x 64: the six cubemap faces in a row (+X -X +Y -Y +Z -Z), ready for Unity. Connect the cubemap node's STRIP output (the second one) to it. Needs the patched Material Maker (Export node with Width and Height); export with the mm_export tool or the custom app.",
+	"name": "export_cubemap",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "The cubemap node's Strip output (six faces in a row)",
+					"name": "port0",
+					"shortdesc": "strip",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"face": 384
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Face width",
+					"linked_widgets": [
+						{
+							"node": "export_strip",
+							"widget": "custom_width"
+						}
+					],
+					"longdesc": "Width of the export in pixels (6 x the face size; 384 for 64 px faces). Height is set to the face size by hand if you change this.",
+					"name": "face",
+					"shortdesc": "Face width",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "export_strip",
+			"node_position": {
+				"x": 0,
+				"y": 0.0
+			},
+			"parameters": {
+				"custom_height": 64,
+				"custom_width": 384,
+				"format": 0,
+				"size": 6,
+				"suffix": "$project"
+			},
+			"type": "export"
+		}
+	],
+	"parameters": {
+		"face": 384
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Export Cubemap",
+	"type": "graph"
+}

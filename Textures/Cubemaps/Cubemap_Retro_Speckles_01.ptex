@@ -1,0 +1,272 @@
+{
+	"connections": [
+		{
+			"from": "speckles",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 0
+		},
+		{
+			"from": "speckles",
+			"from_port": 1,
+			"to": "export_cubemap",
+			"to_port": 0
+		}
+	],
+	"label": "Graph",
+	"longdesc": "",
+	"name": "Cubemap_Retro_Speckles_01",
+	"node_position": {
+		"x": 0.0,
+		"y": 0.0
+	},
+	"nodes": [
+		{
+			"export_paths": {},
+			"name": "Material",
+			"node_position": {
+				"x": 400.0,
+				"y": 0.0
+			},
+			"parameters": {
+				"albedo_color": {
+					"a": 1.0,
+					"b": 1.0,
+					"g": 1.0,
+					"r": 1.0,
+					"type": "Color"
+				},
+				"ao": 1.0,
+				"depth_scale": 0.0,
+				"emission_energy": 0.0,
+				"flags_transparent": false,
+				"metallic": 0.0,
+				"normal": 1.0,
+				"roughness": 1.0,
+				"size": 11.0,
+				"sss": 0.0
+			},
+			"seed": 41072.0,
+			"type": "material"
+		},
+		{
+			"name": "speckles",
+			"node_position": {
+				"x": 0.0,
+				"y": -0.751314759254456
+			},
+			"parameters": {
+				"density": 0.5,
+				"face": 64.0,
+				"radius": 0.52,
+				"scale": 4.0,
+				"sphere": 0.0,
+				"variation": 0.0
+			},
+			"seed_int": 0,
+			"shader_model": {
+				"code": "",
+				"global": "\nfloat cm_h(vec3 p3) {\n\tp3 = fract(p3 * 0.1031);\n\tp3 += dot(p3, p3.zyx + vec3(31.32));\n\treturn fract((p3.x + p3.y) * p3.z);\n}\nvec3 cm_h3(vec3 p) { return vec3(cm_h(p), cm_h(p + vec3(19.3, 7.1, 3.7)), cm_h(p + vec3(5.2, 11.9, 23.1))); }\nfloat cm_face(vec2 uv) {\n\tfloat cx = floor(uv.x * 4.0);\n\tfloat cy = floor(uv.y * 4.0);\n\tfloat f = -1.0;\n\tif (cy < 0.5) { if (cx > 0.5 && cx < 1.5) f = 2.0; }\n\telse if (cy < 1.5) { if (cx < 0.5) f = 1.0; else if (cx < 1.5) f = 4.0; else if (cx < 2.5) f = 0.0; else f = 5.0; }\n\telse if (cy < 2.5) { if (cx > 0.5 && cx < 1.5) f = 3.0; }\n\treturn f;\n}\nfloat cm_inface(vec2 uv) {\n\treturn step(-0.5, cm_face(uv));\n}\nvec3 cm_raw(vec2 uv) {\n\tfloat cell = cm_face(uv);\n\tfloat m = 0.0625;\n\tfloat s = ((fract(uv.x * 4.0) - m) / (1.0 - 2.0 * m)) * 2.0 - 1.0;\n\tfloat t = ((fract(uv.y * 4.0) - m) / (1.0 - 2.0 * m)) * 2.0 - 1.0;\n\tvec3 d = vec3(-s, -t, -1.0);\n\tif (cell < 0.5) d = vec3(1.0, -t, -s);\n\telse if (cell < 1.5) d = vec3(-1.0, -t, s);\n\telse if (cell < 2.5) d = vec3(s, 1.0, t);\n\telse if (cell < 3.5) d = vec3(s, -1.0, -t);\n\telse if (cell < 4.5) d = vec3(s, -t, 1.0);\n\treturn d;\n}\n// Position on the cube surface. In the gutter (beyond a face edge) the surface continues onto the neighbouring face, so the point is folded around the edge:\n// the gutter then holds what the neighbouring face really has there, and bilinear filtering at a face edge in a 2D tool or on a mesh matches a cubemap.\nvec3 cm_pos(vec2 uv) {\n\tfloat cell = cm_face(uv);\n\tfloat m = 0.0625;\n\tfloat s = ((fract(uv.x * 4.0) - m) / (1.0 - 2.0 * m)) * 2.0 - 1.0;\n\tfloat t = ((fract(uv.y * 4.0) - m) / (1.0 - 2.0 * m)) * 2.0 - 1.0;\n\tvec3 A = vec3(0.0, 0.0, -1.0);\n\tvec3 S = vec3(-1.0, 0.0, 0.0);\n\tvec3 T = vec3(0.0, -1.0, 0.0);\n\tif (cell < 0.5) { A = vec3(1.0, 0.0, 0.0); S = vec3(0.0, 0.0, -1.0); T = vec3(0.0, -1.0, 0.0); }\n\telse if (cell < 1.5) { A = vec3(-1.0, 0.0, 0.0); S = vec3(0.0, 0.0, 1.0); T = vec3(0.0, -1.0, 0.0); }\n\telse if (cell < 2.5) { A = vec3(0.0, 1.0, 0.0); S = vec3(1.0, 0.0, 0.0); T = vec3(0.0, 0.0, 1.0); }\n\telse if (cell < 3.5) { A = vec3(0.0, -1.0, 0.0); S = vec3(1.0, 0.0, 0.0); T = vec3(0.0, 0.0, -1.0); }\n\telse if (cell < 4.5) { A = vec3(0.0, 0.0, 1.0); S = vec3(1.0, 0.0, 0.0); T = vec3(0.0, -1.0, 0.0); }\n\tfloat ds = max(abs(s) - 1.0, 0.0);\n\tfloat dt = max(abs(t) - 1.0, 0.0);\n\tfloat ac = 1.0;\n\tfloat sc = clamp(s, -1.0, 1.0);\n\tfloat tc = clamp(t, -1.0, 1.0);\n\tif (ds > 0.0 && dt > 0.0) { ac = 1.0 - ds; sc = sign(s) * (1.0 - dt); }\n\telse if (ds > 0.0) { ac = 1.0 - ds; }\n\telse if (dt > 0.0) { ac = 1.0 - dt; }\n\treturn ac * A + sc * S + tc * T;\n}\nvec3 cm_dir(vec2 uv) {\n\treturn normalize(cm_raw(uv));\n}\n\nfloat cm_speckles(vec3 pos, float sphere, float scale, float density, float radius, float seed) {\n\tvec3 base = mix(pos, normalize(pos), sphere);\n\tvec3 p = base * scale + vec3(seed * 17.0, seed * 31.0, seed * 7.0);\n\tvec3 ip = floor(p);\n\tvec3 fp = fract(p);\n\tfloat v = 0.0;\n\tfor (int z = -1; z <= 1; ++z) {\n\t\tfor (int y = -1; y <= 1; ++y) {\n\t\t\tfor (int x = -1; x <= 1; ++x) {\n\t\t\t\tvec3 g = vec3(float(x), float(y), float(z));\n\t\t\t\tvec3 c = ip + g;\n\t\t\t\tfloat on = step(1.0 - density, cm_h(c));\n\t\t\t\tvec3 o = cm_h3(c + vec3(7.0));\n\t\t\t\tfloat size = radius * (0.5 + cm_h(c + vec3(13.0)));\n\t\t\t\tfloat bright = 0.5 + 0.5 * cm_h(c + vec3(29.0));\n\t\t\t\tfloat dist = length(g + o - fp);\n\t\t\t\tfloat fall = 1.0 - smoothstep(0.0, size, dist);\n\t\t\t\tv = max(v, on * bright * fall);\n\t\t\t}\n\t\t}\n\t}\n\treturn v;\n}\n\nvec3 cm_pos_strip(vec2 uv) {\n\tfloat fx = floor(uv.x * 6.0);\n\tfloat s = fract(uv.x * 6.0) * 2.0 - 1.0;\n\tfloat t = uv.y * 2.0 - 1.0;\n\tvec3 d = vec3(-s, -t, -1.0);\n\tif (fx < 0.5) {\n\t\td = vec3(1.0, -t, -s);\n\t} else if (fx < 1.5) {\n\t\td = vec3(-1.0, -t, s);\n\t} else if (fx < 2.5) {\n\t\td = vec3(s, 1.0, t);\n\t} else if (fx < 3.5) {\n\t\td = vec3(s, -1.0, -t);\n\t} else if (fx < 4.5) {\n\t\td = vec3(s, -t, 1.0);\n\t}\n\treturn d;\n}\n",
+				"inputs": [],
+				"instance": "",
+				"longdesc": "Soft white dots on black, placed on the cube surface in 3D: evenly spread across every face image, and the six faces join seamlessly.",
+				"name": "Cubemap Speckles",
+				"outputs": [
+					{
+						"f": "cm_inface($(uv)) * cm_speckles(cm_pos($(uv)), $(sphere), $(scale), $(density), $(radius), $(variation) + $(seed))",
+						"longdesc": "Soft white dots on black, placed on the cube surface in 3D: evenly spread across every face image, and the six faces join seamlessly.",
+						"shortdesc": "Output",
+						"type": "f"
+					},
+					{
+						"f": "(cm_speckles(cm_pos_strip($(uv) + vec2(-1.0 / 3.0 / (6.0 * $(face)), -1.0 / 3.0 / $(face))), $(sphere), $(scale), $(density), $(radius), $(variation) + $(seed)) + cm_speckles(cm_pos_strip($(uv) + vec2(0.0 / 3.0 / (6.0 * $(face)), -1.0 / 3.0 / $(face))), $(sphere), $(scale), $(density), $(radius), $(variation) + $(seed)) + cm_speckles(cm_pos_strip($(uv) + vec2(1.0 / 3.0 / (6.0 * $(face)), -1.0 / 3.0 / $(face))), $(sphere), $(scale), $(density), $(radius), $(variation) + $(seed)) + cm_speckles(cm_pos_strip($(uv) + vec2(-1.0 / 3.0 / (6.0 * $(face)), 0.0 / 3.0 / $(face))), $(sphere), $(scale), $(density), $(radius), $(variation) + $(seed)) + cm_speckles(cm_pos_strip($(uv) + vec2(0.0 / 3.0 / (6.0 * $(face)), 0.0 / 3.0 / $(face))), $(sphere), $(scale), $(density), $(radius), $(variation) + $(seed)) + cm_speckles(cm_pos_strip($(uv) + vec2(1.0 / 3.0 / (6.0 * $(face)), 0.0 / 3.0 / $(face))), $(sphere), $(scale), $(density), $(radius), $(variation) + $(seed)) + cm_speckles(cm_pos_strip($(uv) + vec2(-1.0 / 3.0 / (6.0 * $(face)), 1.0 / 3.0 / $(face))), $(sphere), $(scale), $(density), $(radius), $(variation) + $(seed)) + cm_speckles(cm_pos_strip($(uv) + vec2(0.0 / 3.0 / (6.0 * $(face)), 1.0 / 3.0 / $(face))), $(sphere), $(scale), $(density), $(radius), $(variation) + $(seed)) + cm_speckles(cm_pos_strip($(uv) + vec2(1.0 / 3.0 / (6.0 * $(face)), 1.0 / 3.0 / $(face))), $(sphere), $(scale), $(density), $(radius), $(variation) + $(seed))) / 9.0",
+						"longdesc": "The same cubemap with the six faces side by side in a row (+X -X +Y -Y +Z -Z). Preview this output in Preview2D and export it at Custom 384 x 64 (width = 6 x Face size) to get the Unity strip directly.",
+						"shortdesc": "Strip",
+						"type": "f"
+					}
+				],
+				"parameters": [
+					{
+						"control": "None",
+						"default": 4.0,
+						"label": "Dot grid",
+						"longdesc": "Cells across the sphere: more = more, smaller dots",
+						"max": 16.0,
+						"min": 1.0,
+						"name": "scale",
+						"shortdesc": "Dot grid",
+						"step": 0.5,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.12,
+						"label": "Density",
+						"longdesc": "Share of cells that hold a dot",
+						"max": 1.0,
+						"min": 0.02,
+						"name": "density",
+						"shortdesc": "Density",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.0,
+						"label": "Sphere spread",
+						"longdesc": "0 = even across each face image (default); 1 = even on the sphere, which thins the dots towards the face corners",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "sphere",
+						"shortdesc": "Sphere spread",
+						"step": 0.05,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.35,
+						"label": "Dot size",
+						"longdesc": "Dot radius, in cells",
+						"max": 1.0,
+						"min": 0.05,
+						"name": "radius",
+						"shortdesc": "Dot size",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.0,
+						"label": "Variation",
+						"longdesc": "Different random layout",
+						"max": 1000.0,
+						"min": 0.0,
+						"name": "variation",
+						"shortdesc": "Variation",
+						"step": 1.0,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 64.0,
+						"label": "Face size",
+						"longdesc": "Pixels per face of the Strip output: the shader averages 3 x 3 samples per pixel at this size",
+						"max": 512.0,
+						"min": 8.0,
+						"name": "face",
+						"shortdesc": "Face size",
+						"step": 8.0,
+						"type": "float"
+					}
+				],
+				"shortdesc": "Cubemap Speckles"
+			},
+			"type": "shader"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "export_strip",
+					"to_port": 0
+				}
+			],
+			"label": "Export Cubemap",
+			"longdesc": "Export_Cubemap_v1. Writes <project>.png at exactly 384 x 64: the six cubemap faces in a row (+X -X +Y -Y +Z -Z), ready for Unity. Connect the cubemap node's STRIP output (the second one) to it. Needs the patched Material Maker (Export node with Width and Height); export with the mm_export tool or the custom app.",
+			"name": "export_cubemap",
+			"node_position": {
+				"x": 300.0,
+				"y": 159.24868524074554
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "The cubemap node's Strip output (six faces in a row)",
+							"name": "port0",
+							"shortdesc": "strip",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"face": 384
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Face width",
+							"linked_widgets": [
+								{
+									"node": "export_strip",
+									"widget": "custom_width"
+								}
+							],
+							"longdesc": "Width of the export in pixels (6 x the face size; 384 for 64 px faces). Height is set to the face size by hand if you change this.",
+							"name": "face",
+							"shortdesc": "Face width",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "export_strip",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"custom_height": 64,
+						"custom_width": 384,
+						"format": 0,
+						"size": 6,
+						"suffix": "$project"
+					},
+					"type": "export"
+				}
+			],
+			"parameters": {
+				"face": 384
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Export Cubemap",
+			"type": "graph"
+		}
+	],
+	"parameters": {},
+	"project_thumbnail": "UklGRogEAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSJQCAAANoCNteyJJevXrV9HAMpNX7Q9UrMd4gGEea5ksZmYGi3n3AG12ZIzVFT0X4BmrrOXdqqiUUlooyNIJImICmFOsBzh//bn89tcvAK6K1C9SVmbLdb1uM1Y0ZXysX6yVaIx1aRmvObyDqe3OZd3edRt/+PQkGmqR5K945gZIFWIwJFLELu3cv/LMWWPifFry8D0QxFomGoxAjK2Dj374ZtIwjxtd9BN4dcwrksL6lzZvGzg/mxtu+gavDeo0msLNn+xZdX4WN7z2PXyHuo36S5fvP+L8NB1teo/QZoEuNIv7VzVMkvKibwgtFqqhubxnIHFC4id8mwWrv/STbYn/q38Y32Hhzt+8+U0NIOUV96BkqLz04VmJSHwa38jB+PWPPCtRymtuQMlSObhyUmx1GN/Iw/jOvk+tNzuwZGrZ+UPJFlI2kpY2rnEdVTZU9rqCHln3+nSRfITusfObmHwMl43XR7LuyLkVJh9Du0n2vzXbyWSTzGj8l3TIeRh/GV+WTDbJDOBYN0o2UY5Bv0fOfSius/lYCljbuBQlk2iP/YErf9hZ2Uwq+z2u4tN9nWSySA3/FVXUkysHg2YR9HO0JPLsI+uTySA1xq8QIerZD18KmkHQx9ASCObNzTd7tzDfKY4az/9N2vbJpUEXFNo/34lJE6IO9iw3gy4ktKo70JLJwa3eXzS9W4BvV9fhRkz37sj9y5d6NTWl0Pn5DtyQWb1b3fPJzXg1NaTQ0OJO3JDZvQ62bX5pPUFkjhidjh87io6YN0h688NHD7ZIFWIwJFLEWgmfv4wxJfNH9OwzK/t3LlkmGozAse+/BPWJWoPIyU9/2Hhdr3tZp81oODjWL/4AjSV1xyi2XCv6x8bSZBz5v6tKZgdWUDggzgEAANAMAJ0BKjAAMAA+kTqZSKWjIqEqtV1QsBIJaQDRhbI2h3ZbK44J6QJmbeQIdkfXjJ8YU9OTgpHv6j1UIYwPko+7s1n62PBDJ2ZqP5smtwL8den1i9c21AtB5Fvph5t9SovLW/NUKw9pDh8Ld8ouAAD+/rdbdiGiz3Q52yk70GphvRWjqWXr0SFKSwKrBi+Z4TlOZrPH8c0jKZFzrswEl8WM/rOZbFbVno1yrejNXNkitNxPOv6eXsDA2Y0vC5tr75T16UxnKq0ct9jPZdGOZb6Cypxd7VxYPJeo/fhD24DJyOBFVKpN/SwR/WS48hV9+aksDnVQKKVMsUCBoaCj274htwwco0i01WhhupAWrzTeI5u+gpcnnnypNW2DhGJ81R9ZXiqOs6nlIwY2e4bYwxj2OM6B84FFEXHVsJ3DiV2ZyjovCTICAMP6K41rTTgFXt36we48Vgrde7nVWCsrGJPdybOzm6ZrebxFxldA4divLHgPyw7th0ACXZdSLQxARvqAOK36WukK9C9gkEAlE/4NjH21hYK5lhcDbl0Xkd1jlbKSQH605FCw77a3KUVKp4FcZNisSxWpxY1HCEz5lRSv1z7aGnrqCcfWIAAAAA==",
+	"seed_int": 0,
+	"shortdesc": "",
+	"type": "graph"
+}

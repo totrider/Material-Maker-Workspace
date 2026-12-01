@@ -1,0 +1,127 @@
+{
+	"connections": [
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "ramp_rgba",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "ramp_rgba",
+			"to_port": 1
+		},
+		{
+			"from": "ramp_rgba",
+			"from_port": 0,
+			"to": "export_ramp",
+			"to_port": 0
+		}
+	],
+	"label": "Export Ramp",
+	"longdesc": "Export_Ramp_v1. Writes <project>.png at exactly 256 x 1: the tint in RGB and the opacity in the alpha channel (one RGBA strip, the game's ramp format). Needs the patched Material Maker (Export node with Width and Height).",
+	"name": "export_ramp",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Tint along the ramp (u = 0 left)",
+					"name": "port0",
+					"shortdesc": "tint",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Opacity along the ramp",
+					"name": "port1",
+					"shortdesc": "opacity",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 520,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"width": 256
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Width",
+					"linked_widgets": [
+						{
+							"node": "export_ramp",
+							"widget": "custom_width"
+						}
+					],
+					"longdesc": "Width of the ramp in pixels (height is 1)",
+					"name": "width",
+					"shortdesc": "Width",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "ramp_rgba",
+			"node_position": {
+				"x": 0,
+				"y": 0.0
+			},
+			"parameters": {},
+			"type": "set_alpha"
+		},
+		{
+			"name": "export_ramp",
+			"node_position": {
+				"x": 260,
+				"y": 0.0
+			},
+			"parameters": {
+				"custom_height": 1,
+				"custom_width": 256,
+				"format": 0,
+				"size": 8,
+				"suffix": "$project"
+			},
+			"type": "export"
+		}
+	],
+	"parameters": {
+		"width": 256
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Export Ramp",
+	"type": "graph"
+}
