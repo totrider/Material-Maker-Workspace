@@ -1,0 +1,611 @@
+{
+	"connections": [
+		{
+			"from": "cloud_noise",
+			"from_port": 0,
+			"to": "cloud_patches",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "mask_soft",
+			"to_port": 0
+		},
+		{
+			"from": "mask_soft",
+			"from_port": 0,
+			"to": "edge_frost",
+			"to_port": 0
+		},
+		{
+			"from": "cloud_patches",
+			"from_port": 0,
+			"to": "frost_mix",
+			"to_port": 0
+		},
+		{
+			"from": "edge_frost",
+			"from_port": 0,
+			"to": "frost_mix",
+			"to_port": 1
+		},
+		{
+			"from": "frost_mix",
+			"from_port": 0,
+			"to": "frost_on_glass",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "frost_on_glass",
+			"to_port": 1
+		},
+		{
+			"from": "grain_noise",
+			"from_port": 0,
+			"to": "grain_soft",
+			"to_port": 0
+		},
+		{
+			"from": "grain_soft",
+			"from_port": 0,
+			"to": "grain_normals",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "colour_out",
+			"to_port": 0
+		},
+		{
+			"from": "milk",
+			"from_port": 0,
+			"to": "colour_out",
+			"to_port": 1
+		},
+		{
+			"from": "frost_on_glass",
+			"from_port": 0,
+			"to": "colour_out",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 2,
+			"to": "opacity_out",
+			"to_port": 0
+		},
+		{
+			"from": "frost_opacity",
+			"from_port": 0,
+			"to": "opacity_out",
+			"to_port": 1
+		},
+		{
+			"from": "frost_on_glass",
+			"from_port": 0,
+			"to": "opacity_out",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 3,
+			"to": "roughness_out",
+			"to_port": 0
+		},
+		{
+			"from": "frost_rough",
+			"from_port": 0,
+			"to": "roughness_out",
+			"to_port": 1
+		},
+		{
+			"from": "frost_on_glass",
+			"from_port": 0,
+			"to": "roughness_out",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 4,
+			"to": "normal_out",
+			"to_port": 0
+		},
+		{
+			"from": "grain_normals",
+			"from_port": 0,
+			"to": "normal_out",
+			"to_port": 1
+		},
+		{
+			"from": "frost_on_glass",
+			"from_port": 0,
+			"to": "normal_out",
+			"to_port": 2
+		},
+		{
+			"from": "colour_out",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "opacity_out",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		},
+		{
+			"from": "roughness_out",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 2
+		},
+		{
+			"from": "normal_out",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 3
+		}
+	],
+	"label": "Glass Frost",
+	"longdesc": "Glass_Frost_v1. An add-on stage for any glass: frosts the colour, opacity, roughness and normal where cloudy patches and frost creeping in from the lead say so, with a fine sandblasted grain in the normal map. Only on the glass, never on the lead.",
+	"name": "glass_frost",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Glass mask (frost only on the glass, never on the lead)",
+					"name": "port0",
+					"shortdesc": "glass",
+					"type": "f"
+				},
+				{
+					"longdesc": "Glass colour",
+					"name": "port1",
+					"shortdesc": "colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Glass opacity",
+					"name": "port2",
+					"shortdesc": "opacity",
+					"type": "f"
+				},
+				{
+					"longdesc": "Glass roughness",
+					"name": "port3",
+					"shortdesc": "roughness",
+					"type": "f"
+				},
+				{
+					"longdesc": "Glass normal map",
+					"name": "port4",
+					"shortdesc": "normal",
+					"type": "rgb"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 1300,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Frosted colour",
+					"name": "out0",
+					"shortdesc": "colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Frosted opacity",
+					"name": "out1",
+					"shortdesc": "opacity",
+					"type": "f"
+				},
+				{
+					"longdesc": "Frosted roughness",
+					"name": "out2",
+					"shortdesc": "roughness",
+					"type": "f"
+				},
+				{
+					"longdesc": "Frosted normal map",
+					"name": "out3",
+					"shortdesc": "normal",
+					"type": "rgb"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"cloud_size": 3,
+				"cloud_soft": 0.5,
+				"coverage": 0.5,
+				"edge": 0.35,
+				"edge_wide": 22,
+				"frost_opacity": 0.92,
+				"frost_rough": 0.8,
+				"grain": 0.5,
+				"milk": 0.3
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Cloud cover",
+					"linked_widgets": [
+						{
+							"node": "cloud_patches",
+							"widget": "value"
+						}
+					],
+					"longdesc": "How much of the glass the cloudy frost covers (via the cloud threshold; lower = more frost)",
+					"name": "coverage",
+					"shortdesc": "Cloud cover",
+					"type": "linked_control"
+				},
+				{
+					"label": "Cloud soft",
+					"linked_widgets": [
+						{
+							"node": "cloud_patches",
+							"widget": "width"
+						}
+					],
+					"longdesc": "Softness of the cloud patch edges",
+					"name": "cloud_soft",
+					"shortdesc": "Cloud soft",
+					"type": "linked_control"
+				},
+				{
+					"label": "Cloud size",
+					"linked_widgets": [
+						{
+							"node": "cloud_noise",
+							"widget": "scale_x"
+						},
+						{
+							"node": "cloud_noise",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Scale of the clouds (whole number)",
+					"name": "cloud_size",
+					"shortdesc": "Cloud size",
+					"type": "linked_control"
+				},
+				{
+					"label": "Edge frost",
+					"linked_widgets": [
+						{
+							"node": "frost_mix",
+							"widget": "amount1"
+						}
+					],
+					"longdesc": "0 = clouds only, 1 = frost only creeping in from the lead",
+					"name": "edge",
+					"shortdesc": "Edge frost",
+					"type": "linked_control"
+				},
+				{
+					"label": "Edge width",
+					"linked_widgets": [
+						{
+							"node": "mask_soft",
+							"widget": "param1"
+						}
+					],
+					"longdesc": "How far the edge frost reaches in from the lead",
+					"name": "edge_wide",
+					"shortdesc": "Edge width",
+					"type": "linked_control"
+				},
+				{
+					"label": "Whiten",
+					"linked_widgets": [
+						{
+							"node": "colour_out",
+							"widget": "amount1"
+						}
+					],
+					"longdesc": "How milky white the frosted glass looks",
+					"name": "milk",
+					"shortdesc": "Whiten",
+					"type": "linked_control"
+				},
+				{
+					"label": "Frost opacity",
+					"linked_widgets": [
+						{
+							"node": "frost_opacity",
+							"widget": "color"
+						}
+					],
+					"longdesc": "Opacity of fully frosted glass",
+					"name": "frost_opacity",
+					"shortdesc": "Frost opacity",
+					"type": "linked_control"
+				},
+				{
+					"label": "Frost rough",
+					"linked_widgets": [
+						{
+							"node": "frost_rough",
+							"widget": "color"
+						}
+					],
+					"longdesc": "Roughness of fully frosted glass",
+					"name": "frost_rough",
+					"shortdesc": "Frost rough",
+					"type": "linked_control"
+				},
+				{
+					"label": "Grain str.",
+					"linked_widgets": [
+						{
+							"node": "grain_normals",
+							"widget": "strength"
+						}
+					],
+					"longdesc": "Strength of the fine sandblasted grain in the normal map",
+					"name": "grain",
+					"shortdesc": "Grain str.",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "cloud_noise",
+			"node_position": {
+				"x": 0,
+				"y": -375.0
+			},
+			"parameters": {
+				"folds": 0,
+				"iterations": 4,
+				"lacunarity": 2.0,
+				"noise": 2,
+				"offset": 0,
+				"persistence": 0.55,
+				"scale_x": 3,
+				"scale_y": 3
+			},
+			"type": "fbm4"
+		},
+		{
+			"name": "cloud_patches",
+			"node_position": {
+				"x": 260,
+				"y": -150.0
+			},
+			"parameters": {
+				"invert": false,
+				"value": 0.5,
+				"width": 0.5
+			},
+			"type": "tones_step"
+		},
+		{
+			"name": "mask_soft",
+			"node_position": {
+				"x": 0,
+				"y": -225.0
+			},
+			"parameters": {
+				"param0": 10,
+				"param1": 22,
+				"param2": 0,
+				"param3": false
+			},
+			"type": "gaussian_blur"
+		},
+		{
+			"name": "edge_frost",
+			"node_position": {
+				"x": 260,
+				"y": 0.0
+			},
+			"parameters": {},
+			"type": "invert"
+		},
+		{
+			"generic_size": 1,
+			"name": "frost_mix",
+			"node_position": {
+				"x": 520,
+				"y": -75.0
+			},
+			"parameters": {
+				"amount1": 0.35,
+				"blend_type1": 0
+			},
+			"type": "blend2"
+		},
+		{
+			"generic_size": 1,
+			"name": "frost_on_glass",
+			"node_position": {
+				"x": 780,
+				"y": 0.0
+			},
+			"parameters": {
+				"amount1": 1.0,
+				"blend_type1": 2
+			},
+			"type": "blend2"
+		},
+		{
+			"name": "grain_noise",
+			"node_position": {
+				"x": 0,
+				"y": -75.0
+			},
+			"parameters": {
+				"size": 9
+			},
+			"type": "noise_white"
+		},
+		{
+			"name": "grain_soft",
+			"node_position": {
+				"x": 260,
+				"y": 150.0
+			},
+			"parameters": {
+				"param0": 9,
+				"param1": 1.2,
+				"param2": 0,
+				"param3": false
+			},
+			"type": "gaussian_blur"
+		},
+		{
+			"name": "grain_normals",
+			"node_position": {
+				"x": 520,
+				"y": 75.0
+			},
+			"parameters": {
+				"buffer": 1.0,
+				"param2": 0.0,
+				"size": 9.0,
+				"strength": 0.5
+			},
+			"type": "normal_map2"
+		},
+		{
+			"name": "milk",
+			"node_position": {
+				"x": 0,
+				"y": 75.0
+			},
+			"parameters": {
+				"color": {
+					"a": 1.0,
+					"b": 0.9176470588235294,
+					"g": 0.9450980392156862,
+					"r": 0.9568627450980393,
+					"type": "Color"
+				}
+			},
+			"type": "uniform"
+		},
+		{
+			"generic_size": 1,
+			"name": "colour_out",
+			"node_position": {
+				"x": 1040,
+				"y": -225.0
+			},
+			"parameters": {
+				"amount1": 0.3,
+				"blend_type1": 0
+			},
+			"type": "blend2"
+		},
+		{
+			"name": "frost_opacity",
+			"node_position": {
+				"x": 0,
+				"y": 225.0
+			},
+			"parameters": {
+				"color": 0.92
+			},
+			"type": "uniform_greyscale"
+		},
+		{
+			"generic_size": 1,
+			"name": "opacity_out",
+			"node_position": {
+				"x": 1040,
+				"y": -75.0
+			},
+			"parameters": {
+				"amount1": 1.0,
+				"blend_type1": 0
+			},
+			"type": "blend2"
+		},
+		{
+			"name": "frost_rough",
+			"node_position": {
+				"x": 0,
+				"y": 375.0
+			},
+			"parameters": {
+				"color": 0.8
+			},
+			"type": "uniform_greyscale"
+		},
+		{
+			"generic_size": 1,
+			"name": "roughness_out",
+			"node_position": {
+				"x": 1040,
+				"y": 75.0
+			},
+			"parameters": {
+				"amount1": 1.0,
+				"blend_type1": 0
+			},
+			"type": "blend2"
+		},
+		{
+			"generic_size": 1,
+			"name": "normal_out",
+			"node_position": {
+				"x": 1040,
+				"y": 225.0
+			},
+			"parameters": {
+				"amount1": 1.0
+			},
+			"type": "normal_blend2"
+		}
+	],
+	"parameters": {
+		"cloud_size": 3,
+		"cloud_soft": 0.5,
+		"coverage": 0.5,
+		"edge": 0.35,
+		"edge_wide": 22,
+		"frost_opacity": 0.92,
+		"frost_rough": 0.8,
+		"grain": 0.5,
+		"milk": 0.3
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Glass Frost",
+	"type": "graph"
+}
