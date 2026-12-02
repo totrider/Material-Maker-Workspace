@@ -57,6 +57,7 @@ Ordered by dependency: each phase builds tools the next one reuses. Look for eve
 - [ ] **Metal grate**: cutout, with Opacity map (cutout path already exists for glass).
 - [ ] Rusted variants by running the Rust overlay over each.
 
+- [x] **Dirt and grass, first versions (2026-12-02):** parts in `Library\Ground` (`Ground_DirtHeight_v1`: soil undulation, clumps, grit, round shaded pebbles with an Enabled switch; `Ground_GrassBlades_v1`: one tapered bent blade scattered with random rotation, size and height), materials `Dirt\Dirt_Stylized_01` and `Grass\Grass_Stylized_01`, sheet `Sandbox\Ground\sheet.png`. Lessons: the Tiler's scale is relative to the WHOLE texture (not a cell) and instances larger than its Overlap setting are clipped to rectangles; a soft disc mask must be thresholded high or it covers everything. Known: pebbles read as regular polka dots (scatter grid is visible, no per-pebble shape variety); grass still has some blunt blade tips and a visible slanted pattern; no cutout grass tuft variant yet; neither is tuned by Dragon.
 ## Phase 5: nature
 - [ ] **Dirt** (soil, mud, gravel, sand), height-blendable.
 - [ ] **Grass** (painted blades, ground cover; tuft variant as cutout).

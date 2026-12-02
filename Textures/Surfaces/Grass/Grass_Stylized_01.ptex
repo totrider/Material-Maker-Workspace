@@ -92,10 +92,11 @@
 		}
 	],
 	"label": "Graph",
+	"longdesc": "",
 	"name": "Grass_Stylized_01",
 	"node_position": {
-		"x": 0,
-		"y": 0
+		"x": 0.0,
+		"y": 0.0
 	},
 	"nodes": [
 		{
@@ -107,21 +108,23 @@
 			},
 			"parameters": {
 				"albedo_color": {
-					"a": 1,
-					"b": 1,
-					"g": 1,
-					"r": 1
+					"a": 1.0,
+					"b": 1.0,
+					"g": 1.0,
+					"r": 1.0,
+					"type": "Color"
 				},
-				"ao": 1,
+				"ao": 1.0,
 				"depth_scale": 0,
 				"emission_energy": 0,
 				"flags_transparent": false,
 				"metallic": 0,
-				"normal": 1,
-				"roughness": 1,
+				"normal": 1.0,
+				"roughness": 1.0,
 				"size": 9,
-				"sss": 0
+				"sss": 0.0
 			},
+			"seed": 53752.0,
 			"type": "material"
 		},
 		{
@@ -354,11 +357,11 @@
 						"bend": 0.15,
 						"density": 14,
 						"height_var": 0.35,
-						"length": 1.9,
+						"length": 1.2,
 						"rotate": 28,
 						"sec_blade": 0,
 						"sec_field": 0,
-						"size": 1.5,
+						"size": 1.1,
 						"size_var": 0.35,
 						"width": 0.09
 					},
@@ -774,11 +777,11 @@
 						"fixed_offset": 0.5,
 						"inputs": 0,
 						"offset": 0.5,
-						"overlap": 2,
+						"overlap": 4,
 						"rotate": 28,
 						"scale": 0.35,
-						"scale_x": 1.5,
-						"scale_y": 1.9,
+						"scale_x": 1.1,
+						"scale_y": 1.2,
 						"tx": 14,
 						"ty": 14,
 						"value": 0.35,
@@ -813,11 +816,11 @@
 				"bend": 0.15,
 				"density": 14,
 				"height_var": 0.35,
-				"length": 1.9,
+				"length": 1.2,
 				"rotate": 28,
 				"sec_blade": 0,
 				"sec_field": 0,
-				"size": 1.5,
+				"size": 1.1,
 				"size_var": 0.35,
 				"width": 0.09
 			},
@@ -3142,5 +3145,8 @@
 		}
 	],
 	"parameters": {},
+	"project_thumbnail": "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",
+	"seed_int": 0,
+	"shortdesc": "",
 	"type": "graph"
 }
