@@ -1,0 +1,770 @@
+{
+	"connections": [
+		{
+			"from": "vor",
+			"from_port": 1,
+			"to": "wobble",
+			"to_port": 0
+		},
+		{
+			"from": "var_noise",
+			"from_port": 0,
+			"to": "n_c",
+			"to_port": 0
+		},
+		{
+			"from": "n_c",
+			"from_port": 0,
+			"to": "n_g",
+			"to_port": 0
+		},
+		{
+			"from": "n_g",
+			"from_port": 0,
+			"to": "n_v",
+			"to_port": 0
+		},
+		{
+			"from": "n_v",
+			"from_port": 0,
+			"to": "wf",
+			"to_port": 0
+		},
+		{
+			"from": "wf",
+			"from_port": 0,
+			"to": "wl",
+			"to_port": 0
+		},
+		{
+			"from": "w_c",
+			"from_port": 0,
+			"to": "wl",
+			"to_port": 1
+		},
+		{
+			"from": "wl",
+			"from_port": 0,
+			"to": "raw",
+			"to_port": 0
+		},
+		{
+			"from": "wobble",
+			"from_port": 0,
+			"to": "raw",
+			"to_port": 1
+		},
+		{
+			"from": "raw",
+			"from_port": 0,
+			"to": "mask",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "scramble",
+			"to_port": 0
+		},
+		{
+			"from": "scramble",
+			"from_port": 0,
+			"to": "scramble_f",
+			"to_port": 0
+		},
+		{
+			"from": "scramble_f",
+			"from_port": 0,
+			"to": "gate",
+			"to_port": 0
+		},
+		{
+			"from": "mask",
+			"from_port": 0,
+			"to": "gated",
+			"to_port": 0
+		},
+		{
+			"from": "gate",
+			"from_port": 0,
+			"to": "gated",
+			"to_port": 1
+		},
+		{
+			"from": "gated",
+			"from_port": 0,
+			"to": "buf",
+			"to_port": 0
+		},
+		{
+			"from": "buf",
+			"from_port": 0,
+			"to": "deep",
+			"to_port": 0
+		},
+		{
+			"from": "deep",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "buf",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		}
+	],
+	"label": "Brick Cracks v2",
+	"longdesc": "Cracks in only some blocks, with shape controls: Width, Thickness variation (the crack thins out and widens along its length; above about 1 it vanishes in stretches and reappears), Organic (straight segments to wobbly lines), Softness (crisp to soft walls) and Depth. Input: the per-block random value. Output 1 (Cracks) is already multiplied by Depth: subtract it from the height before the painted finish. Output 2 is the plain 0..1 mask. Buffered inside, so it can be used in long height chains.",
+	"name": "brick_cracks_v2",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Random value per block (0..1)",
+					"name": "port0",
+					"shortdesc": "Tile random",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 2000,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Crack height to subtract (mask times Depth)",
+					"name": "out0",
+					"shortdesc": "Cracks",
+					"type": "f"
+				},
+				{
+					"longdesc": "Crack mask, 0..1",
+					"name": "out1",
+					"shortdesc": "Mask",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"depth": 0.15,
+				"gate_value": 0.75,
+				"organic": 0.12,
+				"organic_scale": 4,
+				"randomness": 1,
+				"scale": 5,
+				"sec_profile": 0,
+				"sec_shape": 0,
+				"sec_where": 0,
+				"softness": 0.015,
+				"var_scale": 7,
+				"variation": 0.8,
+				"width": 0.02
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Where",
+					"name": "sec_where",
+					"shortdesc": "Where",
+					"type": "section"
+				},
+				{
+					"label": "Crack scale",
+					"linked_widgets": [
+						{
+							"node": "vor",
+							"widget": "scale_x"
+						},
+						{
+							"node": "vor",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Crack network cells across the texture (lower = fewer, longer cracks)",
+					"name": "scale",
+					"shortdesc": "Crack scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Irregularity",
+					"linked_widgets": [
+						{
+							"node": "vor",
+							"widget": "randomness"
+						}
+					],
+					"longdesc": "0 = a regular grid of cracks, 1 = irregular network",
+					"name": "randomness",
+					"shortdesc": "Irregularity",
+					"type": "linked_control"
+				},
+				{
+					"label": "Cracked share",
+					"linked_widgets": [
+						{
+							"node": "gate",
+							"widget": "value"
+						}
+					],
+					"longdesc": "Higher = fewer blocks are cracked (0 = every block)",
+					"name": "gate_value",
+					"shortdesc": "Cracked share",
+					"type": "linked_control"
+				},
+				{
+					"label": "Shape",
+					"name": "sec_shape",
+					"shortdesc": "Shape",
+					"type": "section"
+				},
+				{
+					"label": "Width",
+					"linked_widgets": [
+						{
+							"node": "w_c",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "Half width of a crack, in crack-cell units",
+					"name": "width",
+					"shortdesc": "Width",
+					"type": "linked_control"
+				},
+				{
+					"label": "Thickness variation",
+					"linked_widgets": [
+						{
+							"node": "n_v",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How much a crack thins out and widens along its length. Above about 1 it vanishes in stretches and comes back (interrupted cracks)",
+					"name": "variation",
+					"shortdesc": "Thickness variation",
+					"type": "linked_control"
+				},
+				{
+					"label": "Variation scale",
+					"linked_widgets": [
+						{
+							"node": "var_noise",
+							"widget": "scale_x"
+						},
+						{
+							"node": "var_noise",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "How often the thickness changes along a crack (higher = shorter stretches)",
+					"name": "var_scale",
+					"shortdesc": "Variation scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Organic",
+					"linked_widgets": [
+						{
+							"node": "wobble",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "0 = straight crack segments, higher = wobbly, organic lines",
+					"name": "organic",
+					"shortdesc": "Organic",
+					"type": "linked_control"
+				},
+				{
+					"label": "Organic scale",
+					"linked_widgets": [
+						{
+							"node": "wobble",
+							"widget": "scale"
+						}
+					],
+					"longdesc": "Size of the wobble (higher = finer wiggles)",
+					"name": "organic_scale",
+					"shortdesc": "Organic scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Profile",
+					"name": "sec_profile",
+					"shortdesc": "Profile",
+					"type": "section"
+				},
+				{
+					"label": "Depth",
+					"linked_widgets": [
+						{
+							"node": "deep",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How deep the cracks cut (the Cracks output is already multiplied by this)",
+					"name": "depth",
+					"shortdesc": "Depth",
+					"type": "linked_control"
+				},
+				{
+					"label": "Softness",
+					"linked_widgets": [
+						{
+							"node": "mask",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Lower = crisp, sharp-walled cracks; higher = soft, shallow-sided cracks",
+					"name": "softness",
+					"shortdesc": "Softness",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "vor",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"intensity": 1,
+				"randomness": 1,
+				"scale_x": 5,
+				"scale_y": 5,
+				"stretch_x": 1,
+				"stretch_y": 1
+			},
+			"type": "voronoi2"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 0
+				},
+				{
+					"from": "noise",
+					"from_port": 0,
+					"to": "strength",
+					"to_port": 0
+				},
+				{
+					"from": "strength",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 1
+				},
+				{
+					"from": "warp",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Warp Wobble v1",
+			"longdesc": "Hand-drawn wobble: bends the edges of any input with soft low-frequency noise. Tileable.",
+			"name": "wobble",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Image to wobble",
+							"name": "port0",
+							"shortdesc": "Image",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Wobbled image",
+							"name": "out0",
+							"shortdesc": "Wobbled",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"amount": 0.12,
+						"scale": 4
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Amount",
+							"linked_widgets": [
+								{
+									"node": "strength",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "How far edges are pushed (0 = straight; 0.12 is a visible hand-drawn wobble; 0.05 is subtle)",
+							"name": "amount",
+							"shortdesc": "Amount",
+							"type": "linked_control"
+						},
+						{
+							"label": "Scale",
+							"linked_widgets": [
+								{
+									"node": "noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Size of the wobbles (whole numbers keep it tileable; larger = tighter, and stronger)",
+							"name": "scale",
+							"shortdesc": "Scale",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "noise",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 2,
+						"noise": 1,
+						"offset": 0,
+						"persistence": 0.35,
+						"scale_x": 4,
+						"scale_y": 4
+					},
+					"type": "fbm2"
+				},
+				{
+					"name": "strength",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.12,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "warp",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount": 0.02,
+						"mode": 0
+					},
+					"type": "warp2"
+				}
+			],
+			"parameters": {
+				"amount": 0.12,
+				"scale": 4
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Warp Wobble v1",
+			"type": "graph"
+		},
+		{
+			"name": "var_noise",
+			"node_position": {
+				"x": 520,
+				"y": 0
+			},
+			"parameters": {
+				"iterations": 3,
+				"noise": 1,
+				"persistence": 0.5,
+				"scale_x": 7,
+				"scale_y": 7
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "n_c",
+			"node_position": {
+				"x": 780,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "n_g",
+			"node_position": {
+				"x": 1040,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 3.0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "n_v",
+			"node_position": {
+				"x": 1300,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.8,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "wf",
+			"node_position": {
+				"x": 1560,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 1.0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "w_c",
+			"node_position": {
+				"x": 1820,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.02,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "wl",
+			"node_position": {
+				"x": 2080,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "raw",
+			"node_position": {
+				"x": 2340,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "mask",
+			"node_position": {
+				"x": 2600,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.015,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "scramble",
+			"node_position": {
+				"x": 2860,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.137,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "scramble_f",
+			"node_position": {
+				"x": 3120,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 12
+			},
+			"type": "math"
+		},
+		{
+			"name": "gate",
+			"node_position": {
+				"x": 3380,
+				"y": 0
+			},
+			"parameters": {
+				"invert": false,
+				"value": 0.75,
+				"width": 0.02
+			},
+			"type": "tones_step"
+		},
+		{
+			"name": "gated",
+			"node_position": {
+				"x": 3640,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "buf",
+			"node_position": {
+				"x": 3900,
+				"y": 0
+			},
+			"parameters": {
+				"f32": true,
+				"lod": 0,
+				"size": 9
+			},
+			"type": "buffer"
+		},
+		{
+			"name": "deep",
+			"node_position": {
+				"x": 4160,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.15,
+				"op": 2
+			},
+			"type": "math"
+		}
+	],
+	"parameters": {
+		"depth": 0.15,
+		"gate_value": 0.75,
+		"organic": 0.12,
+		"organic_scale": 4,
+		"randomness": 1,
+		"scale": 5,
+		"sec_profile": 0,
+		"sec_shape": 0,
+		"sec_where": 0,
+		"softness": 0.015,
+		"var_scale": 7,
+		"variation": 0.8,
+		"width": 0.02
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Brick Cracks v2",
+	"type": "graph"
+}
