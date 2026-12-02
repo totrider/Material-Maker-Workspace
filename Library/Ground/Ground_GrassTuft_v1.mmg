@@ -1,0 +1,1627 @@
+{
+	"connections": [
+		{
+			"from": "gx",
+			"from_port": 0,
+			"to": "u",
+			"to_port": 0
+		},
+		{
+			"from": "gy",
+			"from_port": 0,
+			"to": "v",
+			"to_port": 1
+		},
+		{
+			"from": "v",
+			"from_port": 0,
+			"to": "t",
+			"to_port": 0
+		},
+		{
+			"from": "t",
+			"from_port": 0,
+			"to": "it",
+			"to_port": 1
+		},
+		{
+			"from": "t",
+			"from_port": 0,
+			"to": "tt",
+			"to_port": 0
+		},
+		{
+			"from": "it",
+			"from_port": 0,
+			"to": "tt",
+			"to_port": 1
+		},
+		{
+			"from": "tt",
+			"from_port": 0,
+			"to": "ttc",
+			"to_port": 0
+		},
+		{
+			"from": "ttc",
+			"from_port": 0,
+			"to": "sq",
+			"to_port": 0
+		},
+		{
+			"from": "lw",
+			"from_port": 0,
+			"to": "lw2",
+			"to_port": 0
+		},
+		{
+			"from": "sq",
+			"from_port": 0,
+			"to": "wid",
+			"to_port": 0
+		},
+		{
+			"from": "lw2",
+			"from_port": 0,
+			"to": "wid",
+			"to_port": 1
+		},
+		{
+			"from": "t",
+			"from_port": 0,
+			"to": "t2",
+			"to_port": 0
+		},
+		{
+			"from": "t",
+			"from_port": 0,
+			"to": "t2",
+			"to_port": 1
+		},
+		{
+			"from": "t2",
+			"from_port": 0,
+			"to": "cb",
+			"to_port": 0
+		},
+		{
+			"from": "u",
+			"from_port": 0,
+			"to": "ud",
+			"to_port": 0
+		},
+		{
+			"from": "cb",
+			"from_port": 0,
+			"to": "ud",
+			"to_port": 1
+		},
+		{
+			"from": "ud",
+			"from_port": 0,
+			"to": "d",
+			"to_port": 0
+		},
+		{
+			"from": "wid",
+			"from_port": 0,
+			"to": "p0",
+			"to_port": 0
+		},
+		{
+			"from": "d",
+			"from_port": 0,
+			"to": "p0",
+			"to_port": 1
+		},
+		{
+			"from": "wid",
+			"from_port": 0,
+			"to": "ws",
+			"to_port": 0
+		},
+		{
+			"from": "p0",
+			"from_port": 0,
+			"to": "prof",
+			"to_port": 0
+		},
+		{
+			"from": "ws",
+			"from_port": 0,
+			"to": "prof",
+			"to_port": 1
+		},
+		{
+			"from": "p0",
+			"from_port": 0,
+			"to": "mask",
+			"to_port": 0
+		},
+		{
+			"from": "t",
+			"from_port": 0,
+			"to": "tcl",
+			"to_port": 0
+		},
+		{
+			"from": "tcl",
+			"from_port": 0,
+			"to": "tk",
+			"to_port": 0
+		},
+		{
+			"from": "tk",
+			"from_port": 0,
+			"to": "tl",
+			"to_port": 0
+		},
+		{
+			"from": "prof",
+			"from_port": 0,
+			"to": "pk",
+			"to_port": 0
+		},
+		{
+			"from": "pk",
+			"from_port": 0,
+			"to": "pl",
+			"to_port": 0
+		},
+		{
+			"from": "mask",
+			"from_port": 0,
+			"to": "l1",
+			"to_port": 0
+		},
+		{
+			"from": "pl",
+			"from_port": 0,
+			"to": "l1",
+			"to_port": 1
+		},
+		{
+			"from": "l1",
+			"from_port": 0,
+			"to": "leaf",
+			"to_port": 0
+		},
+		{
+			"from": "tl",
+			"from_port": 0,
+			"to": "leaf",
+			"to_port": 1
+		},
+		{
+			"from": "leaf",
+			"from_port": 0,
+			"to": "fan0",
+			"to_port": 0
+		},
+		{
+			"from": "leaf",
+			"from_port": 0,
+			"to": "fan1",
+			"to_port": 0
+		},
+		{
+			"from": "fan0",
+			"from_port": 0,
+			"to": "fm1",
+			"to_port": 0
+		},
+		{
+			"from": "fan1",
+			"from_port": 0,
+			"to": "fm1",
+			"to_port": 1
+		},
+		{
+			"from": "leaf",
+			"from_port": 0,
+			"to": "fan2",
+			"to_port": 0
+		},
+		{
+			"from": "fm1",
+			"from_port": 0,
+			"to": "fm2",
+			"to_port": 0
+		},
+		{
+			"from": "fan2",
+			"from_port": 0,
+			"to": "fm2",
+			"to_port": 1
+		},
+		{
+			"from": "leaf",
+			"from_port": 0,
+			"to": "fan3",
+			"to_port": 0
+		},
+		{
+			"from": "fm2",
+			"from_port": 0,
+			"to": "fm3",
+			"to_port": 0
+		},
+		{
+			"from": "fan3",
+			"from_port": 0,
+			"to": "fm3",
+			"to_port": 1
+		},
+		{
+			"from": "leaf",
+			"from_port": 0,
+			"to": "fan4",
+			"to_port": 0
+		},
+		{
+			"from": "fm3",
+			"from_port": 0,
+			"to": "fm4",
+			"to_port": 0
+		},
+		{
+			"from": "fan4",
+			"from_port": 0,
+			"to": "fm4",
+			"to_port": 1
+		},
+		{
+			"from": "leaf",
+			"from_port": 0,
+			"to": "fan5",
+			"to_port": 0
+		},
+		{
+			"from": "fm4",
+			"from_port": 0,
+			"to": "fm5",
+			"to_port": 0
+		},
+		{
+			"from": "fan5",
+			"from_port": 0,
+			"to": "fm5",
+			"to_port": 1
+		},
+		{
+			"from": "leaf",
+			"from_port": 0,
+			"to": "fan6",
+			"to_port": 0
+		},
+		{
+			"from": "fm5",
+			"from_port": 0,
+			"to": "fm6",
+			"to_port": 0
+		},
+		{
+			"from": "fan6",
+			"from_port": 0,
+			"to": "fm6",
+			"to_port": 1
+		},
+		{
+			"from": "leaf",
+			"from_port": 0,
+			"to": "fan7",
+			"to_port": 0
+		},
+		{
+			"from": "fm6",
+			"from_port": 0,
+			"to": "fm7",
+			"to_port": 0
+		},
+		{
+			"from": "fan7",
+			"from_port": 0,
+			"to": "fm7",
+			"to_port": 1
+		},
+		{
+			"from": "leaf",
+			"from_port": 0,
+			"to": "fan8",
+			"to_port": 0
+		},
+		{
+			"from": "fm7",
+			"from_port": 0,
+			"to": "fm8",
+			"to_port": 0
+		},
+		{
+			"from": "fan8",
+			"from_port": 0,
+			"to": "fm8",
+			"to_port": 1
+		},
+		{
+			"from": "leaf",
+			"from_port": 0,
+			"to": "fan9",
+			"to_port": 0
+		},
+		{
+			"from": "fm8",
+			"from_port": 0,
+			"to": "fm9",
+			"to_port": 0
+		},
+		{
+			"from": "fan9",
+			"from_port": 0,
+			"to": "fm9",
+			"to_port": 1
+		},
+		{
+			"from": "leaf",
+			"from_port": 0,
+			"to": "fan10",
+			"to_port": 0
+		},
+		{
+			"from": "fm9",
+			"from_port": 0,
+			"to": "fm10",
+			"to_port": 0
+		},
+		{
+			"from": "fan10",
+			"from_port": 0,
+			"to": "fm10",
+			"to_port": 1
+		},
+		{
+			"from": "leaf",
+			"from_port": 0,
+			"to": "fan11",
+			"to_port": 0
+		},
+		{
+			"from": "fm10",
+			"from_port": 0,
+			"to": "fm11",
+			"to_port": 0
+		},
+		{
+			"from": "fan11",
+			"from_port": 0,
+			"to": "fm11",
+			"to_port": 1
+		},
+		{
+			"from": "fm11",
+			"from_port": 0,
+			"to": "tuft_buf",
+			"to_port": 0
+		},
+		{
+			"from": "tuft_buf",
+			"from_port": 0,
+			"to": "big",
+			"to_port": 0
+		},
+		{
+			"from": "tuft_buf",
+			"from_port": 0,
+			"to": "small",
+			"to_port": 0
+		},
+		{
+			"from": "off",
+			"from_port": 0,
+			"to": "small_sw",
+			"to_port": 0
+		},
+		{
+			"from": "small",
+			"from_port": 0,
+			"to": "small_sw",
+			"to_port": 1
+		},
+		{
+			"from": "small_sw",
+			"from_port": 0,
+			"to": "sm_k",
+			"to_port": 0
+		},
+		{
+			"from": "big",
+			"from_port": 0,
+			"to": "all",
+			"to_port": 0
+		},
+		{
+			"from": "sm_k",
+			"from_port": 0,
+			"to": "all",
+			"to_port": 1
+		},
+		{
+			"from": "all",
+			"from_port": 0,
+			"to": "h_buf",
+			"to_port": 0
+		},
+		{
+			"from": "h_buf",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "tuft_buf",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		}
+	],
+	"label": "Ground Grass Tuft v1",
+	"longdesc": "Stylised grass tufts: a fan of seven pointed, slightly bent leaves (lens-shaped, tip highest) scattered in two sizes with random rotation, size and height so tufts overlap in layers. Outputs the height (0 between tufts) and the single tuft image. Buffered inside. Colour it with a ramp plus the painted finish, as in Grass_Stylized_01.",
+	"name": "ground_grasstuft_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 2000,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Tuft height, 0 between tufts",
+					"name": "out0",
+					"shortdesc": "Height",
+					"type": "f"
+				},
+				{
+					"longdesc": "One tuft (for previews)",
+					"name": "out1",
+					"shortdesc": "Tuft",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"count": 6,
+				"height_var": 0.35,
+				"leaf_bend": 0.16,
+				"leaf_len": 0.38,
+				"leaf_w": 0.035,
+				"rot": 30,
+				"sec_big": 0,
+				"sec_leaf": 0,
+				"sec_small": 0,
+				"size": 0.36,
+				"size_var": 0.4,
+				"small_count": 12,
+				"small_h": 0.85,
+				"small_on": true,
+				"small_size": 0.17
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Large tufts",
+					"name": "sec_big",
+					"shortdesc": "Large tufts",
+					"type": "section"
+				},
+				{
+					"label": "Count",
+					"linked_widgets": [
+						{
+							"node": "big",
+							"widget": "tx"
+						},
+						{
+							"node": "big",
+							"widget": "ty"
+						}
+					],
+					"longdesc": "Large tufts across and down the texture",
+					"name": "count",
+					"shortdesc": "Count",
+					"type": "linked_control"
+				},
+				{
+					"label": "Size",
+					"linked_widgets": [
+						{
+							"node": "big",
+							"widget": "scale_x"
+						},
+						{
+							"node": "big",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Large tuft size as a fraction of the texture",
+					"name": "size",
+					"shortdesc": "Size",
+					"type": "linked_control"
+				},
+				{
+					"label": "Rotation spread",
+					"linked_widgets": [
+						{
+							"node": "big",
+							"widget": "rotate"
+						},
+						{
+							"node": "small",
+							"widget": "rotate"
+						}
+					],
+					"longdesc": "Random rotation of tufts in degrees",
+					"name": "rot",
+					"shortdesc": "Rotation spread",
+					"type": "linked_control"
+				},
+				{
+					"label": "Size variation",
+					"linked_widgets": [
+						{
+							"node": "big",
+							"widget": "scale"
+						},
+						{
+							"node": "small",
+							"widget": "scale"
+						}
+					],
+					"longdesc": "Random size differences between tufts",
+					"name": "size_var",
+					"shortdesc": "Size variation",
+					"type": "linked_control"
+				},
+				{
+					"label": "Height variation",
+					"linked_widgets": [
+						{
+							"node": "big",
+							"widget": "value"
+						},
+						{
+							"node": "small",
+							"widget": "value"
+						}
+					],
+					"longdesc": "Random height differences between tufts (which one lies on top)",
+					"name": "height_var",
+					"shortdesc": "Height variation",
+					"type": "linked_control"
+				},
+				{
+					"label": "Small tufts",
+					"name": "sec_small",
+					"shortdesc": "Small tufts",
+					"type": "section"
+				},
+				{
+					"configurations": {
+						"False": [
+							{
+								"node": "small_sw",
+								"value": 0,
+								"widget": "source"
+							}
+						],
+						"True": [
+							{
+								"node": "small_sw",
+								"value": 1,
+								"widget": "source"
+							}
+						]
+					},
+					"label": "Enabled",
+					"linked_widgets": [
+						{
+							"node": "small_sw",
+							"widget": "source"
+						}
+					],
+					"longdesc": "Turns small tufts on or off as a whole; the settings keep their values.",
+					"name": "small_on",
+					"shortdesc": "small tufts enabled",
+					"type": "config_control"
+				},
+				{
+					"label": "Count",
+					"linked_widgets": [
+						{
+							"node": "small",
+							"widget": "tx"
+						},
+						{
+							"node": "small",
+							"widget": "ty"
+						}
+					],
+					"longdesc": "Small tufts across and down",
+					"name": "small_count",
+					"shortdesc": "Count",
+					"type": "linked_control"
+				},
+				{
+					"label": "Size",
+					"linked_widgets": [
+						{
+							"node": "small",
+							"widget": "scale_x"
+						},
+						{
+							"node": "small",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Small tuft size as a fraction of the texture",
+					"name": "small_size",
+					"shortdesc": "Size",
+					"type": "linked_control"
+				},
+				{
+					"label": "Height",
+					"linked_widgets": [
+						{
+							"node": "sm_k",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How tall the small tufts are compared with the large ones",
+					"name": "small_h",
+					"shortdesc": "Height",
+					"type": "linked_control"
+				},
+				{
+					"label": "Leaves",
+					"name": "sec_leaf",
+					"shortdesc": "Leaves",
+					"type": "section"
+				},
+				{
+					"label": "Length",
+					"linked_widgets": [
+						{
+							"node": "t",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Leaf length",
+					"name": "leaf_len",
+					"shortdesc": "Length",
+					"type": "linked_control"
+				},
+				{
+					"label": "Width",
+					"linked_widgets": [
+						{
+							"node": "lw",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "Half width of a leaf at its widest",
+					"name": "leaf_w",
+					"shortdesc": "Width",
+					"type": "linked_control"
+				},
+				{
+					"label": "Bend",
+					"linked_widgets": [
+						{
+							"node": "cb",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How much leaves curve to one side",
+					"name": "leaf_bend",
+					"shortdesc": "Bend",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "gx",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"mirror": false,
+				"repeat": 1,
+				"rotate": 0
+			},
+			"type": "gradient"
+		},
+		{
+			"name": "gy",
+			"node_position": {
+				"x": 260,
+				"y": 0
+			},
+			"parameters": {
+				"mirror": false,
+				"repeat": 1,
+				"rotate": 90
+			},
+			"type": "gradient"
+		},
+		{
+			"name": "u",
+			"node_position": {
+				"x": 520,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "v",
+			"node_position": {
+				"x": 780,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.5,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "t",
+			"node_position": {
+				"x": 1040,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.38,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "it",
+			"node_position": {
+				"x": 1300,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1.0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "tt",
+			"node_position": {
+				"x": 1560,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "ttc",
+			"node_position": {
+				"x": 1820,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "sq",
+			"node_position": {
+				"x": 2080,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 36
+			},
+			"type": "math"
+		},
+		{
+			"name": "lw",
+			"node_position": {
+				"x": 2340,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.035,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "lw2",
+			"node_position": {
+				"x": 2600,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 2.0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "wid",
+			"node_position": {
+				"x": 2860,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "t2",
+			"node_position": {
+				"x": 3120,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "cb",
+			"node_position": {
+				"x": 3380,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.16,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "ud",
+			"node_position": {
+				"x": 3640,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "d",
+			"node_position": {
+				"x": 3900,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 7
+			},
+			"type": "math"
+		},
+		{
+			"name": "p0",
+			"node_position": {
+				"x": 4160,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "ws",
+			"node_position": {
+				"x": 4420,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.002,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "prof",
+			"node_position": {
+				"x": 4680,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "mask",
+			"node_position": {
+				"x": 4940,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.004,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "tcl",
+			"node_position": {
+				"x": 5200,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "tk",
+			"node_position": {
+				"x": 5460,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.45,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "tl",
+			"node_position": {
+				"x": 5720,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.55,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "pk",
+			"node_position": {
+				"x": 5980,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.55,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "pl",
+			"node_position": {
+				"x": 6240,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.45,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "l1",
+			"node_position": {
+				"x": 6500,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "leaf",
+			"node_position": {
+				"x": 6760,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "fan0",
+			"node_position": {
+				"x": 7020,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": -66,
+				"scale_x": 1,
+				"scale_y": 0.7,
+				"translate_x": 0,
+				"translate_y": 0
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "fan1",
+			"node_position": {
+				"x": 7280,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": -52,
+				"scale_x": 1,
+				"scale_y": 0.88,
+				"translate_x": 0,
+				"translate_y": 0
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "fm1",
+			"node_position": {
+				"x": 7540,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "fan2",
+			"node_position": {
+				"x": 7800,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": -38,
+				"scale_x": 1,
+				"scale_y": 0.8,
+				"translate_x": 0,
+				"translate_y": 0
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "fm2",
+			"node_position": {
+				"x": 8060,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "fan3",
+			"node_position": {
+				"x": 8320,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": -26,
+				"scale_x": 1,
+				"scale_y": 1.0,
+				"translate_x": 0,
+				"translate_y": 0
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "fm3",
+			"node_position": {
+				"x": 8580,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "fan4",
+			"node_position": {
+				"x": 8840,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": -14,
+				"scale_x": 1,
+				"scale_y": 0.9,
+				"translate_x": 0,
+				"translate_y": 0
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "fm4",
+			"node_position": {
+				"x": 9100,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "fan5",
+			"node_position": {
+				"x": 9360,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": -4,
+				"scale_x": 1,
+				"scale_y": 1.1,
+				"translate_x": 0,
+				"translate_y": 0
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "fm5",
+			"node_position": {
+				"x": 9620,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "fan6",
+			"node_position": {
+				"x": 9880,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 6,
+				"scale_x": 1,
+				"scale_y": 0.95,
+				"translate_x": 0,
+				"translate_y": 0
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "fm6",
+			"node_position": {
+				"x": 10140,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "fan7",
+			"node_position": {
+				"x": 10400,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 16,
+				"scale_x": 1,
+				"scale_y": 1.05,
+				"translate_x": 0,
+				"translate_y": 0
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "fm7",
+			"node_position": {
+				"x": 10660,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "fan8",
+			"node_position": {
+				"x": 10920,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 28,
+				"scale_x": 1,
+				"scale_y": 0.85,
+				"translate_x": 0,
+				"translate_y": 0
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "fm8",
+			"node_position": {
+				"x": 11180,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "fan9",
+			"node_position": {
+				"x": 11440,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 40,
+				"scale_x": 1,
+				"scale_y": 0.98,
+				"translate_x": 0,
+				"translate_y": 0
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "fm9",
+			"node_position": {
+				"x": 11700,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "fan10",
+			"node_position": {
+				"x": 11960,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 54,
+				"scale_x": 1,
+				"scale_y": 0.78,
+				"translate_x": 0,
+				"translate_y": 0
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "fm10",
+			"node_position": {
+				"x": 12220,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "fan11",
+			"node_position": {
+				"x": 12480,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 68,
+				"scale_x": 1,
+				"scale_y": 0.66,
+				"translate_x": 0,
+				"translate_y": 0
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "fm11",
+			"node_position": {
+				"x": 12740,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "tuft_buf",
+			"node_position": {
+				"x": 13000,
+				"y": 0
+			},
+			"parameters": {
+				"f32": true,
+				"lod": 0,
+				"size": 9
+			},
+			"type": "buffer"
+		},
+		{
+			"name": "big",
+			"node_position": {
+				"x": 13260,
+				"y": 0
+			},
+			"parameters": {
+				"fixed_offset": 0.5,
+				"inputs": 0,
+				"offset": 0.5,
+				"overlap": 3,
+				"rotate": 30,
+				"scale": 0.4,
+				"scale_x": 0.36,
+				"scale_y": 0.36,
+				"tx": 6,
+				"ty": 6,
+				"value": 0.35,
+				"variations": false
+			},
+			"type": "tiler"
+		},
+		{
+			"name": "small",
+			"node_position": {
+				"x": 13520,
+				"y": 0
+			},
+			"parameters": {
+				"fixed_offset": 0.5,
+				"inputs": 0,
+				"offset": 0.5,
+				"overlap": 3,
+				"rotate": 30,
+				"scale": 0.4,
+				"scale_x": 0.17,
+				"scale_y": 0.17,
+				"tx": 12,
+				"ty": 12,
+				"value": 0.35,
+				"variations": false
+			},
+			"type": "tiler"
+		},
+		{
+			"name": "off",
+			"node_position": {
+				"x": 13780,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "small_sw",
+			"node_position": {
+				"x": 14040,
+				"y": 0
+			},
+			"parameters": {
+				"choices": 2,
+				"outputs": 1,
+				"source": 1
+			},
+			"type": "switch"
+		},
+		{
+			"name": "sm_k",
+			"node_position": {
+				"x": 14300,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.85,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "all",
+			"node_position": {
+				"x": 14560,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "h_buf",
+			"node_position": {
+				"x": 14820,
+				"y": 0
+			},
+			"parameters": {
+				"f32": true,
+				"lod": 0,
+				"size": 9
+			},
+			"type": "buffer"
+		}
+	],
+	"parameters": {
+		"count": 6,
+		"height_var": 0.35,
+		"leaf_bend": 0.16,
+		"leaf_len": 0.38,
+		"leaf_w": 0.035,
+		"rot": 30,
+		"sec_big": 0,
+		"sec_leaf": 0,
+		"sec_small": 0,
+		"size": 0.36,
+		"size_var": 0.4,
+		"small_count": 12,
+		"small_h": 0.85,
+		"small_on": true,
+		"small_size": 0.17
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Ground Grass Tuft v1",
+	"type": "graph"
+}
