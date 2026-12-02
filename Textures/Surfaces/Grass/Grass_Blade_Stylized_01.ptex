@@ -1810,37 +1810,289 @@
 					"to_port": 0
 				},
 				{
-					"from": "atlas_buf",
+					"from": "tp_c",
+					"from_port": 0,
+					"to": "aopt",
+					"to_port": 1
+				},
+				{
+					"from": "atl",
+					"from_port": 0,
+					"to": "aptt",
+					"to_port": 0
+				},
+				{
+					"from": "tp_c",
+					"from_port": 0,
+					"to": "aptt",
+					"to_port": 1
+				},
+				{
+					"from": "aopt",
+					"from_port": 0,
+					"to": "apsum",
+					"to_port": 0
+				},
+				{
+					"from": "aptt",
+					"from_port": 0,
+					"to": "apsum",
+					"to_port": 1
+				},
+				{
+					"from": "amask",
+					"from_port": 0,
+					"to": "apleaf",
+					"to_port": 0
+				},
+				{
+					"from": "apsum",
+					"from_port": 0,
+					"to": "apleaf",
+					"to_port": 1
+				},
+				{
+					"from": "tp_c",
+					"from_port": 0,
+					"to": "bopt",
+					"to_port": 1
+				},
+				{
+					"from": "btl",
+					"from_port": 0,
+					"to": "bptt",
+					"to_port": 0
+				},
+				{
+					"from": "tp_c",
+					"from_port": 0,
+					"to": "bptt",
+					"to_port": 1
+				},
+				{
+					"from": "bopt",
+					"from_port": 0,
+					"to": "bpsum",
+					"to_port": 0
+				},
+				{
+					"from": "bptt",
+					"from_port": 0,
+					"to": "bpsum",
+					"to_port": 1
+				},
+				{
+					"from": "bmask",
+					"from_port": 0,
+					"to": "bpleaf",
+					"to_port": 0
+				},
+				{
+					"from": "bpsum",
+					"from_port": 0,
+					"to": "bpleaf",
+					"to_port": 1
+				},
+				{
+					"from": "tp_c",
+					"from_port": 0,
+					"to": "copt",
+					"to_port": 1
+				},
+				{
+					"from": "ctl",
+					"from_port": 0,
+					"to": "cptt",
+					"to_port": 0
+				},
+				{
+					"from": "tp_c",
+					"from_port": 0,
+					"to": "cptt",
+					"to_port": 1
+				},
+				{
+					"from": "copt",
+					"from_port": 0,
+					"to": "cpsum",
+					"to_port": 0
+				},
+				{
+					"from": "cptt",
+					"from_port": 0,
+					"to": "cpsum",
+					"to_port": 1
+				},
+				{
+					"from": "cmask",
+					"from_port": 0,
+					"to": "cpleaf",
+					"to_port": 0
+				},
+				{
+					"from": "cpsum",
+					"from_port": 0,
+					"to": "cpleaf",
+					"to_port": 1
+				},
+				{
+					"from": "tp_c",
+					"from_port": 0,
+					"to": "dopt",
+					"to_port": 1
+				},
+				{
+					"from": "dtl",
+					"from_port": 0,
+					"to": "dptt",
+					"to_port": 0
+				},
+				{
+					"from": "tp_c",
+					"from_port": 0,
+					"to": "dptt",
+					"to_port": 1
+				},
+				{
+					"from": "dopt",
+					"from_port": 0,
+					"to": "dpsum",
+					"to_port": 0
+				},
+				{
+					"from": "dptt",
+					"from_port": 0,
+					"to": "dpsum",
+					"to_port": 1
+				},
+				{
+					"from": "dmask",
+					"from_port": 0,
+					"to": "dpleaf",
+					"to_port": 0
+				},
+				{
+					"from": "dpsum",
+					"from_port": 0,
+					"to": "dpleaf",
+					"to_port": 1
+				},
+				{
+					"from": "apleaf",
+					"from_port": 0,
+					"to": "atlas_p",
+					"to_port": 0
+				},
+				{
+					"from": "bpleaf",
+					"from_port": 0,
+					"to": "atlas_p",
+					"to_port": 1
+				},
+				{
+					"from": "cpleaf",
+					"from_port": 0,
+					"to": "atlas_p",
+					"to_port": 2
+				},
+				{
+					"from": "dpleaf",
+					"from_port": 0,
+					"to": "atlas_p",
+					"to_port": 3
+				},
+				{
+					"from": "atlas_p",
+					"from_port": 0,
+					"to": "prio_buf",
+					"to_port": 0
+				},
+				{
+					"from": "prio_buf",
 					"from_port": 0,
 					"to": "back",
 					"to_port": 0
 				},
 				{
-					"from": "atlas_buf",
+					"from": "prio_buf",
 					"from_port": 0,
 					"to": "mid",
 					"to_port": 0
 				},
 				{
-					"from": "atlas_buf",
+					"from": "prio_buf",
 					"from_port": 0,
 					"to": "front",
 					"to_port": 0
 				},
 				{
+					"from": "atlas_buf",
+					"from_port": 0,
+					"to": "back_cu",
+					"to_port": 0
+				},
+				{
 					"from": "back",
+					"from_port": 2,
+					"to": "back_cu",
+					"to_port": 1
+				},
+				{
+					"from": "back_cu",
+					"from_port": 0,
+					"to": "back_r",
+					"to_port": 0
+				},
+				{
+					"from": "atlas_buf",
+					"from_port": 0,
+					"to": "mid_cu",
+					"to_port": 0
+				},
+				{
+					"from": "mid",
+					"from_port": 2,
+					"to": "mid_cu",
+					"to_port": 1
+				},
+				{
+					"from": "mid_cu",
+					"from_port": 0,
+					"to": "mid_r",
+					"to_port": 0
+				},
+				{
+					"from": "atlas_buf",
+					"from_port": 0,
+					"to": "front_cu",
+					"to_port": 0
+				},
+				{
+					"from": "front",
+					"from_port": 2,
+					"to": "front_cu",
+					"to_port": 1
+				},
+				{
+					"from": "front_cu",
+					"from_port": 0,
+					"to": "front_r",
+					"to_port": 0
+				},
+				{
+					"from": "back_r",
 					"from_port": 0,
 					"to": "wb",
 					"to_port": 0
 				},
 				{
-					"from": "mid",
+					"from": "mid_r",
 					"from_port": 0,
 					"to": "wm",
 					"to_port": 0
 				},
 				{
-					"from": "mid",
+					"from": "mid_r",
 					"from_port": 0,
 					"to": "pm0",
 					"to_port": 0
@@ -1858,7 +2110,7 @@
 					"to_port": 0
 				},
 				{
-					"from": "front",
+					"from": "front_r",
 					"from_port": 0,
 					"to": "pf0",
 					"to_port": 0
@@ -1912,7 +2164,7 @@
 					"to_port": 1
 				},
 				{
-					"from": "front",
+					"from": "front_r",
 					"from_port": 0,
 					"to": "l2a",
 					"to_port": 0
@@ -1948,13 +2200,13 @@
 					"to_port": 1
 				},
 				{
-					"from": "back",
+					"from": "back_r",
 					"from_port": 0,
 					"to": "any1",
 					"to_port": 0
 				},
 				{
-					"from": "mid",
+					"from": "mid_r",
 					"from_port": 0,
 					"to": "any1",
 					"to_port": 1
@@ -1966,7 +2218,7 @@
 					"to_port": 0
 				},
 				{
-					"from": "front",
+					"from": "front_r",
 					"from_port": 0,
 					"to": "any",
 					"to_port": 1
@@ -2188,6 +2440,7 @@
 						"sec_mid": 0.0,
 						"sec_relief": 0.0,
 						"sec_shape": 0.0,
+						"tip_prio": 0.2,
 						"tip_relief": 1.0,
 						"width": 2.88
 					},
@@ -2383,9 +2636,22 @@
 									"widget": "value"
 								}
 							],
-							"longdesc": "How much each blade gets a random overall priority within its layer. 0 = tips are always over bases (blades cross and weave through each other); higher = whole blades sit over or under their neighbours, so there is less weaving. Lower-priority blades also come out darker (the height drives tone)",
+							"longdesc": "How much each blade gets a random priority within its layer (decides which blade covers which where they overlap). 1 = every blade has its own random priority, so whole blades sit over or under their neighbours; 0 = no randomness (blades are ordered by their tip priority only)",
 							"name": "prio",
 							"shortdesc": "Random priority",
+							"type": "linked_control"
+						},
+						{
+							"label": "Tip priority",
+							"linked_widgets": [
+								{
+									"node": "tp_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "How much the tip of a blade wins over the base of its neighbour. 0 = a whole blade is either over or under another (no weaving); 1 = the tip of a blade always covers the base of another (blades weave through each other)",
+							"name": "tip_prio",
+							"shortdesc": "Tip priority",
 							"type": "linked_control"
 						},
 						{
@@ -2674,9 +2940,23 @@
 					"type": "math"
 				},
 				{
-					"name": "au",
+					"name": "tp_c",
 					"node_position": {
 						"x": 2600,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.2,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "au",
+					"node_position": {
+						"x": 2860,
 						"y": 0
 					},
 					"parameters": {
@@ -2691,7 +2971,7 @@
 				{
 					"name": "av",
 					"node_position": {
-						"x": 2860,
+						"x": 3120,
 						"y": 0
 					},
 					"parameters": {
@@ -2706,7 +2986,7 @@
 				{
 					"name": "alen0",
 					"node_position": {
-						"x": 3120,
+						"x": 3380,
 						"y": 0
 					},
 					"parameters": {
@@ -2721,7 +3001,7 @@
 				{
 					"name": "alen",
 					"node_position": {
-						"x": 3380,
+						"x": 3640,
 						"y": 0
 					},
 					"parameters": {
@@ -2736,7 +3016,7 @@
 				{
 					"name": "at",
 					"node_position": {
-						"x": 3640,
+						"x": 3900,
 						"y": 0
 					},
 					"parameters": {
@@ -2751,7 +3031,7 @@
 				{
 					"name": "atc",
 					"node_position": {
-						"x": 3900,
+						"x": 4160,
 						"y": 0
 					},
 					"parameters": {
@@ -2766,7 +3046,7 @@
 				{
 					"name": "aitc",
 					"node_position": {
-						"x": 4160,
+						"x": 4420,
 						"y": 0
 					},
 					"parameters": {
@@ -2781,7 +3061,7 @@
 				{
 					"name": "apa",
 					"node_position": {
-						"x": 4420,
+						"x": 4680,
 						"y": 0
 					},
 					"parameters": {
@@ -2796,7 +3076,7 @@
 				{
 					"name": "apb",
 					"node_position": {
-						"x": 4680,
+						"x": 4940,
 						"y": 0
 					},
 					"parameters": {
@@ -2811,7 +3091,7 @@
 				{
 					"name": "awp",
 					"node_position": {
-						"x": 4940,
+						"x": 5200,
 						"y": 0
 					},
 					"parameters": {
@@ -2826,7 +3106,7 @@
 				{
 					"name": "awp3",
 					"node_position": {
-						"x": 5200,
+						"x": 5460,
 						"y": 0
 					},
 					"parameters": {
@@ -2841,7 +3121,7 @@
 				{
 					"name": "alw0",
 					"node_position": {
-						"x": 5460,
+						"x": 5720,
 						"y": 0
 					},
 					"parameters": {
@@ -2856,7 +3136,7 @@
 				{
 					"name": "alw",
 					"node_position": {
-						"x": 5720,
+						"x": 5980,
 						"y": 0
 					},
 					"parameters": {
@@ -2871,7 +3151,7 @@
 				{
 					"name": "awid0",
 					"node_position": {
-						"x": 5980,
+						"x": 6240,
 						"y": 0
 					},
 					"parameters": {
@@ -2886,7 +3166,7 @@
 				{
 					"name": "at2",
 					"node_position": {
-						"x": 6240,
+						"x": 6500,
 						"y": 0
 					},
 					"parameters": {
@@ -2901,7 +3181,7 @@
 				{
 					"name": "abd0",
 					"node_position": {
-						"x": 6500,
+						"x": 6760,
 						"y": 0
 					},
 					"parameters": {
@@ -2916,7 +3196,7 @@
 				{
 					"name": "abd",
 					"node_position": {
-						"x": 6760,
+						"x": 7020,
 						"y": 0
 					},
 					"parameters": {
@@ -2931,7 +3211,7 @@
 				{
 					"name": "abdl",
 					"node_position": {
-						"x": 7020,
+						"x": 7280,
 						"y": 0
 					},
 					"parameters": {
@@ -2946,7 +3226,7 @@
 				{
 					"name": "acb",
 					"node_position": {
-						"x": 7280,
+						"x": 7540,
 						"y": 0
 					},
 					"parameters": {
@@ -2961,7 +3241,7 @@
 				{
 					"name": "as1",
 					"node_position": {
-						"x": 7540,
+						"x": 7800,
 						"y": 0
 					},
 					"parameters": {
@@ -2976,7 +3256,7 @@
 				{
 					"name": "as2",
 					"node_position": {
-						"x": 7800,
+						"x": 8060,
 						"y": 0
 					},
 					"parameters": {
@@ -2991,7 +3271,7 @@
 				{
 					"name": "as3",
 					"node_position": {
-						"x": 8060,
+						"x": 8320,
 						"y": 0
 					},
 					"parameters": {
@@ -3006,7 +3286,7 @@
 				{
 					"name": "as4",
 					"node_position": {
-						"x": 8320,
+						"x": 8580,
 						"y": 0
 					},
 					"parameters": {
@@ -3021,7 +3301,7 @@
 				{
 					"name": "as5",
 					"node_position": {
-						"x": 8580,
+						"x": 8840,
 						"y": 0
 					},
 					"parameters": {
@@ -3036,7 +3316,7 @@
 				{
 					"name": "akk",
 					"node_position": {
-						"x": 8840,
+						"x": 9100,
 						"y": 0
 					},
 					"parameters": {
@@ -3051,7 +3331,7 @@
 				{
 					"name": "aud",
 					"node_position": {
-						"x": 9100,
+						"x": 9360,
 						"y": 0
 					},
 					"parameters": {
@@ -3066,7 +3346,7 @@
 				{
 					"name": "asg",
 					"node_position": {
-						"x": 9360,
+						"x": 9620,
 						"y": 0
 					},
 					"parameters": {
@@ -3081,7 +3361,7 @@
 				{
 					"name": "asa",
 					"node_position": {
-						"x": 9620,
+						"x": 9880,
 						"y": 0
 					},
 					"parameters": {
@@ -3096,7 +3376,7 @@
 				{
 					"name": "asa1",
 					"node_position": {
-						"x": 9880,
+						"x": 10140,
 						"y": 0
 					},
 					"parameters": {
@@ -3111,7 +3391,7 @@
 				{
 					"name": "awid1",
 					"node_position": {
-						"x": 10140,
+						"x": 10400,
 						"y": 0
 					},
 					"parameters": {
@@ -3126,7 +3406,7 @@
 				{
 					"name": "awid",
 					"node_position": {
-						"x": 10400,
+						"x": 10660,
 						"y": 0
 					},
 					"parameters": {
@@ -3141,7 +3421,7 @@
 				{
 					"name": "ad",
 					"node_position": {
-						"x": 10660,
+						"x": 10920,
 						"y": 0
 					},
 					"parameters": {
@@ -3156,7 +3436,7 @@
 				{
 					"name": "ap0",
 					"node_position": {
-						"x": 10920,
+						"x": 11180,
 						"y": 0
 					},
 					"parameters": {
@@ -3171,7 +3451,7 @@
 				{
 					"name": "aws",
 					"node_position": {
-						"x": 11180,
+						"x": 11440,
 						"y": 0
 					},
 					"parameters": {
@@ -3186,7 +3466,7 @@
 				{
 					"name": "aprof",
 					"node_position": {
-						"x": 11440,
+						"x": 11700,
 						"y": 0
 					},
 					"parameters": {
@@ -3201,7 +3481,7 @@
 				{
 					"name": "ainl",
 					"node_position": {
-						"x": 11700,
+						"x": 11960,
 						"y": 0
 					},
 					"parameters": {
@@ -3216,7 +3496,7 @@
 				{
 					"name": "am0",
 					"node_position": {
-						"x": 11960,
+						"x": 12220,
 						"y": 0
 					},
 					"parameters": {
@@ -3231,7 +3511,7 @@
 				{
 					"name": "amask",
 					"node_position": {
-						"x": 12220,
+						"x": 12480,
 						"y": 0
 					},
 					"parameters": {
@@ -3246,7 +3526,7 @@
 				{
 					"name": "atk",
 					"node_position": {
-						"x": 12480,
+						"x": 12740,
 						"y": 0
 					},
 					"parameters": {
@@ -3261,7 +3541,7 @@
 				{
 					"name": "atl",
 					"node_position": {
-						"x": 12740,
+						"x": 13000,
 						"y": 0
 					},
 					"parameters": {
@@ -3276,7 +3556,7 @@
 				{
 					"name": "atlE",
 					"node_position": {
-						"x": 13000,
+						"x": 13260,
 						"y": 0
 					},
 					"parameters": {
@@ -3291,7 +3571,7 @@
 				{
 					"name": "atlB",
 					"node_position": {
-						"x": 13260,
+						"x": 13520,
 						"y": 0
 					},
 					"parameters": {
@@ -3306,7 +3586,7 @@
 				{
 					"name": "aed",
 					"node_position": {
-						"x": 13520,
+						"x": 13780,
 						"y": 0
 					},
 					"parameters": {
@@ -3321,7 +3601,7 @@
 				{
 					"name": "apk",
 					"node_position": {
-						"x": 13780,
+						"x": 14040,
 						"y": 0
 					},
 					"parameters": {
@@ -3336,7 +3616,7 @@
 				{
 					"name": "apk2",
 					"node_position": {
-						"x": 14040,
+						"x": 14300,
 						"y": 0
 					},
 					"parameters": {
@@ -3351,7 +3631,7 @@
 				{
 					"name": "ahs",
 					"node_position": {
-						"x": 14300,
+						"x": 14560,
 						"y": 0
 					},
 					"parameters": {
@@ -3366,7 +3646,7 @@
 				{
 					"name": "aleaf",
 					"node_position": {
-						"x": 14560,
+						"x": 14820,
 						"y": 0
 					},
 					"parameters": {
@@ -3381,7 +3661,7 @@
 				{
 					"name": "bu",
 					"node_position": {
-						"x": 14820,
+						"x": 15080,
 						"y": 0
 					},
 					"parameters": {
@@ -3396,7 +3676,7 @@
 				{
 					"name": "bv",
 					"node_position": {
-						"x": 15080,
+						"x": 15340,
 						"y": 0
 					},
 					"parameters": {
@@ -3411,7 +3691,7 @@
 				{
 					"name": "blen0",
 					"node_position": {
-						"x": 15340,
+						"x": 15600,
 						"y": 0
 					},
 					"parameters": {
@@ -3426,7 +3706,7 @@
 				{
 					"name": "blen",
 					"node_position": {
-						"x": 15600,
+						"x": 15860,
 						"y": 0
 					},
 					"parameters": {
@@ -3441,7 +3721,7 @@
 				{
 					"name": "bt",
 					"node_position": {
-						"x": 15860,
+						"x": 16120,
 						"y": 0
 					},
 					"parameters": {
@@ -3456,7 +3736,7 @@
 				{
 					"name": "btc",
 					"node_position": {
-						"x": 16120,
+						"x": 16380,
 						"y": 0
 					},
 					"parameters": {
@@ -3471,7 +3751,7 @@
 				{
 					"name": "bitc",
 					"node_position": {
-						"x": 16380,
+						"x": 16640,
 						"y": 0
 					},
 					"parameters": {
@@ -3486,7 +3766,7 @@
 				{
 					"name": "bpa",
 					"node_position": {
-						"x": 16640,
+						"x": 16900,
 						"y": 0
 					},
 					"parameters": {
@@ -3501,7 +3781,7 @@
 				{
 					"name": "bpb",
 					"node_position": {
-						"x": 16900,
+						"x": 17160,
 						"y": 0
 					},
 					"parameters": {
@@ -3516,7 +3796,7 @@
 				{
 					"name": "bwp",
 					"node_position": {
-						"x": 17160,
+						"x": 17420,
 						"y": 0
 					},
 					"parameters": {
@@ -3531,7 +3811,7 @@
 				{
 					"name": "bwp3",
 					"node_position": {
-						"x": 17420,
+						"x": 17680,
 						"y": 0
 					},
 					"parameters": {
@@ -3546,7 +3826,7 @@
 				{
 					"name": "blw0",
 					"node_position": {
-						"x": 17680,
+						"x": 17940,
 						"y": 0
 					},
 					"parameters": {
@@ -3561,7 +3841,7 @@
 				{
 					"name": "blw",
 					"node_position": {
-						"x": 17940,
+						"x": 18200,
 						"y": 0
 					},
 					"parameters": {
@@ -3576,7 +3856,7 @@
 				{
 					"name": "bwid0",
 					"node_position": {
-						"x": 18200,
+						"x": 18460,
 						"y": 0
 					},
 					"parameters": {
@@ -3591,7 +3871,7 @@
 				{
 					"name": "bt2",
 					"node_position": {
-						"x": 18460,
+						"x": 18720,
 						"y": 0
 					},
 					"parameters": {
@@ -3606,7 +3886,7 @@
 				{
 					"name": "bbd0",
 					"node_position": {
-						"x": 18720,
+						"x": 18980,
 						"y": 0
 					},
 					"parameters": {
@@ -3621,7 +3901,7 @@
 				{
 					"name": "bbd",
 					"node_position": {
-						"x": 18980,
+						"x": 19240,
 						"y": 0
 					},
 					"parameters": {
@@ -3636,7 +3916,7 @@
 				{
 					"name": "bbdl",
 					"node_position": {
-						"x": 19240,
+						"x": 19500,
 						"y": 0
 					},
 					"parameters": {
@@ -3651,7 +3931,7 @@
 				{
 					"name": "bcb",
 					"node_position": {
-						"x": 19500,
+						"x": 19760,
 						"y": 0
 					},
 					"parameters": {
@@ -3666,7 +3946,7 @@
 				{
 					"name": "bs1",
 					"node_position": {
-						"x": 19760,
+						"x": 20020,
 						"y": 0
 					},
 					"parameters": {
@@ -3681,7 +3961,7 @@
 				{
 					"name": "bs2",
 					"node_position": {
-						"x": 20020,
+						"x": 20280,
 						"y": 0
 					},
 					"parameters": {
@@ -3696,7 +3976,7 @@
 				{
 					"name": "bs3",
 					"node_position": {
-						"x": 20280,
+						"x": 20540,
 						"y": 0
 					},
 					"parameters": {
@@ -3711,7 +3991,7 @@
 				{
 					"name": "bs4",
 					"node_position": {
-						"x": 20540,
+						"x": 20800,
 						"y": 0
 					},
 					"parameters": {
@@ -3726,7 +4006,7 @@
 				{
 					"name": "bs5",
 					"node_position": {
-						"x": 20800,
+						"x": 21060,
 						"y": 0
 					},
 					"parameters": {
@@ -3741,7 +4021,7 @@
 				{
 					"name": "bkk",
 					"node_position": {
-						"x": 21060,
+						"x": 21320,
 						"y": 0
 					},
 					"parameters": {
@@ -3756,7 +4036,7 @@
 				{
 					"name": "bud",
 					"node_position": {
-						"x": 21320,
+						"x": 21580,
 						"y": 0
 					},
 					"parameters": {
@@ -3771,7 +4051,7 @@
 				{
 					"name": "bsg",
 					"node_position": {
-						"x": 21580,
+						"x": 21840,
 						"y": 0
 					},
 					"parameters": {
@@ -3786,7 +4066,7 @@
 				{
 					"name": "bsa",
 					"node_position": {
-						"x": 21840,
+						"x": 22100,
 						"y": 0
 					},
 					"parameters": {
@@ -3801,7 +4081,7 @@
 				{
 					"name": "bsa1",
 					"node_position": {
-						"x": 22100,
+						"x": 22360,
 						"y": 0
 					},
 					"parameters": {
@@ -3816,7 +4096,7 @@
 				{
 					"name": "bwid1",
 					"node_position": {
-						"x": 22360,
+						"x": 22620,
 						"y": 0
 					},
 					"parameters": {
@@ -3831,7 +4111,7 @@
 				{
 					"name": "bwid",
 					"node_position": {
-						"x": 22620,
+						"x": 22880,
 						"y": 0
 					},
 					"parameters": {
@@ -3846,7 +4126,7 @@
 				{
 					"name": "bd",
 					"node_position": {
-						"x": 22880,
+						"x": 23140,
 						"y": 0
 					},
 					"parameters": {
@@ -3861,7 +4141,7 @@
 				{
 					"name": "bp0",
 					"node_position": {
-						"x": 23140,
+						"x": 23400,
 						"y": 0
 					},
 					"parameters": {
@@ -3876,7 +4156,7 @@
 				{
 					"name": "bws",
 					"node_position": {
-						"x": 23400,
+						"x": 23660,
 						"y": 0
 					},
 					"parameters": {
@@ -3891,7 +4171,7 @@
 				{
 					"name": "bprof",
 					"node_position": {
-						"x": 23660,
+						"x": 23920,
 						"y": 0
 					},
 					"parameters": {
@@ -3906,7 +4186,7 @@
 				{
 					"name": "binl",
 					"node_position": {
-						"x": 23920,
+						"x": 24180,
 						"y": 0
 					},
 					"parameters": {
@@ -3921,7 +4201,7 @@
 				{
 					"name": "bm0",
 					"node_position": {
-						"x": 24180,
+						"x": 24440,
 						"y": 0
 					},
 					"parameters": {
@@ -3936,7 +4216,7 @@
 				{
 					"name": "bmask",
 					"node_position": {
-						"x": 24440,
+						"x": 24700,
 						"y": 0
 					},
 					"parameters": {
@@ -3951,7 +4231,7 @@
 				{
 					"name": "btk",
 					"node_position": {
-						"x": 24700,
+						"x": 24960,
 						"y": 0
 					},
 					"parameters": {
@@ -3966,7 +4246,7 @@
 				{
 					"name": "btl",
 					"node_position": {
-						"x": 24960,
+						"x": 25220,
 						"y": 0
 					},
 					"parameters": {
@@ -3981,7 +4261,7 @@
 				{
 					"name": "btlE",
 					"node_position": {
-						"x": 25220,
+						"x": 25480,
 						"y": 0
 					},
 					"parameters": {
@@ -3996,7 +4276,7 @@
 				{
 					"name": "btlB",
 					"node_position": {
-						"x": 25480,
+						"x": 25740,
 						"y": 0
 					},
 					"parameters": {
@@ -4011,7 +4291,7 @@
 				{
 					"name": "bed",
 					"node_position": {
-						"x": 25740,
+						"x": 26000,
 						"y": 0
 					},
 					"parameters": {
@@ -4026,7 +4306,7 @@
 				{
 					"name": "bpk",
 					"node_position": {
-						"x": 26000,
+						"x": 26260,
 						"y": 0
 					},
 					"parameters": {
@@ -4041,7 +4321,7 @@
 				{
 					"name": "bpk2",
 					"node_position": {
-						"x": 26260,
+						"x": 26520,
 						"y": 0
 					},
 					"parameters": {
@@ -4056,7 +4336,7 @@
 				{
 					"name": "bhs",
 					"node_position": {
-						"x": 26520,
+						"x": 26780,
 						"y": 0
 					},
 					"parameters": {
@@ -4071,7 +4351,7 @@
 				{
 					"name": "bleaf",
 					"node_position": {
-						"x": 26780,
+						"x": 27040,
 						"y": 0
 					},
 					"parameters": {
@@ -4086,7 +4366,7 @@
 				{
 					"name": "cu",
 					"node_position": {
-						"x": 27040,
+						"x": 27300,
 						"y": 0
 					},
 					"parameters": {
@@ -4101,7 +4381,7 @@
 				{
 					"name": "cv",
 					"node_position": {
-						"x": 27300,
+						"x": 27560,
 						"y": 0
 					},
 					"parameters": {
@@ -4116,7 +4396,7 @@
 				{
 					"name": "clen0",
 					"node_position": {
-						"x": 27560,
+						"x": 27820,
 						"y": 0
 					},
 					"parameters": {
@@ -4131,7 +4411,7 @@
 				{
 					"name": "clen",
 					"node_position": {
-						"x": 27820,
+						"x": 28080,
 						"y": 0
 					},
 					"parameters": {
@@ -4146,7 +4426,7 @@
 				{
 					"name": "ct",
 					"node_position": {
-						"x": 28080,
+						"x": 28340,
 						"y": 0
 					},
 					"parameters": {
@@ -4161,7 +4441,7 @@
 				{
 					"name": "ctc",
 					"node_position": {
-						"x": 28340,
+						"x": 28600,
 						"y": 0
 					},
 					"parameters": {
@@ -4176,7 +4456,7 @@
 				{
 					"name": "citc",
 					"node_position": {
-						"x": 28600,
+						"x": 28860,
 						"y": 0
 					},
 					"parameters": {
@@ -4191,7 +4471,7 @@
 				{
 					"name": "cpa",
 					"node_position": {
-						"x": 28860,
+						"x": 29120,
 						"y": 0
 					},
 					"parameters": {
@@ -4206,7 +4486,7 @@
 				{
 					"name": "cpb",
 					"node_position": {
-						"x": 29120,
+						"x": 29380,
 						"y": 0
 					},
 					"parameters": {
@@ -4221,7 +4501,7 @@
 				{
 					"name": "cwp",
 					"node_position": {
-						"x": 29380,
+						"x": 29640,
 						"y": 0
 					},
 					"parameters": {
@@ -4236,7 +4516,7 @@
 				{
 					"name": "cwp3",
 					"node_position": {
-						"x": 29640,
+						"x": 29900,
 						"y": 0
 					},
 					"parameters": {
@@ -4251,7 +4531,7 @@
 				{
 					"name": "clw0",
 					"node_position": {
-						"x": 29900,
+						"x": 30160,
 						"y": 0
 					},
 					"parameters": {
@@ -4266,7 +4546,7 @@
 				{
 					"name": "clw",
 					"node_position": {
-						"x": 30160,
+						"x": 30420,
 						"y": 0
 					},
 					"parameters": {
@@ -4281,7 +4561,7 @@
 				{
 					"name": "cwid0",
 					"node_position": {
-						"x": 30420,
+						"x": 30680,
 						"y": 0
 					},
 					"parameters": {
@@ -4296,7 +4576,7 @@
 				{
 					"name": "ct2",
 					"node_position": {
-						"x": 30680,
+						"x": 30940,
 						"y": 0
 					},
 					"parameters": {
@@ -4311,7 +4591,7 @@
 				{
 					"name": "cbd0",
 					"node_position": {
-						"x": 30940,
+						"x": 31200,
 						"y": 0
 					},
 					"parameters": {
@@ -4326,7 +4606,7 @@
 				{
 					"name": "cbd",
 					"node_position": {
-						"x": 31200,
+						"x": 31460,
 						"y": 0
 					},
 					"parameters": {
@@ -4341,7 +4621,7 @@
 				{
 					"name": "cbdl",
 					"node_position": {
-						"x": 31460,
+						"x": 31720,
 						"y": 0
 					},
 					"parameters": {
@@ -4356,7 +4636,7 @@
 				{
 					"name": "ccb",
 					"node_position": {
-						"x": 31720,
+						"x": 31980,
 						"y": 0
 					},
 					"parameters": {
@@ -4371,7 +4651,7 @@
 				{
 					"name": "cs1",
 					"node_position": {
-						"x": 31980,
+						"x": 32240,
 						"y": 0
 					},
 					"parameters": {
@@ -4386,7 +4666,7 @@
 				{
 					"name": "cs2",
 					"node_position": {
-						"x": 32240,
+						"x": 32500,
 						"y": 0
 					},
 					"parameters": {
@@ -4401,7 +4681,7 @@
 				{
 					"name": "cs3",
 					"node_position": {
-						"x": 32500,
+						"x": 32760,
 						"y": 0
 					},
 					"parameters": {
@@ -4416,7 +4696,7 @@
 				{
 					"name": "cs4",
 					"node_position": {
-						"x": 32760,
+						"x": 33020,
 						"y": 0
 					},
 					"parameters": {
@@ -4431,7 +4711,7 @@
 				{
 					"name": "cs5",
 					"node_position": {
-						"x": 33020,
+						"x": 33280,
 						"y": 0
 					},
 					"parameters": {
@@ -4446,7 +4726,7 @@
 				{
 					"name": "ckk",
 					"node_position": {
-						"x": 33280,
+						"x": 33540,
 						"y": 0
 					},
 					"parameters": {
@@ -4461,7 +4741,7 @@
 				{
 					"name": "cud",
 					"node_position": {
-						"x": 33540,
+						"x": 33800,
 						"y": 0
 					},
 					"parameters": {
@@ -4476,7 +4756,7 @@
 				{
 					"name": "csg",
 					"node_position": {
-						"x": 33800,
+						"x": 34060,
 						"y": 0
 					},
 					"parameters": {
@@ -4491,7 +4771,7 @@
 				{
 					"name": "csa",
 					"node_position": {
-						"x": 34060,
+						"x": 34320,
 						"y": 0
 					},
 					"parameters": {
@@ -4506,7 +4786,7 @@
 				{
 					"name": "csa1",
 					"node_position": {
-						"x": 34320,
+						"x": 34580,
 						"y": 0
 					},
 					"parameters": {
@@ -4521,7 +4801,7 @@
 				{
 					"name": "cwid1",
 					"node_position": {
-						"x": 34580,
+						"x": 34840,
 						"y": 0
 					},
 					"parameters": {
@@ -4536,7 +4816,7 @@
 				{
 					"name": "cwid",
 					"node_position": {
-						"x": 34840,
+						"x": 35100,
 						"y": 0
 					},
 					"parameters": {
@@ -4551,7 +4831,7 @@
 				{
 					"name": "cd",
 					"node_position": {
-						"x": 35100,
+						"x": 35360,
 						"y": 0
 					},
 					"parameters": {
@@ -4566,7 +4846,7 @@
 				{
 					"name": "cp0",
 					"node_position": {
-						"x": 35360,
+						"x": 35620,
 						"y": 0
 					},
 					"parameters": {
@@ -4581,7 +4861,7 @@
 				{
 					"name": "cws",
 					"node_position": {
-						"x": 35620,
+						"x": 35880,
 						"y": 0
 					},
 					"parameters": {
@@ -4596,7 +4876,7 @@
 				{
 					"name": "cprof",
 					"node_position": {
-						"x": 35880,
+						"x": 36140,
 						"y": 0
 					},
 					"parameters": {
@@ -4611,7 +4891,7 @@
 				{
 					"name": "cinl",
 					"node_position": {
-						"x": 36140,
+						"x": 36400,
 						"y": 0
 					},
 					"parameters": {
@@ -4626,7 +4906,7 @@
 				{
 					"name": "cm0",
 					"node_position": {
-						"x": 36400,
+						"x": 36660,
 						"y": 0
 					},
 					"parameters": {
@@ -4641,7 +4921,7 @@
 				{
 					"name": "cmask",
 					"node_position": {
-						"x": 36660,
+						"x": 36920,
 						"y": 0
 					},
 					"parameters": {
@@ -4656,7 +4936,7 @@
 				{
 					"name": "ctk",
 					"node_position": {
-						"x": 36920,
+						"x": 37180,
 						"y": 0
 					},
 					"parameters": {
@@ -4671,7 +4951,7 @@
 				{
 					"name": "ctl",
 					"node_position": {
-						"x": 37180,
+						"x": 37440,
 						"y": 0
 					},
 					"parameters": {
@@ -4686,7 +4966,7 @@
 				{
 					"name": "ctlE",
 					"node_position": {
-						"x": 37440,
+						"x": 37700,
 						"y": 0
 					},
 					"parameters": {
@@ -4701,7 +4981,7 @@
 				{
 					"name": "ctlB",
 					"node_position": {
-						"x": 37700,
+						"x": 37960,
 						"y": 0
 					},
 					"parameters": {
@@ -4716,7 +4996,7 @@
 				{
 					"name": "ced",
 					"node_position": {
-						"x": 37960,
+						"x": 38220,
 						"y": 0
 					},
 					"parameters": {
@@ -4731,7 +5011,7 @@
 				{
 					"name": "cpk",
 					"node_position": {
-						"x": 38220,
+						"x": 38480,
 						"y": 0
 					},
 					"parameters": {
@@ -4746,7 +5026,7 @@
 				{
 					"name": "cpk2",
 					"node_position": {
-						"x": 38480,
+						"x": 38740,
 						"y": 0
 					},
 					"parameters": {
@@ -4761,7 +5041,7 @@
 				{
 					"name": "chs",
 					"node_position": {
-						"x": 38740,
+						"x": 39000,
 						"y": 0
 					},
 					"parameters": {
@@ -4776,7 +5056,7 @@
 				{
 					"name": "cleaf",
 					"node_position": {
-						"x": 39000,
+						"x": 39260,
 						"y": 0
 					},
 					"parameters": {
@@ -4791,7 +5071,7 @@
 				{
 					"name": "du",
 					"node_position": {
-						"x": 39260,
+						"x": 39520,
 						"y": 0
 					},
 					"parameters": {
@@ -4806,7 +5086,7 @@
 				{
 					"name": "dv",
 					"node_position": {
-						"x": 39520,
+						"x": 39780,
 						"y": 0
 					},
 					"parameters": {
@@ -4821,7 +5101,7 @@
 				{
 					"name": "dlen0",
 					"node_position": {
-						"x": 39780,
+						"x": 40040,
 						"y": 0
 					},
 					"parameters": {
@@ -4836,7 +5116,7 @@
 				{
 					"name": "dlen",
 					"node_position": {
-						"x": 40040,
+						"x": 40300,
 						"y": 0
 					},
 					"parameters": {
@@ -4851,7 +5131,7 @@
 				{
 					"name": "dt",
 					"node_position": {
-						"x": 40300,
+						"x": 40560,
 						"y": 0
 					},
 					"parameters": {
@@ -4866,7 +5146,7 @@
 				{
 					"name": "dtc",
 					"node_position": {
-						"x": 40560,
+						"x": 40820,
 						"y": 0
 					},
 					"parameters": {
@@ -4881,7 +5161,7 @@
 				{
 					"name": "ditc",
 					"node_position": {
-						"x": 40820,
+						"x": 41080,
 						"y": 0
 					},
 					"parameters": {
@@ -4896,7 +5176,7 @@
 				{
 					"name": "dpa",
 					"node_position": {
-						"x": 41080,
+						"x": 41340,
 						"y": 0
 					},
 					"parameters": {
@@ -4911,7 +5191,7 @@
 				{
 					"name": "dpb",
 					"node_position": {
-						"x": 41340,
+						"x": 41600,
 						"y": 0
 					},
 					"parameters": {
@@ -4926,7 +5206,7 @@
 				{
 					"name": "dwp",
 					"node_position": {
-						"x": 41600,
+						"x": 41860,
 						"y": 0
 					},
 					"parameters": {
@@ -4941,7 +5221,7 @@
 				{
 					"name": "dwp3",
 					"node_position": {
-						"x": 41860,
+						"x": 42120,
 						"y": 0
 					},
 					"parameters": {
@@ -4956,7 +5236,7 @@
 				{
 					"name": "dlw0",
 					"node_position": {
-						"x": 42120,
+						"x": 42380,
 						"y": 0
 					},
 					"parameters": {
@@ -4971,7 +5251,7 @@
 				{
 					"name": "dlw",
 					"node_position": {
-						"x": 42380,
+						"x": 42640,
 						"y": 0
 					},
 					"parameters": {
@@ -4986,7 +5266,7 @@
 				{
 					"name": "dwid0",
 					"node_position": {
-						"x": 42640,
+						"x": 42900,
 						"y": 0
 					},
 					"parameters": {
@@ -5001,7 +5281,7 @@
 				{
 					"name": "dt2",
 					"node_position": {
-						"x": 42900,
+						"x": 43160,
 						"y": 0
 					},
 					"parameters": {
@@ -5016,7 +5296,7 @@
 				{
 					"name": "dbd0",
 					"node_position": {
-						"x": 43160,
+						"x": 43420,
 						"y": 0
 					},
 					"parameters": {
@@ -5031,7 +5311,7 @@
 				{
 					"name": "dbd",
 					"node_position": {
-						"x": 43420,
+						"x": 43680,
 						"y": 0
 					},
 					"parameters": {
@@ -5046,7 +5326,7 @@
 				{
 					"name": "dbdl",
 					"node_position": {
-						"x": 43680,
+						"x": 43940,
 						"y": 0
 					},
 					"parameters": {
@@ -5061,7 +5341,7 @@
 				{
 					"name": "dcb",
 					"node_position": {
-						"x": 43940,
+						"x": 44200,
 						"y": 0
 					},
 					"parameters": {
@@ -5076,7 +5356,7 @@
 				{
 					"name": "ds1",
 					"node_position": {
-						"x": 44200,
+						"x": 44460,
 						"y": 0
 					},
 					"parameters": {
@@ -5091,7 +5371,7 @@
 				{
 					"name": "ds2",
 					"node_position": {
-						"x": 44460,
+						"x": 44720,
 						"y": 0
 					},
 					"parameters": {
@@ -5106,7 +5386,7 @@
 				{
 					"name": "ds3",
 					"node_position": {
-						"x": 44720,
+						"x": 44980,
 						"y": 0
 					},
 					"parameters": {
@@ -5121,7 +5401,7 @@
 				{
 					"name": "ds4",
 					"node_position": {
-						"x": 44980,
+						"x": 45240,
 						"y": 0
 					},
 					"parameters": {
@@ -5136,7 +5416,7 @@
 				{
 					"name": "ds5",
 					"node_position": {
-						"x": 45240,
+						"x": 45500,
 						"y": 0
 					},
 					"parameters": {
@@ -5151,7 +5431,7 @@
 				{
 					"name": "dkk",
 					"node_position": {
-						"x": 45500,
+						"x": 45760,
 						"y": 0
 					},
 					"parameters": {
@@ -5166,7 +5446,7 @@
 				{
 					"name": "dud",
 					"node_position": {
-						"x": 45760,
+						"x": 46020,
 						"y": 0
 					},
 					"parameters": {
@@ -5181,7 +5461,7 @@
 				{
 					"name": "dsg",
 					"node_position": {
-						"x": 46020,
+						"x": 46280,
 						"y": 0
 					},
 					"parameters": {
@@ -5196,7 +5476,7 @@
 				{
 					"name": "dsa",
 					"node_position": {
-						"x": 46280,
+						"x": 46540,
 						"y": 0
 					},
 					"parameters": {
@@ -5211,7 +5491,7 @@
 				{
 					"name": "dsa1",
 					"node_position": {
-						"x": 46540,
+						"x": 46800,
 						"y": 0
 					},
 					"parameters": {
@@ -5226,7 +5506,7 @@
 				{
 					"name": "dwid1",
 					"node_position": {
-						"x": 46800,
+						"x": 47060,
 						"y": 0
 					},
 					"parameters": {
@@ -5241,7 +5521,7 @@
 				{
 					"name": "dwid",
 					"node_position": {
-						"x": 47060,
+						"x": 47320,
 						"y": 0
 					},
 					"parameters": {
@@ -5256,7 +5536,7 @@
 				{
 					"name": "dd",
 					"node_position": {
-						"x": 47320,
+						"x": 47580,
 						"y": 0
 					},
 					"parameters": {
@@ -5271,7 +5551,7 @@
 				{
 					"name": "dp0",
 					"node_position": {
-						"x": 47580,
+						"x": 47840,
 						"y": 0
 					},
 					"parameters": {
@@ -5286,7 +5566,7 @@
 				{
 					"name": "dws",
 					"node_position": {
-						"x": 47840,
+						"x": 48100,
 						"y": 0
 					},
 					"parameters": {
@@ -5301,7 +5581,7 @@
 				{
 					"name": "dprof",
 					"node_position": {
-						"x": 48100,
+						"x": 48360,
 						"y": 0
 					},
 					"parameters": {
@@ -5316,7 +5596,7 @@
 				{
 					"name": "dinl",
 					"node_position": {
-						"x": 48360,
+						"x": 48620,
 						"y": 0
 					},
 					"parameters": {
@@ -5331,7 +5611,7 @@
 				{
 					"name": "dm0",
 					"node_position": {
-						"x": 48620,
+						"x": 48880,
 						"y": 0
 					},
 					"parameters": {
@@ -5346,7 +5626,7 @@
 				{
 					"name": "dmask",
 					"node_position": {
-						"x": 48880,
+						"x": 49140,
 						"y": 0
 					},
 					"parameters": {
@@ -5361,7 +5641,7 @@
 				{
 					"name": "dtk",
 					"node_position": {
-						"x": 49140,
+						"x": 49400,
 						"y": 0
 					},
 					"parameters": {
@@ -5376,7 +5656,7 @@
 				{
 					"name": "dtl",
 					"node_position": {
-						"x": 49400,
+						"x": 49660,
 						"y": 0
 					},
 					"parameters": {
@@ -5391,7 +5671,7 @@
 				{
 					"name": "dtlE",
 					"node_position": {
-						"x": 49660,
+						"x": 49920,
 						"y": 0
 					},
 					"parameters": {
@@ -5406,7 +5686,7 @@
 				{
 					"name": "dtlB",
 					"node_position": {
-						"x": 49920,
+						"x": 50180,
 						"y": 0
 					},
 					"parameters": {
@@ -5421,7 +5701,7 @@
 				{
 					"name": "ded",
 					"node_position": {
-						"x": 50180,
+						"x": 50440,
 						"y": 0
 					},
 					"parameters": {
@@ -5436,7 +5716,7 @@
 				{
 					"name": "dpk",
 					"node_position": {
-						"x": 50440,
+						"x": 50700,
 						"y": 0
 					},
 					"parameters": {
@@ -5451,7 +5731,7 @@
 				{
 					"name": "dpk2",
 					"node_position": {
-						"x": 50700,
+						"x": 50960,
 						"y": 0
 					},
 					"parameters": {
@@ -5466,7 +5746,7 @@
 				{
 					"name": "dhs",
 					"node_position": {
-						"x": 50960,
+						"x": 51220,
 						"y": 0
 					},
 					"parameters": {
@@ -5481,7 +5761,7 @@
 				{
 					"name": "dleaf",
 					"node_position": {
-						"x": 51220,
+						"x": 51480,
 						"y": 0
 					},
 					"parameters": {
@@ -5496,7 +5776,7 @@
 				{
 					"name": "atlas",
 					"node_position": {
-						"x": 51480,
+						"x": 51740,
 						"y": 0
 					},
 					"parameters": {},
@@ -5506,7 +5786,7 @@
 				{
 					"name": "atlas_buf",
 					"node_position": {
-						"x": 51740,
+						"x": 52000,
 						"y": 0
 					},
 					"parameters": {
@@ -5518,9 +5798,255 @@
 					"type": "buffer"
 				},
 				{
+					"name": "aopt",
+					"node_position": {
+						"x": 52260,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1.0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "aptt",
+					"node_position": {
+						"x": 52520,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "apsum",
+					"node_position": {
+						"x": 52780,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "apleaf",
+					"node_position": {
+						"x": 53040,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "bopt",
+					"node_position": {
+						"x": 53300,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1.0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "bptt",
+					"node_position": {
+						"x": 53560,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "bpsum",
+					"node_position": {
+						"x": 53820,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "bpleaf",
+					"node_position": {
+						"x": 54080,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "copt",
+					"node_position": {
+						"x": 54340,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1.0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "cptt",
+					"node_position": {
+						"x": 54600,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "cpsum",
+					"node_position": {
+						"x": 54860,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "cpleaf",
+					"node_position": {
+						"x": 55120,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "dopt",
+					"node_position": {
+						"x": 55380,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1.0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "dptt",
+					"node_position": {
+						"x": 55640,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "dpsum",
+					"node_position": {
+						"x": 55900,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "dpleaf",
+					"node_position": {
+						"x": 56160,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "atlas_p",
+					"node_position": {
+						"x": 56420,
+						"y": 0
+					},
+					"parameters": {},
+					"type": "tile2x2"
+				},
+				{
+					"name": "prio_buf",
+					"node_position": {
+						"x": 56680,
+						"y": 0
+					},
+					"parameters": {
+						"f32": true,
+						"lod": 0,
+						"size": 9
+					},
+					"type": "buffer"
+				},
+				{
 					"name": "back",
 					"node_position": {
-						"x": 52000,
+						"x": 56940,
 						"y": 0
 					},
 					"parameters": {
@@ -5543,7 +6069,7 @@
 				{
 					"name": "mid",
 					"node_position": {
-						"x": 52260,
+						"x": 57200,
 						"y": 0
 					},
 					"parameters": {
@@ -5566,7 +6092,7 @@
 				{
 					"name": "front",
 					"node_position": {
-						"x": 52520,
+						"x": 57460,
 						"y": 0
 					},
 					"parameters": {
@@ -5587,9 +6113,99 @@
 					"type": "tiler"
 				},
 				{
+					"name": "back_cu",
+					"node_position": {
+						"x": 57720,
+						"y": 0
+					},
+					"parameters": {
+						"inputs": 1,
+						"rotate": 0,
+						"scale": 0,
+						"sx": 1,
+						"sy": 1,
+						"variations": false
+					},
+					"type": "custom_uv"
+				},
+				{
+					"name": "back_r",
+					"node_position": {
+						"x": 57980,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "mid_cu",
+					"node_position": {
+						"x": 58240,
+						"y": 0
+					},
+					"parameters": {
+						"inputs": 1,
+						"rotate": 0,
+						"scale": 0,
+						"sx": 1,
+						"sy": 1,
+						"variations": false
+					},
+					"type": "custom_uv"
+				},
+				{
+					"name": "mid_r",
+					"node_position": {
+						"x": 58500,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "front_cu",
+					"node_position": {
+						"x": 58760,
+						"y": 0
+					},
+					"parameters": {
+						"inputs": 1,
+						"rotate": 0,
+						"scale": 0,
+						"sx": 1,
+						"sy": 1,
+						"variations": false
+					},
+					"type": "custom_uv"
+				},
+				{
+					"name": "front_r",
+					"node_position": {
+						"x": 59020,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
 					"name": "wb",
 					"node_position": {
-						"x": 52780,
+						"x": 59280,
 						"y": 0
 					},
 					"parameters": {
@@ -5604,7 +6220,7 @@
 				{
 					"name": "wm",
 					"node_position": {
-						"x": 53040,
+						"x": 59540,
 						"y": 0
 					},
 					"parameters": {
@@ -5619,7 +6235,7 @@
 				{
 					"name": "fk_c",
 					"node_position": {
-						"x": 53300,
+						"x": 59800,
 						"y": 0
 					},
 					"parameters": {
@@ -5633,7 +6249,7 @@
 				{
 					"name": "pm0",
 					"node_position": {
-						"x": 53560,
+						"x": 60060,
 						"y": 0
 					},
 					"parameters": {
@@ -5647,7 +6263,7 @@
 				{
 					"name": "pm",
 					"node_position": {
-						"x": 53820,
+						"x": 60320,
 						"y": 0
 					},
 					"parameters": {
@@ -5661,7 +6277,7 @@
 				{
 					"name": "pf0",
 					"node_position": {
-						"x": 54080,
+						"x": 60580,
 						"y": 0
 					},
 					"parameters": {
@@ -5675,7 +6291,7 @@
 				{
 					"name": "pf",
 					"node_position": {
-						"x": 54340,
+						"x": 60840,
 						"y": 0
 					},
 					"parameters": {
@@ -5689,7 +6305,7 @@
 				{
 					"name": "l1a",
 					"node_position": {
-						"x": 54600,
+						"x": 61100,
 						"y": 0
 					},
 					"parameters": {
@@ -5703,7 +6319,7 @@
 				{
 					"name": "l1b",
 					"node_position": {
-						"x": 54860,
+						"x": 61360,
 						"y": 0
 					},
 					"parameters": {
@@ -5717,7 +6333,7 @@
 				{
 					"name": "l1",
 					"node_position": {
-						"x": 55120,
+						"x": 61620,
 						"y": 0
 					},
 					"parameters": {
@@ -5731,7 +6347,7 @@
 				{
 					"name": "l2a",
 					"node_position": {
-						"x": 55380,
+						"x": 61880,
 						"y": 0
 					},
 					"parameters": {
@@ -5745,7 +6361,7 @@
 				{
 					"name": "l2b",
 					"node_position": {
-						"x": 55640,
+						"x": 62140,
 						"y": 0
 					},
 					"parameters": {
@@ -5759,7 +6375,7 @@
 				{
 					"name": "all",
 					"node_position": {
-						"x": 55900,
+						"x": 62400,
 						"y": 0
 					},
 					"parameters": {
@@ -5774,7 +6390,7 @@
 				{
 					"name": "h_buf",
 					"node_position": {
-						"x": 56160,
+						"x": 62660,
 						"y": 0
 					},
 					"parameters": {
@@ -5788,7 +6404,7 @@
 				{
 					"name": "any1",
 					"node_position": {
-						"x": 56420,
+						"x": 62920,
 						"y": 0
 					},
 					"parameters": {
@@ -5802,7 +6418,7 @@
 				{
 					"name": "any",
 					"node_position": {
-						"x": 56680,
+						"x": 63180,
 						"y": 0
 					},
 					"parameters": {
@@ -5816,7 +6432,7 @@
 				{
 					"name": "mask",
 					"node_position": {
-						"x": 56940,
+						"x": 63440,
 						"y": 0
 					},
 					"parameters": {
@@ -5830,7 +6446,7 @@
 				{
 					"name": "vm0",
 					"node_position": {
-						"x": 57200,
+						"x": 63700,
 						"y": 0
 					},
 					"parameters": {
@@ -5845,7 +6461,7 @@
 				{
 					"name": "vm",
 					"node_position": {
-						"x": 57460,
+						"x": 63960,
 						"y": 0
 					},
 					"parameters": {
@@ -5860,7 +6476,7 @@
 				{
 					"name": "vf0",
 					"node_position": {
-						"x": 57720,
+						"x": 64220,
 						"y": 0
 					},
 					"parameters": {
@@ -5875,7 +6491,7 @@
 				{
 					"name": "vf",
 					"node_position": {
-						"x": 57980,
+						"x": 64480,
 						"y": 0
 					},
 					"parameters": {
@@ -5890,7 +6506,7 @@
 				{
 					"name": "var1",
 					"node_position": {
-						"x": 58240,
+						"x": 64740,
 						"y": 0
 					},
 					"parameters": {
@@ -5903,7 +6519,7 @@
 				{
 					"name": "var2",
 					"node_position": {
-						"x": 58500,
+						"x": 65000,
 						"y": 0
 					},
 					"parameters": {
@@ -5916,7 +6532,7 @@
 				{
 					"name": "lyr_a",
 					"node_position": {
-						"x": 58760,
+						"x": 65260,
 						"y": 0
 					},
 					"parameters": {
@@ -5931,7 +6547,7 @@
 				{
 					"name": "lyr_b",
 					"node_position": {
-						"x": 59020,
+						"x": 65520,
 						"y": 0
 					},
 					"parameters": {
@@ -5946,7 +6562,7 @@
 				{
 					"name": "lyr_c",
 					"node_position": {
-						"x": 59280,
+						"x": 65780,
 						"y": 0
 					},
 					"parameters": {
@@ -5961,7 +6577,7 @@
 				{
 					"name": "lyr",
 					"node_position": {
-						"x": 59540,
+						"x": 66040,
 						"y": 0
 					},
 					"parameters": {
@@ -5991,12 +6607,13 @@
 				"mid_h": 0.72,
 				"mid_n": 10.0,
 				"mid_s": 0.18,
-				"prio": 0.0,
+				"prio": 0.9,
 				"sec_back": 0.0,
 				"sec_front": 0.0,
 				"sec_mid": 0.0,
 				"sec_relief": 0.0,
 				"sec_shape": 0.0,
+				"tip_prio": 0.2,
 				"tip_relief": 1.0,
 				"width": 2.88
 			},
