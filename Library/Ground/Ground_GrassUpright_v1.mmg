@@ -1340,6 +1340,7 @@
 				"back_h": 0.45,
 				"back_n": 16,
 				"back_s": 0.22,
+				"base_taper": 0.2,
 				"bend": 1.0,
 				"front_n": 8,
 				"front_s": 0.27,
@@ -1580,6 +1581,31 @@
 					"name": "asym",
 					"shortdesc": "Asymmetry",
 					"type": "linked_control"
+				},
+				{
+					"label": "Base taper",
+					"linked_widgets": [
+						{
+							"node": "apa",
+							"widget": "default_in2"
+						},
+						{
+							"node": "bpa",
+							"widget": "default_in2"
+						},
+						{
+							"node": "cpa",
+							"widget": "default_in2"
+						},
+						{
+							"node": "dpa",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How quickly the blade narrows at its foot (lower = fatter foot, higher = the blade narrows to a point at the foot like an oval)",
+					"name": "base_taper",
+					"shortdesc": "Base taper",
+					"type": "linked_control"
 				}
 			]
 		},
@@ -1772,7 +1798,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.5,
+				"default_in2": 0.2,
 				"op": 6
 			},
 			"type": "math"
@@ -1786,7 +1812,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.8,
+				"default_in2": 1.1,
 				"op": 6
 			},
 			"type": "math"
@@ -1814,7 +1840,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 2.4,
+				"default_in2": 1.7,
 				"op": 2
 			},
 			"type": "math"
@@ -2276,7 +2302,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.5,
+				"default_in2": 0.2,
 				"op": 6
 			},
 			"type": "math"
@@ -2290,7 +2316,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.8,
+				"default_in2": 1.1,
 				"op": 6
 			},
 			"type": "math"
@@ -2318,7 +2344,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 2.4,
+				"default_in2": 1.7,
 				"op": 2
 			},
 			"type": "math"
@@ -2780,7 +2806,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.5,
+				"default_in2": 0.2,
 				"op": 6
 			},
 			"type": "math"
@@ -2794,7 +2820,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.8,
+				"default_in2": 1.1,
 				"op": 6
 			},
 			"type": "math"
@@ -2822,7 +2848,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 2.4,
+				"default_in2": 1.7,
 				"op": 2
 			},
 			"type": "math"
@@ -3284,7 +3310,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.5,
+				"default_in2": 0.2,
 				"op": 6
 			},
 			"type": "math"
@@ -3298,7 +3324,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.8,
+				"default_in2": 1.1,
 				"op": 6
 			},
 			"type": "math"
@@ -3326,7 +3352,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 2.4,
+				"default_in2": 1.7,
 				"op": 2
 			},
 			"type": "math"
@@ -3858,6 +3884,7 @@
 		"back_h": 0.45,
 		"back_n": 16,
 		"back_s": 0.22,
+		"base_taper": 0.2,
 		"bend": 1.0,
 		"front_n": 8,
 		"front_s": 0.27,
