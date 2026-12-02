@@ -1,0 +1,705 @@
+{
+	"connections": [
+		{
+			"from": "gy",
+			"from_port": 0,
+			"to": "t0",
+			"to_port": 1
+		},
+		{
+			"from": "t0",
+			"from_port": 0,
+			"to": "t",
+			"to_port": 0
+		},
+		{
+			"from": "t",
+			"from_port": 0,
+			"to": "it",
+			"to_port": 1
+		},
+		{
+			"from": "it",
+			"from_port": 0,
+			"to": "w",
+			"to_port": 0
+		},
+		{
+			"from": "t",
+			"from_port": 0,
+			"to": "t2",
+			"to_port": 0
+		},
+		{
+			"from": "t",
+			"from_port": 0,
+			"to": "t2",
+			"to_port": 1
+		},
+		{
+			"from": "t2",
+			"from_port": 0,
+			"to": "bend",
+			"to_port": 0
+		},
+		{
+			"from": "bend",
+			"from_port": 0,
+			"to": "cx",
+			"to_port": 0
+		},
+		{
+			"from": "gx",
+			"from_port": 0,
+			"to": "dx",
+			"to_port": 0
+		},
+		{
+			"from": "cx",
+			"from_port": 0,
+			"to": "dx",
+			"to_port": 1
+		},
+		{
+			"from": "dx",
+			"from_port": 0,
+			"to": "dd",
+			"to_port": 0
+		},
+		{
+			"from": "w",
+			"from_port": 0,
+			"to": "p0",
+			"to_port": 0
+		},
+		{
+			"from": "dd",
+			"from_port": 0,
+			"to": "p0",
+			"to_port": 1
+		},
+		{
+			"from": "w",
+			"from_port": 0,
+			"to": "w_s",
+			"to_port": 0
+		},
+		{
+			"from": "p0",
+			"from_port": 0,
+			"to": "prof",
+			"to_port": 0
+		},
+		{
+			"from": "w_s",
+			"from_port": 0,
+			"to": "prof",
+			"to_port": 1
+		},
+		{
+			"from": "t0",
+			"from_port": 0,
+			"to": "gate",
+			"to_port": 0
+		},
+		{
+			"from": "t",
+			"from_port": 0,
+			"to": "tipk",
+			"to_port": 0
+		},
+		{
+			"from": "tipk",
+			"from_port": 0,
+			"to": "tipv",
+			"to_port": 0
+		},
+		{
+			"from": "prof",
+			"from_port": 0,
+			"to": "b1",
+			"to_port": 0
+		},
+		{
+			"from": "tipv",
+			"from_port": 0,
+			"to": "b1",
+			"to_port": 1
+		},
+		{
+			"from": "b1",
+			"from_port": 0,
+			"to": "blade",
+			"to_port": 0
+		},
+		{
+			"from": "gate",
+			"from_port": 0,
+			"to": "blade",
+			"to_port": 1
+		},
+		{
+			"from": "blade",
+			"from_port": 0,
+			"to": "blade_buf",
+			"to_port": 0
+		},
+		{
+			"from": "blade_buf",
+			"from_port": 0,
+			"to": "scatter",
+			"to_port": 0
+		},
+		{
+			"from": "scatter",
+			"from_port": 0,
+			"to": "h_buf",
+			"to_port": 0
+		},
+		{
+			"from": "scatter",
+			"from_port": 1,
+			"to": "inst",
+			"to_port": 0
+		},
+		{
+			"from": "h_buf",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "inst",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		}
+	],
+	"label": "Ground Grass Blades v1",
+	"longdesc": "Painted grass seen from above: one tapered, slightly bent blade (ridge down its middle, tip highest) scattered many times with random rotation, size and height, so blades overlap in layers. Outputs the height and a random value per blade (for hue variation). Buffered inside.",
+	"name": "ground_grassblades_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 2000,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Blade height (tips highest)",
+					"name": "out0",
+					"shortdesc": "Height",
+					"type": "f"
+				},
+				{
+					"longdesc": "Random value per blade",
+					"name": "out1",
+					"shortdesc": "Blade random",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"bend": 0.15,
+				"density": 14,
+				"height_var": 0.35,
+				"length": 1.9,
+				"rotate": 28,
+				"sec_blade": 0,
+				"sec_field": 0,
+				"size": 1.5,
+				"size_var": 0.35,
+				"width": 0.09
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Field",
+					"name": "sec_field",
+					"shortdesc": "Field",
+					"type": "section"
+				},
+				{
+					"label": "Density",
+					"linked_widgets": [
+						{
+							"node": "scatter",
+							"widget": "tx"
+						},
+						{
+							"node": "scatter",
+							"widget": "ty"
+						}
+					],
+					"longdesc": "Blades across and down the texture",
+					"name": "density",
+					"shortdesc": "Density",
+					"type": "linked_control"
+				},
+				{
+					"label": "Direction spread",
+					"linked_widgets": [
+						{
+							"node": "scatter",
+							"widget": "rotate"
+						}
+					],
+					"longdesc": "Random rotation of the blades in degrees (0 = all point the same way)",
+					"name": "rotate",
+					"shortdesc": "Direction spread",
+					"type": "linked_control"
+				},
+				{
+					"label": "Size variation",
+					"linked_widgets": [
+						{
+							"node": "scatter",
+							"widget": "scale"
+						}
+					],
+					"longdesc": "Random size differences between blades",
+					"name": "size_var",
+					"shortdesc": "Size variation",
+					"type": "linked_control"
+				},
+				{
+					"label": "Height variation",
+					"linked_widgets": [
+						{
+							"node": "scatter",
+							"widget": "value"
+						}
+					],
+					"longdesc": "Random height differences between blades (layering)",
+					"name": "height_var",
+					"shortdesc": "Height variation",
+					"type": "linked_control"
+				},
+				{
+					"label": "Blade",
+					"name": "sec_blade",
+					"shortdesc": "Blade",
+					"type": "section"
+				},
+				{
+					"label": "Length",
+					"linked_widgets": [
+						{
+							"node": "scatter",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Blade length",
+					"name": "length",
+					"shortdesc": "Length",
+					"type": "linked_control"
+				},
+				{
+					"label": "Size",
+					"linked_widgets": [
+						{
+							"node": "scatter",
+							"widget": "scale_x"
+						}
+					],
+					"longdesc": "Overall blade size (width follows)",
+					"name": "size",
+					"shortdesc": "Size",
+					"type": "linked_control"
+				},
+				{
+					"label": "Blade width",
+					"linked_widgets": [
+						{
+							"node": "w",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Width of a blade at its base",
+					"name": "width",
+					"shortdesc": "Blade width",
+					"type": "linked_control"
+				},
+				{
+					"label": "Bend",
+					"linked_widgets": [
+						{
+							"node": "bend",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How much each blade curves to one side",
+					"name": "bend",
+					"shortdesc": "Bend",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "gx",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"mirror": false,
+				"repeat": 1,
+				"rotate": 0
+			},
+			"type": "gradient"
+		},
+		{
+			"name": "gy",
+			"node_position": {
+				"x": 260,
+				"y": 0
+			},
+			"parameters": {
+				"mirror": false,
+				"repeat": 1,
+				"rotate": 90
+			},
+			"type": "gradient"
+		},
+		{
+			"name": "t0",
+			"node_position": {
+				"x": 520,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.9,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "t",
+			"node_position": {
+				"x": 780,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.8,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "it",
+			"node_position": {
+				"x": 1040,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1.0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "w",
+			"node_position": {
+				"x": 1300,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.09,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "t2",
+			"node_position": {
+				"x": 1560,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "bend",
+			"node_position": {
+				"x": 1820,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.15,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "cx",
+			"node_position": {
+				"x": 2080,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "dx",
+			"node_position": {
+				"x": 2340,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "dd",
+			"node_position": {
+				"x": 2600,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 7
+			},
+			"type": "math"
+		},
+		{
+			"name": "p0",
+			"node_position": {
+				"x": 2860,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "w_s",
+			"node_position": {
+				"x": 3120,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.001,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "prof",
+			"node_position": {
+				"x": 3380,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "gate",
+			"node_position": {
+				"x": 3640,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 50,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "tipk",
+			"node_position": {
+				"x": 3900,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.6,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "tipv",
+			"node_position": {
+				"x": 4160,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.4,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "b1",
+			"node_position": {
+				"x": 4420,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "blade",
+			"node_position": {
+				"x": 4680,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "blade_buf",
+			"node_position": {
+				"x": 4940,
+				"y": 0
+			},
+			"parameters": {
+				"f32": true,
+				"lod": 0,
+				"size": 9
+			},
+			"type": "buffer"
+		},
+		{
+			"name": "scatter",
+			"node_position": {
+				"x": 5200,
+				"y": 0
+			},
+			"parameters": {
+				"fixed_offset": 0.5,
+				"inputs": 0,
+				"offset": 0.5,
+				"overlap": 2,
+				"rotate": 28,
+				"scale": 0.35,
+				"scale_x": 1.5,
+				"scale_y": 1.9,
+				"tx": 14,
+				"ty": 14,
+				"value": 0.35,
+				"variations": false
+			},
+			"type": "tiler"
+		},
+		{
+			"name": "inst",
+			"node_position": {
+				"x": 5460,
+				"y": 0
+			},
+			"parameters": {},
+			"type": "decompose"
+		},
+		{
+			"name": "h_buf",
+			"node_position": {
+				"x": 5720,
+				"y": 0
+			},
+			"parameters": {
+				"f32": true,
+				"lod": 0,
+				"size": 9
+			},
+			"type": "buffer"
+		}
+	],
+	"parameters": {
+		"bend": 0.15,
+		"density": 14,
+		"height_var": 0.35,
+		"length": 1.9,
+		"rotate": 28,
+		"sec_blade": 0,
+		"sec_field": 0,
+		"size": 1.5,
+		"size_var": 0.35,
+		"width": 0.09
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Ground Grass Blades v1",
+	"type": "graph"
+}

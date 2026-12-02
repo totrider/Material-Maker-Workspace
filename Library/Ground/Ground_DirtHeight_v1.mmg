@@ -1,0 +1,1304 @@
+{
+	"connections": [
+		{
+			"from": "undul",
+			"from_port": 0,
+			"to": "undul_s",
+			"to_port": 0
+		},
+		{
+			"from": "undul_s",
+			"from_port": 0,
+			"to": "profile",
+			"to_port": 0
+		},
+		{
+			"from": "clumps",
+			"from_port": 0,
+			"to": "clumps_s",
+			"to_port": 0
+		},
+		{
+			"from": "grit",
+			"from_port": 0,
+			"to": "grit_s",
+			"to_port": 0
+		},
+		{
+			"from": "profile",
+			"from_port": 0,
+			"to": "s1",
+			"to_port": 0
+		},
+		{
+			"from": "clumps_s",
+			"from_port": 0,
+			"to": "s1",
+			"to_port": 1
+		},
+		{
+			"from": "s1",
+			"from_port": 0,
+			"to": "soil",
+			"to_port": 0
+		},
+		{
+			"from": "grit_s",
+			"from_port": 0,
+			"to": "soil",
+			"to_port": 1
+		},
+		{
+			"from": "stones",
+			"from_port": 1,
+			"to": "gate",
+			"to_port": 0
+		},
+		{
+			"from": "stones",
+			"from_port": 0,
+			"to": "peb_h",
+			"to_port": 0
+		},
+		{
+			"from": "gate",
+			"from_port": 0,
+			"to": "peb_h",
+			"to_port": 1
+		},
+		{
+			"from": "stones",
+			"from_port": 2,
+			"to": "peb_m0",
+			"to_port": 0
+		},
+		{
+			"from": "gate",
+			"from_port": 0,
+			"to": "peb_m0",
+			"to_port": 1
+		},
+		{
+			"from": "off",
+			"from_port": 0,
+			"to": "peb_sw",
+			"to_port": 0
+		},
+		{
+			"from": "off",
+			"from_port": 0,
+			"to": "peb_sw",
+			"to_port": 1
+		},
+		{
+			"from": "peb_h",
+			"from_port": 0,
+			"to": "peb_sw",
+			"to_port": 2
+		},
+		{
+			"from": "peb_m0",
+			"from_port": 0,
+			"to": "peb_sw",
+			"to_port": 3
+		},
+		{
+			"from": "peb_sw",
+			"from_port": 0,
+			"to": "peb_s",
+			"to_port": 0
+		},
+		{
+			"from": "soil",
+			"from_port": 0,
+			"to": "h",
+			"to_port": 0
+		},
+		{
+			"from": "peb_s",
+			"from_port": 0,
+			"to": "h",
+			"to_port": 1
+		},
+		{
+			"from": "h",
+			"from_port": 0,
+			"to": "h_buf",
+			"to_port": 0
+		},
+		{
+			"from": "h_buf",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "profile",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		},
+		{
+			"from": "peb_sw",
+			"from_port": 1,
+			"to": "gen_outputs",
+			"to_port": 2
+		},
+		{
+			"from": "stones",
+			"from_port": 1,
+			"to": "gen_outputs",
+			"to_port": 3
+		}
+	],
+	"label": "Ground Dirt Height v1",
+	"longdesc": "Height for dirt: soft undulation, soil clumps and painterly grit, with scattered half-buried pebbles (own Enabled switch). Outputs the height, a clean profile, the pebble mask and a random value per pebble (for tinting them). Buffered inside.",
+	"name": "ground_dirtheight_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 2000,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Dirt height",
+					"name": "out0",
+					"shortdesc": "Height",
+					"type": "f"
+				},
+				{
+					"longdesc": "Clean soft profile",
+					"name": "out1",
+					"shortdesc": "Profile",
+					"type": "f"
+				},
+				{
+					"longdesc": "Pebble mask",
+					"name": "out2",
+					"shortdesc": "Pebbles",
+					"type": "f"
+				},
+				{
+					"longdesc": "Random value per pebble",
+					"name": "out3",
+					"shortdesc": "Pebble random",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"clump_scale": 10,
+				"clumps": 0.25,
+				"grit": 0.12,
+				"peb_count": 14,
+				"peb_height": 0.35,
+				"peb_on": true,
+				"peb_share": 0.78,
+				"sec_peb": 0,
+				"sec_soil": 0,
+				"undulation": 0.35
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Soil",
+					"name": "sec_soil",
+					"shortdesc": "Soil",
+					"type": "section"
+				},
+				{
+					"label": "Undulation",
+					"linked_widgets": [
+						{
+							"node": "undul_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Large soft rolling of the ground",
+					"name": "undulation",
+					"shortdesc": "Undulation",
+					"type": "linked_control"
+				},
+				{
+					"label": "Clumps",
+					"linked_widgets": [
+						{
+							"node": "clumps_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Strength of the soil clumps",
+					"name": "clumps",
+					"shortdesc": "Clumps",
+					"type": "linked_control"
+				},
+				{
+					"label": "Clump scale",
+					"linked_widgets": [
+						{
+							"node": "clumps",
+							"widget": "scale_x"
+						},
+						{
+							"node": "clumps",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Clumps across the texture",
+					"name": "clump_scale",
+					"shortdesc": "Clump scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Grit",
+					"linked_widgets": [
+						{
+							"node": "grit_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Fine painterly grit",
+					"name": "grit",
+					"shortdesc": "Grit",
+					"type": "linked_control"
+				},
+				{
+					"label": "Pebbles",
+					"name": "sec_peb",
+					"shortdesc": "Pebbles",
+					"type": "section"
+				},
+				{
+					"configurations": {
+						"False": [
+							{
+								"node": "peb_sw",
+								"value": 0,
+								"widget": "source"
+							}
+						],
+						"True": [
+							{
+								"node": "peb_sw",
+								"value": 1,
+								"widget": "source"
+							}
+						]
+					},
+					"label": "Enabled",
+					"linked_widgets": [
+						{
+							"node": "peb_sw",
+							"widget": "source"
+						}
+					],
+					"longdesc": "Turns pebbles on or off as a whole; the settings keep their values.",
+					"name": "peb_on",
+					"shortdesc": "pebbles enabled",
+					"type": "config_control"
+				},
+				{
+					"label": "Scale",
+					"linked_widgets": [
+						{
+							"node": "stones",
+							"widget": "scale"
+						}
+					],
+					"longdesc": "Pebble cells across the texture (higher = smaller pebbles)",
+					"name": "peb_count",
+					"shortdesc": "Scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Share",
+					"linked_widgets": [
+						{
+							"node": "gate",
+							"widget": "value"
+						}
+					],
+					"longdesc": "Higher = fewer pebbles",
+					"name": "peb_share",
+					"shortdesc": "Share",
+					"type": "linked_control"
+				},
+				{
+					"label": "Height",
+					"linked_widgets": [
+						{
+							"node": "peb_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How far pebbles stand out of the soil",
+					"name": "peb_height",
+					"shortdesc": "Height",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "undul",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"iterations": 4,
+				"noise": 1,
+				"persistence": 0.5,
+				"scale_x": 3,
+				"scale_y": 3
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "undul_s",
+			"node_position": {
+				"x": 260,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.35,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "profile",
+			"node_position": {
+				"x": 520,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.25,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "clumps",
+			"node_position": {
+				"x": 780,
+				"y": 0
+			},
+			"parameters": {
+				"iterations": 3,
+				"noise": 2,
+				"persistence": 0.55,
+				"scale_x": 10,
+				"scale_y": 10
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "clumps_s",
+			"node_position": {
+				"x": 1040,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.25,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"connections": [
+				{
+					"from": "grit_noise",
+					"from_port": 0,
+					"to": "paint",
+					"to_port": 0
+				},
+				{
+					"from": "paint",
+					"from_port": 0,
+					"to": "soften",
+					"to_port": 0
+				},
+				{
+					"from": "soften",
+					"from_port": 0,
+					"to": "tile_offset",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "tile_offset",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "tile_offset",
+					"to_port": 2
+				},
+				{
+					"from": "tile_offset",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Noise Stone Grit v1",
+			"longdesc": "Painterly stone/brick grit: soft fractal noise smoothed into paint-like blobs, offset per tile so neighbours differ. Technique from the CC0 community material np_stylized_brick_01. Use as the surface detail of a brick or stone height.",
+			"name": "grit",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "A random grey per brick (Fill to Random Gray of the brick fill)",
+							"name": "port0",
+							"shortdesc": "Tile random",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 1040,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Grit pattern",
+							"name": "out0",
+							"shortdesc": "Grit",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"paint": 20,
+						"scale": 10,
+						"softness": 3
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Grit scale",
+							"linked_widgets": [
+								{
+									"node": "grit_noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "grit_noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Size of the grit blobs (whole numbers keep it tileable)",
+							"name": "scale",
+							"shortdesc": "Grit scale",
+							"type": "linked_control"
+						},
+						{
+							"label": "Painterly",
+							"linked_widgets": [
+								{
+									"node": "paint",
+									"widget": "size"
+								}
+							],
+							"longdesc": "Smoothing size of the paint filter",
+							"name": "paint",
+							"shortdesc": "Painterly",
+							"type": "linked_control"
+						},
+						{
+							"label": "Softness",
+							"linked_widgets": [
+								{
+									"node": "soften",
+									"widget": "param1"
+								}
+							],
+							"longdesc": "Blur after the paint filter: higher = softer, less sharp edges in the surface detail",
+							"name": "softness",
+							"shortdesc": "Softness",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "grit_noise",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 5,
+						"noise": 1,
+						"offset": 0,
+						"persistence": 0.5,
+						"scale_x": 10,
+						"scale_y": 10
+					},
+					"type": "fbm3"
+				},
+				{
+					"name": "paint",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"buffer": 1,
+						"resolution": 10,
+						"size": 20
+					},
+					"type": "classic_kuwahara"
+				},
+				{
+					"name": "soften",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"param0": 9,
+						"param1": 3,
+						"param2": 0,
+						"param3": true
+					},
+					"type": "gaussian_blur"
+				},
+				{
+					"generic_size": 1,
+					"name": "tile_offset",
+					"node_position": {
+						"x": 780,
+						"y": 0.0
+					},
+					"parameters": {
+						"mode": 1,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 1,
+						"translate_x": 0.64,
+						"translate_y": 0.22
+					},
+					"type": "transform2"
+				}
+			],
+			"parameters": {
+				"paint": 20,
+				"scale": 10,
+				"softness": 3
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Noise Stone Grit v1",
+			"type": "graph"
+		},
+		{
+			"name": "grit_s",
+			"node_position": {
+				"x": 1560,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.12,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "s1",
+			"node_position": {
+				"x": 1820,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "soil",
+			"node_position": {
+				"x": 2080,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen",
+					"from_port": 1,
+					"to": "gap_sub",
+					"to_port": 0
+				},
+				{
+					"from": "gap_sub",
+					"from_port": 0,
+					"to": "bevel_div",
+					"to_port": 0
+				},
+				{
+					"from": "gen",
+					"from_port": 2,
+					"to": "shade",
+					"to_port": 0
+				},
+				{
+					"from": "gen",
+					"from_port": 2,
+					"to": "random",
+					"to_port": 0
+				},
+				{
+					"from": "bevel_div",
+					"from_port": 0,
+					"to": "height_shaped",
+					"to_port": 0
+				},
+				{
+					"from": "shade",
+					"from_port": 0,
+					"to": "height_shaped",
+					"to_port": 1
+				},
+				{
+					"from": "bevel_div",
+					"from_port": 0,
+					"to": "tiles_mask",
+					"to_port": 0
+				},
+				{
+					"from": "height_shaped",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "random",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "tiles_mask",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 2
+				},
+				{
+					"from": "sc_c",
+					"from_port": 0,
+					"to": "sc_h",
+					"to_port": 0
+				},
+				{
+					"from": "g_c",
+					"from_port": 0,
+					"to": "thr",
+					"to_port": 0
+				},
+				{
+					"from": "sc_h",
+					"from_port": 0,
+					"to": "thr",
+					"to_port": 1
+				},
+				{
+					"from": "b_c",
+					"from_port": 0,
+					"to": "bev",
+					"to_port": 0
+				},
+				{
+					"from": "sc_c",
+					"from_port": 0,
+					"to": "bev",
+					"to_port": 1
+				},
+				{
+					"from": "thr",
+					"from_port": 0,
+					"to": "gap_sub",
+					"to_port": 1
+				},
+				{
+					"from": "bev",
+					"from_port": 0,
+					"to": "bevel_div",
+					"to_port": 1
+				}
+			],
+			"label": "Layout Cells v1",
+			"longdesc": "Tile layout (contract v1: outputs Height, Tile random, Tiles). Irregular cell tiles from Voronoi: low Randomness gives near-regular cobbles, high Randomness gives flagstone / crazy paving; Stretch makes cells elongated (paving slabs).",
+			"name": "stones",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 1040,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Tile height: domed tiles, gaps at 0",
+							"name": "out0",
+							"shortdesc": "height",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "One random value per tile",
+							"name": "out1",
+							"shortdesc": "tile_random",
+							"type": "f"
+						},
+						{
+							"longdesc": "1 inside a tile, 0 in the gap",
+							"name": "out2",
+							"shortdesc": "tiles",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"bevel": 0.03,
+						"dome": 0.8,
+						"gap": 0.02,
+						"randomness": 1.0,
+						"scale": 14,
+						"stretch_x": 1
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Cells",
+							"linked_widgets": [
+								{
+									"node": "gen",
+									"widget": "scale_x"
+								},
+								{
+									"node": "gen",
+									"widget": "scale_y"
+								},
+								{
+									"node": "sc_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Cells across and down",
+							"name": "scale",
+							"shortdesc": "Cells",
+							"type": "linked_control"
+						},
+						{
+							"label": "Randomness",
+							"linked_widgets": [
+								{
+									"node": "gen",
+									"widget": "randomness"
+								}
+							],
+							"longdesc": "0 = regular cobbles, 1 = irregular flagstone",
+							"name": "randomness",
+							"shortdesc": "Randomness",
+							"type": "linked_control"
+						},
+						{
+							"label": "Stretch X",
+							"linked_widgets": [
+								{
+									"node": "gen",
+									"widget": "stretch_x"
+								}
+							],
+							"longdesc": "Lower = cells elongated along X",
+							"name": "stretch_x",
+							"shortdesc": "Stretch X",
+							"type": "linked_control"
+						},
+						{
+							"label": "Gap width",
+							"linked_widgets": [
+								{
+									"node": "g_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Width of the gap between neighbouring tiles as a fraction of the texture (0.02 = 2%), the same for every layout and any tile count",
+							"name": "gap",
+							"shortdesc": "Gap width",
+							"type": "linked_control"
+						},
+						{
+							"label": "Bevel",
+							"linked_widgets": [
+								{
+									"node": "b_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Width of the sloped tile edge as a fraction of the texture, the same for every layout and any tile count",
+							"name": "bevel",
+							"shortdesc": "Bevel",
+							"type": "linked_control"
+						},
+						{
+							"label": "Dome",
+							"linked_widgets": [
+								{
+									"node": "height_shaped",
+									"widget": "amount1"
+								}
+							],
+							"longdesc": "How strongly tiles are domed",
+							"name": "dome",
+							"shortdesc": "Dome",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "gen",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"intensity": 1,
+						"randomness": 1.0,
+						"scale_x": 14,
+						"scale_y": 14,
+						"stretch_x": 1,
+						"stretch_y": 1
+					},
+					"type": "voronoi2"
+				},
+				{
+					"name": "gap_sub",
+					"node_position": {
+						"x": 260,
+						"y": -150.0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0.05,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "bevel_div",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0.15,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "shade",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"grad": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 0,
+									"g": 0,
+									"pos": 0,
+									"r": 0
+								},
+								{
+									"a": 1,
+									"b": 1,
+									"g": 1,
+									"pos": 1,
+									"r": 1
+								}
+							],
+							"type": "Gradient"
+						},
+						"layers": 1,
+						"mode": 0,
+						"r_offset": 0,
+						"r_rotate": 0,
+						"rotate": 180
+					},
+					"type": "fill_to_gradient2"
+				},
+				{
+					"generic_size": 1,
+					"name": "height_shaped",
+					"node_position": {
+						"x": 780,
+						"y": -75.0
+					},
+					"parameters": {
+						"amount1": 0.8,
+						"blend_type1": 2
+					},
+					"type": "blend2"
+				},
+				{
+					"name": "random",
+					"node_position": {
+						"x": 260,
+						"y": 150.0
+					},
+					"parameters": {
+						"edgecolor": 1
+					},
+					"type": "fill_to_random_grey2"
+				},
+				{
+					"name": "tiles_mask",
+					"node_position": {
+						"x": 780,
+						"y": 75.0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.01,
+						"width": 0.01
+					},
+					"type": "tones_step"
+				},
+				{
+					"name": "g_c",
+					"node_position": {
+						"x": -300,
+						"y": 700
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.02,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "b_c",
+					"node_position": {
+						"x": -300,
+						"y": 800
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.03,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "sc_c",
+					"node_position": {
+						"x": -300,
+						"y": 900
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 14,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "sc_h",
+					"node_position": {
+						"x": -100,
+						"y": 900
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.5,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "thr",
+					"node_position": {
+						"x": 200,
+						"y": 700
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "bev",
+					"node_position": {
+						"x": 200,
+						"y": 800
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				}
+			],
+			"parameters": {
+				"bevel": 0.03,
+				"dome": 0.8,
+				"gap": 0.02,
+				"randomness": 1.0,
+				"scale": 14,
+				"stretch_x": 1
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Layout Cells v1",
+			"type": "graph"
+		},
+		{
+			"name": "gate",
+			"node_position": {
+				"x": 2600,
+				"y": 0
+			},
+			"parameters": {
+				"invert": false,
+				"value": 0.78,
+				"width": 0.02
+			},
+			"type": "tones_step"
+		},
+		{
+			"name": "peb_h",
+			"node_position": {
+				"x": 2860,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "peb_m0",
+			"node_position": {
+				"x": 3120,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "off",
+			"node_position": {
+				"x": 3380,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "peb_sw",
+			"node_position": {
+				"x": 3640,
+				"y": 0
+			},
+			"parameters": {
+				"choices": 2,
+				"outputs": 2,
+				"source": 1
+			},
+			"type": "switch"
+		},
+		{
+			"name": "peb_s",
+			"node_position": {
+				"x": 3900,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.35,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "h",
+			"node_position": {
+				"x": 4160,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "h_buf",
+			"node_position": {
+				"x": 4420,
+				"y": 0
+			},
+			"parameters": {
+				"f32": true,
+				"lod": 0,
+				"size": 9
+			},
+			"type": "buffer"
+		}
+	],
+	"parameters": {
+		"clump_scale": 10,
+		"clumps": 0.25,
+		"grit": 0.12,
+		"peb_count": 14,
+		"peb_height": 0.35,
+		"peb_on": true,
+		"peb_share": 0.78,
+		"sec_peb": 0,
+		"sec_soil": 0,
+		"undulation": 0.35
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Ground Dirt Height v1",
+	"type": "graph"
+}
