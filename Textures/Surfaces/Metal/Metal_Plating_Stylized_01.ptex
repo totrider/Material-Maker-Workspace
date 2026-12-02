@@ -5638,7 +5638,25 @@
 					"to_port": 1
 				},
 				{
+					"from": "ao_s",
+					"from_port": 0,
+					"to": "ao_k",
+					"to_port": 0
+				},
+				{
 					"from": "tone",
+					"from_port": 0,
+					"to": "tone_ao",
+					"to_port": 0
+				},
+				{
+					"from": "ao_k",
+					"from_port": 0,
+					"to": "tone_ao",
+					"to_port": 1
+				},
+				{
+					"from": "tone_ao",
 					"from_port": 0,
 					"to": "rust_ramp",
 					"to_port": 0
@@ -5747,6 +5765,12 @@
 				},
 				{
 					"from": "shade",
+					"from_port": 0,
+					"to": "shade_f",
+					"to_port": 0
+				},
+				{
+					"from": "shade_f",
 					"from_port": 0,
 					"to": "rust_shaded",
 					"to_port": 0
@@ -6184,7 +6208,7 @@
 						"amount": -0.25,
 						"cavity_w": 0.8,
 						"core_dark": 0.6,
-						"crevice": 0.8,
+						"crevice": 0.25,
 						"crust": 0.08,
 						"crust_smooth": 0.35,
 						"edge_w": 1.0,
@@ -6196,10 +6220,10 @@
 							"r": 0.85,
 							"type": "Color"
 						},
-						"follow": 0.8,
+						"follow": 0.4,
 						"patch_scale": 5,
 						"patchiness": 2.2,
-						"relief": 0.7,
+						"relief": 0.35,
 						"relief_angle": 135,
 						"rust_ramp": {
 							"interpolation": 1,
@@ -8178,9 +8202,37 @@
 					"type": "colorize"
 				},
 				{
-					"name": "film_col",
+					"name": "ao_k",
 					"node_position": {
 						"x": 26260,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.3,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "tone_ao",
+					"node_position": {
+						"x": 26520,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "film_col",
+					"node_position": {
+						"x": 26780,
 						"y": 0
 					},
 					"parameters": {
@@ -8197,7 +8249,7 @@
 				{
 					"name": "film_mix",
 					"node_position": {
-						"x": 26520,
+						"x": 27040,
 						"y": 0
 					},
 					"parameters": {
@@ -8209,7 +8261,7 @@
 				{
 					"name": "ts1",
 					"node_position": {
-						"x": 26780,
+						"x": 27300,
 						"y": 0
 					},
 					"parameters": {
@@ -8223,7 +8275,7 @@
 				{
 					"name": "ts2",
 					"node_position": {
-						"x": 27040,
+						"x": 27560,
 						"y": 0
 					},
 					"parameters": {
@@ -8237,7 +8289,7 @@
 				{
 					"name": "ts",
 					"node_position": {
-						"x": 27300,
+						"x": 27820,
 						"y": 0
 					},
 					"parameters": {
@@ -8251,7 +8303,7 @@
 				{
 					"name": "streak_ramp",
 					"node_position": {
-						"x": 27560,
+						"x": 28080,
 						"y": 0
 					},
 					"parameters": {
@@ -8295,7 +8347,7 @@
 				{
 					"name": "streak_mix",
 					"node_position": {
-						"x": 27820,
+						"x": 28340,
 						"y": 0
 					},
 					"parameters": {
@@ -8307,7 +8359,7 @@
 				{
 					"name": "lum",
 					"node_position": {
-						"x": 28080,
+						"x": 28600,
 						"y": 0
 					},
 					"parameters": {
@@ -8321,7 +8373,7 @@
 				{
 					"name": "lum_blur",
 					"node_position": {
-						"x": 28340,
+						"x": 28860,
 						"y": 0
 					},
 					"parameters": {
@@ -8335,7 +8387,7 @@
 				{
 					"name": "lum_ref",
 					"node_position": {
-						"x": 28600,
+						"x": 29120,
 						"y": 0
 					},
 					"parameters": {
@@ -8349,7 +8401,7 @@
 				{
 					"name": "lum_ratio",
 					"node_position": {
-						"x": 28860,
+						"x": 29380,
 						"y": 0
 					},
 					"parameters": {
@@ -8363,7 +8415,7 @@
 				{
 					"name": "shade",
 					"node_position": {
-						"x": 29120,
+						"x": 29640,
 						"y": 0
 					},
 					"parameters": {
@@ -8375,13 +8427,27 @@
 					"type": "math"
 				},
 				{
-					"name": "rust_shaded",
+					"name": "shade_f",
 					"node_position": {
-						"x": 29380,
+						"x": 29900,
 						"y": 0
 					},
 					"parameters": {
-						"amount": 0.8,
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.55,
+						"op": 14
+					},
+					"type": "math"
+				},
+				{
+					"name": "rust_shaded",
+					"node_position": {
+						"x": 30160,
+						"y": 0
+					},
+					"parameters": {
+						"amount": 0.4,
 						"blend_type": 2
 					},
 					"type": "blend"
@@ -8389,13 +8455,13 @@
 				{
 					"name": "relief",
 					"node_position": {
-						"x": 29640,
+						"x": 30420,
 						"y": 0
 					},
 					"parameters": {
 						"param0": 9,
 						"param1": 135,
-						"param2": 3.5,
+						"param2": 1.5,
 						"param3": 1
 					},
 					"type": "emboss"
@@ -8403,11 +8469,11 @@
 				{
 					"name": "rust_relief",
 					"node_position": {
-						"x": 29900,
+						"x": 30680,
 						"y": 0
 					},
 					"parameters": {
-						"amount": 0.7,
+						"amount": 0.35,
 						"blend_type": 4
 					},
 					"type": "blend"
@@ -8415,7 +8481,7 @@
 				{
 					"name": "h_blur",
 					"node_position": {
-						"x": 30160,
+						"x": 30940,
 						"y": 0
 					},
 					"parameters": {
@@ -8429,7 +8495,7 @@
 				{
 					"name": "ao_d",
 					"node_position": {
-						"x": 30420,
+						"x": 31200,
 						"y": 0
 					},
 					"parameters": {
@@ -8443,13 +8509,13 @@
 				{
 					"name": "ao_s",
 					"node_position": {
-						"x": 30680,
+						"x": 31460,
 						"y": 0
 					},
 					"parameters": {
 						"clamp": true,
 						"default_in1": 0,
-						"default_in2": 2.0,
+						"default_in2": 1.2,
 						"op": 2
 					},
 					"type": "math"
@@ -8457,7 +8523,7 @@
 				{
 					"name": "ao_inv",
 					"node_position": {
-						"x": 30940,
+						"x": 31720,
 						"y": 0
 					},
 					"parameters": {
@@ -8471,11 +8537,11 @@
 				{
 					"name": "rust_ao",
 					"node_position": {
-						"x": 31200,
+						"x": 31980,
 						"y": 0
 					},
 					"parameters": {
-						"amount": 0.8,
+						"amount": 0.25,
 						"blend_type": 2
 					},
 					"type": "blend"
@@ -8483,7 +8549,7 @@
 				{
 					"name": "rust_mix",
 					"node_position": {
-						"x": 31460,
+						"x": 32240,
 						"y": 0
 					},
 					"parameters": {
@@ -8495,7 +8561,7 @@
 				{
 					"name": "crust_cov0_sub",
 					"node_position": {
-						"x": 31720,
+						"x": 32500,
 						"y": 0
 					},
 					"parameters": {
@@ -8509,7 +8575,7 @@
 				{
 					"name": "crust_cov0",
 					"node_position": {
-						"x": 31980,
+						"x": 32760,
 						"y": 0
 					},
 					"parameters": {
@@ -8523,7 +8589,7 @@
 				{
 					"name": "crust_cov1",
 					"node_position": {
-						"x": 32240,
+						"x": 33020,
 						"y": 0
 					},
 					"parameters": {
@@ -8537,7 +8603,7 @@
 				{
 					"name": "spots_h",
 					"node_position": {
-						"x": 32500,
+						"x": 33280,
 						"y": 0
 					},
 					"parameters": {
@@ -8551,7 +8617,7 @@
 				{
 					"name": "crust_cov",
 					"node_position": {
-						"x": 32760,
+						"x": 33540,
 						"y": 0
 					},
 					"parameters": {
@@ -8565,7 +8631,7 @@
 				{
 					"name": "bump_s",
 					"node_position": {
-						"x": 33020,
+						"x": 33800,
 						"y": 0
 					},
 					"parameters": {
@@ -8579,7 +8645,7 @@
 				{
 					"name": "crust_p",
 					"node_position": {
-						"x": 33280,
+						"x": 34060,
 						"y": 0
 					},
 					"parameters": {
@@ -8593,7 +8659,7 @@
 				{
 					"name": "streak_h0",
 					"node_position": {
-						"x": 33540,
+						"x": 34320,
 						"y": 0
 					},
 					"parameters": {
@@ -8607,7 +8673,7 @@
 				{
 					"name": "streak_h",
 					"node_position": {
-						"x": 33800,
+						"x": 34580,
 						"y": 0
 					},
 					"parameters": {
@@ -8621,7 +8687,7 @@
 				{
 					"name": "cu_ab",
 					"node_position": {
-						"x": 34060,
+						"x": 34840,
 						"y": 0
 					},
 					"parameters": {
@@ -8635,7 +8701,7 @@
 				{
 					"name": "cu_sum",
 					"node_position": {
-						"x": 34320,
+						"x": 35100,
 						"y": 0
 					},
 					"parameters": {
@@ -8649,7 +8715,7 @@
 				{
 					"name": "crust_cov2",
 					"node_position": {
-						"x": 34580,
+						"x": 35360,
 						"y": 0
 					},
 					"parameters": {
@@ -8663,7 +8729,7 @@
 				{
 					"name": "crust_m",
 					"node_position": {
-						"x": 34840,
+						"x": 35620,
 						"y": 0
 					},
 					"parameters": {
@@ -8677,7 +8743,7 @@
 				{
 					"name": "crust",
 					"node_position": {
-						"x": 35100,
+						"x": 35880,
 						"y": 0
 					},
 					"parameters": {
@@ -8691,7 +8757,7 @@
 				{
 					"name": "h_out",
 					"node_position": {
-						"x": 35360,
+						"x": 36140,
 						"y": 0
 					},
 					"parameters": {
@@ -8705,7 +8771,7 @@
 				{
 					"name": "rust_hard",
 					"node_position": {
-						"x": 35620,
+						"x": 36400,
 						"y": 0
 					},
 					"parameters": {
@@ -8719,7 +8785,7 @@
 				{
 					"name": "streak_d",
 					"node_position": {
-						"x": 35880,
+						"x": 36660,
 						"y": 0
 					},
 					"parameters": {
@@ -8733,7 +8799,7 @@
 				{
 					"name": "film_d",
 					"node_position": {
-						"x": 36140,
+						"x": 36920,
 						"y": 0
 					},
 					"parameters": {
@@ -8747,7 +8813,7 @@
 				{
 					"name": "dull_a",
 					"node_position": {
-						"x": 36400,
+						"x": 37180,
 						"y": 0
 					},
 					"parameters": {
@@ -8761,7 +8827,7 @@
 				{
 					"name": "dull",
 					"node_position": {
-						"x": 36660,
+						"x": 37440,
 						"y": 0
 					},
 					"parameters": {
@@ -8775,7 +8841,7 @@
 				{
 					"name": "zero",
 					"node_position": {
-						"x": 36920,
+						"x": 37700,
 						"y": 0
 					},
 					"parameters": {
@@ -8789,7 +8855,7 @@
 				{
 					"name": "metal_mix",
 					"node_position": {
-						"x": 37180,
+						"x": 37960,
 						"y": 0
 					},
 					"parameters": {
@@ -8801,7 +8867,7 @@
 				{
 					"name": "rough_c",
 					"node_position": {
-						"x": 37440,
+						"x": 38220,
 						"y": 0
 					},
 					"parameters": {
@@ -8815,7 +8881,7 @@
 				{
 					"name": "rough_mix",
 					"node_position": {
-						"x": 37700,
+						"x": 38480,
 						"y": 0
 					},
 					"parameters": {
@@ -8829,7 +8895,7 @@
 				"amount": -0.25,
 				"cavity_w": 0.8,
 				"core_dark": 0.6,
-				"crevice": 0.8,
+				"crevice": 0.25,
 				"crust": 0.08,
 				"crust_smooth": 0.35,
 				"edge_w": 1.0,
@@ -8841,10 +8907,10 @@
 					"r": 0.85,
 					"type": "Color"
 				},
-				"follow": 0.8,
+				"follow": 0.4,
 				"patch_scale": 5,
 				"patchiness": 2.2,
-				"relief": 0.7,
+				"relief": 0.35,
 				"relief_angle": 135,
 				"rust_ramp": {
 					"interpolation": 1,
