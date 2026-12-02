@@ -1,6 +1,6 @@
 """Print or write the strip rectangles of a trim sheet made with Trim Layout + Trim Strip Select.
 
-    python Tools\trim_layout.py Textures\Surfaces\Trims\Trims_Stone_Stylized_01.ptex [--write]
+    python Tools\trim_layout.py Textures\Surfaces\Trim\Stone_Trim_Stylized_01.ptex [--write]
 
 For each strip it gives the vertical range in UV (v from the TOP of the image, v_bottom_up as Unity/Blender
 use it, 0 at the bottom) and in pixels at 512 and 1024, plus the kind chosen in the strip. Use it to place UVs
