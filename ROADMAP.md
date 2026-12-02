@@ -41,6 +41,11 @@ Ordered by dependency: each phase builds tools the next one reuses. Look for eve
 - [ ] Apply the whole stack to the stone brick wall as the proof.
 
 ## Phase 4: metal
+- [x] **Metals v1 (built 2026-12-02)**, parts in `Library\Metal`, materials in `Textures\Surfaces\Metal`:
+  - `Metal_Surface_v1`: height in; colour, roughness, metallic out. Brushed streaks and blotches drive a metal ramp; a **Metal** dropdown presets the ramp (Bronze, Copper, Gold, Iron, Silver, Steel) and the ramp stays editable. Headless, the preset alone does not change a stored ramp: set `metal_ramp` too (the app does both).
+  - `Metal_TreadPlate_v1` (diamond plate bumps at alternating 45 degrees; even Count tiles), `Metal_Plating_v1` (grid of panels with seams and a domed rivet in each corner; layout contract outputs), `Metal_Grate_v1` (rounded bars, Opacity output for cutout).
+  - Materials: `Metal_TreadPlate_Stylized_01` (steel, edge wear v2 polishing the bumps: brighter core, low worn roughness), `Metal_Plating_Stylized_01` (iron with the rust overlay on edges and seams; Metallic map drops under the rust), `Metal_Grate_Stylized_Cutout_01` (bronze, writes `_Opacity`). All export Color, NormalGL, Roughness, Metallic; all compiled without buffers. Sheet: `Sandbox\Metal\metal_sheet.png`.
+  - To look at: rivets on the plating are small and faint (raise Rivet size / height); the painted finish values are the stone ones with darker crevice colours; the cube preview renders metals dark (no environment to reflect), so judge them in the app or the game. Not built: clean vs rusted as separate variants (rust is in the plating material; set its weights to 0 for clean), painted metal with chipping paint, round-hole and slotted grates, chain-link, corrugated sheet, pipes.
 - [ ] Metal base: painted steel, iron, brushed, with colour presets (gold, silver, copper, bronze).
 - [ ] **Tread plate** (diamond/checker plate).
 - [ ] **Metal plating**: riveted panels, bolts, seams (uses trim ideas).

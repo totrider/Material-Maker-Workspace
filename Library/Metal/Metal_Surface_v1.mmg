@@ -1,0 +1,653 @@
+{
+	"connections": [
+		{
+			"from": "blotch",
+			"from_port": 0,
+			"to": "blotch_mix",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "blotch_mix",
+			"to_port": 1
+		},
+		{
+			"from": "streak",
+			"from_port": 0,
+			"to": "streak_mix",
+			"to_port": 0
+		},
+		{
+			"from": "blotch_mix",
+			"from_port": 0,
+			"to": "streak_mix",
+			"to_port": 1
+		},
+		{
+			"from": "streak_mix",
+			"from_port": 0,
+			"to": "ramp",
+			"to_port": 0
+		},
+		{
+			"from": "streak",
+			"from_port": 0,
+			"to": "r1",
+			"to_port": 0
+		},
+		{
+			"from": "r1",
+			"from_port": 0,
+			"to": "r2",
+			"to_port": 0
+		},
+		{
+			"from": "r2",
+			"from_port": 0,
+			"to": "rough",
+			"to_port": 0
+		},
+		{
+			"from": "ramp",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "rough",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		},
+		{
+			"from": "one",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 2
+		}
+	],
+	"label": "Metal Surface v1",
+	"longdesc": "Metal colour, roughness and metallic from a height: the height, soft blotches and brushed streaks drive a metal colour ramp; the streaks also vary the roughness. The Metal dropdown sets the ramp to a preset (Bronze, Copper, Gold, Iron, Silver, Steel); the ramp stays editable. Metallic output is 1 (overlays such as rust lower it).",
+	"name": "metal_surface_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Pattern height (raised parts are brighter)",
+					"name": "port0",
+					"shortdesc": "Height",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 2000,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Metal colour",
+					"name": "out0",
+					"shortdesc": "Colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Metal roughness",
+					"name": "out1",
+					"shortdesc": "Roughness",
+					"type": "f"
+				},
+				{
+					"longdesc": "Metallic (1)",
+					"name": "out2",
+					"shortdesc": "Metallic",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"blotch": 0.3,
+				"brushed": 0.25,
+				"metal": 5,
+				"metal_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.24,
+							"g": 0.17,
+							"pos": 0.0,
+							"r": 0.16
+						},
+						{
+							"a": 1,
+							"b": 0.62,
+							"g": 0.53,
+							"pos": 0.5,
+							"r": 0.5
+						},
+						{
+							"a": 1,
+							"b": 0.98,
+							"g": 0.92,
+							"pos": 1.0,
+							"r": 0.9
+						}
+					],
+					"type": "Gradient"
+				},
+				"rough_var": 0.3,
+				"roughness": 0.35,
+				"streak_count": 32
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"configurations": {
+						"Bronze": [
+							{
+								"node": "ramp",
+								"value": {
+									"interpolation": 1,
+									"points": [
+										{
+											"a": 1,
+											"b": 0.06,
+											"g": 0.14,
+											"pos": 0.0,
+											"r": 0.25
+										},
+										{
+											"a": 1,
+											"b": 0.18,
+											"g": 0.42,
+											"pos": 0.5,
+											"r": 0.62
+										},
+										{
+											"a": 1,
+											"b": 0.42,
+											"g": 0.75,
+											"pos": 1.0,
+											"r": 0.9
+										}
+									],
+									"type": "Gradient"
+								},
+								"widget": "gradient"
+							}
+						],
+						"Copper": [
+							{
+								"node": "ramp",
+								"value": {
+									"interpolation": 1,
+									"points": [
+										{
+											"a": 1,
+											"b": 0.08,
+											"g": 0.12,
+											"pos": 0.0,
+											"r": 0.35
+										},
+										{
+											"a": 1,
+											"b": 0.25,
+											"g": 0.42,
+											"pos": 0.5,
+											"r": 0.85
+										},
+										{
+											"a": 1,
+											"b": 0.55,
+											"g": 0.75,
+											"pos": 1.0,
+											"r": 1.0
+										}
+									],
+									"type": "Gradient"
+								},
+								"widget": "gradient"
+							}
+						],
+						"Gold": [
+							{
+								"node": "ramp",
+								"value": {
+									"interpolation": 1,
+									"points": [
+										{
+											"a": 1,
+											"b": 0.05,
+											"g": 0.22,
+											"pos": 0.0,
+											"r": 0.45
+										},
+										{
+											"a": 1,
+											"b": 0.18,
+											"g": 0.68,
+											"pos": 0.5,
+											"r": 0.95
+										},
+										{
+											"a": 1,
+											"b": 0.55,
+											"g": 0.93,
+											"pos": 1.0,
+											"r": 1.0
+										}
+									],
+									"type": "Gradient"
+								},
+								"widget": "gradient"
+							}
+						],
+						"Iron": [
+							{
+								"node": "ramp",
+								"value": {
+									"interpolation": 1,
+									"points": [
+										{
+											"a": 1,
+											"b": 0.1,
+											"g": 0.09,
+											"pos": 0.0,
+											"r": 0.1
+										},
+										{
+											"a": 1,
+											"b": 0.3,
+											"g": 0.28,
+											"pos": 0.5,
+											"r": 0.3
+										},
+										{
+											"a": 1,
+											"b": 0.58,
+											"g": 0.58,
+											"pos": 1.0,
+											"r": 0.62
+										}
+									],
+									"type": "Gradient"
+								},
+								"widget": "gradient"
+							}
+						],
+						"Silver": [
+							{
+								"node": "ramp",
+								"value": {
+									"interpolation": 1,
+									"points": [
+										{
+											"a": 1,
+											"b": 0.42,
+											"g": 0.36,
+											"pos": 0.0,
+											"r": 0.35
+										},
+										{
+											"a": 1,
+											"b": 0.82,
+											"g": 0.77,
+											"pos": 0.5,
+											"r": 0.75
+										},
+										{
+											"a": 1,
+											"b": 1.0,
+											"g": 1.0,
+											"pos": 1.0,
+											"r": 1.0
+										}
+									],
+									"type": "Gradient"
+								},
+								"widget": "gradient"
+							}
+						],
+						"Steel": [
+							{
+								"node": "ramp",
+								"value": {
+									"interpolation": 1,
+									"points": [
+										{
+											"a": 1,
+											"b": 0.24,
+											"g": 0.17,
+											"pos": 0.0,
+											"r": 0.16
+										},
+										{
+											"a": 1,
+											"b": 0.62,
+											"g": 0.53,
+											"pos": 0.5,
+											"r": 0.5
+										},
+										{
+											"a": 1,
+											"b": 0.98,
+											"g": 0.92,
+											"pos": 1.0,
+											"r": 0.9
+										}
+									],
+									"type": "Gradient"
+								},
+								"widget": "gradient"
+							}
+						]
+					},
+					"label": "Metal",
+					"linked_widgets": [
+						{
+							"node": "ramp",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "Preset metal colours: Bronze, Copper, Gold, Iron, Silver, Steel. Choosing one sets the Metal ramp, which can then be changed.",
+					"name": "metal",
+					"shortdesc": "Metal",
+					"type": "config_control"
+				},
+				{
+					"label": "Metal ramp",
+					"linked_widgets": [
+						{
+							"node": "ramp",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "Metal colours dark to bright (set by the Metal preset, editable)",
+					"name": "metal_ramp",
+					"shortdesc": "Metal ramp",
+					"type": "linked_control"
+				},
+				{
+					"label": "Blotchiness",
+					"linked_widgets": [
+						{
+							"node": "blotch_mix",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "Large soft tone variation",
+					"name": "blotch",
+					"shortdesc": "Blotchiness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Brushed streaks",
+					"linked_widgets": [
+						{
+							"node": "streak_mix",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "Strength of the brushed streaks in the colour",
+					"name": "brushed",
+					"shortdesc": "Brushed streaks",
+					"type": "linked_control"
+				},
+				{
+					"label": "Streak count",
+					"linked_widgets": [
+						{
+							"node": "streak",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Streak lines down the tile",
+					"name": "streak_count",
+					"shortdesc": "Streak count",
+					"type": "linked_control"
+				},
+				{
+					"label": "Roughness",
+					"linked_widgets": [
+						{
+							"node": "rough",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Base roughness (polished = low)",
+					"name": "roughness",
+					"shortdesc": "Roughness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Roughness variation",
+					"linked_widgets": [
+						{
+							"node": "r2",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How much the streaks vary the roughness",
+					"name": "rough_var",
+					"shortdesc": "Roughness variation",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "streak",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"iterations": 3,
+				"noise": 1,
+				"persistence": 0.55,
+				"scale_x": 2,
+				"scale_y": 32
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "blotch",
+			"node_position": {
+				"x": 260,
+				"y": 0
+			},
+			"parameters": {
+				"iterations": 3,
+				"noise": 1,
+				"persistence": 0.55,
+				"scale_x": 4,
+				"scale_y": 4
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "blotch_mix",
+			"node_position": {
+				"x": 520,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 0.3,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "streak_mix",
+			"node_position": {
+				"x": 780,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 0.25,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "ramp",
+			"node_position": {
+				"x": 1040,
+				"y": 0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.24,
+							"g": 0.17,
+							"pos": 0.0,
+							"r": 0.16
+						},
+						{
+							"a": 1,
+							"b": 0.62,
+							"g": 0.53,
+							"pos": 0.5,
+							"r": 0.5
+						},
+						{
+							"a": 1,
+							"b": 0.98,
+							"g": 0.92,
+							"pos": 1.0,
+							"r": 0.9
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"type": "colorize"
+		},
+		{
+			"name": "r1",
+			"node_position": {
+				"x": 1300,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "r2",
+			"node_position": {
+				"x": 1560,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.3,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "rough",
+			"node_position": {
+				"x": 1820,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.35,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "one",
+			"node_position": {
+				"x": 2080,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1.0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		}
+	],
+	"parameters": {
+		"blotch": 0.3,
+		"brushed": 0.25,
+		"metal": 5,
+		"metal_ramp": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.24,
+					"g": 0.17,
+					"pos": 0.0,
+					"r": 0.16
+				},
+				{
+					"a": 1,
+					"b": 0.62,
+					"g": 0.53,
+					"pos": 0.5,
+					"r": 0.5
+				},
+				{
+					"a": 1,
+					"b": 0.98,
+					"g": 0.92,
+					"pos": 1.0,
+					"r": 0.9
+				}
+			],
+			"type": "Gradient"
+		},
+		"rough_var": 0.3,
+		"roughness": 0.35,
+		"streak_count": 32
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Metal Surface v1",
+	"type": "graph"
+}

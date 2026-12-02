@@ -1,0 +1,1244 @@
+{
+	"connections": [
+		{
+			"from": "gx",
+			"from_port": 0,
+			"to": "ux",
+			"to_port": 0
+		},
+		{
+			"from": "cols_c",
+			"from_port": 0,
+			"to": "ux",
+			"to_port": 1
+		},
+		{
+			"from": "ux",
+			"from_port": 0,
+			"to": "fu",
+			"to_port": 0
+		},
+		{
+			"from": "fu",
+			"from_port": 0,
+			"to": "ifu",
+			"to_port": 1
+		},
+		{
+			"from": "fu",
+			"from_port": 0,
+			"to": "eu",
+			"to_port": 0
+		},
+		{
+			"from": "ifu",
+			"from_port": 0,
+			"to": "eu",
+			"to_port": 1
+		},
+		{
+			"from": "gy",
+			"from_port": 0,
+			"to": "vy",
+			"to_port": 0
+		},
+		{
+			"from": "rows_c",
+			"from_port": 0,
+			"to": "vy",
+			"to_port": 1
+		},
+		{
+			"from": "vy",
+			"from_port": 0,
+			"to": "fv",
+			"to_port": 0
+		},
+		{
+			"from": "fv",
+			"from_port": 0,
+			"to": "ifv",
+			"to_port": 1
+		},
+		{
+			"from": "fv",
+			"from_port": 0,
+			"to": "ev",
+			"to_port": 0
+		},
+		{
+			"from": "ifv",
+			"from_port": 0,
+			"to": "ev",
+			"to_port": 1
+		},
+		{
+			"from": "eu",
+			"from_port": 0,
+			"to": "xt",
+			"to_port": 0
+		},
+		{
+			"from": "cols_c",
+			"from_port": 0,
+			"to": "xt",
+			"to_port": 1
+		},
+		{
+			"from": "ev",
+			"from_port": 0,
+			"to": "yt",
+			"to_port": 0
+		},
+		{
+			"from": "rows_c",
+			"from_port": 0,
+			"to": "yt",
+			"to_port": 1
+		},
+		{
+			"from": "xt",
+			"from_port": 0,
+			"to": "xd",
+			"to_port": 0
+		},
+		{
+			"from": "inset_c",
+			"from_port": 0,
+			"to": "xd",
+			"to_port": 1
+		},
+		{
+			"from": "yt",
+			"from_port": 0,
+			"to": "yd",
+			"to_port": 0
+		},
+		{
+			"from": "inset_c",
+			"from_port": 0,
+			"to": "yd",
+			"to_port": 1
+		},
+		{
+			"from": "xd",
+			"from_port": 0,
+			"to": "xd2",
+			"to_port": 0
+		},
+		{
+			"from": "xd",
+			"from_port": 0,
+			"to": "xd2",
+			"to_port": 1
+		},
+		{
+			"from": "yd",
+			"from_port": 0,
+			"to": "yd2",
+			"to_port": 0
+		},
+		{
+			"from": "yd",
+			"from_port": 0,
+			"to": "yd2",
+			"to_port": 1
+		},
+		{
+			"from": "xd2",
+			"from_port": 0,
+			"to": "r2",
+			"to_port": 0
+		},
+		{
+			"from": "yd2",
+			"from_port": 0,
+			"to": "r2",
+			"to_port": 1
+		},
+		{
+			"from": "r2",
+			"from_port": 0,
+			"to": "r",
+			"to_port": 0
+		},
+		{
+			"from": "r",
+			"from_port": 0,
+			"to": "q",
+			"to_port": 0
+		},
+		{
+			"from": "q",
+			"from_port": 0,
+			"to": "dome",
+			"to_port": 0
+		},
+		{
+			"from": "dome",
+			"from_port": 0,
+			"to": "dome_s",
+			"to_port": 0
+		},
+		{
+			"from": "panels",
+			"from_port": 0,
+			"to": "plate_s",
+			"to_port": 0
+		},
+		{
+			"from": "plate_s",
+			"from_port": 0,
+			"to": "h",
+			"to_port": 0
+		},
+		{
+			"from": "dome_s",
+			"from_port": 0,
+			"to": "h",
+			"to_port": 1
+		},
+		{
+			"from": "h",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "panels",
+			"from_port": 1,
+			"to": "gen_outputs",
+			"to_port": 1
+		},
+		{
+			"from": "panels",
+			"from_port": 2,
+			"to": "gen_outputs",
+			"to_port": 2
+		},
+		{
+			"from": "plate_s",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 3
+		}
+	],
+	"label": "Metal Plating v1",
+	"longdesc": "Riveted metal plating height: a grid of flat panels with narrow seams and a domed rivet in each panel corner. Outputs follow the layout contract (Height, Tile random, Tiles) plus the panels without rivets as a clean profile.",
+	"name": "metal_plating_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 2000,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Panels with rivets",
+					"name": "out0",
+					"shortdesc": "Height",
+					"type": "f"
+				},
+				{
+					"longdesc": "One random value per panel",
+					"name": "out1",
+					"shortdesc": "Tile random",
+					"type": "f"
+				},
+				{
+					"longdesc": "1 inside a panel, 0 in a seam",
+					"name": "out2",
+					"shortdesc": "Tiles",
+					"type": "f"
+				},
+				{
+					"longdesc": "Panels without the rivets",
+					"name": "out3",
+					"shortdesc": "Profile",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"bevel": 0.012,
+				"columns": 2,
+				"gap": 0.012,
+				"inset": 0.05,
+				"rivet": 0.018,
+				"rivet_h": 0.3,
+				"rows": 2
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Columns",
+					"linked_widgets": [
+						{
+							"node": "panels",
+							"widget": "columns"
+						},
+						{
+							"node": "cols_c",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "Panels across",
+					"name": "columns",
+					"shortdesc": "Columns",
+					"type": "linked_control"
+				},
+				{
+					"label": "Rows",
+					"linked_widgets": [
+						{
+							"node": "panels",
+							"widget": "rows"
+						},
+						{
+							"node": "rows_c",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "Panels down",
+					"name": "rows",
+					"shortdesc": "Rows",
+					"type": "linked_control"
+				},
+				{
+					"label": "Seam width",
+					"linked_widgets": [
+						{
+							"node": "panels",
+							"widget": "gap"
+						}
+					],
+					"longdesc": "Width of the seams as a fraction of the texture",
+					"name": "gap",
+					"shortdesc": "Seam width",
+					"type": "linked_control"
+				},
+				{
+					"label": "Bevel",
+					"linked_widgets": [
+						{
+							"node": "panels",
+							"widget": "bevel"
+						}
+					],
+					"longdesc": "Width of the panel edge bevel as a fraction of the texture",
+					"name": "bevel",
+					"shortdesc": "Bevel",
+					"type": "linked_control"
+				},
+				{
+					"label": "Rivet inset",
+					"linked_widgets": [
+						{
+							"node": "inset_c",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "Distance of the rivets from the panel edges (fraction of the texture)",
+					"name": "inset",
+					"shortdesc": "Rivet inset",
+					"type": "linked_control"
+				},
+				{
+					"label": "Rivet size",
+					"linked_widgets": [
+						{
+							"node": "q",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Rivet radius (fraction of the texture)",
+					"name": "rivet",
+					"shortdesc": "Rivet size",
+					"type": "linked_control"
+				},
+				{
+					"label": "Rivet height",
+					"linked_widgets": [
+						{
+							"node": "dome_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How far rivets rise above the panels",
+					"name": "rivet_h",
+					"shortdesc": "Rivet height",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "gx",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"mirror": false,
+				"repeat": 1,
+				"rotate": 0
+			},
+			"type": "gradient"
+		},
+		{
+			"name": "gy",
+			"node_position": {
+				"x": 260,
+				"y": 0
+			},
+			"parameters": {
+				"mirror": false,
+				"repeat": 1,
+				"rotate": 90
+			},
+			"type": "gradient"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen",
+					"from_port": 1,
+					"to": "shade",
+					"to_port": 0
+				},
+				{
+					"from": "gen",
+					"from_port": 1,
+					"to": "random",
+					"to_port": 0
+				},
+				{
+					"from": "gen",
+					"from_port": 0,
+					"to": "height_shaped",
+					"to_port": 0
+				},
+				{
+					"from": "shade",
+					"from_port": 0,
+					"to": "height_shaped",
+					"to_port": 1
+				},
+				{
+					"from": "gen",
+					"from_port": 0,
+					"to": "tiles_mask",
+					"to_port": 0
+				},
+				{
+					"from": "height_shaped",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "random",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "tiles_mask",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 2
+				},
+				{
+					"from": "g_c",
+					"from_port": 0,
+					"to": "mortar_map",
+					"to_port": 0
+				},
+				{
+					"from": "rows_c",
+					"from_port": 0,
+					"to": "mortar_map",
+					"to_port": 1
+				},
+				{
+					"from": "b_c",
+					"from_port": 0,
+					"to": "bevel_map",
+					"to_port": 0
+				},
+				{
+					"from": "rows_c",
+					"from_port": 0,
+					"to": "rows2_c",
+					"to_port": 0
+				},
+				{
+					"from": "rows2_c",
+					"from_port": 0,
+					"to": "bevel_map",
+					"to_port": 1
+				},
+				{
+					"from": "mortar_map",
+					"from_port": 0,
+					"to": "gen",
+					"to_port": 0
+				},
+				{
+					"from": "bevel_map",
+					"from_port": 0,
+					"to": "gen",
+					"to_port": 1
+				}
+			],
+			"label": "Layout Bricks v1",
+			"longdesc": "Tile layout (contract v1: outputs Height, Tile random, Tiles). Rectangular layouts with a Pattern choice: Running Bond, English Bond, Flemish Bond, Herringbone, Basket Weave, Spanish Bond. Grid = Running Bond with Offset 0. Height = domed tiles with narrow gaps (painted style), Tile random = one random value per tile, Tiles = 1 inside a tile and 0 in the gap. Use for walls and floors; all layouts share these outputs so materials and the compositor can swap them.",
+			"name": "panels",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Tile height: domed tiles, gaps at 0",
+							"name": "out0",
+							"shortdesc": "height",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "One random value per tile",
+							"name": "out1",
+							"shortdesc": "tile_random",
+							"type": "f"
+						},
+						{
+							"longdesc": "1 inside a tile, 0 in the gap",
+							"name": "out2",
+							"shortdesc": "tiles",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"bevel": 0.012,
+						"columns": 2,
+						"dome": 0.15,
+						"gap": 0.012,
+						"pattern": 0,
+						"round": 0.02,
+						"row_offset": 0,
+						"rows": 2
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Pattern",
+							"linked_widgets": [
+								{
+									"node": "gen",
+									"widget": "pattern"
+								}
+							],
+							"longdesc": "Running Bond, English Bond, Flemish Bond, Herringbone, Basket Weave, Spanish Bond",
+							"name": "pattern",
+							"shortdesc": "Pattern",
+							"type": "linked_control"
+						},
+						{
+							"label": "Columns",
+							"linked_widgets": [
+								{
+									"node": "gen",
+									"widget": "columns"
+								}
+							],
+							"longdesc": "Tiles across",
+							"name": "columns",
+							"shortdesc": "Columns",
+							"type": "linked_control"
+						},
+						{
+							"label": "Rows",
+							"linked_widgets": [
+								{
+									"node": "gen",
+									"widget": "rows"
+								},
+								{
+									"node": "rows_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Tiles down",
+							"name": "rows",
+							"shortdesc": "Rows",
+							"type": "linked_control"
+						},
+						{
+							"label": "Offset",
+							"linked_widgets": [
+								{
+									"node": "gen",
+									"widget": "row_offset"
+								}
+							],
+							"longdesc": "Row offset (0 = square grid, 0.5 = running bond)",
+							"name": "row_offset",
+							"shortdesc": "Offset",
+							"type": "linked_control"
+						},
+						{
+							"label": "Gap width",
+							"linked_widgets": [
+								{
+									"node": "g_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Width of the gap between neighbouring tiles as a fraction of the texture (0.02 = 2%), the same for every layout and any tile count",
+							"name": "gap",
+							"shortdesc": "Gap width",
+							"type": "linked_control"
+						},
+						{
+							"label": "Bevel",
+							"linked_widgets": [
+								{
+									"node": "b_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Width of the sloped tile edge as a fraction of the texture, the same for every layout and any tile count",
+							"name": "bevel",
+							"shortdesc": "Bevel",
+							"type": "linked_control"
+						},
+						{
+							"label": "Round",
+							"linked_widgets": [
+								{
+									"node": "gen",
+									"widget": "round"
+								}
+							],
+							"longdesc": "Corner rounding",
+							"name": "round",
+							"shortdesc": "Round",
+							"type": "linked_control"
+						},
+						{
+							"label": "Dome",
+							"linked_widgets": [
+								{
+									"node": "height_shaped",
+									"widget": "amount1"
+								}
+							],
+							"longdesc": "How strongly tiles are domed (painted puffy look)",
+							"name": "dome",
+							"shortdesc": "Dome",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "gen",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"bevel": 0.5,
+						"columns": 2,
+						"corner": 0,
+						"mortar": 0.5,
+						"pattern": 0,
+						"repeat": 1,
+						"round": 0.02,
+						"row_offset": 0,
+						"rows": 2
+					},
+					"type": "bricks3"
+				},
+				{
+					"name": "shade",
+					"node_position": {
+						"x": 260,
+						"y": -150.0
+					},
+					"parameters": {
+						"grad": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 0,
+									"g": 0,
+									"pos": 0,
+									"r": 0
+								},
+								{
+									"a": 1,
+									"b": 1,
+									"g": 1,
+									"pos": 1,
+									"r": 1
+								}
+							],
+							"type": "Gradient"
+						},
+						"layers": 1,
+						"mode": 0,
+						"r_offset": 0,
+						"r_rotate": 0,
+						"rotate": 180
+					},
+					"type": "fill_to_gradient2"
+				},
+				{
+					"generic_size": 1,
+					"name": "height_shaped",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount1": 0.15,
+						"blend_type1": 2
+					},
+					"type": "blend2"
+				},
+				{
+					"name": "random",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"edgecolor": 1
+					},
+					"type": "fill_to_random_grey2"
+				},
+				{
+					"name": "tiles_mask",
+					"node_position": {
+						"x": 260,
+						"y": 150.0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.01,
+						"width": 0.01
+					},
+					"type": "tones_step"
+				},
+				{
+					"name": "g_c",
+					"node_position": {
+						"x": -300,
+						"y": 700
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.012,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "b_c",
+					"node_position": {
+						"x": -300,
+						"y": 800
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.012,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "rows_c",
+					"node_position": {
+						"x": -300,
+						"y": 900
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 2,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "rows2_c",
+					"node_position": {
+						"x": -100,
+						"y": 900
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 2,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "mortar_map",
+					"node_position": {
+						"x": 100,
+						"y": 700
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "bevel_map",
+					"node_position": {
+						"x": 100,
+						"y": 800
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				}
+			],
+			"parameters": {
+				"bevel": 0.012,
+				"columns": 2,
+				"dome": 0.15,
+				"gap": 0.012,
+				"pattern": 0,
+				"round": 0.02,
+				"row_offset": 0,
+				"rows": 2
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Layout Bricks v1",
+			"type": "graph"
+		},
+		{
+			"name": "cols_c",
+			"node_position": {
+				"x": 780,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 2,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "rows_c",
+			"node_position": {
+				"x": 1040,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 2,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "ux",
+			"node_position": {
+				"x": 1300,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "fu",
+			"node_position": {
+				"x": 1560,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 12
+			},
+			"type": "math"
+		},
+		{
+			"name": "ifu",
+			"node_position": {
+				"x": 1820,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "eu",
+			"node_position": {
+				"x": 2080,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 13
+			},
+			"type": "math"
+		},
+		{
+			"name": "vy",
+			"node_position": {
+				"x": 2340,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "fv",
+			"node_position": {
+				"x": 2600,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 12
+			},
+			"type": "math"
+		},
+		{
+			"name": "ifv",
+			"node_position": {
+				"x": 2860,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "ev",
+			"node_position": {
+				"x": 3120,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 13
+			},
+			"type": "math"
+		},
+		{
+			"name": "xt",
+			"node_position": {
+				"x": 3380,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "yt",
+			"node_position": {
+				"x": 3640,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "inset_c",
+			"node_position": {
+				"x": 3900,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.05,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "xd",
+			"node_position": {
+				"x": 4160,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "yd",
+			"node_position": {
+				"x": 4420,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "xd2",
+			"node_position": {
+				"x": 4680,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "yd2",
+			"node_position": {
+				"x": 4940,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "r2",
+			"node_position": {
+				"x": 5200,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "r",
+			"node_position": {
+				"x": 5460,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 36
+			},
+			"type": "math"
+		},
+		{
+			"name": "q",
+			"node_position": {
+				"x": 5720,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.018,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "dome",
+			"node_position": {
+				"x": 5980,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 19
+			},
+			"type": "math"
+		},
+		{
+			"name": "dome_s",
+			"node_position": {
+				"x": 6240,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.3,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "plate_s",
+			"node_position": {
+				"x": 6500,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.65,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "h",
+			"node_position": {
+				"x": 6760,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		}
+	],
+	"parameters": {
+		"bevel": 0.012,
+		"columns": 2,
+		"gap": 0.012,
+		"inset": 0.05,
+		"rivet": 0.018,
+		"rivet_h": 0.3,
+		"rows": 2
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Metal Plating v1",
+	"type": "graph"
+}

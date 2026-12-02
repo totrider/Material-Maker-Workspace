@@ -1,0 +1,718 @@
+{
+	"connections": [
+		{
+			"from": "cells",
+			"from_port": 0,
+			"to": "ramp",
+			"to_port": 0
+		},
+		{
+			"from": "ramp",
+			"from_port": 0,
+			"to": "bar",
+			"to_port": 0
+		},
+		{
+			"from": "bar",
+			"from_port": 0,
+			"to": "bar_s",
+			"to_port": 0
+		},
+		{
+			"from": "bar_s",
+			"from_port": 0,
+			"to": "h",
+			"to_port": 0
+		},
+		{
+			"from": "ramp",
+			"from_port": 0,
+			"to": "solid",
+			"to_port": 0
+		},
+		{
+			"from": "h",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "solid",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		},
+		{
+			"from": "bar",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 2
+		}
+	],
+	"label": "Metal Grate v1",
+	"longdesc": "Metal grate: a grid of rounded bars with open holes. Outputs the bar height and an Opacity mask (1 on the bars, 0 in the holes) for a cutout material.",
+	"name": "metal_grate_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 2000,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Bar height",
+					"name": "out0",
+					"shortdesc": "Height",
+					"type": "f"
+				},
+				{
+					"longdesc": "1 on the bars, 0 in the holes",
+					"name": "out1",
+					"shortdesc": "Opacity",
+					"type": "f"
+				},
+				{
+					"longdesc": "Rounded bar profile",
+					"name": "out2",
+					"shortdesc": "Profile",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"bar": 0.03,
+				"columns": 6,
+				"round": 0.0,
+				"rows": 6
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Columns",
+					"linked_widgets": [
+						{
+							"node": "cells",
+							"widget": "columns"
+						}
+					],
+					"longdesc": "Holes across",
+					"name": "columns",
+					"shortdesc": "Columns",
+					"type": "linked_control"
+				},
+				{
+					"label": "Rows",
+					"linked_widgets": [
+						{
+							"node": "cells",
+							"widget": "rows"
+						}
+					],
+					"longdesc": "Holes down",
+					"name": "rows",
+					"shortdesc": "Rows",
+					"type": "linked_control"
+				},
+				{
+					"label": "Bar width",
+					"linked_widgets": [
+						{
+							"node": "cells",
+							"widget": "bevel"
+						}
+					],
+					"longdesc": "Half the bar width as a fraction of the texture",
+					"name": "bar",
+					"shortdesc": "Bar width",
+					"type": "linked_control"
+				},
+				{
+					"label": "Hole rounding",
+					"linked_widgets": [
+						{
+							"node": "cells",
+							"widget": "round"
+						}
+					],
+					"longdesc": "Rounding of the hole corners",
+					"name": "round",
+					"shortdesc": "Hole rounding",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"connections": [
+				{
+					"from": "gen",
+					"from_port": 1,
+					"to": "shade",
+					"to_port": 0
+				},
+				{
+					"from": "gen",
+					"from_port": 1,
+					"to": "random",
+					"to_port": 0
+				},
+				{
+					"from": "gen",
+					"from_port": 0,
+					"to": "height_shaped",
+					"to_port": 0
+				},
+				{
+					"from": "shade",
+					"from_port": 0,
+					"to": "height_shaped",
+					"to_port": 1
+				},
+				{
+					"from": "gen",
+					"from_port": 0,
+					"to": "tiles_mask",
+					"to_port": 0
+				},
+				{
+					"from": "height_shaped",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "random",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "tiles_mask",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 2
+				},
+				{
+					"from": "g_c",
+					"from_port": 0,
+					"to": "mortar_map",
+					"to_port": 0
+				},
+				{
+					"from": "rows_c",
+					"from_port": 0,
+					"to": "mortar_map",
+					"to_port": 1
+				},
+				{
+					"from": "b_c",
+					"from_port": 0,
+					"to": "bevel_map",
+					"to_port": 0
+				},
+				{
+					"from": "rows_c",
+					"from_port": 0,
+					"to": "rows2_c",
+					"to_port": 0
+				},
+				{
+					"from": "rows2_c",
+					"from_port": 0,
+					"to": "bevel_map",
+					"to_port": 1
+				},
+				{
+					"from": "mortar_map",
+					"from_port": 0,
+					"to": "gen",
+					"to_port": 0
+				},
+				{
+					"from": "bevel_map",
+					"from_port": 0,
+					"to": "gen",
+					"to_port": 1
+				}
+			],
+			"label": "Layout Bricks v1",
+			"longdesc": "Tile layout (contract v1: outputs Height, Tile random, Tiles). Rectangular layouts with a Pattern choice: Running Bond, English Bond, Flemish Bond, Herringbone, Basket Weave, Spanish Bond. Grid = Running Bond with Offset 0. Height = domed tiles with narrow gaps (painted style), Tile random = one random value per tile, Tiles = 1 inside a tile and 0 in the gap. Use for walls and floors; all layouts share these outputs so materials and the compositor can swap them.",
+			"name": "cells",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Tile height: domed tiles, gaps at 0",
+							"name": "out0",
+							"shortdesc": "height",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "One random value per tile",
+							"name": "out1",
+							"shortdesc": "tile_random",
+							"type": "f"
+						},
+						{
+							"longdesc": "1 inside a tile, 0 in the gap",
+							"name": "out2",
+							"shortdesc": "tiles",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"bevel": 0.03,
+						"columns": 6,
+						"dome": 0.0,
+						"gap": 0.0,
+						"pattern": 0,
+						"round": 0.0,
+						"row_offset": 0,
+						"rows": 6
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Pattern",
+							"linked_widgets": [
+								{
+									"node": "gen",
+									"widget": "pattern"
+								}
+							],
+							"longdesc": "Running Bond, English Bond, Flemish Bond, Herringbone, Basket Weave, Spanish Bond",
+							"name": "pattern",
+							"shortdesc": "Pattern",
+							"type": "linked_control"
+						},
+						{
+							"label": "Columns",
+							"linked_widgets": [
+								{
+									"node": "gen",
+									"widget": "columns"
+								}
+							],
+							"longdesc": "Tiles across",
+							"name": "columns",
+							"shortdesc": "Columns",
+							"type": "linked_control"
+						},
+						{
+							"label": "Rows",
+							"linked_widgets": [
+								{
+									"node": "gen",
+									"widget": "rows"
+								},
+								{
+									"node": "rows_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Tiles down",
+							"name": "rows",
+							"shortdesc": "Rows",
+							"type": "linked_control"
+						},
+						{
+							"label": "Offset",
+							"linked_widgets": [
+								{
+									"node": "gen",
+									"widget": "row_offset"
+								}
+							],
+							"longdesc": "Row offset (0 = square grid, 0.5 = running bond)",
+							"name": "row_offset",
+							"shortdesc": "Offset",
+							"type": "linked_control"
+						},
+						{
+							"label": "Gap width",
+							"linked_widgets": [
+								{
+									"node": "g_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Width of the gap between neighbouring tiles as a fraction of the texture (0.02 = 2%), the same for every layout and any tile count",
+							"name": "gap",
+							"shortdesc": "Gap width",
+							"type": "linked_control"
+						},
+						{
+							"label": "Bevel",
+							"linked_widgets": [
+								{
+									"node": "b_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Width of the sloped tile edge as a fraction of the texture, the same for every layout and any tile count",
+							"name": "bevel",
+							"shortdesc": "Bevel",
+							"type": "linked_control"
+						},
+						{
+							"label": "Round",
+							"linked_widgets": [
+								{
+									"node": "gen",
+									"widget": "round"
+								}
+							],
+							"longdesc": "Corner rounding",
+							"name": "round",
+							"shortdesc": "Round",
+							"type": "linked_control"
+						},
+						{
+							"label": "Dome",
+							"linked_widgets": [
+								{
+									"node": "height_shaped",
+									"widget": "amount1"
+								}
+							],
+							"longdesc": "How strongly tiles are domed (painted puffy look)",
+							"name": "dome",
+							"shortdesc": "Dome",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "gen",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"bevel": 0.5,
+						"columns": 6,
+						"corner": 0,
+						"mortar": 0.5,
+						"pattern": 0,
+						"repeat": 1,
+						"round": 0.0,
+						"row_offset": 0,
+						"rows": 6
+					},
+					"type": "bricks3"
+				},
+				{
+					"name": "shade",
+					"node_position": {
+						"x": 260,
+						"y": -150.0
+					},
+					"parameters": {
+						"grad": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 0,
+									"g": 0,
+									"pos": 0,
+									"r": 0
+								},
+								{
+									"a": 1,
+									"b": 1,
+									"g": 1,
+									"pos": 1,
+									"r": 1
+								}
+							],
+							"type": "Gradient"
+						},
+						"layers": 1,
+						"mode": 0,
+						"r_offset": 0,
+						"r_rotate": 0,
+						"rotate": 180
+					},
+					"type": "fill_to_gradient2"
+				},
+				{
+					"generic_size": 1,
+					"name": "height_shaped",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount1": 0.0,
+						"blend_type1": 2
+					},
+					"type": "blend2"
+				},
+				{
+					"name": "random",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"edgecolor": 1
+					},
+					"type": "fill_to_random_grey2"
+				},
+				{
+					"name": "tiles_mask",
+					"node_position": {
+						"x": 260,
+						"y": 150.0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.01,
+						"width": 0.01
+					},
+					"type": "tones_step"
+				},
+				{
+					"name": "g_c",
+					"node_position": {
+						"x": -300,
+						"y": 700
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "b_c",
+					"node_position": {
+						"x": -300,
+						"y": 800
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.03,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "rows_c",
+					"node_position": {
+						"x": -300,
+						"y": 900
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 6,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "rows2_c",
+					"node_position": {
+						"x": -100,
+						"y": 900
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 2,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "mortar_map",
+					"node_position": {
+						"x": 100,
+						"y": 700
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "bevel_map",
+					"node_position": {
+						"x": 100,
+						"y": 800
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				}
+			],
+			"parameters": {
+				"bevel": 0.03,
+				"columns": 6,
+				"dome": 0.0,
+				"gap": 0.0,
+				"pattern": 0,
+				"round": 0.0,
+				"row_offset": 0,
+				"rows": 6
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Layout Bricks v1",
+			"type": "graph"
+		},
+		{
+			"name": "ramp",
+			"node_position": {
+				"x": 260,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "bar",
+			"node_position": {
+				"x": 520,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 19
+			},
+			"type": "math"
+		},
+		{
+			"name": "bar_s",
+			"node_position": {
+				"x": 780,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.7,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "h",
+			"node_position": {
+				"x": 1040,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.25,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "solid",
+			"node_position": {
+				"x": 1300,
+				"y": 0
+			},
+			"parameters": {
+				"invert": true,
+				"value": 0.97,
+				"width": 0.02
+			},
+			"type": "tones_step"
+		}
+	],
+	"parameters": {
+		"bar": 0.03,
+		"columns": 6,
+		"round": 0.0,
+		"rows": 6
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Metal Grate v1",
+	"type": "graph"
+}
