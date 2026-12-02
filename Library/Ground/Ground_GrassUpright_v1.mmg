@@ -1699,46 +1699,148 @@
 			"to_port": 0
 		},
 		{
-			"from": "wb",
+			"from": "mid",
 			"from_port": 0,
-			"to": "m1",
+			"to": "pm0",
 			"to_port": 0
 		},
 		{
-			"from": "wm",
+			"from": "fk_c",
 			"from_port": 0,
-			"to": "m1",
+			"to": "pm0",
 			"to_port": 1
 		},
 		{
-			"from": "m1",
+			"from": "pm0",
 			"from_port": 0,
-			"to": "all",
+			"to": "pm",
 			"to_port": 0
 		},
 		{
 			"from": "front",
 			"from_port": 0,
-			"to": "all",
+			"to": "pf0",
+			"to_port": 0
+		},
+		{
+			"from": "fk_c",
+			"from_port": 0,
+			"to": "pf0",
 			"to_port": 1
 		},
 		{
-			"from": "all",
+			"from": "pf0",
 			"from_port": 0,
-			"to": "mask",
+			"to": "pf",
 			"to_port": 0
 		},
 		{
 			"from": "wm",
 			"from_port": 0,
-			"to": "vm0",
+			"to": "l1a",
 			"to_port": 0
 		},
 		{
 			"from": "wb",
 			"from_port": 0,
-			"to": "vm0",
+			"to": "l1a",
 			"to_port": 1
+		},
+		{
+			"from": "l1a",
+			"from_port": 0,
+			"to": "l1b",
+			"to_port": 0
+		},
+		{
+			"from": "pm",
+			"from_port": 0,
+			"to": "l1b",
+			"to_port": 1
+		},
+		{
+			"from": "wb",
+			"from_port": 0,
+			"to": "l1",
+			"to_port": 0
+		},
+		{
+			"from": "l1b",
+			"from_port": 0,
+			"to": "l1",
+			"to_port": 1
+		},
+		{
+			"from": "front",
+			"from_port": 0,
+			"to": "l2a",
+			"to_port": 0
+		},
+		{
+			"from": "l1",
+			"from_port": 0,
+			"to": "l2a",
+			"to_port": 1
+		},
+		{
+			"from": "l2a",
+			"from_port": 0,
+			"to": "l2b",
+			"to_port": 0
+		},
+		{
+			"from": "pf",
+			"from_port": 0,
+			"to": "l2b",
+			"to_port": 1
+		},
+		{
+			"from": "l1",
+			"from_port": 0,
+			"to": "all",
+			"to_port": 0
+		},
+		{
+			"from": "l2b",
+			"from_port": 0,
+			"to": "all",
+			"to_port": 1
+		},
+		{
+			"from": "back",
+			"from_port": 0,
+			"to": "any1",
+			"to_port": 0
+		},
+		{
+			"from": "mid",
+			"from_port": 0,
+			"to": "any1",
+			"to_port": 1
+		},
+		{
+			"from": "any1",
+			"from_port": 0,
+			"to": "any",
+			"to_port": 0
+		},
+		{
+			"from": "front",
+			"from_port": 0,
+			"to": "any",
+			"to_port": 1
+		},
+		{
+			"from": "any",
+			"from_port": 0,
+			"to": "mask",
+			"to_port": 0
+		},
+		{
+			"from": "pm",
+			"from_port": 0,
+			"to": "vm0",
+			"to_port": 0
 		},
 		{
 			"from": "vm0",
@@ -1747,16 +1849,10 @@
 			"to_port": 0
 		},
 		{
-			"from": "front",
+			"from": "pf",
 			"from_port": 0,
 			"to": "vf0",
 			"to_port": 0
-		},
-		{
-			"from": "m1",
-			"from_port": 0,
-			"to": "vf0",
-			"to_port": 1
 		},
 		{
 			"from": "vf0",
@@ -1938,6 +2034,7 @@
 				"bend": 1.0,
 				"edge_grow": 1.0,
 				"edge_h": 0.6,
+				"foot_k": 8.0,
 				"front_n": 8,
 				"front_s": 0.27,
 				"len": 1.0,
@@ -2126,6 +2223,19 @@
 					"longdesc": "Random lean of the blades in degrees from straight up (180 = every direction)",
 					"name": "angle",
 					"shortdesc": "Angle spread",
+					"type": "linked_control"
+				},
+				{
+					"label": "Foot reveal",
+					"linked_widgets": [
+						{
+							"node": "fk_c",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "How quickly a blade shows over the blades beneath it as it rises from its foot (higher = sharper, lower = the foot blends further up the blade)",
+					"name": "foot_k",
+					"shortdesc": "Foot reveal",
 					"type": "linked_control"
 				},
 				{
@@ -2931,7 +3041,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.92,
+				"default_in2": 1.0,
 				"op": 2
 			},
 			"type": "math"
@@ -2945,7 +3055,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.08,
+				"default_in2": 0.0,
 				"op": 0
 			},
 			"type": "math"
@@ -3589,7 +3699,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.92,
+				"default_in2": 1.0,
 				"op": 2
 			},
 			"type": "math"
@@ -3603,7 +3713,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.08,
+				"default_in2": 0.0,
 				"op": 0
 			},
 			"type": "math"
@@ -4247,7 +4357,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.92,
+				"default_in2": 1.0,
 				"op": 2
 			},
 			"type": "math"
@@ -4261,7 +4371,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.08,
+				"default_in2": 0.0,
 				"op": 0
 			},
 			"type": "math"
@@ -4905,7 +5015,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.92,
+				"default_in2": 1.0,
 				"op": 2
 			},
 			"type": "math"
@@ -4919,7 +5029,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.08,
+				"default_in2": 0.0,
 				"op": 0
 			},
 			"type": "math"
@@ -5139,37 +5249,163 @@
 			"type": "math"
 		},
 		{
-			"name": "m1",
+			"name": "fk_c",
 			"node_position": {
 				"x": 53300,
 				"y": 0
 			},
 			"parameters": {
-				"clamp": true,
+				"clamp": false,
+				"default_in1": 8.0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "pm0",
+			"node_position": {
+				"x": 53560,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
 				"default_in1": 0,
 				"default_in2": 0,
-				"op": 14
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "pm",
+			"node_position": {
+				"x": 53820,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "pf0",
+			"node_position": {
+				"x": 54080,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "pf",
+			"node_position": {
+				"x": 54340,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "l1a",
+			"node_position": {
+				"x": 54600,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "l1b",
+			"node_position": {
+				"x": 54860,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "l1",
+			"node_position": {
+				"x": 55120,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "l2a",
+			"node_position": {
+				"x": 55380,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "l2b",
+			"node_position": {
+				"x": 55640,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
 			},
 			"type": "math"
 		},
 		{
 			"name": "all",
 			"node_position": {
-				"x": 53560,
+				"x": 55900,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": true,
 				"default_in1": 0,
 				"default_in2": 0,
-				"op": 14
+				"op": 0
 			},
 			"type": "math"
 		},
 		{
 			"name": "h_buf",
 			"node_position": {
-				"x": 53820,
+				"x": 56160,
 				"y": 0
 			},
 			"parameters": {
@@ -5180,9 +5416,37 @@
 			"type": "buffer"
 		},
 		{
+			"name": "any1",
+			"node_position": {
+				"x": 56420,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "any",
+			"node_position": {
+				"x": 56680,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
 			"name": "mask",
 			"node_position": {
-				"x": 54080,
+				"x": 56940,
 				"y": 0
 			},
 			"parameters": {
@@ -5195,13 +5459,13 @@
 		{
 			"name": "vm0",
 			"node_position": {
-				"x": 54340,
+				"x": 57200,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0,
+				"default_in2": 0.5,
 				"op": 1
 			},
 			"type": "math"
@@ -5209,7 +5473,7 @@
 		{
 			"name": "vm",
 			"node_position": {
-				"x": 54600,
+				"x": 57460,
 				"y": 0
 			},
 			"parameters": {
@@ -5223,13 +5487,13 @@
 		{
 			"name": "vf0",
 			"node_position": {
-				"x": 54860,
+				"x": 57720,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0,
+				"default_in2": 0.5,
 				"op": 1
 			},
 			"type": "math"
@@ -5237,7 +5501,7 @@
 		{
 			"name": "vf",
 			"node_position": {
-				"x": 55120,
+				"x": 57980,
 				"y": 0
 			},
 			"parameters": {
@@ -5251,7 +5515,7 @@
 		{
 			"name": "var1",
 			"node_position": {
-				"x": 55380,
+				"x": 58240,
 				"y": 0
 			},
 			"parameters": {
@@ -5263,7 +5527,7 @@
 		{
 			"name": "var2",
 			"node_position": {
-				"x": 55640,
+				"x": 58500,
 				"y": 0
 			},
 			"parameters": {
@@ -5275,7 +5539,7 @@
 		{
 			"name": "lyr_a",
 			"node_position": {
-				"x": 55900,
+				"x": 58760,
 				"y": 0
 			},
 			"parameters": {
@@ -5289,7 +5553,7 @@
 		{
 			"name": "lyr_b",
 			"node_position": {
-				"x": 56160,
+				"x": 59020,
 				"y": 0
 			},
 			"parameters": {
@@ -5303,7 +5567,7 @@
 		{
 			"name": "lyr_c",
 			"node_position": {
-				"x": 56420,
+				"x": 59280,
 				"y": 0
 			},
 			"parameters": {
@@ -5317,7 +5581,7 @@
 		{
 			"name": "lyr",
 			"node_position": {
-				"x": 56680,
+				"x": 59540,
 				"y": 0
 			},
 			"parameters": {
@@ -5339,6 +5603,7 @@
 		"bend": 1.0,
 		"edge_grow": 1.0,
 		"edge_h": 0.6,
+		"foot_k": 8.0,
 		"front_n": 8,
 		"front_s": 0.27,
 		"len": 1.0,
