@@ -1,0 +1,505 @@
+{
+	"connections": [
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "occ",
+			"to_port": 0
+		},
+		{
+			"from": "occ",
+			"from_port": 0,
+			"to": "cav_inv",
+			"to_port": 1
+		},
+		{
+			"from": "cav_inv",
+			"from_port": 0,
+			"to": "cav",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "curv",
+			"to_port": 0
+		},
+		{
+			"from": "curv",
+			"from_port": 0,
+			"to": "curv_r",
+			"to_port": 0
+		},
+		{
+			"from": "curv_r",
+			"from_port": 0,
+			"to": "edge_sub",
+			"to_port": 0
+		},
+		{
+			"from": "edge_sub",
+			"from_port": 0,
+			"to": "edge",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "nm",
+			"to_port": 0
+		},
+		{
+			"from": "nm",
+			"from_port": 0,
+			"to": "nm_g",
+			"to_port": 0
+		},
+		{
+			"from": "nm_g",
+			"from_port": 1,
+			"to": "ledge_sub",
+			"to_port": 0
+		},
+		{
+			"from": "ledge_sub",
+			"from_port": 0,
+			"to": "ledge",
+			"to_port": 0
+		},
+		{
+			"from": "ledge",
+			"from_port": 0,
+			"to": "flow_src",
+			"to_port": 0
+		},
+		{
+			"from": "cav",
+			"from_port": 0,
+			"to": "flow_src",
+			"to_port": 1
+		},
+		{
+			"from": "flow_src",
+			"from_port": 0,
+			"to": "flow_blur",
+			"to_port": 0
+		},
+		{
+			"from": "flow_blur",
+			"from_port": 0,
+			"to": "flow_r",
+			"to_port": 0
+		},
+		{
+			"from": "cav",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "edge",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		},
+		{
+			"from": "ledge",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 2
+		},
+		{
+			"from": "flow_gain",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 3
+		},
+		{
+			"from": "flow_r",
+			"from_port": 0,
+			"to": "flow_gain",
+			"to_port": 0
+		}
+	],
+	"label": "Masks Kit v1",
+	"longdesc": "From a height map, derives four \"where should it go\" masks: Cavity (cracks, joints, pits), Edges (convex, exposed corners), Ledges (surfaces facing up, where dust and moss collect) and Flow (Ledges and Cavity smeared vertically, for streaks and runs). Driver for the overlay parts (moss, rust, stains, edge wear). Input white = high.",
+	"name": "masks_kit_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Height map (white = high)",
+					"name": "port0",
+					"shortdesc": "height",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 1820,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Cavity: 1 in cracks, joints and pits",
+					"name": "out0",
+					"shortdesc": "cavity",
+					"type": "f"
+				},
+				{
+					"longdesc": "Edges: 1 on convex, exposed edges and corners",
+					"name": "out1",
+					"shortdesc": "edges",
+					"type": "f"
+				},
+				{
+					"longdesc": "Ledges: 1 on surfaces that slope up (collect dust, moss, water)",
+					"name": "out2",
+					"shortdesc": "ledges",
+					"type": "f"
+				},
+				{
+					"longdesc": "Flow: Ledges and Cavity smeared vertically, for streaks and runs",
+					"name": "out3",
+					"shortdesc": "flow",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"cavity_amount": 1.5,
+				"cavity_reach": 0.4,
+				"edge_reach": 0.25,
+				"flow_gain": 0.6,
+				"flow_length": 60,
+				"ledge_reach": 0.06,
+				"ledge_slope": 2
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Cavity depth",
+					"linked_widgets": [
+						{
+							"node": "occ",
+							"widget": "param2"
+						}
+					],
+					"longdesc": "AO strength for the Cavity mask",
+					"name": "cavity_amount",
+					"shortdesc": "Cavity depth",
+					"type": "linked_control"
+				},
+				{
+					"label": "Cavity reach",
+					"linked_widgets": [
+						{
+							"node": "cav",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Divisor on cavity darkness: lower = more area counts as cavity",
+					"name": "cavity_reach",
+					"shortdesc": "Cavity reach",
+					"type": "linked_control"
+				},
+				{
+					"label": "Edge reach",
+					"linked_widgets": [
+						{
+							"node": "edge",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Lower = more of every convex edge counts as exposed",
+					"name": "edge_reach",
+					"shortdesc": "Edge reach",
+					"type": "linked_control"
+				},
+				{
+					"label": "Ledge normal strength",
+					"linked_widgets": [
+						{
+							"node": "nm",
+							"widget": "strength"
+						}
+					],
+					"longdesc": "How steep a surface must be to count; higher = more sensitive",
+					"name": "ledge_slope",
+					"shortdesc": "Ledge normal strength",
+					"type": "linked_control"
+				},
+				{
+					"label": "Ledge reach",
+					"linked_widgets": [
+						{
+							"node": "ledge",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Lower = more upward-facing area counts as a ledge",
+					"name": "ledge_reach",
+					"shortdesc": "Ledge reach",
+					"type": "linked_control"
+				},
+				{
+					"label": "Flow length",
+					"linked_widgets": [
+						{
+							"node": "flow_blur",
+							"widget": "param1"
+						}
+					],
+					"longdesc": "Length of the vertical smear",
+					"name": "flow_length",
+					"shortdesc": "Flow length",
+					"type": "linked_control"
+				},
+				{
+					"label": "Flow strength",
+					"linked_widgets": [
+						{
+							"node": "flow_gain",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Lower = stronger, more contrasty streaks",
+					"name": "flow_gain",
+					"shortdesc": "Flow strength",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "occ",
+			"node_position": {
+				"x": 0,
+				"y": -150.0
+			},
+			"parameters": {
+				"param0": 9,
+				"param2": 1.5
+			},
+			"type": "occlusion"
+		},
+		{
+			"name": "cav_inv",
+			"node_position": {
+				"x": 260,
+				"y": -150.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 1,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "cav",
+			"node_position": {
+				"x": 520,
+				"y": -150.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.4,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "curv",
+			"node_position": {
+				"x": 0,
+				"y": 0.0
+			},
+			"parameters": {
+				"param0": 9,
+				"param2": 0.6
+			},
+			"type": "smooth_curvature"
+		},
+		{
+			"name": "curv_r",
+			"node_position": {
+				"x": 260,
+				"y": 0.0
+			},
+			"parameters": {},
+			"type": "decompose"
+		},
+		{
+			"name": "edge_sub",
+			"node_position": {
+				"x": 520,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "edge",
+			"node_position": {
+				"x": 780,
+				"y": -75.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.25,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "nm",
+			"node_position": {
+				"x": 0,
+				"y": 150.0
+			},
+			"parameters": {
+				"buffer": 1,
+				"param2": 0,
+				"size": 9,
+				"strength": 2
+			},
+			"type": "normal_map2"
+		},
+		{
+			"name": "nm_g",
+			"node_position": {
+				"x": 260,
+				"y": 150.0
+			},
+			"parameters": {},
+			"type": "decompose"
+		},
+		{
+			"name": "ledge_sub",
+			"node_position": {
+				"x": 520,
+				"y": 150.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "ledge",
+			"node_position": {
+				"x": 780,
+				"y": 75.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.06,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "flow_src",
+			"node_position": {
+				"x": 1040,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "flow_blur",
+			"node_position": {
+				"x": 1300,
+				"y": 0.0
+			},
+			"parameters": {
+				"param0": 9,
+				"param1": 60,
+				"param2": 90,
+				"param3": 0
+			},
+			"type": "directional_blur"
+		},
+		{
+			"name": "flow_r",
+			"node_position": {
+				"x": 1560,
+				"y": 0.0
+			},
+			"parameters": {},
+			"type": "decompose"
+		},
+		{
+			"name": "flow_gain",
+			"node_position": {
+				"x": 900,
+				"y": 400
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.6,
+				"op": 3
+			},
+			"type": "math"
+		}
+	],
+	"parameters": {
+		"cavity_amount": 1.5,
+		"cavity_reach": 0.4,
+		"edge_reach": 0.25,
+		"flow_gain": 0.6,
+		"flow_length": 60,
+		"ledge_reach": 0.06,
+		"ledge_slope": 2
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Masks Kit v1",
+	"type": "graph"
+}

@@ -1,0 +1,950 @@
+{
+	"connections": [
+		{
+			"from": "undul",
+			"from_port": 0,
+			"to": "u_s",
+			"to_port": 0
+		},
+		{
+			"from": "u_s",
+			"from_port": 0,
+			"to": "profile_lift",
+			"to_port": 0
+		},
+		{
+			"from": "grit",
+			"from_port": 0,
+			"to": "g_s",
+			"to_port": 0
+		},
+		{
+			"from": "u_s",
+			"from_port": 0,
+			"to": "base1",
+			"to_port": 0
+		},
+		{
+			"from": "g_s",
+			"from_port": 0,
+			"to": "base1",
+			"to_port": 1
+		},
+		{
+			"from": "pores_noise",
+			"from_port": 0,
+			"to": "pores",
+			"to_port": 0
+		},
+		{
+			"from": "pores",
+			"from_port": 0,
+			"to": "pores_s",
+			"to_port": 0
+		},
+		{
+			"from": "vor",
+			"from_port": 1,
+			"to": "crack_line",
+			"to_port": 0
+		},
+		{
+			"from": "crack_wobble",
+			"from_port": 0,
+			"to": "crack_amt",
+			"to_port": 0
+		},
+		{
+			"from": "pores_s",
+			"from_port": 0,
+			"to": "sub_pores",
+			"to_port": 1
+		},
+		{
+			"from": "sub_pores",
+			"from_port": 0,
+			"to": "sub_cracks",
+			"to_port": 0
+		},
+		{
+			"from": "crack_amt",
+			"from_port": 0,
+			"to": "sub_cracks",
+			"to_port": 1
+		},
+		{
+			"from": "sub_cracks",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "profile_lift",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		},
+		{
+			"from": "crack_wobble",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 2
+		},
+		{
+			"from": "crack_line",
+			"from_port": 0,
+			"to": "crack_mul",
+			"to_port": 0
+		},
+		{
+			"from": "crack_break_noise",
+			"from_port": 0,
+			"to": "crack_break",
+			"to_port": 0
+		},
+		{
+			"from": "crack_break",
+			"from_port": 0,
+			"to": "crack_mul",
+			"to_port": 1
+		},
+		{
+			"from": "crack_mul",
+			"from_port": 0,
+			"to": "crack_wobble",
+			"to_port": 0
+		},
+		{
+			"from": "base1",
+			"from_port": 0,
+			"to": "base_lift",
+			"to_port": 0
+		},
+		{
+			"from": "base_lift",
+			"from_port": 0,
+			"to": "sub_pores",
+			"to_port": 0
+		}
+	],
+	"label": "Stone Smooth Height v1",
+	"longdesc": "Height for tile-less stone: concrete, smooth carved stone, plaster-like blocks. Soft large undulation, painterly grit, small pits (pores) and a few hairline cracks. Outputs the full height and a clean Profile (just the soft undulation) for the painted finish's crevices. For rough hewn stone use larger undulation, more grit and fewer pores.",
+	"name": "stone_smooth_height_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 1300,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Final height",
+					"name": "out0",
+					"shortdesc": "height",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Clean soft profile without grit, pits and cracks",
+					"name": "out1",
+					"shortdesc": "profile",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Crack mask (1 on cracks)",
+					"name": "out2",
+					"shortdesc": "cracks",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"crack_amount": 0.3,
+				"crack_scale": 3,
+				"grit_amount": 0.12,
+				"pore_amount": 0.15,
+				"pore_scale": 28,
+				"undul_scale": 3,
+				"undulation": 0.45
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Undulation",
+					"linked_widgets": [
+						{
+							"node": "u_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How strongly the surface rolls in large soft shapes",
+					"name": "undulation",
+					"shortdesc": "Undulation",
+					"type": "linked_control"
+				},
+				{
+					"label": "Undulation scale",
+					"linked_widgets": [
+						{
+							"node": "undul",
+							"widget": "scale_x"
+						},
+						{
+							"node": "undul",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Number of soft bumps across the tile",
+					"name": "undul_scale",
+					"shortdesc": "Undulation scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Grit",
+					"linked_widgets": [
+						{
+							"node": "g_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Strength of the painterly grit",
+					"name": "grit_amount",
+					"shortdesc": "Grit",
+					"type": "linked_control"
+				},
+				{
+					"label": "Pits",
+					"linked_widgets": [
+						{
+							"node": "pores_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Depth of the small pits",
+					"name": "pore_amount",
+					"shortdesc": "Pits",
+					"type": "linked_control"
+				},
+				{
+					"label": "Pit scale",
+					"linked_widgets": [
+						{
+							"node": "pores_noise",
+							"widget": "scale_x"
+						},
+						{
+							"node": "pores_noise",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Pits across the tile",
+					"name": "pore_scale",
+					"shortdesc": "Pit scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Crack depth",
+					"linked_widgets": [
+						{
+							"node": "crack_amt",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Depth of the hairline cracks (0 = none)",
+					"name": "crack_amount",
+					"shortdesc": "Crack depth",
+					"type": "linked_control"
+				},
+				{
+					"label": "Crack scale",
+					"linked_widgets": [
+						{
+							"node": "vor",
+							"widget": "scale_x"
+						},
+						{
+							"node": "vor",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Crack network cells across the tile (lower = fewer cracks)",
+					"name": "crack_scale",
+					"shortdesc": "Crack scale",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "undul",
+			"node_position": {
+				"x": 0,
+				"y": -225.0
+			},
+			"parameters": {
+				"folds": 0,
+				"iterations": 4,
+				"noise": 1,
+				"persistence": 0.5,
+				"scale_x": 3,
+				"scale_y": 3
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "u_s",
+			"node_position": {
+				"x": 260,
+				"y": -225.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.45,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "profile_lift",
+			"node_position": {
+				"x": 520,
+				"y": -225.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.45,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"connections": [
+				{
+					"from": "grit_noise",
+					"from_port": 0,
+					"to": "paint",
+					"to_port": 0
+				},
+				{
+					"from": "paint",
+					"from_port": 0,
+					"to": "soften",
+					"to_port": 0
+				},
+				{
+					"from": "soften",
+					"from_port": 0,
+					"to": "tile_offset",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "tile_offset",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "tile_offset",
+					"to_port": 2
+				},
+				{
+					"from": "tile_offset",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Noise Stone Grit v1",
+			"longdesc": "Painterly stone/brick grit: soft fractal noise smoothed into paint-like blobs, offset per tile so neighbours differ. Technique from the CC0 community material np_stylized_brick_01. Use as the surface detail of a brick or stone height.",
+			"name": "grit",
+			"node_position": {
+				"x": 0,
+				"y": -75.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "A random grey per brick (Fill to Random Gray of the brick fill)",
+							"name": "port0",
+							"shortdesc": "Tile random",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 1040,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Grit pattern",
+							"name": "out0",
+							"shortdesc": "Grit",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"paint": 20,
+						"scale": 6,
+						"softness": 3
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Grit scale",
+							"linked_widgets": [
+								{
+									"node": "grit_noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "grit_noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Size of the grit blobs (whole numbers keep it tileable)",
+							"name": "scale",
+							"shortdesc": "Grit scale",
+							"type": "linked_control"
+						},
+						{
+							"label": "Painterly",
+							"linked_widgets": [
+								{
+									"node": "paint",
+									"widget": "size"
+								}
+							],
+							"longdesc": "Smoothing size of the paint filter",
+							"name": "paint",
+							"shortdesc": "Painterly",
+							"type": "linked_control"
+						},
+						{
+							"label": "Softness",
+							"linked_widgets": [
+								{
+									"node": "soften",
+									"widget": "param1"
+								}
+							],
+							"longdesc": "Blur after the paint filter: higher = softer, less sharp edges in the surface detail",
+							"name": "softness",
+							"shortdesc": "Softness",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "grit_noise",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 5,
+						"noise": 1,
+						"offset": 0,
+						"persistence": 0.5,
+						"scale_x": 6,
+						"scale_y": 6
+					},
+					"type": "fbm3"
+				},
+				{
+					"name": "paint",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"buffer": 1,
+						"resolution": 10,
+						"size": 20
+					},
+					"type": "classic_kuwahara"
+				},
+				{
+					"name": "soften",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"param0": 9,
+						"param1": 3,
+						"param2": 0,
+						"param3": true
+					},
+					"type": "gaussian_blur"
+				},
+				{
+					"generic_size": 1,
+					"name": "tile_offset",
+					"node_position": {
+						"x": 780,
+						"y": 0.0
+					},
+					"parameters": {
+						"mode": 1,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 1,
+						"translate_x": 0.64,
+						"translate_y": 0.22
+					},
+					"type": "transform2"
+				}
+			],
+			"parameters": {
+				"paint": 20,
+				"scale": 6,
+				"softness": 3
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Noise Stone Grit v1",
+			"type": "graph"
+		},
+		{
+			"name": "g_s",
+			"node_position": {
+				"x": 260,
+				"y": -75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.12,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "base1",
+			"node_position": {
+				"x": 520,
+				"y": -75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "pores_noise",
+			"node_position": {
+				"x": 0,
+				"y": 75.0
+			},
+			"parameters": {
+				"folds": 0,
+				"iterations": 1,
+				"noise": 2,
+				"persistence": 0.5,
+				"scale_x": 28,
+				"scale_y": 28
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "pores",
+			"node_position": {
+				"x": 260,
+				"y": 75.0
+			},
+			"parameters": {
+				"invert": false,
+				"value": 0.85,
+				"width": 0.1
+			},
+			"type": "tones_step"
+		},
+		{
+			"name": "pores_s",
+			"node_position": {
+				"x": 520,
+				"y": 75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.15,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "vor",
+			"node_position": {
+				"x": 0,
+				"y": 225.0
+			},
+			"parameters": {
+				"intensity": 0.75,
+				"randomness": 1,
+				"scale_x": 3,
+				"scale_y": 3,
+				"stretch_x": 1,
+				"stretch_y": 1
+			},
+			"type": "voronoi"
+		},
+		{
+			"name": "crack_line",
+			"node_position": {
+				"x": 260,
+				"y": 225.0
+			},
+			"parameters": {
+				"invert": true,
+				"value": 0.015,
+				"width": 0.012
+			},
+			"type": "tones_step"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 0
+				},
+				{
+					"from": "noise",
+					"from_port": 0,
+					"to": "strength",
+					"to_port": 0
+				},
+				{
+					"from": "strength",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 1
+				},
+				{
+					"from": "warp",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Warp Wobble v1",
+			"longdesc": "Hand-drawn wobble: bends the edges of any input with soft low-frequency noise. Tileable.",
+			"name": "crack_wobble",
+			"node_position": {
+				"x": 520,
+				"y": 225.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Image to wobble",
+							"name": "port0",
+							"shortdesc": "Image",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Wobbled image",
+							"name": "out0",
+							"shortdesc": "Wobbled",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"amount": 0.12,
+						"scale": 4
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Amount",
+							"linked_widgets": [
+								{
+									"node": "strength",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "How far edges are pushed (0 = straight; 0.12 is a visible hand-drawn wobble; 0.05 is subtle)",
+							"name": "amount",
+							"shortdesc": "Amount",
+							"type": "linked_control"
+						},
+						{
+							"label": "Scale",
+							"linked_widgets": [
+								{
+									"node": "noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Size of the wobbles (whole numbers keep it tileable; larger = tighter, and stronger)",
+							"name": "scale",
+							"shortdesc": "Scale",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "noise",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 2,
+						"noise": 1,
+						"offset": 0,
+						"persistence": 0.35,
+						"scale_x": 4,
+						"scale_y": 4
+					},
+					"type": "fbm2"
+				},
+				{
+					"name": "strength",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.12,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "warp",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount": 0.02,
+						"mode": 0
+					},
+					"type": "warp2"
+				}
+			],
+			"parameters": {
+				"amount": 0.12,
+				"scale": 4
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Warp Wobble v1",
+			"type": "graph"
+		},
+		{
+			"name": "crack_amt",
+			"node_position": {
+				"x": 780,
+				"y": -75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.3,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "sub_pores",
+			"node_position": {
+				"x": 780,
+				"y": 75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "sub_cracks",
+			"node_position": {
+				"x": 1040,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "crack_break_noise",
+			"node_position": {
+				"x": 0,
+				"y": 900
+			},
+			"parameters": {
+				"iterations": 2,
+				"noise": 1,
+				"persistence": 0.5,
+				"scale_x": 3,
+				"scale_y": 3
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "crack_break",
+			"node_position": {
+				"x": 260,
+				"y": 900
+			},
+			"parameters": {
+				"invert": false,
+				"value": 0.5,
+				"width": 0.25
+			},
+			"type": "tones_step"
+		},
+		{
+			"name": "crack_mul",
+			"node_position": {
+				"x": 520,
+				"y": 900
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "base_lift",
+			"node_position": {
+				"x": 520,
+				"y": 300
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.45,
+				"op": 0
+			},
+			"type": "math"
+		}
+	],
+	"parameters": {
+		"crack_amount": 0.3,
+		"crack_scale": 3,
+		"grit_amount": 0.12,
+		"pore_amount": 0.15,
+		"pore_scale": 28,
+		"undul_scale": 3,
+		"undulation": 0.45
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Stone Smooth Height v1",
+	"type": "graph"
+}

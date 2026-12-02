@@ -1,0 +1,644 @@
+{
+	"connections": [
+		{
+			"from": "blotch",
+			"from_port": 0,
+			"to": "tone_mix",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "tone_mix",
+			"to_port": 1
+		},
+		{
+			"from": "tone_mix",
+			"from_port": 0,
+			"to": "base_ramp",
+			"to_port": 0
+		},
+		{
+			"from": "vein_noise",
+			"from_port": 0,
+			"to": "v_sub",
+			"to_port": 0
+		},
+		{
+			"from": "v_sub",
+			"from_port": 0,
+			"to": "v_abs",
+			"to_port": 0
+		},
+		{
+			"from": "v_abs",
+			"from_port": 0,
+			"to": "vein_t",
+			"to_port": 0
+		},
+		{
+			"from": "vein_t",
+			"from_port": 0,
+			"to": "vein_w",
+			"to_port": 0
+		},
+		{
+			"from": "vein_color",
+			"from_port": 0,
+			"to": "vein_mix",
+			"to_port": 0
+		},
+		{
+			"from": "base_ramp",
+			"from_port": 0,
+			"to": "vein_mix",
+			"to_port": 1
+		},
+		{
+			"from": "vein_w",
+			"from_port": 0,
+			"to": "vein_mix",
+			"to_port": 2
+		},
+		{
+			"from": "vein_mix",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "rough_const",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		}
+	],
+	"label": "Stone Type Marble v1",
+	"longdesc": "Stone type plug-in (contract: height in; colour and roughness out; use in place of Stone Smooth Colour). Marble: pale warm base with soft cloudy tone and thin, wobbly dark veins. Polished: low roughness.",
+	"name": "stonetype_marble_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Stone height (lightly modulates the tone)",
+					"name": "port0",
+					"shortdesc": "height",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 1560,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Stone colour",
+					"name": "out0",
+					"shortdesc": "colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Stone roughness",
+					"name": "out1",
+					"shortdesc": "roughness",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"height_tone": 0.3,
+				"roughness": 0.25,
+				"stone_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.62,
+							"g": 0.64,
+							"pos": 0,
+							"r": 0.68
+						},
+						{
+							"a": 1,
+							"b": 0.82,
+							"g": 0.87,
+							"pos": 0.6,
+							"r": 0.9
+						},
+						{
+							"a": 1,
+							"b": 0.93,
+							"g": 0.97,
+							"pos": 1,
+							"r": 0.99
+						}
+					],
+					"type": "Gradient"
+				},
+				"vein_col": {
+					"a": 1,
+					"b": 0.36,
+					"g": 0.34,
+					"r": 0.36,
+					"type": "Color"
+				},
+				"vein_scale": 3,
+				"vein_strength": 0.8
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Height tone",
+					"linked_widgets": [
+						{
+							"node": "tone_mix",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "How much the stone height shades the colour",
+					"name": "height_tone",
+					"shortdesc": "Height tone",
+					"type": "linked_control"
+				},
+				{
+					"label": "Vein scale",
+					"linked_widgets": [
+						{
+							"node": "vein_noise",
+							"widget": "scale_x"
+						},
+						{
+							"node": "vein_noise",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Vein network size (lower = bigger sweeps)",
+					"name": "vein_scale",
+					"shortdesc": "Vein scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Vein strength",
+					"linked_widgets": [
+						{
+							"node": "vein_mix",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "Opacity of the veins",
+					"name": "vein_strength",
+					"shortdesc": "Vein strength",
+					"type": "linked_control"
+				},
+				{
+					"label": "Vein colour",
+					"linked_widgets": [
+						{
+							"node": "vein_color",
+							"widget": "color"
+						}
+					],
+					"longdesc": "Colour of the veins",
+					"name": "vein_col",
+					"shortdesc": "Vein colour",
+					"type": "linked_control"
+				},
+				{
+					"label": "Stone ramp",
+					"linked_widgets": [
+						{
+							"node": "base_ramp",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "Base colours dark to light",
+					"name": "stone_ramp",
+					"shortdesc": "Stone ramp",
+					"type": "linked_control"
+				},
+				{
+					"label": "Roughness",
+					"linked_widgets": [
+						{
+							"node": "rough_const",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "Surface roughness (marble is polished)",
+					"name": "roughness",
+					"shortdesc": "Roughness",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "blotch",
+			"node_position": {
+				"x": 0,
+				"y": -225.0
+			},
+			"parameters": {
+				"folds": 0,
+				"iterations": 4,
+				"noise": 1,
+				"persistence": 0.55,
+				"scale_x": 4,
+				"scale_y": 4
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "tone_mix",
+			"node_position": {
+				"x": 260,
+				"y": -75.0
+			},
+			"parameters": {
+				"amount": 0.3,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "base_ramp",
+			"node_position": {
+				"x": 520,
+				"y": -75.0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.62,
+							"g": 0.64,
+							"pos": 0,
+							"r": 0.68
+						},
+						{
+							"a": 1,
+							"b": 0.82,
+							"g": 0.87,
+							"pos": 0.6,
+							"r": 0.9
+						},
+						{
+							"a": 1,
+							"b": 0.93,
+							"g": 0.97,
+							"pos": 1,
+							"r": 0.99
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"type": "colorize"
+		},
+		{
+			"name": "vein_noise",
+			"node_position": {
+				"x": 0,
+				"y": -75.0
+			},
+			"parameters": {
+				"folds": 0,
+				"iterations": 5,
+				"noise": 1,
+				"persistence": 0.5,
+				"scale_x": 3,
+				"scale_y": 3
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "v_sub",
+			"node_position": {
+				"x": 260,
+				"y": 75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "v_abs",
+			"node_position": {
+				"x": 520,
+				"y": 75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 7
+			},
+			"type": "math"
+		},
+		{
+			"name": "vein_t",
+			"node_position": {
+				"x": 780,
+				"y": 0.0
+			},
+			"parameters": {
+				"invert": true,
+				"value": 0.025,
+				"width": 0.04
+			},
+			"type": "tones_step"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 0
+				},
+				{
+					"from": "noise",
+					"from_port": 0,
+					"to": "strength",
+					"to_port": 0
+				},
+				{
+					"from": "strength",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 1
+				},
+				{
+					"from": "warp",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Warp Wobble v1",
+			"longdesc": "Hand-drawn wobble: bends the edges of any input with soft low-frequency noise. Tileable.",
+			"name": "vein_w",
+			"node_position": {
+				"x": 1040,
+				"y": 0.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Image to wobble",
+							"name": "port0",
+							"shortdesc": "Image",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Wobbled image",
+							"name": "out0",
+							"shortdesc": "Wobbled",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"amount": 0.12,
+						"scale": 4
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Amount",
+							"linked_widgets": [
+								{
+									"node": "strength",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "How far edges are pushed (0 = straight; 0.12 is a visible hand-drawn wobble; 0.05 is subtle)",
+							"name": "amount",
+							"shortdesc": "Amount",
+							"type": "linked_control"
+						},
+						{
+							"label": "Scale",
+							"linked_widgets": [
+								{
+									"node": "noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Size of the wobbles (whole numbers keep it tileable; larger = tighter, and stronger)",
+							"name": "scale",
+							"shortdesc": "Scale",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "noise",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 2,
+						"noise": 1,
+						"offset": 0,
+						"persistence": 0.35,
+						"scale_x": 4,
+						"scale_y": 4
+					},
+					"type": "fbm2"
+				},
+				{
+					"name": "strength",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.12,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "warp",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount": 0.02,
+						"mode": 0
+					},
+					"type": "warp2"
+				}
+			],
+			"parameters": {
+				"amount": 0.12,
+				"scale": 4
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Warp Wobble v1",
+			"type": "graph"
+		},
+		{
+			"name": "vein_color",
+			"node_position": {
+				"x": 0,
+				"y": 75.0
+			},
+			"parameters": {
+				"color": {
+					"a": 1,
+					"b": 0.36,
+					"g": 0.34,
+					"r": 0.36,
+					"type": "Color"
+				}
+			},
+			"type": "uniform"
+		},
+		{
+			"name": "vein_mix",
+			"node_position": {
+				"x": 1300,
+				"y": 0.0
+			},
+			"parameters": {
+				"amount": 0.8,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "rough_const",
+			"node_position": {
+				"x": 0,
+				"y": 225.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.25,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		}
+	],
+	"parameters": {
+		"height_tone": 0.3,
+		"roughness": 0.25,
+		"stone_ramp": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.62,
+					"g": 0.64,
+					"pos": 0,
+					"r": 0.68
+				},
+				{
+					"a": 1,
+					"b": 0.82,
+					"g": 0.87,
+					"pos": 0.6,
+					"r": 0.9
+				},
+				{
+					"a": 1,
+					"b": 0.93,
+					"g": 0.97,
+					"pos": 1,
+					"r": 0.99
+				}
+			],
+			"type": "Gradient"
+		},
+		"vein_col": {
+			"a": 1,
+			"b": 0.36,
+			"g": 0.34,
+			"r": 0.36,
+			"type": "Color"
+		},
+		"vein_scale": 3,
+		"vein_strength": 0.8
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Stone Type Marble v1",
+	"type": "graph"
+}

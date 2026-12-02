@@ -1,0 +1,6066 @@
+{
+	"connections": [
+		{
+			"from": "group_0",
+			"from_port": 0,
+			"to": "group_1",
+			"to_port": 1
+		},
+		{
+			"from": "group_1",
+			"from_port": 1,
+			"to": "group_2",
+			"to_port": 1
+		},
+		{
+			"from": "group_0",
+			"from_port": 1,
+			"to": "group_3",
+			"to_port": 1
+		},
+		{
+			"from": "group_2",
+			"from_port": 0,
+			"to": "group_3",
+			"to_port": 3
+		},
+		{
+			"from": "group_2",
+			"from_port": 1,
+			"to": "group_3",
+			"to_port": 4
+		},
+		{
+			"from": "group_2",
+			"from_port": 2,
+			"to": "group_3",
+			"to_port": 5
+		},
+		{
+			"from": "group_2",
+			"from_port": 3,
+			"to": "group_3",
+			"to_port": 6
+		},
+		{
+			"from": "group_0",
+			"from_port": 1,
+			"to": "grit",
+			"to_port": 0
+		},
+		{
+			"from": "grit",
+			"from_port": 0,
+			"to": "group_1",
+			"to_port": 0
+		},
+		{
+			"from": "grit",
+			"from_port": 0,
+			"to": "group_3",
+			"to_port": 0
+		},
+		{
+			"from": "group_1",
+			"from_port": 0,
+			"to": "masks_orig",
+			"to_port": 0
+		},
+		{
+			"from": "group_1",
+			"from_port": 1,
+			"to": "masks_orig",
+			"to_port": 1
+		},
+		{
+			"from": "group_1",
+			"from_port": 0,
+			"to": "mortar_wear",
+			"to_port": 0
+		},
+		{
+			"from": "masks_orig",
+			"from_port": 2,
+			"to": "mortar_wear",
+			"to_port": 1
+		},
+		{
+			"from": "group_0",
+			"from_port": 1,
+			"to": "off_c",
+			"to_port": 0
+		},
+		{
+			"from": "off_c",
+			"from_port": 0,
+			"to": "off_s",
+			"to_port": 0
+		},
+		{
+			"from": "mortar_wear",
+			"from_port": 0,
+			"to": "h_add",
+			"to_port": 0
+		},
+		{
+			"from": "off_s",
+			"from_port": 0,
+			"to": "h_add",
+			"to_port": 1
+		},
+		{
+			"from": "h_add",
+			"from_port": 0,
+			"to": "h_final",
+			"to_port": 0
+		},
+		{
+			"from": "group_3",
+			"from_port": 0,
+			"to": "block_variation",
+			"to_port": 0
+		},
+		{
+			"from": "group_0",
+			"from_port": 1,
+			"to": "block_variation",
+			"to_port": 1
+		},
+		{
+			"from": "group_1",
+			"from_port": 1,
+			"to": "kit_profile",
+			"to_port": 0
+		},
+		{
+			"from": "block_variation",
+			"from_port": 0,
+			"to": "edge_wear",
+			"to_port": 1
+		},
+		{
+			"from": "group_4",
+			"from_port": 1,
+			"to": "edge_wear",
+			"to_port": 2
+		},
+		{
+			"from": "kit_profile",
+			"from_port": 1,
+			"to": "edge_wear",
+			"to_port": 3
+		},
+		{
+			"from": "edge_wear",
+			"from_port": 0,
+			"to": "surface_final",
+			"to_port": 0
+		},
+		{
+			"from": "edge_wear",
+			"from_port": 1,
+			"to": "export_standard",
+			"to_port": 0
+		},
+		{
+			"from": "surface_final",
+			"from_port": 0,
+			"to": "export_standard",
+			"to_port": 2
+		},
+		{
+			"from": "edge_wear",
+			"from_port": 2,
+			"to": "export_standard",
+			"to_port": 3
+		},
+		{
+			"from": "edge_wear",
+			"from_port": 1,
+			"to": "Material",
+			"to_port": 0
+		},
+		{
+			"from": "surface_final",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 4
+		},
+		{
+			"from": "edge_wear",
+			"from_port": 2,
+			"to": "Material",
+			"to_port": 2
+		},
+		{
+			"from": "group_0",
+			"from_port": 1,
+			"to": "cracks",
+			"to_port": 0
+		},
+		{
+			"from": "crack_depth",
+			"from_port": 0,
+			"to": "h_final",
+			"to_port": 1
+		},
+		{
+			"from": "cracks",
+			"from_port": 0,
+			"to": "crack_buffer",
+			"to_port": 0
+		},
+		{
+			"from": "crack_buffer",
+			"from_port": 0,
+			"to": "crack_depth",
+			"to_port": 0
+		},
+		{
+			"from": "h_final",
+			"from_port": 0,
+			"to": "height_buffer",
+			"to_port": 0
+		},
+		{
+			"from": "height_buffer",
+			"from_port": 0,
+			"to": "group_2",
+			"to_port": 0
+		},
+		{
+			"from": "height_buffer",
+			"from_port": 0,
+			"to": "group_3",
+			"to_port": 2
+		},
+		{
+			"from": "height_buffer",
+			"from_port": 0,
+			"to": "group_4",
+			"to_port": 0
+		},
+		{
+			"from": "height_buffer",
+			"from_port": 0,
+			"to": "edge_wear",
+			"to_port": 0
+		}
+	],
+	"label": "Graph",
+	"longdesc": "",
+	"name": "Planks_Wood_Stylized_01",
+	"node_position": {
+		"x": 0.0,
+		"y": 0.0
+	},
+	"nodes": [
+		{
+			"export_last_target": "Unity/URP",
+			"export_paths": {
+				"Unity/URP": "H:/Material Maker/Exports/Unity/Surfaces/Bricks_Clay_Stylized_01/Bricks_Clay_Stylized_01"
+			},
+			"name": "Material",
+			"node_position": {
+				"x": 1300.0,
+				"y": 0.0
+			},
+			"parameters": {
+				"albedo_color": {
+					"a": 1.0,
+					"b": 1.0,
+					"g": 1.0,
+					"r": 1.0,
+					"type": "Color"
+				},
+				"ao": 1.0,
+				"depth_scale": 0.0,
+				"emission_energy": 0.0,
+				"flags_transparent": false,
+				"metallic": 0.0,
+				"normal": 1.0,
+				"roughness": 1.0,
+				"size": 9.0,
+				"sss": 0.0
+			},
+			"seed": 18896.0,
+			"type": "material"
+		},
+		{
+			"connections": [
+				{
+					"from": "plank_shade",
+					"from_port": 0,
+					"to": "height_shaped",
+					"to_port": 1
+				},
+				{
+					"from": "bricks",
+					"from_port": 1,
+					"to": "plank_random",
+					"to_port": 0
+				},
+				{
+					"from": "bricks",
+					"from_port": 0,
+					"to": "height_shaped",
+					"to_port": 0
+				},
+				{
+					"from": "bricks",
+					"from_port": 1,
+					"to": "plank_shade",
+					"to_port": 0
+				},
+				{
+					"from": "height_shaped",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "plank_random",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				}
+			],
+			"label": "Tile Layout",
+			"longdesc": "The plank pattern: how many planks, their size, bevel and gaps. Outputs the plank height and a random value per plank.",
+			"name": "group_0",
+			"node_position": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -300,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 913.9376811981201,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "",
+							"name": "out0",
+							"shortdesc": "Base height",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "",
+							"name": "out1",
+							"shortdesc": "Tile random",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"bevel": 0.06,
+						"columns": 4.0,
+						"mortar": 0.0,
+						"offset": 0.5,
+						"round": 0.02,
+						"rows": 8.0,
+						"shade": 0.63
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Rows",
+							"linked_widgets": [
+								{
+									"node": "bricks",
+									"widget": "rows"
+								}
+							],
+							"longdesc": "Rows of planks per tile",
+							"name": "rows",
+							"shortdesc": "Rows",
+							"type": "linked_control"
+						},
+						{
+							"label": "Columns",
+							"linked_widgets": [
+								{
+									"node": "bricks",
+									"widget": "columns"
+								}
+							],
+							"longdesc": "Planks per row",
+							"name": "columns",
+							"shortdesc": "Columns",
+							"type": "linked_control"
+						},
+						{
+							"label": "Bevel",
+							"linked_widgets": [
+								{
+									"node": "bricks",
+									"widget": "bevel"
+								}
+							],
+							"longdesc": "Width of the rounded plank edge",
+							"name": "bevel",
+							"shortdesc": "Bevel",
+							"type": "linked_control"
+						},
+						{
+							"label": "Rounding",
+							"linked_widgets": [
+								{
+									"node": "bricks",
+									"widget": "round"
+								}
+							],
+							"longdesc": "Corner rounding",
+							"name": "round",
+							"shortdesc": "Rounding",
+							"type": "linked_control"
+						},
+						{
+							"label": "Gap width",
+							"linked_widgets": [
+								{
+									"node": "bricks",
+									"widget": "mortar"
+								}
+							],
+							"longdesc": "Width of the gaps between planks",
+							"name": "mortar",
+							"shortdesc": "Gap width",
+							"type": "linked_control"
+						},
+						{
+							"label": "Row offset",
+							"linked_widgets": [
+								{
+									"node": "bricks",
+									"widget": "row_offset"
+								}
+							],
+							"longdesc": "Shift of each row (0.5 = half a plank)",
+							"name": "offset",
+							"shortdesc": "Row offset",
+							"type": "linked_control"
+						},
+						{
+							"label": "Edge shading",
+							"linked_widgets": [
+								{
+									"node": "height_shaped",
+									"widget": "amount1"
+								}
+							],
+							"longdesc": "How strongly each plank is puffed up towards its middle",
+							"name": "shade",
+							"shortdesc": "Edge shading",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "bricks",
+					"node_position": {
+						"x": 0.0,
+						"y": 0.0
+					},
+					"parameters": {
+						"bevel": 0.06,
+						"columns": 4.0,
+						"corner": 0.0,
+						"mortar": 0.0,
+						"pattern": 0.0,
+						"repeat": 1.0,
+						"round": 0.02,
+						"row_offset": 0.5,
+						"rows": 8.0
+					},
+					"seed_int": 0,
+					"type": "bricks3"
+				},
+				{
+					"name": "plank_shade",
+					"node_position": {
+						"x": 258.7187786102291,
+						"y": 182.258819580078
+					},
+					"parameters": {
+						"grad": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1.0,
+									"b": 0.0,
+									"g": 0.0,
+									"pos": 0.0,
+									"r": 0.0
+								},
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 1.0,
+									"pos": 1.0,
+									"r": 1.0
+								}
+							],
+							"type": "Gradient"
+						},
+						"layers": 1.0,
+						"mode": 0.0,
+						"r_offset": 0.0,
+						"r_rotate": 0.0,
+						"rotate": 180.0
+					},
+					"seed": -39837.0,
+					"type": "fill_to_gradient2"
+				},
+				{
+					"generic_size": 1,
+					"name": "height_shaped",
+					"node_position": {
+						"x": 513.9376811981201,
+						"y": 315.997955322266
+					},
+					"parameters": {
+						"amount1": 0.63,
+						"blend_type1": 2.0
+					},
+					"seed": -13934.0,
+					"type": "blend2"
+				},
+				{
+					"name": "plank_random",
+					"node_position": {
+						"x": 254.76412773132313,
+						"y": 690.9979553222661
+					},
+					"parameters": {
+						"edgecolor": 1.0
+					},
+					"seed": 39837.0,
+					"type": "fill_to_random_grey2"
+				}
+			],
+			"parameters": {
+				"bevel": 0.06,
+				"columns": 4.0,
+				"mortar": 0.0,
+				"offset": 0.5,
+				"round": 0.02,
+				"rows": 8.0,
+				"shade": 0.63
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Tile Layout",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "warp_field",
+					"from_port": 0,
+					"to": "warped",
+					"to_port": 1
+				},
+				{
+					"from": "streak_blur",
+					"from_port": 0,
+					"to": "height_streaks",
+					"to_port": 1
+				},
+				{
+					"from": "height_streaks",
+					"from_port": 0,
+					"to": "height_fine",
+					"to_port": 0
+				},
+				{
+					"from": "streak_fine",
+					"from_port": 0,
+					"to": "height_fine",
+					"to_port": 1
+				},
+				{
+					"from": "height_grain",
+					"from_port": 0,
+					"to": "warped",
+					"to_port": 0
+				},
+				{
+					"from": "warped",
+					"from_port": 0,
+					"to": "height_streaks",
+					"to_port": 0
+				},
+				{
+					"from": "streak_soft",
+					"from_port": 0,
+					"to": "streak_blur",
+					"to_port": 0
+				},
+				{
+					"from": "height_fine",
+					"from_port": 0,
+					"to": "final_wobble",
+					"to_port": 0
+				},
+				{
+					"from": "final_wobble_noise",
+					"from_port": 0,
+					"to": "final_wobble",
+					"to_port": 1
+				},
+				{
+					"from": "final_wobble",
+					"from_port": 0,
+					"to": "upright",
+					"to_port": 0
+				},
+				{
+					"from": "warp_field",
+					"from_port": 0,
+					"to": "clean_warp1",
+					"to_port": 1
+				},
+				{
+					"from": "clean_warp1",
+					"from_port": 0,
+					"to": "clean_warp2",
+					"to_port": 0
+				},
+				{
+					"from": "final_wobble_noise",
+					"from_port": 0,
+					"to": "clean_warp2",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "height_grain",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "height_grain",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "height_grain",
+					"to_port": 2
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "clean_warp1",
+					"to_port": 0
+				},
+				{
+					"from": "upright",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "clean_warp2",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				}
+			],
+			"label": "Height Build",
+			"longdesc": "Builds the final height: fibres and knots multiplied into the plank height, soft streaks, a gentle wobble. Also outputs a clean copy of the plank profile without fibres.",
+			"name": "group_1",
+			"node_position": {
+				"x": 520.0,
+				"y": 0.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -300,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "",
+							"name": "port0",
+							"shortdesc": "Detail",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "",
+							"name": "port1",
+							"shortdesc": "Base height",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 2220.0,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "",
+							"name": "out0",
+							"shortdesc": "Final height",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "",
+							"name": "out1",
+							"shortdesc": "Clean plank profile",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"fibre": 0.5,
+						"fine": 0.0,
+						"soft": 0.0,
+						"wobble": 0.1
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Detail amount",
+							"linked_widgets": [
+								{
+									"node": "height_grain",
+									"widget": "amount1"
+								}
+							],
+							"longdesc": "How strongly the fibres and knots shape the height",
+							"name": "fibre",
+							"shortdesc": "Detail amount",
+							"type": "linked_control"
+						},
+						{
+							"label": "Soft streaks",
+							"linked_widgets": [
+								{
+									"node": "height_streaks",
+									"widget": "amount1"
+								}
+							],
+							"longdesc": "Broad soft streaks across the planks",
+							"name": "soft",
+							"shortdesc": "Soft streaks",
+							"type": "linked_control"
+						},
+						{
+							"label": "Fine streaks",
+							"linked_widgets": [
+								{
+									"node": "height_fine",
+									"widget": "amount1"
+								}
+							],
+							"longdesc": "Very fine grain",
+							"name": "fine",
+							"shortdesc": "Fine streaks",
+							"type": "linked_control"
+						},
+						{
+							"label": "Wobble",
+							"linked_widgets": [
+								{
+									"node": "final_wobble",
+									"widget": "amount"
+								}
+							],
+							"longdesc": "How much the whole height wobbles (hand-made look)",
+							"name": "wobble",
+							"shortdesc": "Wobble",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"generic_size": 1,
+					"name": "height_grain",
+					"node_position": {
+						"x": 779.999938964844,
+						"y": 150.826446533203
+					},
+					"parameters": {
+						"amount1": 0.5,
+						"blend_type1": 2.0
+					},
+					"seed": 53876.0,
+					"type": "blend2"
+				},
+				{
+					"name": "warp_field",
+					"node_position": {
+						"x": 0.0,
+						"y": 0.0
+					},
+					"parameters": {
+						"iterations": 2.0,
+						"persistence": 0.35,
+						"scale_x": 7.0,
+						"scale_y": 6.0
+					},
+					"seed": -150.0,
+					"type": "perlin"
+				},
+				{
+					"generic_size": 1,
+					"name": "warped",
+					"node_position": {
+						"x": 1040.0,
+						"y": 150.826446533203
+					},
+					"parameters": {
+						"amount": 0.04,
+						"eps": 0.01,
+						"mode": 0.0
+					},
+					"seed": 28144.0,
+					"type": "warp"
+				},
+				{
+					"name": "streak_soft",
+					"node_position": {
+						"x": 0.0,
+						"y": 150.826446533203
+					},
+					"parameters": {
+						"interpolation": 1.0,
+						"scale_x": 10.0,
+						"scale_y": 20.0,
+						"smoothness": 1.0
+					},
+					"seed_int": 0,
+					"type": "noise_anisotropic"
+				},
+				{
+					"name": "streak_blur",
+					"node_position": {
+						"x": 261.366027832031,
+						"y": 227.8054351806639
+					},
+					"parameters": {
+						"param0": 9.0,
+						"param1": 3.0,
+						"param2": 0.0,
+						"param3": false
+					},
+					"seed": 39735.0,
+					"type": "gaussian_blur"
+				},
+				{
+					"generic_size": 1,
+					"name": "height_streaks",
+					"node_position": {
+						"x": 1301.21008300781,
+						"y": 149.94066590070713
+					},
+					"parameters": {
+						"amount1": 0.0,
+						"blend_type1": 0.0
+					},
+					"seed": 2412.0,
+					"type": "blend2"
+				},
+				{
+					"name": "streak_fine",
+					"node_position": {
+						"x": 0.0,
+						"y": 300.826446533203
+					},
+					"parameters": {
+						"interpolation": 1.0,
+						"scale_x": 17.0,
+						"scale_y": 169.0,
+						"smoothness": 1.0
+					},
+					"seed": 150.0,
+					"type": "noise_anisotropic"
+				},
+				{
+					"generic_size": 1,
+					"name": "height_fine",
+					"node_position": {
+						"x": 1560.0,
+						"y": 226.1411056518553
+					},
+					"parameters": {
+						"amount1": 0.0,
+						"blend_type1": 0.0
+					},
+					"seed": 42216.0,
+					"type": "blend2"
+				},
+				{
+					"name": "final_wobble_noise",
+					"node_position": {
+						"x": 1475.29992675781,
+						"y": 773.941192626953
+					},
+					"parameters": {
+						"folds": 0.0,
+						"iterations": 5.0,
+						"noise": 0.0,
+						"offset": 0.0,
+						"persistence": 0.13,
+						"scale_x": 5.0,
+						"scale_y": 8.0
+					},
+					"seed": 42365.0,
+					"type": "fbm3"
+				},
+				{
+					"generic_size": 1,
+					"name": "final_wobble",
+					"node_position": {
+						"x": 1820.0,
+						"y": 556.14111328125
+					},
+					"parameters": {
+						"amount": 0.1,
+						"eps": 0.005,
+						"mode": 0.0
+					},
+					"seed": 16881.0,
+					"type": "warp"
+				},
+				{
+					"generic_size": 1,
+					"name": "clean_warp1",
+					"node_position": {
+						"x": 29.4163684844971,
+						"y": 1408.3279113769531
+					},
+					"parameters": {
+						"amount": 0.04,
+						"eps": 0.01,
+						"mode": 0.0
+					},
+					"seed": -54731.0,
+					"type": "warp"
+				},
+				{
+					"generic_size": 1,
+					"name": "clean_warp2",
+					"node_position": {
+						"x": 289.416381835938,
+						"y": 1408.3279113769531
+					},
+					"parameters": {
+						"amount": 0.08,
+						"eps": 0.005,
+						"mode": 0.0
+					},
+					"seed": -12367.0,
+					"type": "warp"
+				},
+				{
+					"generic_size": 1,
+					"name": "upright",
+					"node_position": {
+						"x": 1820.0,
+						"y": 150.826446533203
+					},
+					"parameters": {
+						"mode": 1.0,
+						"rotate": 0.0,
+						"scale_x": 1.0,
+						"scale_y": 1.0,
+						"translate_x": 0.0,
+						"translate_y": 0.0
+					},
+					"seed": 16484.0,
+					"type": "transform2"
+				}
+			],
+			"parameters": {
+				"fibre": 0.5,
+				"fine": 0.0,
+				"soft": 0.0,
+				"wobble": 0.1
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Height Build",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "curvature",
+					"from_port": 0,
+					"to": "edge_mask",
+					"to_port": 0
+				},
+				{
+					"from": "edge_light",
+					"from_port": 0,
+					"to": "shade_mask",
+					"to_port": 0
+				},
+				{
+					"from": "gap_mask",
+					"from_port": 0,
+					"to": "gap_soft",
+					"to_port": 0
+				},
+				{
+					"from": "cavity_blur",
+					"from_port": 0,
+					"to": "cavity_sub",
+					"to_port": 0
+				},
+				{
+					"from": "cavity_sub",
+					"from_port": 0,
+					"to": "cavity_gain",
+					"to_port": 0
+				},
+				{
+					"from": "cavity_gain",
+					"from_port": 0,
+					"to": "cavity_upright",
+					"to_port": 0
+				},
+				{
+					"from": "cavity_upright",
+					"from_port": 0,
+					"to": "cavity_soft",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "curvature",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "edge_light",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "gap_mask",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "cavity_blur",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "cavity_sub",
+					"to_port": 1
+				},
+				{
+					"from": "edge_mask",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "shade_mask",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "gap_soft",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 2
+				},
+				{
+					"from": "cavity_soft",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 3
+				}
+			],
+			"label": "Shading Masks",
+			"longdesc": "Masks from the height for the painted lighting: lit edges, the outline on the unlit edges, crevices and gaps. No colours here.",
+			"name": "group_2",
+			"node_position": {
+				"x": 780.0,
+				"y": -75.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -300,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "",
+							"name": "port0",
+							"shortdesc": "Final height",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "",
+							"name": "port1",
+							"shortdesc": "Clean plank profile",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 2745.64477539063,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "",
+							"name": "out0",
+							"shortdesc": "Edge mask",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "",
+							"name": "out1",
+							"shortdesc": "Outline mask",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "",
+							"name": "out2",
+							"shortdesc": "Gap mask",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "",
+							"name": "out3",
+							"shortdesc": "Crevice mask",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"angle": 135.0,
+						"crev_g": 0.25,
+						"crev_w": 2.0,
+						"edge_soft": 0.31,
+						"edge_thr": 0.93,
+						"gap_thr": 0.18
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Light angle",
+							"linked_widgets": [
+								{
+									"node": "edge_light",
+									"widget": "param1"
+								}
+							],
+							"longdesc": "Direction of the painted light (degrees)",
+							"name": "angle",
+							"shortdesc": "Light angle",
+							"type": "linked_control"
+						},
+						{
+							"label": "Edge thresh",
+							"linked_widgets": [
+								{
+									"node": "edge_mask",
+									"widget": "value"
+								}
+							],
+							"longdesc": "Curvature above which an edge glows",
+							"name": "edge_thr",
+							"shortdesc": "Edge thresh",
+							"type": "linked_control"
+						},
+						{
+							"label": "Edge softness",
+							"linked_widgets": [
+								{
+									"node": "edge_mask",
+									"widget": "width"
+								}
+							],
+							"longdesc": "Width of the transition",
+							"name": "edge_soft",
+							"shortdesc": "Edge softness",
+							"type": "linked_control"
+						},
+						{
+							"label": "Crevice width",
+							"linked_widgets": [
+								{
+									"node": "cavity_blur",
+									"widget": "param1"
+								}
+							],
+							"longdesc": "Blur of the cavity map: wider = darkening reaches further from a recess",
+							"name": "crev_w",
+							"shortdesc": "Crevice width",
+							"type": "linked_control"
+						},
+						{
+							"label": "Crevice divisor",
+							"linked_widgets": [
+								{
+									"node": "cavity_gain",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "Lower = stronger crevice mask",
+							"name": "crev_g",
+							"shortdesc": "Crevice divisor",
+							"type": "linked_control"
+						},
+						{
+							"label": "Gap thresh",
+							"linked_widgets": [
+								{
+									"node": "gap_mask",
+									"widget": "value"
+								}
+							],
+							"longdesc": "Height below which a point counts as gap",
+							"name": "gap_thr",
+							"shortdesc": "Gap thresh",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "curvature",
+					"node_position": {
+						"x": 2085.64477539063,
+						"y": 0.0
+					},
+					"parameters": {
+						"param0": 9.0,
+						"param2": 1.9
+					},
+					"seed": 56288.0,
+					"type": "smooth_curvature"
+				},
+				{
+					"name": "edge_mask",
+					"node_position": {
+						"x": 2345.64477539063,
+						"y": 75.0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.93,
+						"width": 0.31
+					},
+					"seed": 30487.0,
+					"type": "tones_step"
+				},
+				{
+					"name": "edge_light",
+					"node_position": {
+						"x": 3.671645754366182e-05,
+						"y": 1000.0000000000002
+					},
+					"parameters": {
+						"param0": 9.0,
+						"param1": 135.0,
+						"param2": 5.0,
+						"param3": 1.0
+					},
+					"seed": -39027.0,
+					"type": "emboss"
+				},
+				{
+					"name": "shade_mask",
+					"node_position": {
+						"x": 260.000030517578,
+						"y": 1000.0000000000002
+					},
+					"parameters": {
+						"invert": true,
+						"value": 0.4,
+						"width": 0.15
+					},
+					"seed": 58154.0,
+					"type": "tones_step"
+				},
+				{
+					"name": "cavity_blur",
+					"node_position": {
+						"x": 0.0,
+						"y": 2030.0000000000002
+					},
+					"parameters": {
+						"param0": 9.0,
+						"param1": 2.0,
+						"param2": 0.0,
+						"param3": true
+					},
+					"seed": 2030.0,
+					"type": "gaussian_blur"
+				},
+				{
+					"name": "cavity_sub",
+					"node_position": {
+						"x": 259.9999999999999,
+						"y": 1880.0000000000002
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0.0,
+						"default_in2": 0.0,
+						"op": 1.0
+					},
+					"seed": 39972.0,
+					"type": "math"
+				},
+				{
+					"name": "cavity_gain",
+					"node_position": {
+						"x": 519.9999999999999,
+						"y": 1880.0000000000002
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0.0,
+						"default_in2": 0.25,
+						"op": 3.0
+					},
+					"seed": 12704.0,
+					"type": "math"
+				},
+				{
+					"generic_size": 1,
+					"name": "cavity_upright",
+					"node_position": {
+						"x": 779.9999999999999,
+						"y": 1880.0000000000002
+					},
+					"parameters": {
+						"mode": 1.0,
+						"rotate": 0.0,
+						"scale_x": 1.0,
+						"scale_y": 1.0,
+						"translate_x": 0.0,
+						"translate_y": 0.0
+					},
+					"seed": 54572.0,
+					"type": "transform2"
+				},
+				{
+					"name": "cavity_soft",
+					"node_position": {
+						"x": 1040.0,
+						"y": 2030.0000000000002
+					},
+					"parameters": {
+						"param0": 9.0,
+						"param1": 1.5,
+						"param2": 0.0,
+						"param3": true
+					},
+					"seed": 27166.0,
+					"type": "gaussian_blur"
+				},
+				{
+					"name": "gap_mask",
+					"node_position": {
+						"x": 780.0000610351561,
+						"y": 1300.0000000000002
+					},
+					"parameters": {
+						"invert": true,
+						"value": 0.18,
+						"width": 0.3
+					},
+					"seed": 4782.0,
+					"type": "tones_step"
+				},
+				{
+					"name": "gap_soft",
+					"node_position": {
+						"x": 1040.0,
+						"y": 1450.0000000000002
+					},
+					"parameters": {
+						"param0": 9.0,
+						"param1": 2.5,
+						"param2": 0.0,
+						"param3": false
+					},
+					"seed": 26714.0,
+					"type": "gaussian_blur"
+				}
+			],
+			"parameters": {
+				"angle": 135.0,
+				"crev_g": 0.25,
+				"crev_w": 2.0,
+				"edge_soft": 0.31,
+				"edge_thr": 0.93,
+				"gap_thr": 0.18
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Shading Masks",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "upright_random",
+					"from_port": 0,
+					"to": "color_height",
+					"to_port": 1
+				},
+				{
+					"from": "color_height",
+					"from_port": 0,
+					"to": "wood_color",
+					"to_port": 0
+				},
+				{
+					"from": "fibre_upright",
+					"from_port": 0,
+					"to": "fibre_hue",
+					"to_port": 0
+				},
+				{
+					"from": "wood_color",
+					"from_port": 0,
+					"to": "hue_mix",
+					"to_port": 0
+				},
+				{
+					"from": "fibre_hue",
+					"from_port": 0,
+					"to": "hue_mix",
+					"to_port": 1
+				},
+				{
+					"from": "edge_glow",
+					"from_port": 0,
+					"to": "albedo_final",
+					"to_port": 1
+				},
+				{
+					"from": "albedo_final",
+					"from_port": 0,
+					"to": "outline_paint",
+					"to_port": 0
+				},
+				{
+					"from": "outline_color",
+					"from_port": 0,
+					"to": "outline_paint",
+					"to_port": 1
+				},
+				{
+					"from": "gap_color",
+					"from_port": 0,
+					"to": "gap_darken",
+					"to_port": 1
+				},
+				{
+					"from": "outline_paint",
+					"from_port": 0,
+					"to": "crevice_paint",
+					"to_port": 0
+				},
+				{
+					"from": "crevice_color",
+					"from_port": 0,
+					"to": "crevice_paint",
+					"to_port": 1
+				},
+				{
+					"from": "crevice_paint",
+					"from_port": 0,
+					"to": "gap_darken",
+					"to_port": 0
+				},
+				{
+					"from": "hue_mix",
+					"from_port": 0,
+					"to": "albedo_final",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "fibre_upright",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "upright_random",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 2,
+					"to": "color_height",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 3,
+					"to": "edge_glow",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 3,
+					"to": "albedo_final",
+					"to_port": 2
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 4,
+					"to": "outline_paint",
+					"to_port": 2
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 5,
+					"to": "gap_darken",
+					"to_port": 2
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 6,
+					"to": "crevice_paint",
+					"to_port": 2
+				},
+				{
+					"from": "gap_darken",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Painted Colour",
+			"longdesc": "ALL the colours in one place: the wood ramp, the fibre hue ramp, the edge glow, the outline, the crevice and the gap colours, with their strengths.",
+			"name": "group_3",
+			"node_position": {
+				"x": 1040.0,
+				"y": 0.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -300,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "",
+							"name": "port0",
+							"shortdesc": "Detail",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "",
+							"name": "port1",
+							"shortdesc": "Tile random",
+							"type": "f"
+						},
+						{
+							"longdesc": "",
+							"name": "port2",
+							"shortdesc": "Final height",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "",
+							"name": "port3",
+							"shortdesc": "Edge mask",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "",
+							"name": "port4",
+							"shortdesc": "Outline mask",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "",
+							"name": "port5",
+							"shortdesc": "Gap mask",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "",
+							"name": "port6",
+							"shortdesc": "Crevice mask",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 3145.4193725586,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "",
+							"name": "out0",
+							"shortdesc": "Albedo",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"crev_col": {
+							"a": 1.0,
+							"b": 0.394134521484375,
+							"g": 0.403146743774414,
+							"r": 0.41015625,
+							"type": "Color"
+						},
+						"crev_str": 0.8,
+						"edge_ramp": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 1.0,
+									"pos": 0.0,
+									"r": 1.0
+								},
+								{
+									"a": 1.0,
+									"b": 0.550000011920929,
+									"g": 0.779999971389771,
+									"pos": 1.0,
+									"r": 1.0
+								}
+							],
+							"type": "Gradient"
+						},
+						"edge_str": 0.11,
+						"gap_col": {
+							"a": 1.0,
+							"b": 0.0,
+							"g": 0.0,
+							"r": 0.0,
+							"type": "Color"
+						},
+						"gap_str": 0.95,
+						"hue_ramp": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1.0,
+									"b": 0.12109375,
+									"g": 0.12109375,
+									"pos": 0.0,
+									"r": 0.12109375
+								},
+								{
+									"a": 1.0,
+									"b": 0.38671875,
+									"g": 0.38671875,
+									"pos": 0.5,
+									"r": 0.38671875
+								},
+								{
+									"a": 1.0,
+									"b": 0.61328125,
+									"g": 0.61328125,
+									"pos": 1.0,
+									"r": 0.61328125
+								}
+							],
+							"type": "Gradient"
+						},
+						"hue_str": 0.54,
+						"outline_col": {
+							"a": 1.0,
+							"b": 0.0500000007450581,
+							"g": 0.0799999982118607,
+							"r": 0.200000002980232,
+							"type": "Color"
+						},
+						"outline_str": 0.23,
+						"plank_var": 0.34,
+						"wood_ramp": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1.0,
+									"b": 0.23828125,
+									"g": 0.23828125,
+									"pos": 0.0,
+									"r": 0.23828125
+								},
+								{
+									"a": 1.0,
+									"b": 0.5,
+									"g": 0.5,
+									"pos": 0.449999992664044,
+									"r": 0.5
+								},
+								{
+									"a": 1.0,
+									"b": 0.8203125,
+									"g": 0.8203125,
+									"pos": 0.829999997065617,
+									"r": 0.8203125
+								}
+							],
+							"type": "Gradient"
+						}
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Wood ramp",
+							"linked_widgets": [
+								{
+									"node": "wood_color",
+									"widget": "gradient"
+								}
+							],
+							"longdesc": "Colours from the height (gaps to ridges)",
+							"name": "wood_ramp",
+							"shortdesc": "Wood ramp",
+							"type": "linked_control"
+						},
+						{
+							"label": "Hue ramp",
+							"linked_widgets": [
+								{
+									"node": "fibre_hue",
+									"widget": "gradient"
+								}
+							],
+							"longdesc": "Hue shift along the fibres",
+							"name": "hue_ramp",
+							"shortdesc": "Hue ramp",
+							"type": "linked_control"
+						},
+						{
+							"label": "Hue strength",
+							"linked_widgets": [
+								{
+									"node": "hue_mix",
+									"widget": "amount1"
+								}
+							],
+							"longdesc": "How much the fibre hue ramp shows",
+							"name": "hue_str",
+							"shortdesc": "Hue strength",
+							"type": "linked_control"
+						},
+						{
+							"label": "Tile variety",
+							"linked_widgets": [
+								{
+									"node": "color_height",
+									"widget": "amount1"
+								}
+							],
+							"longdesc": "Brightness difference between planks",
+							"name": "plank_var",
+							"shortdesc": "Tile variety",
+							"type": "linked_control"
+						},
+						{
+							"label": "Edge ramp",
+							"linked_widgets": [
+								{
+									"node": "edge_glow",
+									"widget": "gradient"
+								}
+							],
+							"longdesc": "Colours of the lit edges",
+							"name": "edge_ramp",
+							"shortdesc": "Edge ramp",
+							"type": "linked_control"
+						},
+						{
+							"label": "Edge strength",
+							"linked_widgets": [
+								{
+									"node": "albedo_final",
+									"widget": "amount1"
+								}
+							],
+							"longdesc": "Opacity of the edge glow",
+							"name": "edge_str",
+							"shortdesc": "Edge strength",
+							"type": "linked_control"
+						},
+						{
+							"label": "Outline col.",
+							"linked_widgets": [
+								{
+									"node": "outline_color",
+									"widget": "color"
+								}
+							],
+							"longdesc": "Colour of the outline on the unlit edges",
+							"name": "outline_col",
+							"shortdesc": "Outline col.",
+							"type": "linked_control"
+						},
+						{
+							"label": "Outline str.",
+							"linked_widgets": [
+								{
+									"node": "outline_paint",
+									"widget": "amount1"
+								}
+							],
+							"longdesc": "Opacity of the outline",
+							"name": "outline_str",
+							"shortdesc": "Outline str.",
+							"type": "linked_control"
+						},
+						{
+							"label": "Crevice col.",
+							"linked_widgets": [
+								{
+									"node": "crevice_color",
+									"widget": "color"
+								}
+							],
+							"longdesc": "Colour of the crevice darkening",
+							"name": "crev_col",
+							"shortdesc": "Crevice col.",
+							"type": "linked_control"
+						},
+						{
+							"label": "Crevice str.",
+							"linked_widgets": [
+								{
+									"node": "crevice_paint",
+									"widget": "amount1"
+								}
+							],
+							"longdesc": "Opacity of the crevice darkening",
+							"name": "crev_str",
+							"shortdesc": "Crevice str.",
+							"type": "linked_control"
+						},
+						{
+							"label": "Gap colour",
+							"linked_widgets": [
+								{
+									"node": "gap_color",
+									"widget": "color"
+								}
+							],
+							"longdesc": "Colour in the deepest gaps",
+							"name": "gap_col",
+							"shortdesc": "Gap colour",
+							"type": "linked_control"
+						},
+						{
+							"label": "Gap darkness",
+							"linked_widgets": [
+								{
+									"node": "gap_darken",
+									"widget": "amount1"
+								}
+							],
+							"longdesc": "Opacity of the gap colour",
+							"name": "gap_str",
+							"shortdesc": "Gap darkness",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"generic_size": 1,
+					"name": "upright_random",
+					"node_position": {
+						"x": 0.0,
+						"y": 300.0
+					},
+					"parameters": {
+						"mode": 1.0,
+						"rotate": 0.0,
+						"scale_x": 1.0,
+						"scale_y": 1.0,
+						"translate_x": 0.0,
+						"translate_y": 0.0
+					},
+					"seed": 13934.0,
+					"type": "transform2"
+				},
+				{
+					"generic_size": 1,
+					"name": "color_height",
+					"node_position": {
+						"x": 1560.0000000000002,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount1": 0.34,
+						"blend_type1": 0.0
+					},
+					"seed": -56182.0,
+					"type": "blend2"
+				},
+				{
+					"name": "wood_color",
+					"node_position": {
+						"x": 1820.0000000000002,
+						"y": 75.0
+					},
+					"parameters": {
+						"gradient": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1.0,
+									"b": 0.23828125,
+									"g": 0.23828125,
+									"pos": 0.0,
+									"r": 0.23828125
+								},
+								{
+									"a": 1.0,
+									"b": 0.5,
+									"g": 0.5,
+									"pos": 0.449999992664044,
+									"r": 0.5
+								},
+								{
+									"a": 1.0,
+									"b": 0.8203125,
+									"g": 0.8203125,
+									"pos": 0.829999997065617,
+									"r": 0.8203125
+								}
+							],
+							"type": "Gradient"
+						}
+					},
+					"seed": -30487.0,
+					"type": "colorize"
+				},
+				{
+					"generic_size": 1,
+					"name": "fibre_upright",
+					"node_position": {
+						"x": 514.355224609375,
+						"y": 1200.90905761719
+					},
+					"parameters": {
+						"mode": 1.0,
+						"rotate": 0.0,
+						"scale_x": 1.0,
+						"scale_y": 1.0,
+						"translate_x": 0.0,
+						"translate_y": 0.0
+					},
+					"seed": 46892.0,
+					"type": "transform2"
+				},
+				{
+					"name": "fibre_hue",
+					"node_position": {
+						"x": 774.355224609375,
+						"y": 1200.90905761719
+					},
+					"parameters": {
+						"gradient": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1.0,
+									"b": 0.12109375,
+									"g": 0.12109375,
+									"pos": 0.0,
+									"r": 0.12109375
+								},
+								{
+									"a": 1.0,
+									"b": 0.38671875,
+									"g": 0.38671875,
+									"pos": 0.5,
+									"r": 0.38671875
+								},
+								{
+									"a": 1.0,
+									"b": 0.61328125,
+									"g": 0.61328125,
+									"pos": 1.0,
+									"r": 0.61328125
+								}
+							],
+							"type": "Gradient"
+						}
+					},
+					"seed": 19112.0,
+					"type": "colorize"
+				},
+				{
+					"generic_size": 1,
+					"name": "hue_mix",
+					"node_position": {
+						"x": 2080.0,
+						"y": 410.0
+					},
+					"parameters": {
+						"amount1": 0.54,
+						"blend_type1": 0.0
+					},
+					"seed": 5084.0,
+					"type": "blend2"
+				},
+				{
+					"name": "edge_glow",
+					"node_position": {
+						"x": 2485.4193725586,
+						"y": 722.916198730471
+					},
+					"parameters": {
+						"gradient": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 1.0,
+									"pos": 0.0,
+									"r": 1.0
+								},
+								{
+									"a": 1.0,
+									"b": 0.550000011920929,
+									"g": 0.779999971389771,
+									"pos": 1.0,
+									"r": 1.0
+								}
+							],
+							"type": "Gradient"
+						}
+					},
+					"seed": 4824.0,
+					"type": "colorize"
+				},
+				{
+					"generic_size": 1,
+					"name": "albedo_final",
+					"node_position": {
+						"x": 2745.4193725586,
+						"y": 722.916198730471
+					},
+					"parameters": {
+						"amount1": 0.11,
+						"blend_type1": 0.0
+					},
+					"seed": 44628.0,
+					"type": "blend2"
+				},
+				{
+					"name": "outline_color",
+					"node_position": {
+						"x": 139.774627685548,
+						"y": 1872.9161987304713
+					},
+					"parameters": {
+						"color": {
+							"a": 1.0,
+							"b": 0.0500000007450581,
+							"g": 0.0799999982118607,
+							"r": 0.200000002980232,
+							"type": "Color"
+						}
+					},
+					"seed": 58556.0,
+					"type": "uniform"
+				},
+				{
+					"generic_size": 1,
+					"name": "outline_paint",
+					"node_position": {
+						"x": 399.77465820312614,
+						"y": 1722.9161987304713
+					},
+					"parameters": {
+						"amount1": 0.23,
+						"blend_type1": 0.0
+					},
+					"seed": 32726.0,
+					"type": "blend2"
+				},
+				{
+					"name": "crevice_color",
+					"node_position": {
+						"x": 919.7745971679699,
+						"y": 2902.9161987304715
+					},
+					"parameters": {
+						"color": {
+							"a": 1.0,
+							"b": 0.394134521484375,
+							"g": 0.403146743774414,
+							"r": 0.41015625,
+							"type": "Color"
+						}
+					},
+					"seed": 25972.0,
+					"type": "uniform"
+				},
+				{
+					"generic_size": 1,
+					"name": "crevice_paint",
+					"node_position": {
+						"x": 1179.77459716797,
+						"y": 2602.9161987304715
+					},
+					"parameters": {
+						"amount1": 0.8,
+						"blend_type1": 0.0
+					},
+					"seed": 3636.0,
+					"type": "blend2"
+				},
+				{
+					"name": "gap_color",
+					"node_position": {
+						"x": 659.7746582031261,
+						"y": 2172.9161987304715
+					},
+					"parameters": {
+						"color": {
+							"a": 1.0,
+							"b": 0.0,
+							"g": 0.0,
+							"r": 0.0,
+							"type": "Color"
+						}
+					},
+					"seed": 4624.0,
+					"type": "uniform"
+				},
+				{
+					"generic_size": 1,
+					"name": "gap_darken",
+					"node_position": {
+						"x": 919.7745971679699,
+						"y": 2022.9161987304713
+					},
+					"parameters": {
+						"amount1": 0.95,
+						"blend_type1": 0.0
+					},
+					"seed": 46626.0,
+					"type": "blend2"
+				}
+			],
+			"parameters": {
+				"crev_col": {
+					"a": 1.0,
+					"b": 0.394134521484375,
+					"g": 0.403146743774414,
+					"r": 0.41015625,
+					"type": "Color"
+				},
+				"crev_str": 0.8,
+				"edge_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 1.0,
+							"pos": 0.0,
+							"r": 1.0
+						},
+						{
+							"a": 1.0,
+							"b": 0.550000011920929,
+							"g": 0.779999971389771,
+							"pos": 1.0,
+							"r": 1.0
+						}
+					],
+					"type": "Gradient"
+				},
+				"edge_str": 0.11,
+				"gap_col": {
+					"a": 1.0,
+					"b": 0.0,
+					"g": 0.0,
+					"r": 0.0,
+					"type": "Color"
+				},
+				"gap_str": 0.95,
+				"hue_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.12109375,
+							"g": 0.12109375,
+							"pos": 0.0,
+							"r": 0.12109375
+						},
+						{
+							"a": 1.0,
+							"b": 0.38671875,
+							"g": 0.38671875,
+							"pos": 0.5,
+							"r": 0.38671875
+						},
+						{
+							"a": 1.0,
+							"b": 0.61328125,
+							"g": 0.61328125,
+							"pos": 1.0,
+							"r": 0.61328125
+						}
+					],
+					"type": "Gradient"
+				},
+				"hue_str": 0.54,
+				"outline_col": {
+					"a": 1.0,
+					"b": 0.0500000007450581,
+					"g": 0.0799999982118607,
+					"r": 0.200000002980232,
+					"type": "Color"
+				},
+				"outline_str": 0.23,
+				"plank_var": 0.34,
+				"wood_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.23828125,
+							"g": 0.23828125,
+							"pos": 0.0,
+							"r": 0.23828125
+						},
+						{
+							"a": 1.0,
+							"b": 0.5,
+							"g": 0.5,
+							"pos": 0.449999992664044,
+							"r": 0.5
+						},
+						{
+							"a": 1.0,
+							"b": 0.8203125,
+							"g": 0.8203125,
+							"pos": 0.829999997065617,
+							"r": 0.8203125
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Painted Colour",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "normals",
+					"to_port": 0
+				},
+				{
+					"from": "normals",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "rough",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				}
+			],
+			"label": "Surface Maps",
+			"longdesc": "The normal map from the final height and a flat roughness.",
+			"name": "group_4",
+			"node_position": {
+				"x": 782.731994628906,
+				"y": 146.033401489258
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -300,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "",
+							"name": "port0",
+							"shortdesc": "Final height",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 2480.0,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "",
+							"name": "out0",
+							"shortdesc": "Normal map",
+							"type": "rgb"
+						},
+						{
+							"longdesc": "",
+							"name": "out1",
+							"shortdesc": "Roughness",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"normal": 1.0,
+						"rough": 0.8
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Normal str.",
+							"linked_widgets": [
+								{
+									"node": "normals",
+									"widget": "strength"
+								}
+							],
+							"longdesc": "Strength of the normal map",
+							"name": "normal",
+							"shortdesc": "Normal str.",
+							"type": "linked_control"
+						},
+						{
+							"label": "Roughness",
+							"linked_widgets": [
+								{
+									"node": "rough",
+									"widget": "color"
+								}
+							],
+							"longdesc": "Roughness value (0 = glossy, 1 = matte)",
+							"name": "rough",
+							"shortdesc": "Roughness",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "normals",
+					"node_position": {
+						"x": 2080.0,
+						"y": 0.0
+					},
+					"parameters": {
+						"buffer": 1.0,
+						"param2": 0.0,
+						"size": 9.0,
+						"strength": 1.0
+					},
+					"seed": 56182.0,
+					"type": "normal_map2"
+				},
+				{
+					"name": "rough",
+					"node_position": {
+						"x": 0.0,
+						"y": 150.0
+					},
+					"parameters": {
+						"color": 0.8
+					},
+					"seed": 300.0,
+					"type": "uniform_greyscale"
+				}
+			],
+			"parameters": {
+				"normal": 1.0,
+				"rough": 0.8
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Surface Maps",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "grit_noise",
+					"from_port": 0,
+					"to": "paint",
+					"to_port": 0
+				},
+				{
+					"from": "paint",
+					"from_port": 0,
+					"to": "soften",
+					"to_port": 0
+				},
+				{
+					"from": "soften",
+					"from_port": 0,
+					"to": "tile_offset",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "tile_offset",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "tile_offset",
+					"to_port": 2
+				},
+				{
+					"from": "tile_offset",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Noise Stone Grit v1",
+			"longdesc": "Painterly stone/brick grit: soft fractal noise smoothed into paint-like blobs, offset per tile so neighbours differ. Technique from the CC0 community material np_stylized_brick_01. Use as the surface detail of a brick or stone height.",
+			"name": "grit",
+			"node_position": {
+				"x": 260.0,
+				"y": 0.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "A random grey per brick (Fill to Random Gray of the brick fill)",
+							"name": "port0",
+							"shortdesc": "Tile random",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 1040,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Grit pattern",
+							"name": "out0",
+							"shortdesc": "Grit",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"paint": 16.0,
+						"scale": 8.0,
+						"softness": 2.1
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Grit scale",
+							"linked_widgets": [
+								{
+									"node": "grit_noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "grit_noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Size of the grit blobs (whole numbers keep it tileable)",
+							"name": "scale",
+							"shortdesc": "Grit scale",
+							"type": "linked_control"
+						},
+						{
+							"label": "Painterly",
+							"linked_widgets": [
+								{
+									"node": "paint",
+									"widget": "size"
+								}
+							],
+							"longdesc": "Smoothing size of the paint filter",
+							"name": "paint",
+							"shortdesc": "Painterly",
+							"type": "linked_control"
+						},
+						{
+							"label": "Softness",
+							"linked_widgets": [
+								{
+									"node": "soften",
+									"widget": "param1"
+								}
+							],
+							"longdesc": "Blur after the paint filter: higher = softer, less sharp edges in the surface detail",
+							"name": "softness",
+							"shortdesc": "Softness",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "grit_noise",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 5,
+						"noise": 1,
+						"offset": 0,
+						"persistence": 0.5,
+						"scale_x": 8.0,
+						"scale_y": 8.0
+					},
+					"seed_int": 0,
+					"type": "fbm3"
+				},
+				{
+					"name": "paint",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"buffer": 1,
+						"resolution": 10,
+						"size": 16.0
+					},
+					"seed": 39804.0,
+					"type": "classic_kuwahara"
+				},
+				{
+					"name": "soften",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"param0": 9,
+						"param1": 2.1,
+						"param2": 0,
+						"param3": true
+					},
+					"seed": 14072.0,
+					"type": "gaussian_blur"
+				},
+				{
+					"generic_size": 1,
+					"name": "tile_offset",
+					"node_position": {
+						"x": 780,
+						"y": 0.0
+					},
+					"parameters": {
+						"mode": 1,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 1,
+						"translate_x": 0.64,
+						"translate_y": 0.22
+					},
+					"seed": 14072.0,
+					"type": "transform2"
+				}
+			],
+			"parameters": {
+				"paint": 16.0,
+				"scale": 8.0,
+				"softness": 2.1
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Noise Stone Grit v1",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "export_color",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "export_opacity",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 2,
+					"to": "normal_to_opengl",
+					"to_port": 0
+				},
+				{
+					"from": "normal_to_opengl",
+					"from_port": 0,
+					"to": "export_normal",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 3,
+					"to": "export_roughness",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 4,
+					"to": "export_metallic",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 5,
+					"to": "export_emission",
+					"to_port": 0
+				}
+			],
+			"label": "Export Standard",
+			"longdesc": "Export_Standard_v1. One PNG per connected input, unconnected write nothing: _Color (opaque), _Opacity (its own map, only when connected; mm_bake_opacity can optionally fold it into Color's alpha), _NormalGL (OpenGL Y+), _Roughness, _Metallic, _Emission. Named after the saved project. File > Export with any target.",
+			"name": "export_standard",
+			"node_position": {
+				"x": 1300.0,
+				"y": 250.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Colour (albedo)",
+							"name": "port0",
+							"shortdesc": "colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Optional opacity, exported as its own _Opacity map",
+							"name": "port1",
+							"shortdesc": "opacity",
+							"type": "f"
+						},
+						{
+							"longdesc": "Normal map straight from the Normal map node",
+							"name": "port2",
+							"shortdesc": "normal",
+							"type": "rgb"
+						},
+						{
+							"longdesc": "Roughness",
+							"name": "port3",
+							"shortdesc": "roughness",
+							"type": "f"
+						},
+						{
+							"longdesc": "Optional metallic",
+							"name": "port4",
+							"shortdesc": "metallic",
+							"type": "f"
+						},
+						{
+							"longdesc": "Optional emission",
+							"name": "port5",
+							"shortdesc": "emission",
+							"type": "rgb"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 520,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"size": 9.0
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Size",
+							"linked_widgets": [
+								{
+									"node": "export_color",
+									"widget": "size"
+								},
+								{
+									"node": "export_opacity",
+									"widget": "size"
+								},
+								{
+									"node": "export_normal",
+									"widget": "size"
+								},
+								{
+									"node": "export_roughness",
+									"widget": "size"
+								},
+								{
+									"node": "export_metallic",
+									"widget": "size"
+								},
+								{
+									"node": "export_emission",
+									"widget": "size"
+								}
+							],
+							"longdesc": "Size of every exported map (512x512 by default)",
+							"name": "size",
+							"shortdesc": "Size",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "export_color",
+					"node_position": {
+						"x": 0,
+						"y": -375.0
+					},
+					"parameters": {
+						"format": 0,
+						"size": 9.0,
+						"suffix": "$project_Color"
+					},
+					"seed": -375.0,
+					"type": "export"
+				},
+				{
+					"name": "export_opacity",
+					"node_position": {
+						"x": 0,
+						"y": -225.0
+					},
+					"parameters": {
+						"format": 0,
+						"size": 9.0,
+						"suffix": "$project_Opacity"
+					},
+					"seed": -225.0,
+					"type": "export"
+				},
+				{
+					"name": "normal_to_opengl",
+					"node_position": {
+						"x": 0,
+						"y": -75.0
+					},
+					"parameters": {
+						"op": 0
+					},
+					"seed": -75.0,
+					"type": "normal_map_convert"
+				},
+				{
+					"name": "export_normal",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"format": 0,
+						"size": 9.0,
+						"suffix": "$project_NormalGL"
+					},
+					"seed": 39804.0,
+					"type": "export"
+				},
+				{
+					"name": "export_roughness",
+					"node_position": {
+						"x": 0,
+						"y": 75.0
+					},
+					"parameters": {
+						"format": 0,
+						"size": 9.0,
+						"suffix": "$project_Roughness"
+					},
+					"seed": 75.0,
+					"type": "export"
+				},
+				{
+					"name": "export_metallic",
+					"node_position": {
+						"x": 0,
+						"y": 225.0
+					},
+					"parameters": {
+						"format": 0,
+						"size": 9.0,
+						"suffix": "$project_Metallic"
+					},
+					"seed": 225.0,
+					"type": "export"
+				},
+				{
+					"name": "export_emission",
+					"node_position": {
+						"x": 0,
+						"y": 375.0
+					},
+					"parameters": {
+						"format": 0,
+						"size": 9.0,
+						"suffix": "$project_Emission"
+					},
+					"seed": 375.0,
+					"type": "export"
+				}
+			],
+			"parameters": {
+				"size": 9.0
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Export Standard",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "curvature",
+					"from_port": 0,
+					"to": "edge_mask",
+					"to_port": 0
+				},
+				{
+					"from": "edge_light",
+					"from_port": 0,
+					"to": "shade_mask",
+					"to_port": 0
+				},
+				{
+					"from": "gap_mask",
+					"from_port": 0,
+					"to": "gap_soft",
+					"to_port": 0
+				},
+				{
+					"from": "cavity_blur",
+					"from_port": 0,
+					"to": "cavity_sub",
+					"to_port": 0
+				},
+				{
+					"from": "cavity_sub",
+					"from_port": 0,
+					"to": "cavity_gain",
+					"to_port": 0
+				},
+				{
+					"from": "cavity_gain",
+					"from_port": 0,
+					"to": "cavity_upright",
+					"to_port": 0
+				},
+				{
+					"from": "cavity_upright",
+					"from_port": 0,
+					"to": "cavity_soft",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "curvature",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "edge_light",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "gap_mask",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "cavity_blur",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "cavity_sub",
+					"to_port": 1
+				},
+				{
+					"from": "edge_mask",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "shade_mask",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "gap_soft",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 2
+				},
+				{
+					"from": "cavity_soft",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 3
+				}
+			],
+			"label": "Shading Masks",
+			"longdesc": "Masks from the height for the painted lighting: lit edges, the outline on the unlit edges, crevices and gaps. No colours here.",
+			"name": "masks_orig",
+			"node_position": {
+				"x": 780,
+				"y": -350
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -300,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "",
+							"name": "port0",
+							"shortdesc": "Final height",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "",
+							"name": "port1",
+							"shortdesc": "Clean plank profile",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 2745.64477539063,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "",
+							"name": "out0",
+							"shortdesc": "Edge mask",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "",
+							"name": "out1",
+							"shortdesc": "Outline mask",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "",
+							"name": "out2",
+							"shortdesc": "Gap mask",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "",
+							"name": "out3",
+							"shortdesc": "Crevice mask",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"angle": 135.0,
+						"crev_g": 0.25,
+						"crev_w": 6.0,
+						"edge_soft": 0.31,
+						"edge_thr": 0.93,
+						"gap_thr": 0.14
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Light angle",
+							"linked_widgets": [
+								{
+									"node": "edge_light",
+									"widget": "param1"
+								}
+							],
+							"longdesc": "Direction of the painted light (degrees)",
+							"name": "angle",
+							"shortdesc": "Light angle",
+							"type": "linked_control"
+						},
+						{
+							"label": "Edge thresh",
+							"linked_widgets": [
+								{
+									"node": "edge_mask",
+									"widget": "value"
+								}
+							],
+							"longdesc": "Curvature above which an edge glows",
+							"name": "edge_thr",
+							"shortdesc": "Edge thresh",
+							"type": "linked_control"
+						},
+						{
+							"label": "Edge softness",
+							"linked_widgets": [
+								{
+									"node": "edge_mask",
+									"widget": "width"
+								}
+							],
+							"longdesc": "Width of the transition",
+							"name": "edge_soft",
+							"shortdesc": "Edge softness",
+							"type": "linked_control"
+						},
+						{
+							"label": "Crevice width",
+							"linked_widgets": [
+								{
+									"node": "cavity_blur",
+									"widget": "param1"
+								}
+							],
+							"longdesc": "Blur of the cavity map: wider = darkening reaches further from a recess",
+							"name": "crev_w",
+							"shortdesc": "Crevice width",
+							"type": "linked_control"
+						},
+						{
+							"label": "Crevice divisor",
+							"linked_widgets": [
+								{
+									"node": "cavity_gain",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "Lower = stronger crevice mask",
+							"name": "crev_g",
+							"shortdesc": "Crevice divisor",
+							"type": "linked_control"
+						},
+						{
+							"label": "Gap thresh",
+							"linked_widgets": [
+								{
+									"node": "gap_mask",
+									"widget": "value"
+								}
+							],
+							"longdesc": "Height below which a point counts as gap",
+							"name": "gap_thr",
+							"shortdesc": "Gap thresh",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "curvature",
+					"node_position": {
+						"x": 2085.64477539063,
+						"y": 0.0
+					},
+					"parameters": {
+						"param0": 9.0,
+						"param2": 1.9
+					},
+					"seed": 56288.0,
+					"type": "smooth_curvature"
+				},
+				{
+					"name": "edge_mask",
+					"node_position": {
+						"x": 2345.64477539063,
+						"y": 75.0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.93,
+						"width": 0.31
+					},
+					"seed": 30487.0,
+					"type": "tones_step"
+				},
+				{
+					"name": "edge_light",
+					"node_position": {
+						"x": 3.671645754366182e-05,
+						"y": 1000.0000000000002
+					},
+					"parameters": {
+						"param0": 9.0,
+						"param1": 135.0,
+						"param2": 5.0,
+						"param3": 1.0
+					},
+					"seed": -39027.0,
+					"type": "emboss"
+				},
+				{
+					"name": "shade_mask",
+					"node_position": {
+						"x": 260.000030517578,
+						"y": 1000.0000000000002
+					},
+					"parameters": {
+						"invert": true,
+						"value": 0.4,
+						"width": 0.15
+					},
+					"seed": 58154.0,
+					"type": "tones_step"
+				},
+				{
+					"name": "cavity_blur",
+					"node_position": {
+						"x": 0.0,
+						"y": 2030.0000000000002
+					},
+					"parameters": {
+						"param0": 9.0,
+						"param1": 6.0,
+						"param2": 0.0,
+						"param3": true
+					},
+					"seed": 2030.0,
+					"type": "gaussian_blur"
+				},
+				{
+					"name": "cavity_sub",
+					"node_position": {
+						"x": 259.9999999999999,
+						"y": 1880.0000000000002
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0.0,
+						"default_in2": 0.0,
+						"op": 1.0
+					},
+					"seed": 39972.0,
+					"type": "math"
+				},
+				{
+					"name": "cavity_gain",
+					"node_position": {
+						"x": 519.9999999999999,
+						"y": 1880.0000000000002
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0.0,
+						"default_in2": 0.25,
+						"op": 3.0
+					},
+					"seed": 12704.0,
+					"type": "math"
+				},
+				{
+					"generic_size": 1,
+					"name": "cavity_upright",
+					"node_position": {
+						"x": 779.9999999999999,
+						"y": 1880.0000000000002
+					},
+					"parameters": {
+						"mode": 1.0,
+						"rotate": 0.0,
+						"scale_x": 1.0,
+						"scale_y": 1.0,
+						"translate_x": 0.0,
+						"translate_y": 0.0
+					},
+					"seed": 54572.0,
+					"type": "transform2"
+				},
+				{
+					"name": "cavity_soft",
+					"node_position": {
+						"x": 1040.0,
+						"y": 2030.0000000000002
+					},
+					"parameters": {
+						"param0": 9.0,
+						"param1": 1.5,
+						"param2": 0.0,
+						"param3": true
+					},
+					"seed": 27166.0,
+					"type": "gaussian_blur"
+				},
+				{
+					"name": "gap_mask",
+					"node_position": {
+						"x": 780.0000610351561,
+						"y": 1300.0000000000002
+					},
+					"parameters": {
+						"invert": true,
+						"value": 0.14,
+						"width": 0.3
+					},
+					"seed": 4782.0,
+					"type": "tones_step"
+				},
+				{
+					"name": "gap_soft",
+					"node_position": {
+						"x": 1040.0,
+						"y": 1450.0000000000002
+					},
+					"parameters": {
+						"param0": 9.0,
+						"param1": 2.5,
+						"param2": 0.0,
+						"param3": false
+					},
+					"seed": 26714.0,
+					"type": "gaussian_blur"
+				}
+			],
+			"parameters": {
+				"angle": 135.0,
+				"crev_g": 0.25,
+				"crev_w": 6.0,
+				"edge_soft": 0.31,
+				"edge_thr": 0.93,
+				"gap_thr": 0.14
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Shading Masks",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "patch_noise",
+					"from_port": 0,
+					"to": "patch_t",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "erosion",
+					"to_port": 0
+				},
+				{
+					"from": "patch_t",
+					"from_port": 0,
+					"to": "erosion",
+					"to_port": 1
+				},
+				{
+					"from": "erosion",
+					"from_port": 0,
+					"to": "depth",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "h_out",
+					"to_port": 0
+				},
+				{
+					"from": "depth",
+					"from_port": 0,
+					"to": "h_out",
+					"to_port": 1
+				},
+				{
+					"from": "h_out",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "erosion",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				}
+			],
+			"label": "Brick Mortar Wear v1",
+			"longdesc": "Crumbling mortar: in patches the joints are eroded deeper. Takes the height and the gap mask; outputs the height with the deeper joints and the erosion mask. Put it before the painted finish so the deeper joints shade correctly.",
+			"name": "mortar_wear",
+			"node_position": {
+				"x": 1040,
+				"y": -350
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Brick height",
+							"name": "port0",
+							"shortdesc": "height",
+							"type": "f"
+						},
+						{
+							"longdesc": "Gap (mortar) mask: 1 in the joints",
+							"name": "port1",
+							"shortdesc": "gap",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 1300,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Height with eroded joints",
+							"name": "out0",
+							"shortdesc": "height",
+							"type": "f"
+						},
+						{
+							"longdesc": "Erosion mask (1 where mortar crumbled)",
+							"name": "out1",
+							"shortdesc": "erosion",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"depth": 0.2,
+						"patch_scale": 10,
+						"patch_value": 0.55
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Erosion depth",
+							"linked_widgets": [
+								{
+									"node": "depth",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "How much deeper the crumbled joints are",
+							"name": "depth",
+							"shortdesc": "Erosion depth",
+							"type": "linked_control"
+						},
+						{
+							"label": "Patch scale",
+							"linked_widgets": [
+								{
+									"node": "patch_noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "patch_noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Patches across the tile (higher = smaller)",
+							"name": "patch_scale",
+							"shortdesc": "Patch scale",
+							"type": "linked_control"
+						},
+						{
+							"label": "Patch share",
+							"linked_widgets": [
+								{
+									"node": "patch_t",
+									"widget": "value"
+								}
+							],
+							"longdesc": "Higher = fewer crumbled patches",
+							"name": "patch_value",
+							"shortdesc": "Patch share",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "patch_noise",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 4,
+						"noise": 1,
+						"persistence": 0.55,
+						"scale_x": 10,
+						"scale_y": 10
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "patch_t",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.55,
+						"width": 0.3
+					},
+					"type": "tones_step"
+				},
+				{
+					"name": "erosion",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "depth",
+					"node_position": {
+						"x": 780,
+						"y": 0.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.2,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "h_out",
+					"node_position": {
+						"x": 1040,
+						"y": 0.0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				}
+			],
+			"parameters": {
+				"depth": 0.2,
+				"patch_scale": 10,
+				"patch_value": 0.55
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Brick Mortar Wear v1",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "vor",
+					"from_port": 1,
+					"to": "line",
+					"to_port": 0
+				},
+				{
+					"from": "line",
+					"from_port": 0,
+					"to": "wobble",
+					"to_port": 0
+				},
+				{
+					"from": "wobble",
+					"from_port": 0,
+					"to": "gated",
+					"to_port": 0
+				},
+				{
+					"from": "gate",
+					"from_port": 0,
+					"to": "gated",
+					"to_port": 1
+				},
+				{
+					"from": "gated",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "scramble",
+					"to_port": 0
+				},
+				{
+					"from": "scramble",
+					"from_port": 0,
+					"to": "scramble_f",
+					"to_port": 0
+				},
+				{
+					"from": "scramble_f",
+					"from_port": 0,
+					"to": "gate",
+					"to_port": 0
+				}
+			],
+			"label": "Brick Cracks v1",
+			"longdesc": "Cracks inside only some blocks: a wobbly hairline crack network (Voronoi borders) that is kept only in blocks whose random value is high enough, so most blocks stay clean and a few are cracked. Outputs the crack mask; subtract it from the height before the painted finish so the cracks get shaded.",
+			"name": "cracks",
+			"node_position": {
+				"x": 1040,
+				"y": -600
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Random value per block (0..1)",
+							"name": "port0",
+							"shortdesc": "tile_random",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 1040,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Crack mask (1 on cracks)",
+							"name": "out0",
+							"shortdesc": "cracks",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"gate_value": 0.75,
+						"scale": 5
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Crack scale",
+							"linked_widgets": [
+								{
+									"node": "vor",
+									"widget": "scale_x"
+								},
+								{
+									"node": "vor",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Crack network cells across the tile",
+							"name": "scale",
+							"shortdesc": "Crack scale",
+							"type": "linked_control"
+						},
+						{
+							"label": "Cracked share",
+							"linked_widgets": [
+								{
+									"node": "gate",
+									"widget": "value"
+								}
+							],
+							"longdesc": "Random value above which a block is cracked (higher = fewer cracked blocks)",
+							"name": "gate_value",
+							"shortdesc": "Cracked share",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "vor",
+					"node_position": {
+						"x": 0,
+						"y": -75.0
+					},
+					"parameters": {
+						"intensity": 0.75,
+						"randomness": 1,
+						"scale_x": 5,
+						"scale_y": 5,
+						"stretch_x": 1,
+						"stretch_y": 1
+					},
+					"type": "voronoi"
+				},
+				{
+					"name": "line",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"invert": true,
+						"value": 0.02,
+						"width": 0.015
+					},
+					"type": "tones_step"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "warp",
+							"to_port": 0
+						},
+						{
+							"from": "noise",
+							"from_port": 0,
+							"to": "strength",
+							"to_port": 0
+						},
+						{
+							"from": "strength",
+							"from_port": 0,
+							"to": "warp",
+							"to_port": 1
+						},
+						{
+							"from": "warp",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						}
+					],
+					"label": "Warp Wobble v1",
+					"longdesc": "Hand-drawn wobble: bends the edges of any input with soft low-frequency noise. Tileable.",
+					"name": "wobble",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"nodes": [
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -260,
+								"y": 0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "Image to wobble",
+									"name": "port0",
+									"shortdesc": "Image",
+									"type": "rgba"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 780,
+								"y": 0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "Wobbled image",
+									"name": "out0",
+									"shortdesc": "Wobbled",
+									"type": "rgba"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 0,
+								"y": -300
+							},
+							"parameters": {
+								"amount": 0.12,
+								"scale": 4
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Amount",
+									"linked_widgets": [
+										{
+											"node": "strength",
+											"widget": "default_in2"
+										}
+									],
+									"longdesc": "How far edges are pushed (0 = straight; 0.12 is a visible hand-drawn wobble; 0.05 is subtle)",
+									"name": "amount",
+									"shortdesc": "Amount",
+									"type": "linked_control"
+								},
+								{
+									"label": "Scale",
+									"linked_widgets": [
+										{
+											"node": "noise",
+											"widget": "scale_x"
+										},
+										{
+											"node": "noise",
+											"widget": "scale_y"
+										}
+									],
+									"longdesc": "Size of the wobbles (whole numbers keep it tileable; larger = tighter, and stronger)",
+									"name": "scale",
+									"shortdesc": "Scale",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "noise",
+							"node_position": {
+								"x": 0,
+								"y": 0.0
+							},
+							"parameters": {
+								"folds": 0,
+								"iterations": 2,
+								"noise": 1,
+								"offset": 0,
+								"persistence": 0.35,
+								"scale_x": 4,
+								"scale_y": 4
+							},
+							"type": "fbm2"
+						},
+						{
+							"name": "strength",
+							"node_position": {
+								"x": 260,
+								"y": 0.0
+							},
+							"parameters": {
+								"clamp": false,
+								"default_in1": 0,
+								"default_in2": 0.12,
+								"op": 2
+							},
+							"type": "math"
+						},
+						{
+							"name": "warp",
+							"node_position": {
+								"x": 520,
+								"y": 0.0
+							},
+							"parameters": {
+								"amount": 0.02,
+								"mode": 0
+							},
+							"type": "warp2"
+						}
+					],
+					"parameters": {
+						"amount": 0.12,
+						"scale": 4
+					},
+					"scroll_offset": {
+						"x": 0,
+						"y": 0
+					},
+					"seed_int": 0,
+					"shortdesc": "Warp Wobble v1",
+					"type": "graph"
+				},
+				{
+					"name": "gate",
+					"node_position": {
+						"x": 0,
+						"y": 75.0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.75,
+						"width": 0.02
+					},
+					"type": "tones_step"
+				},
+				{
+					"name": "gated",
+					"node_position": {
+						"x": 780,
+						"y": 0.0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "scramble",
+					"node_position": {
+						"x": 0,
+						"y": 500
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.137,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "scramble_f",
+					"node_position": {
+						"x": 200,
+						"y": 500
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 12
+					},
+					"type": "math"
+				}
+			],
+			"parameters": {
+				"gate_value": 0.75,
+				"scale": 5
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Brick Cracks v1",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "hue_ramp",
+					"to_port": 0
+				},
+				{
+					"from": "hue_ramp",
+					"from_port": 0,
+					"to": "hue_mix",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "hue_mix",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "bright_mix",
+					"to_port": 0
+				},
+				{
+					"from": "hue_mix",
+					"from_port": 0,
+					"to": "bright_mix",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "off_c",
+					"to_port": 0
+				},
+				{
+					"from": "off_c",
+					"from_port": 0,
+					"to": "off_s",
+					"to_port": 0
+				},
+				{
+					"from": "bright_mix",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "off_s",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				}
+			],
+			"label": "Brick Block Variation v1",
+			"longdesc": "Per-block variation for any tile layout: from the per-tile random value, shifts each block's hue (cool to warm to ochre ramp) and brightness over the finished colour, and gives each block a small height offset (some sit proud, some recessed). Put the height offset into the height BEFORE the painted finish so the offsets get edges and shading.",
+			"name": "block_variation",
+			"node_position": {
+				"x": 1560,
+				"y": 0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Colour (usually after the painted finish)",
+							"name": "port0",
+							"shortdesc": "colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Random value per block (0..1)",
+							"name": "port1",
+							"shortdesc": "tile_random",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Colour with per-block hue and brightness variation",
+							"name": "out0",
+							"shortdesc": "colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Per-block height offset, centred on 0 (add to the height)",
+							"name": "out1",
+							"shortdesc": "height_offset",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"bright_amount": 0.25,
+						"hue_amount": 0.25,
+						"hue_ramp": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 0.6,
+									"g": 0.5,
+									"pos": 0,
+									"r": 0.42
+								},
+								{
+									"a": 1,
+									"b": 0.5,
+									"g": 0.5,
+									"pos": 0.35,
+									"r": 0.5
+								},
+								{
+									"a": 1,
+									"b": 0.4,
+									"g": 0.5,
+									"pos": 0.7,
+									"r": 0.6
+								},
+								{
+									"a": 1,
+									"b": 0.36,
+									"g": 0.56,
+									"pos": 1,
+									"r": 0.62
+								}
+							],
+							"type": "Gradient"
+						},
+						"offset_amount": 0.1
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Hue variation",
+							"linked_widgets": [
+								{
+									"node": "hue_mix",
+									"widget": "amount"
+								}
+							],
+							"longdesc": "How strongly each block's hue shifts (0 = none)",
+							"name": "hue_amount",
+							"shortdesc": "Hue variation",
+							"type": "linked_control"
+						},
+						{
+							"label": "Brightness variation",
+							"linked_widgets": [
+								{
+									"node": "bright_mix",
+									"widget": "amount"
+								}
+							],
+							"longdesc": "How strongly each block's brightness varies",
+							"name": "bright_amount",
+							"shortdesc": "Brightness variation",
+							"type": "linked_control"
+						},
+						{
+							"label": "Height offset",
+							"linked_widgets": [
+								{
+									"node": "off_s",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "How far blocks sit proud or recessed",
+							"name": "offset_amount",
+							"shortdesc": "Height offset",
+							"type": "linked_control"
+						},
+						{
+							"label": "Hue ramp",
+							"linked_widgets": [
+								{
+									"node": "hue_ramp",
+									"widget": "gradient"
+								}
+							],
+							"longdesc": "Per-block tint, centred on neutral (0.5 grey = no shift)",
+							"name": "hue_ramp",
+							"shortdesc": "Hue ramp",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "hue_ramp",
+					"node_position": {
+						"x": 0,
+						"y": -75.0
+					},
+					"parameters": {
+						"gradient": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 0.6,
+									"g": 0.5,
+									"pos": 0,
+									"r": 0.42
+								},
+								{
+									"a": 1,
+									"b": 0.5,
+									"g": 0.5,
+									"pos": 0.35,
+									"r": 0.5
+								},
+								{
+									"a": 1,
+									"b": 0.4,
+									"g": 0.5,
+									"pos": 0.7,
+									"r": 0.6
+								},
+								{
+									"a": 1,
+									"b": 0.36,
+									"g": 0.56,
+									"pos": 1,
+									"r": 0.62
+								}
+							],
+							"type": "Gradient"
+						}
+					},
+					"type": "colorize"
+				},
+				{
+					"name": "hue_mix",
+					"node_position": {
+						"x": 260,
+						"y": -75.0
+					},
+					"parameters": {
+						"amount": 0.25,
+						"blend_type": 4
+					},
+					"type": "blend"
+				},
+				{
+					"name": "bright_mix",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount": 0.25,
+						"blend_type": 4
+					},
+					"type": "blend"
+				},
+				{
+					"name": "off_c",
+					"node_position": {
+						"x": 0,
+						"y": 75.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.5,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "off_s",
+					"node_position": {
+						"x": 260,
+						"y": 75.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.1,
+						"op": 2
+					},
+					"type": "math"
+				}
+			],
+			"parameters": {
+				"bright_amount": 0.25,
+				"hue_amount": 0.25,
+				"hue_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.6,
+							"g": 0.5,
+							"pos": 0,
+							"r": 0.42
+						},
+						{
+							"a": 1,
+							"b": 0.5,
+							"g": 0.5,
+							"pos": 0.35,
+							"r": 0.5
+						},
+						{
+							"a": 1,
+							"b": 0.4,
+							"g": 0.5,
+							"pos": 0.7,
+							"r": 0.6
+						},
+						{
+							"a": 1,
+							"b": 0.36,
+							"g": 0.56,
+							"pos": 1,
+							"r": 0.62
+						}
+					],
+					"type": "Gradient"
+				},
+				"offset_amount": 0.1
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Brick Block Variation v1",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "occ",
+					"to_port": 0
+				},
+				{
+					"from": "occ",
+					"from_port": 0,
+					"to": "cav_inv",
+					"to_port": 1
+				},
+				{
+					"from": "cav_inv",
+					"from_port": 0,
+					"to": "cav",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "curv",
+					"to_port": 0
+				},
+				{
+					"from": "curv",
+					"from_port": 0,
+					"to": "curv_r",
+					"to_port": 0
+				},
+				{
+					"from": "curv_r",
+					"from_port": 0,
+					"to": "edge_sub",
+					"to_port": 0
+				},
+				{
+					"from": "edge_sub",
+					"from_port": 0,
+					"to": "edge",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "nm",
+					"to_port": 0
+				},
+				{
+					"from": "nm",
+					"from_port": 0,
+					"to": "nm_g",
+					"to_port": 0
+				},
+				{
+					"from": "nm_g",
+					"from_port": 1,
+					"to": "ledge_sub",
+					"to_port": 0
+				},
+				{
+					"from": "ledge_sub",
+					"from_port": 0,
+					"to": "ledge",
+					"to_port": 0
+				},
+				{
+					"from": "ledge",
+					"from_port": 0,
+					"to": "flow_src",
+					"to_port": 0
+				},
+				{
+					"from": "cav",
+					"from_port": 0,
+					"to": "flow_src",
+					"to_port": 1
+				},
+				{
+					"from": "flow_src",
+					"from_port": 0,
+					"to": "flow_blur",
+					"to_port": 0
+				},
+				{
+					"from": "flow_blur",
+					"from_port": 0,
+					"to": "flow_r",
+					"to_port": 0
+				},
+				{
+					"from": "cav",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "edge",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "ledge",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 2
+				},
+				{
+					"from": "flow_gain",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 3
+				},
+				{
+					"from": "flow_r",
+					"from_port": 0,
+					"to": "flow_gain",
+					"to_port": 0
+				}
+			],
+			"label": "Masks Kit v1",
+			"longdesc": "From a height map, derives four \"where should it go\" masks: Cavity (cracks, joints, pits), Edges (convex, exposed corners), Ledges (surfaces facing up, where dust and moss collect) and Flow (Ledges and Cavity smeared vertically, for streaks and runs). Driver for the overlay parts (moss, rust, stains, edge wear). Input white = high.",
+			"name": "kit_profile",
+			"node_position": {
+				"x": 1560,
+				"y": 300
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Height map (white = high)",
+							"name": "port0",
+							"shortdesc": "height",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 1820,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Cavity: 1 in cracks, joints and pits",
+							"name": "out0",
+							"shortdesc": "cavity",
+							"type": "f"
+						},
+						{
+							"longdesc": "Edges: 1 on convex, exposed edges and corners",
+							"name": "out1",
+							"shortdesc": "edges",
+							"type": "f"
+						},
+						{
+							"longdesc": "Ledges: 1 on surfaces that slope up (collect dust, moss, water)",
+							"name": "out2",
+							"shortdesc": "ledges",
+							"type": "f"
+						},
+						{
+							"longdesc": "Flow: Ledges and Cavity smeared vertically, for streaks and runs",
+							"name": "out3",
+							"shortdesc": "flow",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"cavity_amount": 1.5,
+						"cavity_reach": 0.4,
+						"edge_reach": 0.25,
+						"flow_gain": 0.6,
+						"flow_length": 60,
+						"ledge_reach": 0.06,
+						"ledge_slope": 2
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Cavity depth",
+							"linked_widgets": [
+								{
+									"node": "occ",
+									"widget": "param2"
+								}
+							],
+							"longdesc": "AO strength for the Cavity mask",
+							"name": "cavity_amount",
+							"shortdesc": "Cavity depth",
+							"type": "linked_control"
+						},
+						{
+							"label": "Cavity reach",
+							"linked_widgets": [
+								{
+									"node": "cav",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "Divisor on cavity darkness: lower = more area counts as cavity",
+							"name": "cavity_reach",
+							"shortdesc": "Cavity reach",
+							"type": "linked_control"
+						},
+						{
+							"label": "Edge reach",
+							"linked_widgets": [
+								{
+									"node": "edge",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "Lower = more of every convex edge counts as exposed",
+							"name": "edge_reach",
+							"shortdesc": "Edge reach",
+							"type": "linked_control"
+						},
+						{
+							"label": "Ledge normal strength",
+							"linked_widgets": [
+								{
+									"node": "nm",
+									"widget": "strength"
+								}
+							],
+							"longdesc": "How steep a surface must be to count; higher = more sensitive",
+							"name": "ledge_slope",
+							"shortdesc": "Ledge normal strength",
+							"type": "linked_control"
+						},
+						{
+							"label": "Ledge reach",
+							"linked_widgets": [
+								{
+									"node": "ledge",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "Lower = more upward-facing area counts as a ledge",
+							"name": "ledge_reach",
+							"shortdesc": "Ledge reach",
+							"type": "linked_control"
+						},
+						{
+							"label": "Flow length",
+							"linked_widgets": [
+								{
+									"node": "flow_blur",
+									"widget": "param1"
+								}
+							],
+							"longdesc": "Length of the vertical smear",
+							"name": "flow_length",
+							"shortdesc": "Flow length",
+							"type": "linked_control"
+						},
+						{
+							"label": "Flow strength",
+							"linked_widgets": [
+								{
+									"node": "flow_gain",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "Lower = stronger, more contrasty streaks",
+							"name": "flow_gain",
+							"shortdesc": "Flow strength",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "occ",
+					"node_position": {
+						"x": 0,
+						"y": -150.0
+					},
+					"parameters": {
+						"param0": 9,
+						"param2": 1.5
+					},
+					"type": "occlusion"
+				},
+				{
+					"name": "cav_inv",
+					"node_position": {
+						"x": 260,
+						"y": -150.0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 1,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "cav",
+					"node_position": {
+						"x": 520,
+						"y": -150.0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0.4,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "curv",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"param0": 9,
+						"param2": 0.6
+					},
+					"type": "smooth_curvature"
+				},
+				{
+					"name": "curv_r",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {},
+					"type": "decompose"
+				},
+				{
+					"name": "edge_sub",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0.5,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "edge",
+					"node_position": {
+						"x": 780,
+						"y": -75.0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0.25,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "nm",
+					"node_position": {
+						"x": 0,
+						"y": 150.0
+					},
+					"parameters": {
+						"buffer": 1,
+						"param2": 0,
+						"size": 9,
+						"strength": 2
+					},
+					"type": "normal_map2"
+				},
+				{
+					"name": "nm_g",
+					"node_position": {
+						"x": 260,
+						"y": 150.0
+					},
+					"parameters": {},
+					"type": "decompose"
+				},
+				{
+					"name": "ledge_sub",
+					"node_position": {
+						"x": 520,
+						"y": 150.0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0.5,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "ledge",
+					"node_position": {
+						"x": 780,
+						"y": 75.0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0.06,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "flow_src",
+					"node_position": {
+						"x": 1040,
+						"y": 0.0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 14
+					},
+					"type": "math"
+				},
+				{
+					"name": "flow_blur",
+					"node_position": {
+						"x": 1300,
+						"y": 0.0
+					},
+					"parameters": {
+						"param0": 9,
+						"param1": 60,
+						"param2": 90,
+						"param3": 0
+					},
+					"type": "directional_blur"
+				},
+				{
+					"name": "flow_r",
+					"node_position": {
+						"x": 1560,
+						"y": 0.0
+					},
+					"parameters": {},
+					"type": "decompose"
+				},
+				{
+					"name": "flow_gain",
+					"node_position": {
+						"x": 900,
+						"y": 400
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0.6,
+						"op": 3
+					},
+					"type": "math"
+				}
+			],
+			"parameters": {
+				"cavity_amount": 1.5,
+				"cavity_reach": 0.4,
+				"edge_reach": 0.25,
+				"flow_gain": 0.6,
+				"flow_length": 60,
+				"ledge_reach": 0.06,
+				"ledge_slope": 2
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Masks Kit v1",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 3,
+					"to": "e_in",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 4,
+					"to": "e_in",
+					"to_port": 1
+				},
+				{
+					"from": "e_in",
+					"from_port": 0,
+					"to": "e_amt",
+					"to_port": 0
+				},
+				{
+					"from": "break_noise",
+					"from_port": 0,
+					"to": "rag_c",
+					"to_port": 0
+				},
+				{
+					"from": "rag_c",
+					"from_port": 0,
+					"to": "rag_s",
+					"to_port": 0
+				},
+				{
+					"from": "e_amt",
+					"from_port": 0,
+					"to": "raw",
+					"to_port": 0
+				},
+				{
+					"from": "rag_s",
+					"from_port": 0,
+					"to": "raw",
+					"to_port": 1
+				},
+				{
+					"from": "raw",
+					"from_port": 0,
+					"to": "chip_sub",
+					"to_port": 0
+				},
+				{
+					"from": "chip_sub",
+					"from_port": 0,
+					"to": "chip",
+					"to_port": 0
+				},
+				{
+					"from": "raw",
+					"from_port": 0,
+					"to": "halo_sub",
+					"to_port": 0
+				},
+				{
+					"from": "halo_sub",
+					"from_port": 0,
+					"to": "halo",
+					"to_port": 0
+				},
+				{
+					"from": "dent_noise",
+					"from_port": 0,
+					"to": "dent_t",
+					"to_port": 0
+				},
+				{
+					"from": "dent_t",
+					"from_port": 0,
+					"to": "dent_s",
+					"to_port": 0
+				},
+				{
+					"from": "chip",
+					"from_port": 0,
+					"to": "chip_s",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "h1",
+					"to_port": 0
+				},
+				{
+					"from": "chip_s",
+					"from_port": 0,
+					"to": "h1",
+					"to_port": 1
+				},
+				{
+					"from": "h1",
+					"from_port": 0,
+					"to": "h2",
+					"to_port": 0
+				},
+				{
+					"from": "dent_s",
+					"from_port": 0,
+					"to": "h2",
+					"to_port": 1
+				},
+				{
+					"from": "halo_color",
+					"from_port": 0,
+					"to": "halo_mix",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "halo_mix",
+					"to_port": 1
+				},
+				{
+					"from": "halo",
+					"from_port": 0,
+					"to": "halo_mix",
+					"to_port": 2
+				},
+				{
+					"from": "halo_mix",
+					"from_port": 0,
+					"to": "core_mix",
+					"to_port": 1
+				},
+				{
+					"from": "chip",
+					"from_port": 0,
+					"to": "core_mix",
+					"to_port": 2
+				},
+				{
+					"from": "rough_worn",
+					"from_port": 0,
+					"to": "rough_mix",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 2,
+					"to": "rough_mix",
+					"to_port": 1
+				},
+				{
+					"from": "chip",
+					"from_port": 0,
+					"to": "rough_mix",
+					"to_port": 2
+				},
+				{
+					"from": "h2",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "core_mix",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "rough_mix",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 2
+				},
+				{
+					"from": "chip",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 3
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "core_adj",
+					"to_port": 0
+				},
+				{
+					"from": "core_adj",
+					"from_port": 0,
+					"to": "core_mix",
+					"to_port": 0
+				}
+			],
+			"label": "Wear Edges v2",
+			"longdesc": "Overlay (v1 overlay contract): edge wear. Chips bite into exposed edges; the exposed core is the surface's OWN colour made brighter (and optionally more or less saturated), because freshly exposed material has not oxidised or collected grime, dust or water. Core brightness and saturation adapt to any base material (stone, metal, wood: wood usually wants more saturation). A faint halo, scattered dents and a roughness for the worn spots complete it. Driver: the Edges mask, from the Masks Kit for flat tiling materials or from a curvature map baked from a mesh (white = convex edge). Optional painted Mask adds wear anywhere. Outputs Height, Colour, Roughness and Coverage.",
+			"name": "edge_wear",
+			"node_position": {
+				"x": 1820,
+				"y": 0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Surface height",
+							"name": "port0",
+							"shortdesc": "height",
+							"type": "f"
+						},
+						{
+							"longdesc": "Surface colour",
+							"name": "port1",
+							"shortdesc": "colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Surface roughness",
+							"name": "port2",
+							"shortdesc": "roughness",
+							"type": "f"
+						},
+						{
+							"longdesc": "Exposed-edge mask: Masks Kit Edges, or a baked convex-curvature map from a mesh (white = convex edge)",
+							"name": "port3",
+							"shortdesc": "edges",
+							"type": "f"
+						},
+						{
+							"longdesc": "Optional painted mask: extra wear wherever this is white",
+							"name": "port4",
+							"shortdesc": "mask",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 2340,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Height with chips and dents",
+							"name": "out0",
+							"shortdesc": "height",
+							"type": "f"
+						},
+						{
+							"longdesc": "Colour with worn edges",
+							"name": "out1",
+							"shortdesc": "colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Roughness with worn spots",
+							"name": "out2",
+							"shortdesc": "roughness",
+							"type": "f"
+						},
+						{
+							"longdesc": "Where chips are (1 = worn through)",
+							"name": "out3",
+							"shortdesc": "coverage",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"amount": 0.75,
+						"break_scale": 7,
+						"chip_depth": 0.06,
+						"core_sat": 0.9,
+						"core_value": 1.35,
+						"dent_depth": 0.06,
+						"dent_scale": 13,
+						"halo_col": {
+							"a": 1,
+							"b": 0.6015625,
+							"g": 0.6015625,
+							"r": 0.6015625,
+							"type": "Color"
+						},
+						"halo_strength": 0.17,
+						"halo_threshold": 0.33,
+						"raggedness": 1.43,
+						"softness": 0.53,
+						"threshold": 0.48,
+						"worn_roughness": 0.47
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Amount",
+							"linked_widgets": [
+								{
+									"node": "e_amt",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "Overall wear amount (scales the edge mask)",
+							"name": "amount",
+							"shortdesc": "Amount",
+							"type": "linked_control"
+						},
+						{
+							"label": "Chip threshold",
+							"linked_widgets": [
+								{
+									"node": "chip_sub",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "Lower = chips bite further from the edge",
+							"name": "threshold",
+							"shortdesc": "Chip threshold",
+							"type": "linked_control"
+						},
+						{
+							"label": "Chip softness",
+							"linked_widgets": [
+								{
+									"node": "chip",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "Divisor: lower = crisp chip edge",
+							"name": "softness",
+							"shortdesc": "Chip softness",
+							"type": "linked_control"
+						},
+						{
+							"label": "Raggedness",
+							"linked_widgets": [
+								{
+									"node": "rag_s",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "How irregular the chipped edge is",
+							"name": "raggedness",
+							"shortdesc": "Raggedness",
+							"type": "linked_control"
+						},
+						{
+							"label": "Chip scale",
+							"linked_widgets": [
+								{
+									"node": "break_noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "break_noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Size of the chips (higher = smaller, more of them)",
+							"name": "break_scale",
+							"shortdesc": "Chip scale",
+							"type": "linked_control"
+						},
+						{
+							"label": "Chip depth",
+							"linked_widgets": [
+								{
+									"node": "chip_s",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "How deep the chips cut",
+							"name": "chip_depth",
+							"shortdesc": "Chip depth",
+							"type": "linked_control"
+						},
+						{
+							"label": "Halo threshold",
+							"linked_widgets": [
+								{
+									"node": "halo_sub",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "Lower = darker halo reaches further around the chips",
+							"name": "halo_threshold",
+							"shortdesc": "Halo threshold",
+							"type": "linked_control"
+						},
+						{
+							"label": "Halo strength",
+							"linked_widgets": [
+								{
+									"node": "halo_mix",
+									"widget": "amount"
+								}
+							],
+							"longdesc": "Opacity of the dark halo around the chips",
+							"name": "halo_strength",
+							"shortdesc": "Halo strength",
+							"type": "linked_control"
+						},
+						{
+							"label": "Halo colour",
+							"linked_widgets": [
+								{
+									"node": "halo_color",
+									"widget": "color"
+								}
+							],
+							"longdesc": "Colour around the chips",
+							"name": "halo_col",
+							"shortdesc": "Halo colour",
+							"type": "linked_control"
+						},
+						{
+							"label": "Dent depth",
+							"linked_widgets": [
+								{
+									"node": "dent_s",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "Depth of scattered dents (0 = none)",
+							"name": "dent_depth",
+							"shortdesc": "Dent depth",
+							"type": "linked_control"
+						},
+						{
+							"label": "Dent scale",
+							"linked_widgets": [
+								{
+									"node": "dent_noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "dent_noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Dents across the tile",
+							"name": "dent_scale",
+							"shortdesc": "Dent scale",
+							"type": "linked_control"
+						},
+						{
+							"label": "Worn roughness",
+							"linked_widgets": [
+								{
+									"node": "rough_worn",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Roughness of the exposed core",
+							"name": "worn_roughness",
+							"shortdesc": "Worn roughness",
+							"type": "linked_control"
+						},
+						{
+							"label": "Core brightness",
+							"linked_widgets": [
+								{
+									"node": "core_adj",
+									"widget": "value"
+								}
+							],
+							"longdesc": "How much brighter the exposed core is than the surface (1 = same). Fresh material has not oxidised or collected grime. Metals and polished stone: 1.4+; dark wood and dull stone: ~1.3.",
+							"name": "core_value",
+							"shortdesc": "Core brightness",
+							"type": "linked_control"
+						},
+						{
+							"label": "Core saturation",
+							"linked_widgets": [
+								{
+									"node": "core_adj",
+									"widget": "saturation"
+								}
+							],
+							"longdesc": "Saturation of the exposed core relative to the surface (1 = same). Wood often wants more (1.2+); stone and metal slightly less.",
+							"name": "core_sat",
+							"shortdesc": "Core saturation",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "e_in",
+					"node_position": {
+						"x": 0,
+						"y": -375.0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 14
+					},
+					"type": "math"
+				},
+				{
+					"name": "e_amt",
+					"node_position": {
+						"x": 260,
+						"y": -150.0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0.75,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "break_noise",
+					"node_position": {
+						"x": 0,
+						"y": -225.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 4,
+						"noise": 1,
+						"persistence": 0.55,
+						"scale_x": 7,
+						"scale_y": 7
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "rag_c",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 1.0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "rag_s",
+					"node_position": {
+						"x": 520,
+						"y": -75.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 1.43,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "raw",
+					"node_position": {
+						"x": 780,
+						"y": 0.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "chip_sub",
+					"node_position": {
+						"x": 1040,
+						"y": -75.0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0.48,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "chip",
+					"node_position": {
+						"x": 1300,
+						"y": -75.0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0.53,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "halo_sub",
+					"node_position": {
+						"x": 1040,
+						"y": 75.0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0.33,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "halo",
+					"node_position": {
+						"x": 1300,
+						"y": 75.0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0.25,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "dent_noise",
+					"node_position": {
+						"x": 0,
+						"y": -75.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 1,
+						"noise": 2,
+						"persistence": 0.5,
+						"scale_x": 13,
+						"scale_y": 13
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "dent_t",
+					"node_position": {
+						"x": 260,
+						"y": 150.0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.8,
+						"width": 0.3
+					},
+					"type": "tones_step"
+				},
+				{
+					"name": "dent_s",
+					"node_position": {
+						"x": 520,
+						"y": 75.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.06,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "chip_s",
+					"node_position": {
+						"x": 1560,
+						"y": -150.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.06,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "h1",
+					"node_position": {
+						"x": 1820,
+						"y": -75.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "h2",
+					"node_position": {
+						"x": 2080,
+						"y": 0.0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "halo_color",
+					"node_position": {
+						"x": 0,
+						"y": 75.0
+					},
+					"parameters": {
+						"color": {
+							"a": 1,
+							"b": 0.6015625,
+							"g": 0.6015625,
+							"r": 0.6015625,
+							"type": "Color"
+						}
+					},
+					"type": "uniform"
+				},
+				{
+					"name": "halo_mix",
+					"node_position": {
+						"x": 1560,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount": 0.17,
+						"blend_type": 0
+					},
+					"type": "blend"
+				},
+				{
+					"name": "core_mix",
+					"node_position": {
+						"x": 1820,
+						"y": 75.0
+					},
+					"parameters": {
+						"amount": 0.9,
+						"blend_type": 0
+					},
+					"type": "blend"
+				},
+				{
+					"name": "rough_worn",
+					"node_position": {
+						"x": 0,
+						"y": 375.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.47,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "rough_mix",
+					"node_position": {
+						"x": 1560,
+						"y": 150.0
+					},
+					"parameters": {
+						"amount": 1,
+						"blend_type": 0
+					},
+					"type": "blend"
+				},
+				{
+					"name": "core_adj",
+					"node_position": {
+						"x": 300,
+						"y": 700
+					},
+					"parameters": {
+						"hue": 0,
+						"saturation": 0.9,
+						"value": 1.35
+					},
+					"type": "adjust_hsv"
+				}
+			],
+			"parameters": {
+				"amount": 0.75,
+				"break_scale": 7,
+				"chip_depth": 0.06,
+				"core_sat": 0.9,
+				"core_value": 1.35,
+				"dent_depth": 0.06,
+				"dent_scale": 13,
+				"halo_col": {
+					"a": 1,
+					"b": 0.6015625,
+					"g": 0.6015625,
+					"r": 0.6015625,
+					"type": "Color"
+				},
+				"halo_strength": 0.17,
+				"halo_threshold": 0.33,
+				"raggedness": 1.43,
+				"softness": 0.53,
+				"threshold": 0.48,
+				"worn_roughness": 0.47
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Wear Edges v2",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "normals",
+					"to_port": 0
+				},
+				{
+					"from": "normals",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "rough",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				}
+			],
+			"label": "Surface Maps",
+			"longdesc": "The normal map from the final height and a flat roughness.",
+			"name": "surface_final",
+			"node_position": {
+				"x": 2080,
+				"y": 300
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -300,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "",
+							"name": "port0",
+							"shortdesc": "Final height",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 2480.0,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "",
+							"name": "out0",
+							"shortdesc": "Normal map",
+							"type": "rgb"
+						},
+						{
+							"longdesc": "",
+							"name": "out1",
+							"shortdesc": "Roughness",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"normal": 1.0,
+						"rough": 0.8
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Normal str.",
+							"linked_widgets": [
+								{
+									"node": "normals",
+									"widget": "strength"
+								}
+							],
+							"longdesc": "Strength of the normal map",
+							"name": "normal",
+							"shortdesc": "Normal str.",
+							"type": "linked_control"
+						},
+						{
+							"label": "Roughness",
+							"linked_widgets": [
+								{
+									"node": "rough",
+									"widget": "color"
+								}
+							],
+							"longdesc": "Roughness value (0 = glossy, 1 = matte)",
+							"name": "rough",
+							"shortdesc": "Roughness",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "normals",
+					"node_position": {
+						"x": 2080.0,
+						"y": 0.0
+					},
+					"parameters": {
+						"buffer": 1.0,
+						"param2": 0.0,
+						"size": 9.0,
+						"strength": 1.0
+					},
+					"seed": 56182.0,
+					"type": "normal_map2"
+				},
+				{
+					"name": "rough",
+					"node_position": {
+						"x": 0.0,
+						"y": 150.0
+					},
+					"parameters": {
+						"color": 0.8
+					},
+					"seed": 300.0,
+					"type": "uniform_greyscale"
+				}
+			],
+			"parameters": {
+				"normal": 1.0,
+				"rough": 0.8
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Surface Maps",
+			"type": "graph"
+		},
+		{
+			"name": "off_c",
+			"node_position": {
+				"x": 780,
+				"y": -800
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "off_s",
+			"node_position": {
+				"x": 1040,
+				"y": -800
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.05,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "crack_depth",
+			"node_position": {
+				"x": 1300,
+				"y": -600
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.15,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "h_add",
+			"node_position": {
+				"x": 1300,
+				"y": -350
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "h_final",
+			"node_position": {
+				"x": 1560,
+				"y": -350
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "crack_buffer",
+			"node_position": {
+				"x": 1170,
+				"y": -600
+			},
+			"parameters": {
+				"lod": 0,
+				"size": 9
+			},
+			"type": "buffer"
+		},
+		{
+			"name": "height_buffer",
+			"node_position": {
+				"x": 1700,
+				"y": -350
+			},
+			"parameters": {
+				"f32": true,
+				"lod": 0,
+				"size": 9
+			},
+			"type": "buffer"
+		}
+	],
+	"parameters": {},
+	"project_thumbnail": "UklGRgAGAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSJQCAAANoCNteyJJevXrV9HAMpNX7Q9UrMd4gGEea5ksZmYGi3n3AG12ZIzVFT0X4BmrrOXdqqiUUlooyNIJImICmFOsBzh//bn89tcvAK6K1C9SVmbLdb1uM1Y0ZXysX6yVaIx1aRmvObyDqe3OZd3edRt/+PQkGmqR5K945gZIFWIwJFLELu3cv/LMWWPifFry8D0QxFomGoxAjK2Dj374ZtIwjxtd9BN4dcwrksL6lzZvGzg/mxtu+gavDeo0msLNn+xZdX4WN7z2PXyHuo36S5fvP+L8NB1teo/QZoEuNIv7VzVMkvKibwgtFqqhubxnIHFC4id8mwWrv/STbYn/q38Y32Hhzt+8+U0NIOUV96BkqLz04VmJSHwa38jB+PWPPCtRymtuQMlSObhyUmx1GN/Iw/jOvk+tNzuwZGrZ+UPJFlI2kpY2rnEdVTZU9rqCHln3+nSRfITusfObmHwMl43XR7LuyLkVJh9Du0n2vzXbyWSTzGj8l3TIeRh/GV+WTDbJDOBYN0o2UY5Bv0fOfSius/lYCljbuBQlk2iP/YErf9hZ2Uwq+z2u4tN9nWSySA3/FVXUkysHg2YR9HO0JPLsI+uTySA1xq8QIerZD18KmkHQx9ASCObNzTd7tzDfKY4az/9N2vbJpUEXFNo/34lJE6IO9iw3gy4ktKo70JLJwa3eXzS9W4BvV9fhRkz37sj9y5d6NTWl0Pn5DtyQWb1b3fPJzXg1NaTQ0OJO3JDZvQ62bX5pPUFkjhidjh87io6YN0h688NHD7ZIFWIwJFLEWgmfv4wxJfNH9OwzK/t3LlkmGozAse+/BPWJWoPIyU9/2Hhdr3tZp81oODjWL/4AjSV1xyi2XCv6x8bSZBz5v6tKZgdWUDggRgMAANAPAJ0BKjAAMAA+kUCYSCWkIqEqtV1QsBIJaQDL8f/s02sfGBgBdaZXjSP0kczzyH/UPsHdGv9gPYW/S9vkUbUqn33rK2qzA3Z6xCN0bsro/E7CwRfhdFv4Esx6vLEB+T+ZYtcDfu8SvTAflRu+GQmUBAs0466Z4ms3f3Pe5q8XZ+Ae2l1kAAD+/0jZySJDDg2iC4XX6dbnCKPg6oSV/jroybRBgK3F6jsmFOrf9+a7RgOaaqecH8qCwKHhNwIpawT6DsElcqomiw5g/Iu7PPljU7hH9OPZkE0VyQCWLLkDIWrXvDyeG4XuRkLhQZdgLFrL1ARb1c4Y6Hz8CieN3xCaxX447QGNy27qa0FjDHlafX9eH+bUEhWbh+aF+xbHSWucK0ppPfwuGlmjx572oEPaDy/C+xkJq7LlcuPFzLbubmwf/i/C3cF9ow2u9YAgbDv/Q6D/o0jT03HVcTil3XKwBBAsL3zYgOVmquSUaJWG68f3fBvyr3v0hZfK7MlZaH7BX6vWdLFJH3cmir5EAayt7MjAtK/wzCYURMTzeKXfmuY8QY9SqrzIYNStryWuhnVXZ+FWy+PHAZOlMreuzj1ZXDNjvy20Kc7/yt59E+ayzuYaVayTCsOW+SlS1lymZWie7ioZSudYuP6Z/ailGKeBRoWDwXweUr9nH73UXWnQmPEkzY/MNNsxmkovb2wAkmt2DYfWRtPgmX5uIeICZRbtlysN+Y6vduLhX5GnhqMeNqDQ9wpIwX/9/0yqCGGYbEzjSy5ttFUTgmIaV31zvJVuol6pNjNHm69S98UKEbeEzBZCr8sLMX3MHrBPkZcEWpwJJ0WsqfMvbv//2erZ2JV4UOZ0DhO7HYiWPvwRbVadCvtzlOMiCzlb55Qu5Z+x7Auf3KdDuP1R/1ONCHNK3i+XUwN1VY3lUODUZbI1lv4dYW1Ck8WaqoS5yErWVVjQUnF8mUa0QhVfzJsv0734yynRG2m1mHdGS/acwRdGMPb6/NhOAl0D4VAHNV6V2DhlcGxrOPy26DLM2ClDfN9MKU33RUcQKrOKnZh2N4Xd3lxOxLR84W3lBuCW4nZ1o2XWo3o01wFcsQmTpHsnuxF/jil+BVgAAAA=",
+	"scroll_offset": {
+		"x": 5.90847778320313,
+		"y": -368.788696289063
+	},
+	"seed_int": 0,
+	"shortdesc": "",
+	"type": "graph"
+}

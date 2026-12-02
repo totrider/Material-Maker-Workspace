@@ -1,0 +1,359 @@
+{
+	"connections": [
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "hue_ramp",
+			"to_port": 0
+		},
+		{
+			"from": "hue_ramp",
+			"from_port": 0,
+			"to": "hue_mix",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "hue_mix",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "bright_mix",
+			"to_port": 0
+		},
+		{
+			"from": "hue_mix",
+			"from_port": 0,
+			"to": "bright_mix",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "off_c",
+			"to_port": 0
+		},
+		{
+			"from": "off_c",
+			"from_port": 0,
+			"to": "off_s",
+			"to_port": 0
+		},
+		{
+			"from": "bright_mix",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "off_s",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		}
+	],
+	"label": "Brick Block Variation v1",
+	"longdesc": "Per-block variation for any tile layout: from the per-tile random value, shifts each block's hue (cool to warm to ochre ramp) and brightness over the finished colour, and gives each block a small height offset (some sit proud, some recessed). Put the height offset into the height BEFORE the painted finish so the offsets get edges and shading.",
+	"name": "brick_blockvariation_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Colour (usually after the painted finish)",
+					"name": "port0",
+					"shortdesc": "colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Random value per block (0..1)",
+					"name": "port1",
+					"shortdesc": "tile_random",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 780,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Colour with per-block hue and brightness variation",
+					"name": "out0",
+					"shortdesc": "colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Per-block height offset, centred on 0 (add to the height)",
+					"name": "out1",
+					"shortdesc": "height_offset",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"bright_amount": 0.25,
+				"hue_amount": 0.5,
+				"hue_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.6,
+							"g": 0.5,
+							"pos": 0,
+							"r": 0.42
+						},
+						{
+							"a": 1,
+							"b": 0.5,
+							"g": 0.5,
+							"pos": 0.35,
+							"r": 0.5
+						},
+						{
+							"a": 1,
+							"b": 0.4,
+							"g": 0.5,
+							"pos": 0.7,
+							"r": 0.6
+						},
+						{
+							"a": 1,
+							"b": 0.36,
+							"g": 0.56,
+							"pos": 1,
+							"r": 0.62
+						}
+					],
+					"type": "Gradient"
+				},
+				"offset_amount": 0.1
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Hue variation",
+					"linked_widgets": [
+						{
+							"node": "hue_mix",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "How strongly each block's hue shifts (0 = none)",
+					"name": "hue_amount",
+					"shortdesc": "Hue variation",
+					"type": "linked_control"
+				},
+				{
+					"label": "Brightness variation",
+					"linked_widgets": [
+						{
+							"node": "bright_mix",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "How strongly each block's brightness varies",
+					"name": "bright_amount",
+					"shortdesc": "Brightness variation",
+					"type": "linked_control"
+				},
+				{
+					"label": "Height offset",
+					"linked_widgets": [
+						{
+							"node": "off_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How far blocks sit proud or recessed",
+					"name": "offset_amount",
+					"shortdesc": "Height offset",
+					"type": "linked_control"
+				},
+				{
+					"label": "Hue ramp",
+					"linked_widgets": [
+						{
+							"node": "hue_ramp",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "Per-block tint, centred on neutral (0.5 grey = no shift)",
+					"name": "hue_ramp",
+					"shortdesc": "Hue ramp",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "hue_ramp",
+			"node_position": {
+				"x": 0,
+				"y": -75.0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.6,
+							"g": 0.5,
+							"pos": 0,
+							"r": 0.42
+						},
+						{
+							"a": 1,
+							"b": 0.5,
+							"g": 0.5,
+							"pos": 0.35,
+							"r": 0.5
+						},
+						{
+							"a": 1,
+							"b": 0.4,
+							"g": 0.5,
+							"pos": 0.7,
+							"r": 0.6
+						},
+						{
+							"a": 1,
+							"b": 0.36,
+							"g": 0.56,
+							"pos": 1,
+							"r": 0.62
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"type": "colorize"
+		},
+		{
+			"name": "hue_mix",
+			"node_position": {
+				"x": 260,
+				"y": -75.0
+			},
+			"parameters": {
+				"amount": 0.5,
+				"blend_type": 4
+			},
+			"type": "blend"
+		},
+		{
+			"name": "bright_mix",
+			"node_position": {
+				"x": 520,
+				"y": 0.0
+			},
+			"parameters": {
+				"amount": 0.25,
+				"blend_type": 4
+			},
+			"type": "blend"
+		},
+		{
+			"name": "off_c",
+			"node_position": {
+				"x": 0,
+				"y": 75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "off_s",
+			"node_position": {
+				"x": 260,
+				"y": 75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.1,
+				"op": 2
+			},
+			"type": "math"
+		}
+	],
+	"parameters": {
+		"bright_amount": 0.25,
+		"hue_amount": 0.5,
+		"hue_ramp": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.6,
+					"g": 0.5,
+					"pos": 0,
+					"r": 0.42
+				},
+				{
+					"a": 1,
+					"b": 0.5,
+					"g": 0.5,
+					"pos": 0.35,
+					"r": 0.5
+				},
+				{
+					"a": 1,
+					"b": 0.4,
+					"g": 0.5,
+					"pos": 0.7,
+					"r": 0.6
+				},
+				{
+					"a": 1,
+					"b": 0.36,
+					"g": 0.56,
+					"pos": 1,
+					"r": 0.62
+				}
+			],
+			"type": "Gradient"
+		},
+		"offset_amount": 0.1
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Brick Block Variation v1",
+	"type": "graph"
+}

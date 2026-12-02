@@ -1,0 +1,338 @@
+{
+	"connections": [
+		{
+			"from": "blotch",
+			"from_port": 0,
+			"to": "tone_mix",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "tone_mix",
+			"to_port": 1
+		},
+		{
+			"from": "mottle",
+			"from_port": 0,
+			"to": "mottle_mix",
+			"to_port": 0
+		},
+		{
+			"from": "tone_mix",
+			"from_port": 0,
+			"to": "mottle_mix",
+			"to_port": 1
+		},
+		{
+			"from": "mottle_mix",
+			"from_port": 0,
+			"to": "base_ramp",
+			"to_port": 0
+		},
+		{
+			"from": "base_ramp",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "rough_const",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		}
+	],
+	"label": "Stone Type Clay v1",
+	"longdesc": "Stone type plug-in (height in; colour and roughness out). Clay / terracotta: warm orange-red with blotchy firing variation and a fine mottle. Rough.",
+	"name": "stonetype_clay_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Stone height (shades the tone)",
+					"name": "port0",
+					"shortdesc": "height",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 1040,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Stone colour",
+					"name": "out0",
+					"shortdesc": "colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Stone roughness",
+					"name": "out1",
+					"shortdesc": "roughness",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"height_tone": 0.4,
+				"mottle_amount": 0.2,
+				"roughness": 0.85,
+				"stone_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.12,
+							"g": 0.2,
+							"pos": 0,
+							"r": 0.5
+						},
+						{
+							"a": 1,
+							"b": 0.22,
+							"g": 0.4,
+							"pos": 0.5,
+							"r": 0.8
+						},
+						{
+							"a": 1,
+							"b": 0.4,
+							"g": 0.66,
+							"pos": 1,
+							"r": 0.96
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Height tone",
+					"linked_widgets": [
+						{
+							"node": "tone_mix",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "How much the stone height shades the colour",
+					"name": "height_tone",
+					"shortdesc": "Height tone",
+					"type": "linked_control"
+				},
+				{
+					"label": "Mottle",
+					"linked_widgets": [
+						{
+							"node": "mottle_mix",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "Fine mottled variation",
+					"name": "mottle_amount",
+					"shortdesc": "Mottle",
+					"type": "linked_control"
+				},
+				{
+					"label": "Stone ramp",
+					"linked_widgets": [
+						{
+							"node": "base_ramp",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "Colours dark to light",
+					"name": "stone_ramp",
+					"shortdesc": "Stone ramp",
+					"type": "linked_control"
+				},
+				{
+					"label": "Roughness",
+					"linked_widgets": [
+						{
+							"node": "rough_const",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "Surface roughness",
+					"name": "roughness",
+					"shortdesc": "Roughness",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "blotch",
+			"node_position": {
+				"x": 0,
+				"y": -150.0
+			},
+			"parameters": {
+				"folds": 0,
+				"iterations": 3,
+				"noise": 1,
+				"persistence": 0.55,
+				"scale_x": 6,
+				"scale_y": 6
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "tone_mix",
+			"node_position": {
+				"x": 260,
+				"y": 0.0
+			},
+			"parameters": {
+				"amount": 0.4,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "mottle",
+			"node_position": {
+				"x": 0,
+				"y": 0.0
+			},
+			"parameters": {
+				"folds": 0,
+				"iterations": 2,
+				"noise": 1,
+				"persistence": 0.5,
+				"scale_x": 24,
+				"scale_y": 24
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "mottle_mix",
+			"node_position": {
+				"x": 520,
+				"y": 0.0
+			},
+			"parameters": {
+				"amount": 0.2,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "base_ramp",
+			"node_position": {
+				"x": 780,
+				"y": 0.0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.12,
+							"g": 0.2,
+							"pos": 0,
+							"r": 0.5
+						},
+						{
+							"a": 1,
+							"b": 0.22,
+							"g": 0.4,
+							"pos": 0.5,
+							"r": 0.8
+						},
+						{
+							"a": 1,
+							"b": 0.4,
+							"g": 0.66,
+							"pos": 1,
+							"r": 0.96
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"type": "colorize"
+		},
+		{
+			"name": "rough_const",
+			"node_position": {
+				"x": 0,
+				"y": 150.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.85,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		}
+	],
+	"parameters": {
+		"height_tone": 0.4,
+		"mottle_amount": 0.2,
+		"roughness": 0.85,
+		"stone_ramp": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.12,
+					"g": 0.2,
+					"pos": 0,
+					"r": 0.5
+				},
+				{
+					"a": 1,
+					"b": 0.22,
+					"g": 0.4,
+					"pos": 0.5,
+					"r": 0.8
+				},
+				{
+					"a": 1,
+					"b": 0.4,
+					"g": 0.66,
+					"pos": 1,
+					"r": 0.96
+				}
+			],
+			"type": "Gradient"
+		}
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Stone Type Clay v1",
+	"type": "graph"
+}

@@ -1,0 +1,476 @@
+{
+	"connections": [
+		{
+			"from": "strata",
+			"from_port": 0,
+			"to": "strata_w",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "tone_mix",
+			"to_port": 0
+		},
+		{
+			"from": "strata_w",
+			"from_port": 0,
+			"to": "tone_mix",
+			"to_port": 1
+		},
+		{
+			"from": "tone_mix",
+			"from_port": 0,
+			"to": "base_ramp",
+			"to_port": 0
+		},
+		{
+			"from": "base_ramp",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "rough_const",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		}
+	],
+	"label": "Stone Type Sandstone v1",
+	"longdesc": "Stone type plug-in (height in; colour and roughness out). Sandstone: warm sand and orange horizontal strata, wobbled, with the stone height shading across them. Rough.",
+	"name": "stonetype_sandstone_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Stone height (shades the strata)",
+					"name": "port0",
+					"shortdesc": "height",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 1040,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Stone colour",
+					"name": "out0",
+					"shortdesc": "colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Stone roughness",
+					"name": "out1",
+					"shortdesc": "roughness",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"height_tone": 0.3,
+				"roughness": 0.85,
+				"stone_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.2,
+							"g": 0.36,
+							"pos": 0,
+							"r": 0.58
+						},
+						{
+							"a": 1,
+							"b": 0.36,
+							"g": 0.6,
+							"pos": 0.5,
+							"r": 0.82
+						},
+						{
+							"a": 1,
+							"b": 0.58,
+							"g": 0.84,
+							"pos": 1,
+							"r": 0.96
+						}
+					],
+					"type": "Gradient"
+				},
+				"strata_count": 20
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Height tone",
+					"linked_widgets": [
+						{
+							"node": "tone_mix",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "How much the stone height shades the strata",
+					"name": "height_tone",
+					"shortdesc": "Height tone",
+					"type": "linked_control"
+				},
+				{
+					"label": "Strata count",
+					"linked_widgets": [
+						{
+							"node": "strata",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Bands down the tile",
+					"name": "strata_count",
+					"shortdesc": "Strata count",
+					"type": "linked_control"
+				},
+				{
+					"label": "Stone ramp",
+					"linked_widgets": [
+						{
+							"node": "base_ramp",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "Strata colours dark to light",
+					"name": "stone_ramp",
+					"shortdesc": "Stone ramp",
+					"type": "linked_control"
+				},
+				{
+					"label": "Roughness",
+					"linked_widgets": [
+						{
+							"node": "rough_const",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "Surface roughness",
+					"name": "roughness",
+					"shortdesc": "Roughness",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "strata",
+			"node_position": {
+				"x": 0,
+				"y": -75.0
+			},
+			"parameters": {
+				"folds": 0,
+				"iterations": 3,
+				"noise": 1,
+				"persistence": 0.5,
+				"scale_x": 2,
+				"scale_y": 20
+			},
+			"type": "fbm"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 0
+				},
+				{
+					"from": "noise",
+					"from_port": 0,
+					"to": "strength",
+					"to_port": 0
+				},
+				{
+					"from": "strength",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 1
+				},
+				{
+					"from": "warp",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Warp Wobble v1",
+			"longdesc": "Hand-drawn wobble: bends the edges of any input with soft low-frequency noise. Tileable.",
+			"name": "strata_w",
+			"node_position": {
+				"x": 260,
+				"y": 0.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Image to wobble",
+							"name": "port0",
+							"shortdesc": "Image",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Wobbled image",
+							"name": "out0",
+							"shortdesc": "Wobbled",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"amount": 0.12,
+						"scale": 4
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Amount",
+							"linked_widgets": [
+								{
+									"node": "strength",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "How far edges are pushed (0 = straight; 0.12 is a visible hand-drawn wobble; 0.05 is subtle)",
+							"name": "amount",
+							"shortdesc": "Amount",
+							"type": "linked_control"
+						},
+						{
+							"label": "Scale",
+							"linked_widgets": [
+								{
+									"node": "noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Size of the wobbles (whole numbers keep it tileable; larger = tighter, and stronger)",
+							"name": "scale",
+							"shortdesc": "Scale",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "noise",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 2,
+						"noise": 1,
+						"offset": 0,
+						"persistence": 0.35,
+						"scale_x": 4,
+						"scale_y": 4
+					},
+					"type": "fbm2"
+				},
+				{
+					"name": "strength",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.12,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "warp",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount": 0.02,
+						"mode": 0
+					},
+					"type": "warp2"
+				}
+			],
+			"parameters": {
+				"amount": 0.12,
+				"scale": 4
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Warp Wobble v1",
+			"type": "graph"
+		},
+		{
+			"name": "tone_mix",
+			"node_position": {
+				"x": 520,
+				"y": 0.0
+			},
+			"parameters": {
+				"amount": 0.3,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "base_ramp",
+			"node_position": {
+				"x": 780,
+				"y": 0.0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.2,
+							"g": 0.36,
+							"pos": 0,
+							"r": 0.58
+						},
+						{
+							"a": 1,
+							"b": 0.36,
+							"g": 0.6,
+							"pos": 0.5,
+							"r": 0.82
+						},
+						{
+							"a": 1,
+							"b": 0.58,
+							"g": 0.84,
+							"pos": 1,
+							"r": 0.96
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"type": "colorize"
+		},
+		{
+			"name": "rough_const",
+			"node_position": {
+				"x": 0,
+				"y": 75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.85,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		}
+	],
+	"parameters": {
+		"height_tone": 0.3,
+		"roughness": 0.85,
+		"stone_ramp": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.2,
+					"g": 0.36,
+					"pos": 0,
+					"r": 0.58
+				},
+				{
+					"a": 1,
+					"b": 0.36,
+					"g": 0.6,
+					"pos": 0.5,
+					"r": 0.82
+				},
+				{
+					"a": 1,
+					"b": 0.58,
+					"g": 0.84,
+					"pos": 1,
+					"r": 0.96
+				}
+			],
+			"type": "Gradient"
+		},
+		"strata_count": 20
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Stone Type Sandstone v1",
+	"type": "graph"
+}

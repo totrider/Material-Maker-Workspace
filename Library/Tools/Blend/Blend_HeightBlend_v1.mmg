@@ -1,0 +1,401 @@
+{
+	"connections": [
+		{
+			"from": "gen_inputs",
+			"from_port": 3,
+			"to": "dh",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "dh",
+			"to_port": 1
+		},
+		{
+			"from": "dh",
+			"from_port": 0,
+			"to": "dh_scaled",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 6,
+			"to": "mask_c",
+			"to_port": 0
+		},
+		{
+			"from": "mask_c",
+			"from_port": 0,
+			"to": "t",
+			"to_port": 0
+		},
+		{
+			"from": "dh_scaled",
+			"from_port": 0,
+			"to": "t",
+			"to_port": 1
+		},
+		{
+			"from": "t",
+			"from_port": 0,
+			"to": "t_soft",
+			"to_port": 0
+		},
+		{
+			"from": "t_soft",
+			"from_port": 0,
+			"to": "w",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 3,
+			"to": "mix_h",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "mix_h",
+			"to_port": 1
+		},
+		{
+			"from": "w",
+			"from_port": 0,
+			"to": "mix_h",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 4,
+			"to": "mix_c",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "mix_c",
+			"to_port": 1
+		},
+		{
+			"from": "w",
+			"from_port": 0,
+			"to": "mix_c",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 5,
+			"to": "mix_r",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 2,
+			"to": "mix_r",
+			"to_port": 1
+		},
+		{
+			"from": "w",
+			"from_port": 0,
+			"to": "mix_r",
+			"to_port": 2
+		},
+		{
+			"from": "mix_h",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "mix_c",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		},
+		{
+			"from": "mix_r",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 2
+		},
+		{
+			"from": "w",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 3
+		}
+	],
+	"label": "Height Blend v1",
+	"longdesc": "Mixes two materials (A and B) by a mask, but lets the heights decide the edge: where B's surface is higher than A's, B shows first as the mask grows, so dirt fills the gaps of stone, moss climbs over ledges and sand pools in low spots. Each material is height + colour + roughness; the blended height, colour, roughness and the blend weight come out. Mask white = more B; unconnected = all A.",
+	"name": "blend_heightblend_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Material A height (white = high)",
+					"name": "port0",
+					"shortdesc": "height_a",
+					"type": "f"
+				},
+				{
+					"longdesc": "Material A colour",
+					"name": "port1",
+					"shortdesc": "colour_a",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Material A roughness",
+					"name": "port2",
+					"shortdesc": "rough_a",
+					"type": "f"
+				},
+				{
+					"longdesc": "Material B height",
+					"name": "port3",
+					"shortdesc": "height_b",
+					"type": "f"
+				},
+				{
+					"longdesc": "Material B colour",
+					"name": "port4",
+					"shortdesc": "colour_b",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Material B roughness",
+					"name": "port5",
+					"shortdesc": "rough_b",
+					"type": "f"
+				},
+				{
+					"longdesc": "Where B should appear (white = B). Unconnected = all A",
+					"name": "port6",
+					"shortdesc": "mask",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 1560,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Blended height",
+					"name": "out0",
+					"shortdesc": "height",
+					"type": "f"
+				},
+				{
+					"longdesc": "Blended colour",
+					"name": "out1",
+					"shortdesc": "colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Blended roughness",
+					"name": "out2",
+					"shortdesc": "roughness",
+					"type": "f"
+				},
+				{
+					"longdesc": "Blend weight: 1 where B shows",
+					"name": "out3",
+					"shortdesc": "weight",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"edge_softness": 0.2,
+				"height_influence": 0.5
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Height influence",
+					"linked_widgets": [
+						{
+							"node": "dh_scaled",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Divisor on the height difference: lower = heights matter more (ragged, material-shaped edge); higher = the mask alone decides",
+					"name": "height_influence",
+					"shortdesc": "Height influence",
+					"type": "linked_control"
+				},
+				{
+					"label": "Edge softness",
+					"linked_widgets": [
+						{
+							"node": "t_soft",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Divisor: lower = crisp painted edge, higher = soft fade",
+					"name": "edge_softness",
+					"shortdesc": "Edge softness",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "dh",
+			"node_position": {
+				"x": 0,
+				"y": -75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "dh_scaled",
+			"node_position": {
+				"x": 260,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "mask_c",
+			"node_position": {
+				"x": 0,
+				"y": 75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "t",
+			"node_position": {
+				"x": 520,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "t_soft",
+			"node_position": {
+				"x": 780,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.2,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "w",
+			"node_position": {
+				"x": 1040,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "mix_h",
+			"node_position": {
+				"x": 1300,
+				"y": -150.0
+			},
+			"parameters": {
+				"amount": 1,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "mix_c",
+			"node_position": {
+				"x": 1300,
+				"y": 0.0
+			},
+			"parameters": {
+				"amount": 1,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "mix_r",
+			"node_position": {
+				"x": 1300,
+				"y": 150.0
+			},
+			"parameters": {
+				"amount": 1,
+				"blend_type": 0
+			},
+			"type": "blend"
+		}
+	],
+	"parameters": {
+		"edge_softness": 0.2,
+		"height_influence": 0.5
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Height Blend v1",
+	"type": "graph"
+}

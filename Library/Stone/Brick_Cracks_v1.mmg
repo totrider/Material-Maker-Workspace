@@ -1,0 +1,409 @@
+{
+	"connections": [
+		{
+			"from": "vor",
+			"from_port": 1,
+			"to": "line",
+			"to_port": 0
+		},
+		{
+			"from": "line",
+			"from_port": 0,
+			"to": "wobble",
+			"to_port": 0
+		},
+		{
+			"from": "wobble",
+			"from_port": 0,
+			"to": "gated",
+			"to_port": 0
+		},
+		{
+			"from": "gate",
+			"from_port": 0,
+			"to": "gated",
+			"to_port": 1
+		},
+		{
+			"from": "gated",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "scramble",
+			"to_port": 0
+		},
+		{
+			"from": "scramble",
+			"from_port": 0,
+			"to": "scramble_f",
+			"to_port": 0
+		},
+		{
+			"from": "scramble_f",
+			"from_port": 0,
+			"to": "gate",
+			"to_port": 0
+		}
+	],
+	"label": "Brick Cracks v1",
+	"longdesc": "Cracks inside only some blocks: a wobbly hairline crack network (Voronoi borders) that is kept only in blocks whose random value is high enough, so most blocks stay clean and a few are cracked. Outputs the crack mask; subtract it from the height before the painted finish so the cracks get shaded.",
+	"name": "brick_cracks_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Random value per block (0..1)",
+					"name": "port0",
+					"shortdesc": "tile_random",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 1040,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Crack mask (1 on cracks)",
+					"name": "out0",
+					"shortdesc": "cracks",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"gate_value": 0.75,
+				"scale": 5
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Crack scale",
+					"linked_widgets": [
+						{
+							"node": "vor",
+							"widget": "scale_x"
+						},
+						{
+							"node": "vor",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Crack network cells across the tile",
+					"name": "scale",
+					"shortdesc": "Crack scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Cracked share",
+					"linked_widgets": [
+						{
+							"node": "gate",
+							"widget": "value"
+						}
+					],
+					"longdesc": "Random value above which a block is cracked (higher = fewer cracked blocks)",
+					"name": "gate_value",
+					"shortdesc": "Cracked share",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "vor",
+			"node_position": {
+				"x": 0,
+				"y": -75.0
+			},
+			"parameters": {
+				"intensity": 0.75,
+				"randomness": 1,
+				"scale_x": 5,
+				"scale_y": 5,
+				"stretch_x": 1,
+				"stretch_y": 1
+			},
+			"type": "voronoi"
+		},
+		{
+			"name": "line",
+			"node_position": {
+				"x": 260,
+				"y": 0.0
+			},
+			"parameters": {
+				"invert": true,
+				"value": 0.02,
+				"width": 0.015
+			},
+			"type": "tones_step"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 0
+				},
+				{
+					"from": "noise",
+					"from_port": 0,
+					"to": "strength",
+					"to_port": 0
+				},
+				{
+					"from": "strength",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 1
+				},
+				{
+					"from": "warp",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Warp Wobble v1",
+			"longdesc": "Hand-drawn wobble: bends the edges of any input with soft low-frequency noise. Tileable.",
+			"name": "wobble",
+			"node_position": {
+				"x": 520,
+				"y": 0.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Image to wobble",
+							"name": "port0",
+							"shortdesc": "Image",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Wobbled image",
+							"name": "out0",
+							"shortdesc": "Wobbled",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"amount": 0.12,
+						"scale": 4
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Amount",
+							"linked_widgets": [
+								{
+									"node": "strength",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "How far edges are pushed (0 = straight; 0.12 is a visible hand-drawn wobble; 0.05 is subtle)",
+							"name": "amount",
+							"shortdesc": "Amount",
+							"type": "linked_control"
+						},
+						{
+							"label": "Scale",
+							"linked_widgets": [
+								{
+									"node": "noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Size of the wobbles (whole numbers keep it tileable; larger = tighter, and stronger)",
+							"name": "scale",
+							"shortdesc": "Scale",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "noise",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 2,
+						"noise": 1,
+						"offset": 0,
+						"persistence": 0.35,
+						"scale_x": 4,
+						"scale_y": 4
+					},
+					"type": "fbm2"
+				},
+				{
+					"name": "strength",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.12,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "warp",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount": 0.02,
+						"mode": 0
+					},
+					"type": "warp2"
+				}
+			],
+			"parameters": {
+				"amount": 0.12,
+				"scale": 4
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Warp Wobble v1",
+			"type": "graph"
+		},
+		{
+			"name": "gate",
+			"node_position": {
+				"x": 0,
+				"y": 75.0
+			},
+			"parameters": {
+				"invert": false,
+				"value": 0.75,
+				"width": 0.02
+			},
+			"type": "tones_step"
+		},
+		{
+			"name": "gated",
+			"node_position": {
+				"x": 780,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "scramble",
+			"node_position": {
+				"x": 0,
+				"y": 500
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.137,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "scramble_f",
+			"node_position": {
+				"x": 200,
+				"y": 500
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 12
+			},
+			"type": "math"
+		}
+	],
+	"parameters": {
+		"gate_value": 0.75,
+		"scale": 5
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Brick Cracks v1",
+	"type": "graph"
+}

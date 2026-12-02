@@ -1,0 +1,554 @@
+{
+	"connections": [
+		{
+			"from": "panels",
+			"from_port": 0,
+			"to": "seam_wobble",
+			"to_port": 0
+		},
+		{
+			"from": "seam_wobble",
+			"from_port": 0,
+			"to": "seams_raw",
+			"to_port": 1
+		},
+		{
+			"from": "seams_raw",
+			"from_port": 0,
+			"to": "seams_depth",
+			"to_port": 0
+		},
+		{
+			"from": "panels",
+			"from_port": 1,
+			"to": "panel_rand",
+			"to_port": 0
+		},
+		{
+			"from": "panel_rand",
+			"from_port": 0,
+			"to": "panel_c",
+			"to_port": 0
+		},
+		{
+			"from": "panel_c",
+			"from_port": 0,
+			"to": "panel_s",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "h_steps",
+			"to_port": 0
+		},
+		{
+			"from": "panel_s",
+			"from_port": 0,
+			"to": "h_steps",
+			"to_port": 1
+		},
+		{
+			"from": "h_steps",
+			"from_port": 0,
+			"to": "h_seams",
+			"to_port": 0
+		},
+		{
+			"from": "seams_depth",
+			"from_port": 0,
+			"to": "h_seams",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "p_seams",
+			"to_port": 0
+		},
+		{
+			"from": "seams_depth",
+			"from_port": 0,
+			"to": "p_seams",
+			"to_port": 1
+		},
+		{
+			"from": "h_seams",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "p_seams",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		},
+		{
+			"from": "seams_raw",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 2
+		}
+	],
+	"label": "Stone Form Lines v1",
+	"longdesc": "Poured-concrete formwork: a grid of panels (columns x rows) with thin, slightly wobbly seam grooves between them and a small random height step per panel, so each panel reads a little different. Add after a stone height. The Profile input and output carry the seams too, so the painted finish darkens them as crevices. Set Seam depth to 0 and Panel variation to 0 to switch it off.",
+	"name": "stone_formlines_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Stone height",
+					"name": "port0",
+					"shortdesc": "height",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Clean soft profile of the stone",
+					"name": "port1",
+					"shortdesc": "profile",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 1560,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Height with seams and panel steps",
+					"name": "out0",
+					"shortdesc": "height",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Profile with seams",
+					"name": "out1",
+					"shortdesc": "profile",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Seam mask (1 on seams)",
+					"name": "out2",
+					"shortdesc": "seams",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"columns": 2,
+				"panel_var": 0.08,
+				"rows": 4,
+				"seam_depth": 0.12,
+				"seam_width": 0.012
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Panel columns",
+					"linked_widgets": [
+						{
+							"node": "panels",
+							"widget": "columns"
+						}
+					],
+					"longdesc": "Panels across the tile",
+					"name": "columns",
+					"shortdesc": "Panel columns",
+					"type": "linked_control"
+				},
+				{
+					"label": "Panel rows",
+					"linked_widgets": [
+						{
+							"node": "panels",
+							"widget": "rows"
+						}
+					],
+					"longdesc": "Panels down the tile",
+					"name": "rows",
+					"shortdesc": "Panel rows",
+					"type": "linked_control"
+				},
+				{
+					"label": "Seam width",
+					"linked_widgets": [
+						{
+							"node": "panels",
+							"widget": "mortar"
+						}
+					],
+					"longdesc": "Width of the seam groove",
+					"name": "seam_width",
+					"shortdesc": "Seam width",
+					"type": "linked_control"
+				},
+				{
+					"label": "Seam depth",
+					"linked_widgets": [
+						{
+							"node": "seams_depth",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How deep the seams cut (0 = none)",
+					"name": "seam_depth",
+					"shortdesc": "Seam depth",
+					"type": "linked_control"
+				},
+				{
+					"label": "Panel variation",
+					"linked_widgets": [
+						{
+							"node": "panel_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Random height step per panel (0 = none)",
+					"name": "panel_var",
+					"shortdesc": "Panel variation",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "panels",
+			"node_position": {
+				"x": 0,
+				"y": 0.0
+			},
+			"parameters": {
+				"bevel": 0,
+				"columns": 2,
+				"corner": 0.1,
+				"mortar": 0.012,
+				"pattern": 0,
+				"repeat": 1,
+				"round": 0,
+				"row_offset": 0,
+				"rows": 4
+			},
+			"type": "bricks2"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 0
+				},
+				{
+					"from": "noise",
+					"from_port": 0,
+					"to": "strength",
+					"to_port": 0
+				},
+				{
+					"from": "strength",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 1
+				},
+				{
+					"from": "warp",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Warp Wobble v1",
+			"longdesc": "Hand-drawn wobble: bends the edges of any input with soft low-frequency noise. Tileable.",
+			"name": "seam_wobble",
+			"node_position": {
+				"x": 260,
+				"y": -75.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Image to wobble",
+							"name": "port0",
+							"shortdesc": "Image",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Wobbled image",
+							"name": "out0",
+							"shortdesc": "Wobbled",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"amount": 0.12,
+						"scale": 4
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Amount",
+							"linked_widgets": [
+								{
+									"node": "strength",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "How far edges are pushed (0 = straight; 0.12 is a visible hand-drawn wobble; 0.05 is subtle)",
+							"name": "amount",
+							"shortdesc": "Amount",
+							"type": "linked_control"
+						},
+						{
+							"label": "Scale",
+							"linked_widgets": [
+								{
+									"node": "noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Size of the wobbles (whole numbers keep it tileable; larger = tighter, and stronger)",
+							"name": "scale",
+							"shortdesc": "Scale",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "noise",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 2,
+						"noise": 1,
+						"offset": 0,
+						"persistence": 0.35,
+						"scale_x": 4,
+						"scale_y": 4
+					},
+					"type": "fbm2"
+				},
+				{
+					"name": "strength",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.12,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "warp",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount": 0.02,
+						"mode": 0
+					},
+					"type": "warp2"
+				}
+			],
+			"parameters": {
+				"amount": 0.12,
+				"scale": 4
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Warp Wobble v1",
+			"type": "graph"
+		},
+		{
+			"name": "seams_raw",
+			"node_position": {
+				"x": 520,
+				"y": -75.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 1,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "seams_depth",
+			"node_position": {
+				"x": 780,
+				"y": -75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.12,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "panel_rand",
+			"node_position": {
+				"x": 260,
+				"y": 75.0
+			},
+			"parameters": {
+				"edgecolor": 0.5
+			},
+			"type": "fill_to_random_grey"
+		},
+		{
+			"name": "panel_c",
+			"node_position": {
+				"x": 520,
+				"y": 75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "panel_s",
+			"node_position": {
+				"x": 780,
+				"y": 75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.08,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "h_steps",
+			"node_position": {
+				"x": 1040,
+				"y": -75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "h_seams",
+			"node_position": {
+				"x": 1300,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "p_seams",
+			"node_position": {
+				"x": 1040,
+				"y": 75.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		}
+	],
+	"parameters": {
+		"columns": 2,
+		"panel_var": 0.08,
+		"rows": 4,
+		"seam_depth": 0.12,
+		"seam_width": 0.012
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Stone Form Lines v1",
+	"type": "graph"
+}

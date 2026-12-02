@@ -1,0 +1,1084 @@
+{
+	"connections": [
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "masks",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 2,
+			"to": "masks",
+			"to_port": 1
+		},
+		{
+			"from": "masks",
+			"from_port": 0,
+			"to": "edge_glow",
+			"to_port": 0
+		},
+		{
+			"from": "edge_glow",
+			"from_port": 0,
+			"to": "edge_paint",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "edge_paint",
+			"to_port": 1
+		},
+		{
+			"from": "masks",
+			"from_port": 0,
+			"to": "edge_paint",
+			"to_port": 2
+		},
+		{
+			"from": "outline_color",
+			"from_port": 0,
+			"to": "outline_paint",
+			"to_port": 0
+		},
+		{
+			"from": "edge_paint",
+			"from_port": 0,
+			"to": "outline_paint",
+			"to_port": 1
+		},
+		{
+			"from": "masks",
+			"from_port": 1,
+			"to": "outline_paint",
+			"to_port": 2
+		},
+		{
+			"from": "crevice_color",
+			"from_port": 0,
+			"to": "crevice_paint",
+			"to_port": 0
+		},
+		{
+			"from": "outline_paint",
+			"from_port": 0,
+			"to": "crevice_paint",
+			"to_port": 1
+		},
+		{
+			"from": "masks",
+			"from_port": 3,
+			"to": "crevice_paint",
+			"to_port": 2
+		},
+		{
+			"from": "gap_color",
+			"from_port": 0,
+			"to": "gap_paint",
+			"to_port": 0
+		},
+		{
+			"from": "crevice_paint",
+			"from_port": 0,
+			"to": "gap_paint",
+			"to_port": 1
+		},
+		{
+			"from": "masks",
+			"from_port": 2,
+			"to": "gap_paint",
+			"to_port": 2
+		},
+		{
+			"from": "gap_paint",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "masks",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		},
+		{
+			"from": "masks",
+			"from_port": 1,
+			"to": "gen_outputs",
+			"to_port": 2
+		},
+		{
+			"from": "masks",
+			"from_port": 2,
+			"to": "gen_outputs",
+			"to_port": 3
+		},
+		{
+			"from": "masks",
+			"from_port": 3,
+			"to": "gen_outputs",
+			"to_port": 4
+		}
+	],
+	"label": "Style Painted v1",
+	"longdesc": "The shared hand-painted finish for any material with a height map: a light rim on the lit edges, a thin dark outline on the unlit edges, crevice darkening in recesses and dark gaps, all painted into the colour. Take the material's colour and height; the optional Profile input is the clean tile shape without surface detail (wire the height to it if there is none). Also outputs the four masks so roughness or overlays can use them. Same stages and controls as the painted bricks, extracted so every new material gets one look.",
+	"name": "style_painted_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Base colour of the material, before the painted finish",
+					"name": "port0",
+					"shortdesc": "colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Final height (white = high)",
+					"name": "port1",
+					"shortdesc": "height",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Clean tile profile without fine detail, for cleaner crevices. Wire the height here too if there is none",
+					"name": "port2",
+					"shortdesc": "profile",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 1560,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Colour with the painted finish",
+					"name": "out0",
+					"shortdesc": "colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Lit-edge mask",
+					"name": "out1",
+					"shortdesc": "edge",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Outline mask (unlit edges)",
+					"name": "out2",
+					"shortdesc": "outline",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Gap mask",
+					"name": "out3",
+					"shortdesc": "gap",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Crevice mask",
+					"name": "out4",
+					"shortdesc": "crevice",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"angle": 135,
+				"crev_col": {
+					"a": 1,
+					"b": 0.39,
+					"g": 0.4,
+					"r": 0.41,
+					"type": "Color"
+				},
+				"crev_g": 0.25,
+				"crev_str": 0.8,
+				"crev_w": 2,
+				"edge_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 1,
+							"g": 1,
+							"pos": 0,
+							"r": 1
+						},
+						{
+							"a": 1,
+							"b": 0.55,
+							"g": 0.78,
+							"pos": 1,
+							"r": 1
+						}
+					],
+					"type": "Gradient"
+				},
+				"edge_soft": 0.31,
+				"edge_str": 0.11,
+				"edge_thr": 0.93,
+				"gap_col": {
+					"a": 1,
+					"b": 0,
+					"g": 0,
+					"r": 0,
+					"type": "Color"
+				},
+				"gap_str": 0.95,
+				"gap_thr": 0.18,
+				"outline_col": {
+					"a": 1,
+					"b": 0.05,
+					"g": 0.08,
+					"r": 0.2,
+					"type": "Color"
+				},
+				"outline_str": 0.23
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Light angle",
+					"linked_widgets": [
+						{
+							"node": "masks",
+							"widget": "angle"
+						}
+					],
+					"longdesc": "Direction of the painted light (degrees). Walls: lit from above; floors: pick the side the room's light comes from",
+					"name": "angle",
+					"shortdesc": "Light angle",
+					"type": "linked_control"
+				},
+				{
+					"label": "Edge thresh",
+					"linked_widgets": [
+						{
+							"node": "masks",
+							"widget": "edge_thr"
+						}
+					],
+					"longdesc": "Curvature above which an edge gets the light rim",
+					"name": "edge_thr",
+					"shortdesc": "Edge thresh",
+					"type": "linked_control"
+				},
+				{
+					"label": "Edge softness",
+					"linked_widgets": [
+						{
+							"node": "masks",
+							"widget": "edge_soft"
+						}
+					],
+					"longdesc": "Width of the rim transition",
+					"name": "edge_soft",
+					"shortdesc": "Edge softness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Crevice width",
+					"linked_widgets": [
+						{
+							"node": "masks",
+							"widget": "crev_w"
+						}
+					],
+					"longdesc": "Wider = darkening reaches further from a recess",
+					"name": "crev_w",
+					"shortdesc": "Crevice width",
+					"type": "linked_control"
+				},
+				{
+					"label": "Crevice divisor",
+					"linked_widgets": [
+						{
+							"node": "masks",
+							"widget": "crev_g"
+						}
+					],
+					"longdesc": "Lower = stronger crevice mask",
+					"name": "crev_g",
+					"shortdesc": "Crevice divisor",
+					"type": "linked_control"
+				},
+				{
+					"label": "Gap thresh",
+					"linked_widgets": [
+						{
+							"node": "masks",
+							"widget": "gap_thr"
+						}
+					],
+					"longdesc": "Height below which a point counts as gap",
+					"name": "gap_thr",
+					"shortdesc": "Gap thresh",
+					"type": "linked_control"
+				},
+				{
+					"label": "Edge ramp",
+					"linked_widgets": [
+						{
+							"node": "edge_glow",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "Colours of the lit edges",
+					"name": "edge_ramp",
+					"shortdesc": "Edge ramp",
+					"type": "linked_control"
+				},
+				{
+					"label": "Edge strength",
+					"linked_widgets": [
+						{
+							"node": "edge_paint",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "How strongly the light rim shows",
+					"name": "edge_str",
+					"shortdesc": "Edge strength",
+					"type": "linked_control"
+				},
+				{
+					"label": "Outline col.",
+					"linked_widgets": [
+						{
+							"node": "outline_color",
+							"widget": "color"
+						}
+					],
+					"longdesc": "Colour of the outline on the unlit edges",
+					"name": "outline_col",
+					"shortdesc": "Outline col.",
+					"type": "linked_control"
+				},
+				{
+					"label": "Outline strength",
+					"linked_widgets": [
+						{
+							"node": "outline_paint",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "How strongly the outline shows",
+					"name": "outline_str",
+					"shortdesc": "Outline strength",
+					"type": "linked_control"
+				},
+				{
+					"label": "Crevice col.",
+					"linked_widgets": [
+						{
+							"node": "crevice_color",
+							"widget": "color"
+						}
+					],
+					"longdesc": "Colour of the crevice darkening",
+					"name": "crev_col",
+					"shortdesc": "Crevice col.",
+					"type": "linked_control"
+				},
+				{
+					"label": "Crevice strength",
+					"linked_widgets": [
+						{
+							"node": "crevice_paint",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "How strongly the crevices darken",
+					"name": "crev_str",
+					"shortdesc": "Crevice strength",
+					"type": "linked_control"
+				},
+				{
+					"label": "Gap colour",
+					"linked_widgets": [
+						{
+							"node": "gap_color",
+							"widget": "color"
+						}
+					],
+					"longdesc": "Colour in the deepest gaps",
+					"name": "gap_col",
+					"shortdesc": "Gap colour",
+					"type": "linked_control"
+				},
+				{
+					"label": "Gap strength",
+					"linked_widgets": [
+						{
+							"node": "gap_paint",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "How strongly gaps darken",
+					"name": "gap_str",
+					"shortdesc": "Gap strength",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"connections": [
+				{
+					"from": "curvature",
+					"from_port": 0,
+					"to": "edge_mask",
+					"to_port": 0
+				},
+				{
+					"from": "edge_light",
+					"from_port": 0,
+					"to": "shade_mask",
+					"to_port": 0
+				},
+				{
+					"from": "gap_mask",
+					"from_port": 0,
+					"to": "gap_soft",
+					"to_port": 0
+				},
+				{
+					"from": "cavity_blur",
+					"from_port": 0,
+					"to": "cavity_sub",
+					"to_port": 0
+				},
+				{
+					"from": "cavity_sub",
+					"from_port": 0,
+					"to": "cavity_gain",
+					"to_port": 0
+				},
+				{
+					"from": "cavity_gain",
+					"from_port": 0,
+					"to": "cavity_upright",
+					"to_port": 0
+				},
+				{
+					"from": "cavity_upright",
+					"from_port": 0,
+					"to": "cavity_soft",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "curvature",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "edge_light",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "gap_mask",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "cavity_blur",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "cavity_sub",
+					"to_port": 1
+				},
+				{
+					"from": "edge_mask",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "shade_mask",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "gap_soft",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 2
+				},
+				{
+					"from": "cavity_soft",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 3
+				}
+			],
+			"label": "Shading Masks",
+			"longdesc": "Masks from the height for the painted lighting: lit edges, the outline on the unlit edges, crevices and gaps. No colours here.",
+			"name": "masks",
+			"node_position": {
+				"x": 0,
+				"y": -225.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -300,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "",
+							"name": "port0",
+							"shortdesc": "Final height",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "",
+							"name": "port1",
+							"shortdesc": "Clean plank profile",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 2745.64477539063,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "",
+							"name": "out0",
+							"shortdesc": "Edge mask",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "",
+							"name": "out1",
+							"shortdesc": "Outline mask",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "",
+							"name": "out2",
+							"shortdesc": "Gap mask",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "",
+							"name": "out3",
+							"shortdesc": "Crevice mask",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"angle": 135,
+						"crev_g": 0.25,
+						"crev_w": 2,
+						"edge_soft": 0.31,
+						"edge_thr": 0.93,
+						"gap_thr": 0.18
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Light angle",
+							"linked_widgets": [
+								{
+									"node": "edge_light",
+									"widget": "param1"
+								}
+							],
+							"longdesc": "Direction of the painted light (degrees)",
+							"name": "angle",
+							"shortdesc": "Light angle",
+							"type": "linked_control"
+						},
+						{
+							"label": "Edge thresh",
+							"linked_widgets": [
+								{
+									"node": "edge_mask",
+									"widget": "value"
+								}
+							],
+							"longdesc": "Curvature above which an edge glows",
+							"name": "edge_thr",
+							"shortdesc": "Edge thresh",
+							"type": "linked_control"
+						},
+						{
+							"label": "Edge softness",
+							"linked_widgets": [
+								{
+									"node": "edge_mask",
+									"widget": "width"
+								}
+							],
+							"longdesc": "Width of the transition",
+							"name": "edge_soft",
+							"shortdesc": "Edge softness",
+							"type": "linked_control"
+						},
+						{
+							"label": "Crevice width",
+							"linked_widgets": [
+								{
+									"node": "cavity_blur",
+									"widget": "param1"
+								}
+							],
+							"longdesc": "Blur of the cavity map: wider = darkening reaches further from a recess",
+							"name": "crev_w",
+							"shortdesc": "Crevice width",
+							"type": "linked_control"
+						},
+						{
+							"label": "Crevice divisor",
+							"linked_widgets": [
+								{
+									"node": "cavity_gain",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "Lower = stronger crevice mask",
+							"name": "crev_g",
+							"shortdesc": "Crevice divisor",
+							"type": "linked_control"
+						},
+						{
+							"label": "Gap thresh",
+							"linked_widgets": [
+								{
+									"node": "gap_mask",
+									"widget": "value"
+								}
+							],
+							"longdesc": "Height below which a point counts as gap",
+							"name": "gap_thr",
+							"shortdesc": "Gap thresh",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "curvature",
+					"node_position": {
+						"x": 2085.64477539063,
+						"y": 0.0
+					},
+					"parameters": {
+						"param0": 9.0,
+						"param2": 1.9
+					},
+					"seed": 56288.0,
+					"type": "smooth_curvature"
+				},
+				{
+					"name": "edge_mask",
+					"node_position": {
+						"x": 2345.64477539063,
+						"y": 75.0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.93,
+						"width": 0.31
+					},
+					"seed": 30487.0,
+					"type": "tones_step"
+				},
+				{
+					"name": "edge_light",
+					"node_position": {
+						"x": 3.671645754366182e-05,
+						"y": 1000.0000000000002
+					},
+					"parameters": {
+						"param0": 9.0,
+						"param1": 135,
+						"param2": 5.0,
+						"param3": 1.0
+					},
+					"seed": -39027.0,
+					"type": "emboss"
+				},
+				{
+					"name": "shade_mask",
+					"node_position": {
+						"x": 260.000030517578,
+						"y": 1000.0000000000002
+					},
+					"parameters": {
+						"invert": true,
+						"value": 0.4,
+						"width": 0.15
+					},
+					"seed": 58154.0,
+					"type": "tones_step"
+				},
+				{
+					"name": "cavity_blur",
+					"node_position": {
+						"x": 0.0,
+						"y": 2030.0000000000002
+					},
+					"parameters": {
+						"param0": 9.0,
+						"param1": 2,
+						"param2": 0.0,
+						"param3": true
+					},
+					"seed": 2030.0,
+					"type": "gaussian_blur"
+				},
+				{
+					"name": "cavity_sub",
+					"node_position": {
+						"x": 259.9999999999999,
+						"y": 1880.0000000000002
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0.0,
+						"default_in2": 0.0,
+						"op": 1.0
+					},
+					"seed": 39972.0,
+					"type": "math"
+				},
+				{
+					"name": "cavity_gain",
+					"node_position": {
+						"x": 519.9999999999999,
+						"y": 1880.0000000000002
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0.0,
+						"default_in2": 0.25,
+						"op": 3.0
+					},
+					"seed": 12704.0,
+					"type": "math"
+				},
+				{
+					"generic_size": 1,
+					"name": "cavity_upright",
+					"node_position": {
+						"x": 779.9999999999999,
+						"y": 1880.0000000000002
+					},
+					"parameters": {
+						"mode": 1.0,
+						"rotate": 0.0,
+						"scale_x": 1.0,
+						"scale_y": 1.0,
+						"translate_x": 0.0,
+						"translate_y": 0.0
+					},
+					"seed": 54572.0,
+					"type": "transform2"
+				},
+				{
+					"name": "cavity_soft",
+					"node_position": {
+						"x": 1040.0,
+						"y": 2030.0000000000002
+					},
+					"parameters": {
+						"param0": 9.0,
+						"param1": 1.5,
+						"param2": 0.0,
+						"param3": true
+					},
+					"seed": 27166.0,
+					"type": "gaussian_blur"
+				},
+				{
+					"name": "gap_mask",
+					"node_position": {
+						"x": 780.0000610351561,
+						"y": 1300.0000000000002
+					},
+					"parameters": {
+						"invert": true,
+						"value": 0.18,
+						"width": 0.3
+					},
+					"seed": 4782.0,
+					"type": "tones_step"
+				},
+				{
+					"name": "gap_soft",
+					"node_position": {
+						"x": 1040.0,
+						"y": 1450.0000000000002
+					},
+					"parameters": {
+						"param0": 9.0,
+						"param1": 2.5,
+						"param2": 0.0,
+						"param3": false
+					},
+					"seed": 26714.0,
+					"type": "gaussian_blur"
+				}
+			],
+			"parameters": {
+				"angle": 135,
+				"crev_g": 0.25,
+				"crev_w": 2,
+				"edge_soft": 0.31,
+				"edge_thr": 0.93,
+				"gap_thr": 0.18
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Shading Masks",
+			"type": "graph"
+		},
+		{
+			"name": "edge_glow",
+			"node_position": {
+				"x": 260,
+				"y": 0.0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 1,
+							"g": 1,
+							"pos": 0,
+							"r": 1
+						},
+						{
+							"a": 1,
+							"b": 0.55,
+							"g": 0.78,
+							"pos": 1,
+							"r": 1
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"type": "colorize"
+		},
+		{
+			"name": "edge_paint",
+			"node_position": {
+				"x": 520,
+				"y": 0.0
+			},
+			"parameters": {
+				"amount": 0.11,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "outline_color",
+			"node_position": {
+				"x": 0,
+				"y": -75.0
+			},
+			"parameters": {
+				"color": {
+					"a": 1,
+					"b": 0.05,
+					"g": 0.08,
+					"r": 0.2,
+					"type": "Color"
+				}
+			},
+			"type": "uniform"
+		},
+		{
+			"name": "outline_paint",
+			"node_position": {
+				"x": 780,
+				"y": 0.0
+			},
+			"parameters": {
+				"amount": 0.23,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "crevice_color",
+			"node_position": {
+				"x": 0,
+				"y": 75.0
+			},
+			"parameters": {
+				"color": {
+					"a": 1,
+					"b": 0.39,
+					"g": 0.4,
+					"r": 0.41,
+					"type": "Color"
+				}
+			},
+			"type": "uniform"
+		},
+		{
+			"name": "crevice_paint",
+			"node_position": {
+				"x": 1040,
+				"y": 0.0
+			},
+			"parameters": {
+				"amount": 0.8,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "gap_color",
+			"node_position": {
+				"x": 0,
+				"y": 225.0
+			},
+			"parameters": {
+				"color": {
+					"a": 1,
+					"b": 0,
+					"g": 0,
+					"r": 0,
+					"type": "Color"
+				}
+			},
+			"type": "uniform"
+		},
+		{
+			"name": "gap_paint",
+			"node_position": {
+				"x": 1300,
+				"y": 0.0
+			},
+			"parameters": {
+				"amount": 0.95,
+				"blend_type": 0
+			},
+			"type": "blend"
+		}
+	],
+	"parameters": {
+		"angle": 135,
+		"crev_col": {
+			"a": 1,
+			"b": 0.39,
+			"g": 0.4,
+			"r": 0.41,
+			"type": "Color"
+		},
+		"crev_g": 0.25,
+		"crev_str": 0.8,
+		"crev_w": 2,
+		"edge_ramp": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 1,
+					"g": 1,
+					"pos": 0,
+					"r": 1
+				},
+				{
+					"a": 1,
+					"b": 0.55,
+					"g": 0.78,
+					"pos": 1,
+					"r": 1
+				}
+			],
+			"type": "Gradient"
+		},
+		"edge_soft": 0.31,
+		"edge_str": 0.11,
+		"edge_thr": 0.93,
+		"gap_col": {
+			"a": 1,
+			"b": 0,
+			"g": 0,
+			"r": 0,
+			"type": "Color"
+		},
+		"gap_str": 0.95,
+		"gap_thr": 0.18,
+		"outline_col": {
+			"a": 1,
+			"b": 0.05,
+			"g": 0.08,
+			"r": 0.2,
+			"type": "Color"
+		},
+		"outline_str": 0.23
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Style Painted v1",
+	"type": "graph"
+}

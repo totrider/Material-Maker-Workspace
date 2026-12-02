@@ -1,0 +1,879 @@
+{
+	"connections": [
+		{
+			"from": "gen_inputs",
+			"from_port": 3,
+			"to": "d_cav",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 4,
+			"to": "d_led",
+			"to_port": 0
+		},
+		{
+			"from": "d_cav",
+			"from_port": 0,
+			"to": "d_max",
+			"to_port": 0
+		},
+		{
+			"from": "d_led",
+			"from_port": 0,
+			"to": "d_max",
+			"to_port": 1
+		},
+		{
+			"from": "d_max",
+			"from_port": 0,
+			"to": "d_all",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 5,
+			"to": "d_all",
+			"to_port": 1
+		},
+		{
+			"from": "patch",
+			"from_port": 0,
+			"to": "rag_c",
+			"to_port": 0
+		},
+		{
+			"from": "rag_c",
+			"from_port": 0,
+			"to": "rag_s",
+			"to_port": 0
+		},
+		{
+			"from": "d_all",
+			"from_port": 0,
+			"to": "raw",
+			"to_port": 0
+		},
+		{
+			"from": "rag_s",
+			"from_port": 0,
+			"to": "raw",
+			"to_port": 1
+		},
+		{
+			"from": "raw",
+			"from_port": 0,
+			"to": "thr",
+			"to_port": 0
+		},
+		{
+			"from": "thr",
+			"from_port": 0,
+			"to": "soft",
+			"to_port": 0
+		},
+		{
+			"from": "soft",
+			"from_port": 0,
+			"to": "cover",
+			"to_port": 0
+		},
+		{
+			"from": "bump",
+			"from_port": 0,
+			"to": "tone_b",
+			"to_port": 0
+		},
+		{
+			"from": "cover",
+			"from_port": 0,
+			"to": "tone_c",
+			"to_port": 0
+		},
+		{
+			"from": "tone_b",
+			"from_port": 0,
+			"to": "tone",
+			"to_port": 0
+		},
+		{
+			"from": "tone_c",
+			"from_port": 0,
+			"to": "tone",
+			"to_port": 1
+		},
+		{
+			"from": "tone",
+			"from_port": 0,
+			"to": "moss_color",
+			"to_port": 0
+		},
+		{
+			"from": "moss_color",
+			"from_port": 0,
+			"to": "colour_mix",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "colour_mix",
+			"to_port": 1
+		},
+		{
+			"from": "cover",
+			"from_port": 0,
+			"to": "colour_mix",
+			"to_port": 2
+		},
+		{
+			"from": "cover",
+			"from_port": 0,
+			"to": "h_b",
+			"to_port": 0
+		},
+		{
+			"from": "bump",
+			"from_port": 0,
+			"to": "h_b",
+			"to_port": 1
+		},
+		{
+			"from": "h_b",
+			"from_port": 0,
+			"to": "h_m",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "h_out",
+			"to_port": 0
+		},
+		{
+			"from": "h_m",
+			"from_port": 0,
+			"to": "h_out",
+			"to_port": 1
+		},
+		{
+			"from": "rough_const",
+			"from_port": 0,
+			"to": "rough_mix",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 2,
+			"to": "rough_mix",
+			"to_port": 1
+		},
+		{
+			"from": "cover",
+			"from_port": 0,
+			"to": "rough_mix",
+			"to_port": 2
+		},
+		{
+			"from": "h_out",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "colour_mix",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		},
+		{
+			"from": "rough_mix",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 2
+		},
+		{
+			"from": "cover",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 3
+		}
+	],
+	"label": "Foliage Moss v1",
+	"longdesc": "Overlay (v1 overlay contract): paints moss over a surface. It grows in cracks and joints (Cavity) and on upward-facing ledges (Ledges) from the Masks Kit, broken up by patchy noise; an optional painted Mask adds more. Moss is a clumpy 4-tone painted green with a dark edge, raised a little above the surface, with high roughness. Inputs and outputs are Height, Colour and Roughness so overlays chain.",
+	"name": "foliage_moss_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Surface height",
+					"name": "port0",
+					"shortdesc": "height",
+					"type": "f"
+				},
+				{
+					"longdesc": "Surface colour",
+					"name": "port1",
+					"shortdesc": "colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Surface roughness",
+					"name": "port2",
+					"shortdesc": "roughness",
+					"type": "f"
+				},
+				{
+					"longdesc": "Cavity mask (Masks Kit): moss grows here first",
+					"name": "port3",
+					"shortdesc": "cavity",
+					"type": "f"
+				},
+				{
+					"longdesc": "Ledges mask (Masks Kit): moss settles on upward-facing areas",
+					"name": "port4",
+					"shortdesc": "ledges",
+					"type": "f"
+				},
+				{
+					"longdesc": "Optional painted mask: extra moss wherever this is white",
+					"name": "port5",
+					"shortdesc": "mask",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 2860,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Height with moss on top",
+					"name": "out0",
+					"shortdesc": "height",
+					"type": "f"
+				},
+				{
+					"longdesc": "Colour with moss",
+					"name": "out1",
+					"shortdesc": "colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Roughness with moss",
+					"name": "out2",
+					"shortdesc": "roughness",
+					"type": "f"
+				},
+				{
+					"longdesc": "Where moss grew (for chaining, e.g. keep rust off moss)",
+					"name": "out3",
+					"shortdesc": "coverage",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"amount": 1,
+				"cavity_weight": 1,
+				"ledge_weight": 0.7,
+				"moss_height": 0.12,
+				"moss_ramp": {
+					"interpolation": 0,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.1,
+							"g": 0.2,
+							"pos": 0.0,
+							"r": 0.07
+						},
+						{
+							"a": 1,
+							"b": 0.12,
+							"g": 0.45,
+							"pos": 0.4,
+							"r": 0.18
+						},
+						{
+							"a": 1,
+							"b": 0.15,
+							"g": 0.62,
+							"pos": 0.75,
+							"r": 0.32
+						},
+						{
+							"a": 1,
+							"b": 0.25,
+							"g": 0.82,
+							"pos": 1.0,
+							"r": 0.58
+						}
+					],
+					"type": "Gradient"
+				},
+				"moss_scale": 24,
+				"patch_scale": 3,
+				"raggedness": 0.8,
+				"softness": 0.2,
+				"threshold": 0.3
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Amount",
+					"linked_widgets": [
+						{
+							"node": "cover",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Overall moss amount (scales coverage)",
+					"name": "amount",
+					"shortdesc": "Amount",
+					"type": "linked_control"
+				},
+				{
+					"label": "Coverage threshold",
+					"linked_widgets": [
+						{
+							"node": "thr",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Lower = moss spreads further from cracks and ledges",
+					"name": "threshold",
+					"shortdesc": "Coverage threshold",
+					"type": "linked_control"
+				},
+				{
+					"label": "Edge softness",
+					"linked_widgets": [
+						{
+							"node": "soft",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Divisor: lower = crisp painted edge, higher = soft fade",
+					"name": "softness",
+					"shortdesc": "Edge softness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Patchiness",
+					"linked_widgets": [
+						{
+							"node": "rag_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How much patchy noise breaks up the moss",
+					"name": "raggedness",
+					"shortdesc": "Patchiness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Cavity weight",
+					"linked_widgets": [
+						{
+							"node": "d_cav",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How strongly cracks and joints attract moss",
+					"name": "cavity_weight",
+					"shortdesc": "Cavity weight",
+					"type": "linked_control"
+				},
+				{
+					"label": "Ledge weight",
+					"linked_widgets": [
+						{
+							"node": "d_led",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How strongly upward-facing areas attract moss",
+					"name": "ledge_weight",
+					"shortdesc": "Ledge weight",
+					"type": "linked_control"
+				},
+				{
+					"label": "Moss height",
+					"linked_widgets": [
+						{
+							"node": "h_m",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How far the moss rises above the surface",
+					"name": "moss_height",
+					"shortdesc": "Moss height",
+					"type": "linked_control"
+				},
+				{
+					"label": "Clump scale",
+					"linked_widgets": [
+						{
+							"node": "bump",
+							"widget": "scale_x"
+						},
+						{
+							"node": "bump",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Number of moss clumps across the tile",
+					"name": "moss_scale",
+					"shortdesc": "Clump scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Patch scale",
+					"linked_widgets": [
+						{
+							"node": "patch",
+							"widget": "scale_x"
+						},
+						{
+							"node": "patch",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Size of the patches (lower = bigger)",
+					"name": "patch_scale",
+					"shortdesc": "Patch scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Moss ramp",
+					"linked_widgets": [
+						{
+							"node": "moss_color",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "Moss colours, dark (edge, low) to light (tips)",
+					"name": "moss_ramp",
+					"shortdesc": "Moss ramp",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "patch",
+			"node_position": {
+				"x": 0,
+				"y": -300.0
+			},
+			"parameters": {
+				"folds": 0,
+				"iterations": 4,
+				"noise": 1,
+				"persistence": 0.55,
+				"scale_x": 3,
+				"scale_y": 3
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "bump",
+			"node_position": {
+				"x": 0,
+				"y": -150.0
+			},
+			"parameters": {
+				"folds": 0,
+				"iterations": 2,
+				"noise": 2,
+				"persistence": 0.5,
+				"scale_x": 24,
+				"scale_y": 24
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "d_cav",
+			"node_position": {
+				"x": 0,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 1,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "d_led",
+			"node_position": {
+				"x": 0,
+				"y": 150.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.7,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "d_max",
+			"node_position": {
+				"x": 260,
+				"y": -150.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "d_all",
+			"node_position": {
+				"x": 520,
+				"y": -75.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "rag_c",
+			"node_position": {
+				"x": 260,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "rag_s",
+			"node_position": {
+				"x": 520,
+				"y": 75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.8,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "raw",
+			"node_position": {
+				"x": 780,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "thr",
+			"node_position": {
+				"x": 1040,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.3,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "soft",
+			"node_position": {
+				"x": 1300,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.2,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "cover",
+			"node_position": {
+				"x": 1560,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 1,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "tone_b",
+			"node_position": {
+				"x": 260,
+				"y": 150.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.75,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "tone_c",
+			"node_position": {
+				"x": 1820,
+				"y": -150.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.1,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "tone",
+			"node_position": {
+				"x": 2080,
+				"y": -75.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "moss_color",
+			"node_position": {
+				"x": 2340,
+				"y": -75.0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 0,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.1,
+							"g": 0.2,
+							"pos": 0.0,
+							"r": 0.07
+						},
+						{
+							"a": 1,
+							"b": 0.12,
+							"g": 0.45,
+							"pos": 0.4,
+							"r": 0.18
+						},
+						{
+							"a": 1,
+							"b": 0.15,
+							"g": 0.62,
+							"pos": 0.75,
+							"r": 0.32
+						},
+						{
+							"a": 1,
+							"b": 0.25,
+							"g": 0.82,
+							"pos": 1.0,
+							"r": 0.58
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"type": "colorize"
+		},
+		{
+			"name": "colour_mix",
+			"node_position": {
+				"x": 2600,
+				"y": 0.0
+			},
+			"parameters": {
+				"amount": 1,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "h_b",
+			"node_position": {
+				"x": 1820,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "h_m",
+			"node_position": {
+				"x": 2080,
+				"y": 75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.12,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "h_out",
+			"node_position": {
+				"x": 2340,
+				"y": 75.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "rough_const",
+			"node_position": {
+				"x": 0,
+				"y": 300.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.9,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "rough_mix",
+			"node_position": {
+				"x": 1820,
+				"y": 150.0
+			},
+			"parameters": {
+				"amount": 1,
+				"blend_type": 0
+			},
+			"type": "blend"
+		}
+	],
+	"parameters": {
+		"amount": 1,
+		"cavity_weight": 1,
+		"ledge_weight": 0.7,
+		"moss_height": 0.12,
+		"moss_ramp": {
+			"interpolation": 0,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.1,
+					"g": 0.2,
+					"pos": 0.0,
+					"r": 0.07
+				},
+				{
+					"a": 1,
+					"b": 0.12,
+					"g": 0.45,
+					"pos": 0.4,
+					"r": 0.18
+				},
+				{
+					"a": 1,
+					"b": 0.15,
+					"g": 0.62,
+					"pos": 0.75,
+					"r": 0.32
+				},
+				{
+					"a": 1,
+					"b": 0.25,
+					"g": 0.82,
+					"pos": 1.0,
+					"r": 0.58
+				}
+			],
+			"type": "Gradient"
+		},
+		"moss_scale": 24,
+		"patch_scale": 3,
+		"raggedness": 0.8,
+		"softness": 0.2,
+		"threshold": 0.3
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Foliage Moss v1",
+	"type": "graph"
+}

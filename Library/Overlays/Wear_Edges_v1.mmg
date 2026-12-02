@@ -1,0 +1,837 @@
+{
+	"connections": [
+		{
+			"from": "gen_inputs",
+			"from_port": 3,
+			"to": "e_in",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 4,
+			"to": "e_in",
+			"to_port": 1
+		},
+		{
+			"from": "e_in",
+			"from_port": 0,
+			"to": "e_amt",
+			"to_port": 0
+		},
+		{
+			"from": "break_noise",
+			"from_port": 0,
+			"to": "rag_c",
+			"to_port": 0
+		},
+		{
+			"from": "rag_c",
+			"from_port": 0,
+			"to": "rag_s",
+			"to_port": 0
+		},
+		{
+			"from": "e_amt",
+			"from_port": 0,
+			"to": "raw",
+			"to_port": 0
+		},
+		{
+			"from": "rag_s",
+			"from_port": 0,
+			"to": "raw",
+			"to_port": 1
+		},
+		{
+			"from": "raw",
+			"from_port": 0,
+			"to": "chip_sub",
+			"to_port": 0
+		},
+		{
+			"from": "chip_sub",
+			"from_port": 0,
+			"to": "chip",
+			"to_port": 0
+		},
+		{
+			"from": "raw",
+			"from_port": 0,
+			"to": "halo_sub",
+			"to_port": 0
+		},
+		{
+			"from": "halo_sub",
+			"from_port": 0,
+			"to": "halo",
+			"to_port": 0
+		},
+		{
+			"from": "dent_noise",
+			"from_port": 0,
+			"to": "dent_t",
+			"to_port": 0
+		},
+		{
+			"from": "dent_t",
+			"from_port": 0,
+			"to": "dent_s",
+			"to_port": 0
+		},
+		{
+			"from": "chip",
+			"from_port": 0,
+			"to": "chip_s",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "h1",
+			"to_port": 0
+		},
+		{
+			"from": "chip_s",
+			"from_port": 0,
+			"to": "h1",
+			"to_port": 1
+		},
+		{
+			"from": "h1",
+			"from_port": 0,
+			"to": "h2",
+			"to_port": 0
+		},
+		{
+			"from": "dent_s",
+			"from_port": 0,
+			"to": "h2",
+			"to_port": 1
+		},
+		{
+			"from": "halo_color",
+			"from_port": 0,
+			"to": "halo_mix",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "halo_mix",
+			"to_port": 1
+		},
+		{
+			"from": "halo",
+			"from_port": 0,
+			"to": "halo_mix",
+			"to_port": 2
+		},
+		{
+			"from": "core_color",
+			"from_port": 0,
+			"to": "core_mix",
+			"to_port": 0
+		},
+		{
+			"from": "halo_mix",
+			"from_port": 0,
+			"to": "core_mix",
+			"to_port": 1
+		},
+		{
+			"from": "chip",
+			"from_port": 0,
+			"to": "core_mix",
+			"to_port": 2
+		},
+		{
+			"from": "rough_worn",
+			"from_port": 0,
+			"to": "rough_mix",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 2,
+			"to": "rough_mix",
+			"to_port": 1
+		},
+		{
+			"from": "chip",
+			"from_port": 0,
+			"to": "rough_mix",
+			"to_port": 2
+		},
+		{
+			"from": "h2",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "core_mix",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		},
+		{
+			"from": "rough_mix",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 2
+		},
+		{
+			"from": "chip",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 3
+		}
+	],
+	"label": "Wear Edges v1",
+	"longdesc": "Overlay (v1 overlay contract): edge wear. Chips bite into exposed edges (ragged, irregular) and expose the lighter core material, with a darker halo around the chips; scattered dents add weathering; worn spots get their own roughness. Driver: the Edges mask, from the Masks Kit for flat tiling materials or from a curvature map baked from a mesh for custom models (white = convex edge). Optional painted Mask adds wear anywhere. Outputs Height, Colour, Roughness and Coverage (where chips are) so later overlays (rust, dirt) can use it.",
+	"name": "wear_edges_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Surface height",
+					"name": "port0",
+					"shortdesc": "height",
+					"type": "f"
+				},
+				{
+					"longdesc": "Surface colour",
+					"name": "port1",
+					"shortdesc": "colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Surface roughness",
+					"name": "port2",
+					"shortdesc": "roughness",
+					"type": "f"
+				},
+				{
+					"longdesc": "Exposed-edge mask: Masks Kit Edges, or a baked convex-curvature map from a mesh (white = convex edge)",
+					"name": "port3",
+					"shortdesc": "edges",
+					"type": "f"
+				},
+				{
+					"longdesc": "Optional painted mask: extra wear wherever this is white",
+					"name": "port4",
+					"shortdesc": "mask",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 2340,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Height with chips and dents",
+					"name": "out0",
+					"shortdesc": "height",
+					"type": "f"
+				},
+				{
+					"longdesc": "Colour with worn edges",
+					"name": "out1",
+					"shortdesc": "colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Roughness with worn spots",
+					"name": "out2",
+					"shortdesc": "roughness",
+					"type": "f"
+				},
+				{
+					"longdesc": "Where chips are (1 = worn through)",
+					"name": "out3",
+					"shortdesc": "coverage",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"amount": 0.75,
+				"break_scale": 7.0,
+				"chip_depth": 0.06,
+				"core_col": {
+					"a": 1.0,
+					"b": 0.55316162109375,
+					"g": 0.628380119800568,
+					"r": 0.66796875,
+					"type": "Color"
+				},
+				"dent_depth": 0.06,
+				"dent_scale": 13.0,
+				"halo_col": {
+					"a": 1.0,
+					"b": 0.6015625,
+					"g": 0.6015625,
+					"r": 0.6015625,
+					"type": "Color"
+				},
+				"halo_strength": 0.17,
+				"halo_threshold": 0.33,
+				"raggedness": 1.43,
+				"softness": 0.53,
+				"threshold": 0.48,
+				"worn_roughness": 0.47
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Amount",
+					"linked_widgets": [
+						{
+							"node": "e_amt",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Overall wear amount (scales the edge mask)",
+					"name": "amount",
+					"shortdesc": "Amount",
+					"type": "linked_control"
+				},
+				{
+					"label": "Chip threshold",
+					"linked_widgets": [
+						{
+							"node": "chip_sub",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Lower = chips bite further from the edge",
+					"name": "threshold",
+					"shortdesc": "Chip threshold",
+					"type": "linked_control"
+				},
+				{
+					"label": "Chip softness",
+					"linked_widgets": [
+						{
+							"node": "chip",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Divisor: lower = crisp chip edge",
+					"name": "softness",
+					"shortdesc": "Chip softness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Raggedness",
+					"linked_widgets": [
+						{
+							"node": "rag_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How irregular the chipped edge is",
+					"name": "raggedness",
+					"shortdesc": "Raggedness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Chip scale",
+					"linked_widgets": [
+						{
+							"node": "break_noise",
+							"widget": "scale_x"
+						},
+						{
+							"node": "break_noise",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Size of the chips (higher = smaller, more of them)",
+					"name": "break_scale",
+					"shortdesc": "Chip scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Chip depth",
+					"linked_widgets": [
+						{
+							"node": "chip_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How deep the chips cut",
+					"name": "chip_depth",
+					"shortdesc": "Chip depth",
+					"type": "linked_control"
+				},
+				{
+					"label": "Halo threshold",
+					"linked_widgets": [
+						{
+							"node": "halo_sub",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Lower = darker halo reaches further around the chips",
+					"name": "halo_threshold",
+					"shortdesc": "Halo threshold",
+					"type": "linked_control"
+				},
+				{
+					"label": "Halo strength",
+					"linked_widgets": [
+						{
+							"node": "halo_mix",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "Opacity of the dark halo around the chips",
+					"name": "halo_strength",
+					"shortdesc": "Halo strength",
+					"type": "linked_control"
+				},
+				{
+					"label": "Halo colour",
+					"linked_widgets": [
+						{
+							"node": "halo_color",
+							"widget": "color"
+						}
+					],
+					"longdesc": "Colour around the chips",
+					"name": "halo_col",
+					"shortdesc": "Halo colour",
+					"type": "linked_control"
+				},
+				{
+					"label": "Core colour",
+					"linked_widgets": [
+						{
+							"node": "core_color",
+							"widget": "color"
+						}
+					],
+					"longdesc": "Colour of the exposed core material in the chips",
+					"name": "core_col",
+					"shortdesc": "Core colour",
+					"type": "linked_control"
+				},
+				{
+					"label": "Dent depth",
+					"linked_widgets": [
+						{
+							"node": "dent_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Depth of scattered dents (0 = none)",
+					"name": "dent_depth",
+					"shortdesc": "Dent depth",
+					"type": "linked_control"
+				},
+				{
+					"label": "Dent scale",
+					"linked_widgets": [
+						{
+							"node": "dent_noise",
+							"widget": "scale_x"
+						},
+						{
+							"node": "dent_noise",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Dents across the tile",
+					"name": "dent_scale",
+					"shortdesc": "Dent scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Worn roughness",
+					"linked_widgets": [
+						{
+							"node": "rough_worn",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "Roughness of the exposed core",
+					"name": "worn_roughness",
+					"shortdesc": "Worn roughness",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "e_in",
+			"node_position": {
+				"x": 0,
+				"y": -375.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "e_amt",
+			"node_position": {
+				"x": 260,
+				"y": -150.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.75,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "break_noise",
+			"node_position": {
+				"x": 0,
+				"y": -225.0
+			},
+			"parameters": {
+				"folds": 0,
+				"iterations": 4,
+				"noise": 1,
+				"persistence": 0.55,
+				"scale_x": 7.0,
+				"scale_y": 7.0
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "rag_c",
+			"node_position": {
+				"x": 260,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 1.0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "rag_s",
+			"node_position": {
+				"x": 520,
+				"y": -75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 1.43,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "raw",
+			"node_position": {
+				"x": 780,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "chip_sub",
+			"node_position": {
+				"x": 1040,
+				"y": -75.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.48,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "chip",
+			"node_position": {
+				"x": 1300,
+				"y": -75.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.53,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "halo_sub",
+			"node_position": {
+				"x": 1040,
+				"y": 75.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.33,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "halo",
+			"node_position": {
+				"x": 1300,
+				"y": 75.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.25,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "dent_noise",
+			"node_position": {
+				"x": 0,
+				"y": -75.0
+			},
+			"parameters": {
+				"folds": 0,
+				"iterations": 1,
+				"noise": 2,
+				"persistence": 0.5,
+				"scale_x": 13.0,
+				"scale_y": 13.0
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "dent_t",
+			"node_position": {
+				"x": 260,
+				"y": 150.0
+			},
+			"parameters": {
+				"invert": false,
+				"value": 0.8,
+				"width": 0.3
+			},
+			"type": "tones_step"
+		},
+		{
+			"name": "dent_s",
+			"node_position": {
+				"x": 520,
+				"y": 75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.06,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "chip_s",
+			"node_position": {
+				"x": 1560,
+				"y": -150.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.06,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "h1",
+			"node_position": {
+				"x": 1820,
+				"y": -75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "h2",
+			"node_position": {
+				"x": 2080,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "halo_color",
+			"node_position": {
+				"x": 0,
+				"y": 75.0
+			},
+			"parameters": {
+				"color": {
+					"a": 1.0,
+					"b": 0.6015625,
+					"g": 0.6015625,
+					"r": 0.6015625,
+					"type": "Color"
+				}
+			},
+			"type": "uniform"
+		},
+		{
+			"name": "halo_mix",
+			"node_position": {
+				"x": 1560,
+				"y": 0.0
+			},
+			"parameters": {
+				"amount": 0.17,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "core_color",
+			"node_position": {
+				"x": 0,
+				"y": 225.0
+			},
+			"parameters": {
+				"color": {
+					"a": 1.0,
+					"b": 0.55316162109375,
+					"g": 0.628380119800568,
+					"r": 0.66796875,
+					"type": "Color"
+				}
+			},
+			"type": "uniform"
+		},
+		{
+			"name": "core_mix",
+			"node_position": {
+				"x": 1820,
+				"y": 75.0
+			},
+			"parameters": {
+				"amount": 0.9,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "rough_worn",
+			"node_position": {
+				"x": 0,
+				"y": 375.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.47,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "rough_mix",
+			"node_position": {
+				"x": 1560,
+				"y": 150.0
+			},
+			"parameters": {
+				"amount": 1,
+				"blend_type": 0
+			},
+			"type": "blend"
+		}
+	],
+	"parameters": {
+		"amount": 0.75,
+		"break_scale": 7.0,
+		"chip_depth": 0.06,
+		"core_col": {
+			"a": 1.0,
+			"b": 0.55316162109375,
+			"g": 0.628380119800568,
+			"r": 0.66796875,
+			"type": "Color"
+		},
+		"dent_depth": 0.06,
+		"dent_scale": 13.0,
+		"halo_col": {
+			"a": 1.0,
+			"b": 0.6015625,
+			"g": 0.6015625,
+			"r": 0.6015625,
+			"type": "Color"
+		},
+		"halo_strength": 0.17,
+		"halo_threshold": 0.33,
+		"raggedness": 1.43,
+		"softness": 0.53,
+		"threshold": 0.48,
+		"worn_roughness": 0.47
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Wear Edges v1",
+	"type": "graph"
+}

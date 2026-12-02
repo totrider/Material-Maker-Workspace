@@ -1,0 +1,251 @@
+{
+	"connections": [
+		{
+			"from": "patch_noise",
+			"from_port": 0,
+			"to": "patch_t",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "erosion",
+			"to_port": 0
+		},
+		{
+			"from": "patch_t",
+			"from_port": 0,
+			"to": "erosion",
+			"to_port": 1
+		},
+		{
+			"from": "erosion",
+			"from_port": 0,
+			"to": "depth",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "h_out",
+			"to_port": 0
+		},
+		{
+			"from": "depth",
+			"from_port": 0,
+			"to": "h_out",
+			"to_port": 1
+		},
+		{
+			"from": "h_out",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "erosion",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		}
+	],
+	"label": "Brick Mortar Wear v1",
+	"longdesc": "Crumbling mortar: in patches the joints are eroded deeper. Takes the height and the gap mask; outputs the height with the deeper joints and the erosion mask. Put it before the painted finish so the deeper joints shade correctly.",
+	"name": "brick_mortarwear_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Brick height",
+					"name": "port0",
+					"shortdesc": "height",
+					"type": "f"
+				},
+				{
+					"longdesc": "Gap (mortar) mask: 1 in the joints",
+					"name": "port1",
+					"shortdesc": "gap",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 1300,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Height with eroded joints",
+					"name": "out0",
+					"shortdesc": "height",
+					"type": "f"
+				},
+				{
+					"longdesc": "Erosion mask (1 where mortar crumbled)",
+					"name": "out1",
+					"shortdesc": "erosion",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"depth": 0.1,
+				"patch_scale": 10,
+				"patch_value": 0.55
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Erosion depth",
+					"linked_widgets": [
+						{
+							"node": "depth",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How much deeper the crumbled joints are",
+					"name": "depth",
+					"shortdesc": "Erosion depth",
+					"type": "linked_control"
+				},
+				{
+					"label": "Patch scale",
+					"linked_widgets": [
+						{
+							"node": "patch_noise",
+							"widget": "scale_x"
+						},
+						{
+							"node": "patch_noise",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Patches across the tile (higher = smaller)",
+					"name": "patch_scale",
+					"shortdesc": "Patch scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Patch share",
+					"linked_widgets": [
+						{
+							"node": "patch_t",
+							"widget": "value"
+						}
+					],
+					"longdesc": "Higher = fewer crumbled patches",
+					"name": "patch_value",
+					"shortdesc": "Patch share",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "patch_noise",
+			"node_position": {
+				"x": 0,
+				"y": 0.0
+			},
+			"parameters": {
+				"folds": 0,
+				"iterations": 4,
+				"noise": 1,
+				"persistence": 0.55,
+				"scale_x": 10,
+				"scale_y": 10
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "patch_t",
+			"node_position": {
+				"x": 260,
+				"y": 0.0
+			},
+			"parameters": {
+				"invert": false,
+				"value": 0.55,
+				"width": 0.3
+			},
+			"type": "tones_step"
+		},
+		{
+			"name": "erosion",
+			"node_position": {
+				"x": 520,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "depth",
+			"node_position": {
+				"x": 780,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.1,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "h_out",
+			"node_position": {
+				"x": 1040,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		}
+	],
+	"parameters": {
+		"depth": 0.1,
+		"patch_scale": 10,
+		"patch_value": 0.55
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Brick Mortar Wear v1",
+	"type": "graph"
+}

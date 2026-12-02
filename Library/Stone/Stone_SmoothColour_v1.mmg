@@ -1,0 +1,261 @@
+{
+	"connections": [
+		{
+			"from": "blotch",
+			"from_port": 0,
+			"to": "tone_mix",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "tone_mix",
+			"to_port": 1
+		},
+		{
+			"from": "tone_mix",
+			"from_port": 0,
+			"to": "stone_ramp",
+			"to_port": 0
+		},
+		{
+			"from": "stone_ramp",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		}
+	],
+	"label": "Stone Smooth Colour v1",
+	"longdesc": "Base colour for tile-less stone: the height mixed with large soft blotches, run through a warm stone ramp. Change the ramp for other stones (the ramp is the material's colour; shaping stays in the height part). The painted finish (Style Usage) goes after this.",
+	"name": "stone_smooth_colour_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Final height of the stone",
+					"name": "port0",
+					"shortdesc": "height",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 780,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Base colour",
+					"name": "out0",
+					"shortdesc": "colour",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"blotch_amount": 0.5,
+				"blotch_scale": 5,
+				"stone_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.32,
+							"g": 0.35,
+							"pos": 0.0,
+							"r": 0.4
+						},
+						{
+							"a": 1,
+							"b": 0.49,
+							"g": 0.57,
+							"pos": 0.5,
+							"r": 0.64
+						},
+						{
+							"a": 1,
+							"b": 0.67,
+							"g": 0.8,
+							"pos": 1.0,
+							"r": 0.88
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Blotchiness",
+					"linked_widgets": [
+						{
+							"node": "tone_mix",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "How much large soft blotches vary the tone (0 = tone follows the height only)",
+					"name": "blotch_amount",
+					"shortdesc": "Blotchiness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Blotch scale",
+					"linked_widgets": [
+						{
+							"node": "blotch",
+							"widget": "scale_x"
+						},
+						{
+							"node": "blotch",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Blotches across the tile",
+					"name": "blotch_scale",
+					"shortdesc": "Blotch scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Stone ramp",
+					"linked_widgets": [
+						{
+							"node": "stone_ramp",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "Colours from low/dark to high/light",
+					"name": "stone_ramp",
+					"shortdesc": "Stone ramp",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "blotch",
+			"node_position": {
+				"x": 0,
+				"y": 0.0
+			},
+			"parameters": {
+				"folds": 0,
+				"iterations": 3,
+				"noise": 1,
+				"persistence": 0.55,
+				"scale_x": 5,
+				"scale_y": 5
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "tone_mix",
+			"node_position": {
+				"x": 260,
+				"y": 0.0
+			},
+			"parameters": {
+				"amount": 0.5,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "stone_ramp",
+			"node_position": {
+				"x": 520,
+				"y": 0.0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.32,
+							"g": 0.35,
+							"pos": 0.0,
+							"r": 0.4
+						},
+						{
+							"a": 1,
+							"b": 0.49,
+							"g": 0.57,
+							"pos": 0.5,
+							"r": 0.64
+						},
+						{
+							"a": 1,
+							"b": 0.67,
+							"g": 0.8,
+							"pos": 1.0,
+							"r": 0.88
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"type": "colorize"
+		}
+	],
+	"parameters": {
+		"blotch_amount": 0.5,
+		"blotch_scale": 5,
+		"stone_ramp": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.32,
+					"g": 0.35,
+					"pos": 0.0,
+					"r": 0.4
+				},
+				{
+					"a": 1,
+					"b": 0.49,
+					"g": 0.57,
+					"pos": 0.5,
+					"r": 0.64
+				},
+				{
+					"a": 1,
+					"b": 0.67,
+					"g": 0.8,
+					"pos": 1.0,
+					"r": 0.88
+				}
+			],
+			"type": "Gradient"
+		}
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Stone Smooth Colour v1",
+	"type": "graph"
+}

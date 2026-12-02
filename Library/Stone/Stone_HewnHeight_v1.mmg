@@ -1,0 +1,1051 @@
+{
+	"connections": [
+		{
+			"from": "vor1",
+			"from_port": 3,
+			"to": "facet_rand",
+			"to_port": 0
+		},
+		{
+			"from": "facet_rand",
+			"from_port": 0,
+			"to": "cell_s",
+			"to_port": 0
+		},
+		{
+			"from": "vor1",
+			"from_port": 1,
+			"to": "crease_t",
+			"to_port": 0
+		},
+		{
+			"from": "crease_t",
+			"from_port": 0,
+			"to": "crease_w",
+			"to_port": 0
+		},
+		{
+			"from": "crease_w",
+			"from_port": 0,
+			"to": "crease_s",
+			"to_port": 0
+		},
+		{
+			"from": "undul",
+			"from_port": 0,
+			"to": "undul_s",
+			"to_port": 0
+		},
+		{
+			"from": "chisel",
+			"from_port": 0,
+			"to": "chisel_s",
+			"to_port": 0
+		},
+		{
+			"from": "grit",
+			"from_port": 0,
+			"to": "grit_s",
+			"to_port": 0
+		},
+		{
+			"from": "vor2",
+			"from_port": 0,
+			"to": "chip_t",
+			"to_port": 0
+		},
+		{
+			"from": "chip_t",
+			"from_port": 0,
+			"to": "chip_s",
+			"to_port": 0
+		},
+		{
+			"from": "cell_s",
+			"from_port": 0,
+			"to": "s1",
+			"to_port": 0
+		},
+		{
+			"from": "undul_s",
+			"from_port": 0,
+			"to": "s1",
+			"to_port": 1
+		},
+		{
+			"from": "s1",
+			"from_port": 0,
+			"to": "s2",
+			"to_port": 0
+		},
+		{
+			"from": "chisel_s",
+			"from_port": 0,
+			"to": "s2",
+			"to_port": 1
+		},
+		{
+			"from": "s2",
+			"from_port": 0,
+			"to": "s3",
+			"to_port": 0
+		},
+		{
+			"from": "grit_s",
+			"from_port": 0,
+			"to": "s3",
+			"to_port": 1
+		},
+		{
+			"from": "s3",
+			"from_port": 0,
+			"to": "s4",
+			"to_port": 0
+		},
+		{
+			"from": "s4",
+			"from_port": 0,
+			"to": "s5",
+			"to_port": 0
+		},
+		{
+			"from": "crease_s",
+			"from_port": 0,
+			"to": "s5",
+			"to_port": 1
+		},
+		{
+			"from": "s5",
+			"from_port": 0,
+			"to": "s6",
+			"to_port": 0
+		},
+		{
+			"from": "chip_s",
+			"from_port": 0,
+			"to": "s6",
+			"to_port": 1
+		},
+		{
+			"from": "s1",
+			"from_port": 0,
+			"to": "p1",
+			"to_port": 0
+		},
+		{
+			"from": "p1",
+			"from_port": 0,
+			"to": "p2",
+			"to_port": 0
+		},
+		{
+			"from": "crease_s",
+			"from_port": 0,
+			"to": "p2",
+			"to_port": 1
+		},
+		{
+			"from": "s6",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "p2",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		},
+		{
+			"from": "crease_w",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 2
+		}
+	],
+	"label": "Stone Hewn Height v1",
+	"longdesc": "Height for rough hewn stone: irregular chiselled facets at different levels with sharp, wobbly creases between them, chisel strokes across the faces, soft undulation, painterly grit and small chips. Outputs the full height, a clean Profile (facets + creases, no fine detail) for the painted finish's crevices, and the crease mask. Smooth stone is Stone Smooth Height; this one is rougher and more faceted.",
+	"name": "stone_hewn_height_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 2340,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Final height",
+					"name": "out0",
+					"shortdesc": "height",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Clean profile: facets and creases",
+					"name": "out1",
+					"shortdesc": "profile",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Crease mask (1 between facets)",
+					"name": "out2",
+					"shortdesc": "creases",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"chip_amount": 0.12,
+				"chip_scale": 24,
+				"chisel_amount": 0.04,
+				"crease_depth": 0.25,
+				"facet_height": 0.35,
+				"facet_scale": 5,
+				"grit_amount": 0.1,
+				"undulation": 0.2
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Facet scale",
+					"linked_widgets": [
+						{
+							"node": "vor1",
+							"widget": "scale_x"
+						},
+						{
+							"node": "vor1",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Facets across the tile (lower = bigger blocks)",
+					"name": "facet_scale",
+					"shortdesc": "Facet scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Facet steps",
+					"linked_widgets": [
+						{
+							"node": "cell_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Height difference between neighbouring facets",
+					"name": "facet_height",
+					"shortdesc": "Facet steps",
+					"type": "linked_control"
+				},
+				{
+					"label": "Crease depth",
+					"linked_widgets": [
+						{
+							"node": "crease_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Depth of the creases between facets",
+					"name": "crease_depth",
+					"shortdesc": "Crease depth",
+					"type": "linked_control"
+				},
+				{
+					"label": "Chisel strokes",
+					"linked_widgets": [
+						{
+							"node": "chisel_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Strength of the chisel streaks across the faces",
+					"name": "chisel_amount",
+					"shortdesc": "Chisel strokes",
+					"type": "linked_control"
+				},
+				{
+					"label": "Undulation",
+					"linked_widgets": [
+						{
+							"node": "undul_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Soft rolling of the surface",
+					"name": "undulation",
+					"shortdesc": "Undulation",
+					"type": "linked_control"
+				},
+				{
+					"label": "Grit",
+					"linked_widgets": [
+						{
+							"node": "grit_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Strength of the painterly grit",
+					"name": "grit_amount",
+					"shortdesc": "Grit",
+					"type": "linked_control"
+				},
+				{
+					"label": "Chip depth",
+					"linked_widgets": [
+						{
+							"node": "chip_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Depth of the small chips",
+					"name": "chip_amount",
+					"shortdesc": "Chip depth",
+					"type": "linked_control"
+				},
+				{
+					"label": "Chip scale",
+					"linked_widgets": [
+						{
+							"node": "vor2",
+							"widget": "scale_x"
+						},
+						{
+							"node": "vor2",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Chips across the tile",
+					"name": "chip_scale",
+					"shortdesc": "Chip scale",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "vor1",
+			"node_position": {
+				"x": 0,
+				"y": -300.0
+			},
+			"parameters": {
+				"intensity": 0.75,
+				"randomness": 0.9,
+				"scale_x": 5,
+				"scale_y": 5,
+				"stretch_x": 1,
+				"stretch_y": 1
+			},
+			"type": "voronoi"
+		},
+		{
+			"name": "facet_rand",
+			"node_position": {
+				"x": 260,
+				"y": -375.0
+			},
+			"parameters": {
+				"edgecolor": 0.5
+			},
+			"type": "fill_to_random_grey"
+		},
+		{
+			"name": "cell_s",
+			"node_position": {
+				"x": 520,
+				"y": -150.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.35,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "crease_t",
+			"node_position": {
+				"x": 260,
+				"y": -225.0
+			},
+			"parameters": {
+				"invert": true,
+				"value": 0.03,
+				"width": 0.03
+			},
+			"type": "tones_step"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 0
+				},
+				{
+					"from": "noise",
+					"from_port": 0,
+					"to": "strength",
+					"to_port": 0
+				},
+				{
+					"from": "strength",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 1
+				},
+				{
+					"from": "warp",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Warp Wobble v1",
+			"longdesc": "Hand-drawn wobble: bends the edges of any input with soft low-frequency noise. Tileable.",
+			"name": "crease_w",
+			"node_position": {
+				"x": 520,
+				"y": 0.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Image to wobble",
+							"name": "port0",
+							"shortdesc": "Image",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Wobbled image",
+							"name": "out0",
+							"shortdesc": "Wobbled",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"amount": 0.12,
+						"scale": 4
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Amount",
+							"linked_widgets": [
+								{
+									"node": "strength",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "How far edges are pushed (0 = straight; 0.12 is a visible hand-drawn wobble; 0.05 is subtle)",
+							"name": "amount",
+							"shortdesc": "Amount",
+							"type": "linked_control"
+						},
+						{
+							"label": "Scale",
+							"linked_widgets": [
+								{
+									"node": "noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Size of the wobbles (whole numbers keep it tileable; larger = tighter, and stronger)",
+							"name": "scale",
+							"shortdesc": "Scale",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "noise",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 2,
+						"noise": 1,
+						"offset": 0,
+						"persistence": 0.35,
+						"scale_x": 4,
+						"scale_y": 4
+					},
+					"type": "fbm2"
+				},
+				{
+					"name": "strength",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.12,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "warp",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount": 0.02,
+						"mode": 0
+					},
+					"type": "warp2"
+				}
+			],
+			"parameters": {
+				"amount": 0.12,
+				"scale": 4
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Warp Wobble v1",
+			"type": "graph"
+		},
+		{
+			"name": "crease_s",
+			"node_position": {
+				"x": 780,
+				"y": -75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.25,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "undul",
+			"node_position": {
+				"x": 0,
+				"y": -150.0
+			},
+			"parameters": {
+				"folds": 0,
+				"iterations": 4,
+				"noise": 1,
+				"persistence": 0.5,
+				"scale_x": 3,
+				"scale_y": 3
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "undul_s",
+			"node_position": {
+				"x": 260,
+				"y": -75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.2,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "chisel",
+			"node_position": {
+				"x": 0,
+				"y": 0.0
+			},
+			"parameters": {
+				"folds": 0,
+				"iterations": 3,
+				"noise": 1,
+				"persistence": 0.5,
+				"scale_x": 3,
+				"scale_y": 32
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "chisel_s",
+			"node_position": {
+				"x": 260,
+				"y": 75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.04,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"connections": [
+				{
+					"from": "grit_noise",
+					"from_port": 0,
+					"to": "paint",
+					"to_port": 0
+				},
+				{
+					"from": "paint",
+					"from_port": 0,
+					"to": "soften",
+					"to_port": 0
+				},
+				{
+					"from": "soften",
+					"from_port": 0,
+					"to": "tile_offset",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "tile_offset",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "tile_offset",
+					"to_port": 2
+				},
+				{
+					"from": "tile_offset",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Noise Stone Grit v1",
+			"longdesc": "Painterly stone/brick grit: soft fractal noise smoothed into paint-like blobs, offset per tile so neighbours differ. Technique from the CC0 community material np_stylized_brick_01. Use as the surface detail of a brick or stone height.",
+			"name": "grit",
+			"node_position": {
+				"x": 0,
+				"y": 150.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "A random grey per brick (Fill to Random Gray of the brick fill)",
+							"name": "port0",
+							"shortdesc": "Tile random",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 1040,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Grit pattern",
+							"name": "out0",
+							"shortdesc": "Grit",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"paint": 20,
+						"scale": 6,
+						"softness": 3
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Grit scale",
+							"linked_widgets": [
+								{
+									"node": "grit_noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "grit_noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Size of the grit blobs (whole numbers keep it tileable)",
+							"name": "scale",
+							"shortdesc": "Grit scale",
+							"type": "linked_control"
+						},
+						{
+							"label": "Painterly",
+							"linked_widgets": [
+								{
+									"node": "paint",
+									"widget": "size"
+								}
+							],
+							"longdesc": "Smoothing size of the paint filter",
+							"name": "paint",
+							"shortdesc": "Painterly",
+							"type": "linked_control"
+						},
+						{
+							"label": "Softness",
+							"linked_widgets": [
+								{
+									"node": "soften",
+									"widget": "param1"
+								}
+							],
+							"longdesc": "Blur after the paint filter: higher = softer, less sharp edges in the surface detail",
+							"name": "softness",
+							"shortdesc": "Softness",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "grit_noise",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 5,
+						"noise": 1,
+						"offset": 0,
+						"persistence": 0.5,
+						"scale_x": 6,
+						"scale_y": 6
+					},
+					"type": "fbm3"
+				},
+				{
+					"name": "paint",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"buffer": 1,
+						"resolution": 10,
+						"size": 20
+					},
+					"type": "classic_kuwahara"
+				},
+				{
+					"name": "soften",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"param0": 9,
+						"param1": 3,
+						"param2": 0,
+						"param3": true
+					},
+					"type": "gaussian_blur"
+				},
+				{
+					"generic_size": 1,
+					"name": "tile_offset",
+					"node_position": {
+						"x": 780,
+						"y": 0.0
+					},
+					"parameters": {
+						"mode": 1,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 1,
+						"translate_x": 0.64,
+						"translate_y": 0.22
+					},
+					"type": "transform2"
+				}
+			],
+			"parameters": {
+				"paint": 20,
+				"scale": 6,
+				"softness": 3
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Noise Stone Grit v1",
+			"type": "graph"
+		},
+		{
+			"name": "grit_s",
+			"node_position": {
+				"x": 260,
+				"y": 225.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.1,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "vor2",
+			"node_position": {
+				"x": 0,
+				"y": 300.0
+			},
+			"parameters": {
+				"iterations": 1,
+				"noise": 2,
+				"persistence": 0.5,
+				"scale_x": 24,
+				"scale_y": 24
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "chip_t",
+			"node_position": {
+				"x": 260,
+				"y": 375.0
+			},
+			"parameters": {
+				"invert": false,
+				"value": 0.85,
+				"width": 0.1
+			},
+			"type": "tones_step"
+		},
+		{
+			"name": "chip_s",
+			"node_position": {
+				"x": 520,
+				"y": 150.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.12,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "s1",
+			"node_position": {
+				"x": 780,
+				"y": 75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "s2",
+			"node_position": {
+				"x": 1040,
+				"y": -75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "s3",
+			"node_position": {
+				"x": 1300,
+				"y": -75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "s4",
+			"node_position": {
+				"x": 1560,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.3,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "s5",
+			"node_position": {
+				"x": 1820,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "s6",
+			"node_position": {
+				"x": 2080,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "p1",
+			"node_position": {
+				"x": 1040,
+				"y": 75.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.3,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "p2",
+			"node_position": {
+				"x": 1300,
+				"y": 75.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		}
+	],
+	"parameters": {
+		"chip_amount": 0.12,
+		"chip_scale": 24,
+		"chisel_amount": 0.04,
+		"crease_depth": 0.25,
+		"facet_height": 0.35,
+		"facet_scale": 5,
+		"grit_amount": 0.1,
+		"undulation": 0.2
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Stone Hewn Height v1",
+	"type": "graph"
+}
