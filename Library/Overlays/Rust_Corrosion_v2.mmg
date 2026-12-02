@@ -1,0 +1,1336 @@
+{
+	"connections": [
+		{
+			"from": "gen_inputs",
+			"from_port": 5,
+			"to": "d_edge",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 4,
+			"to": "d_cav",
+			"to_port": 0
+		},
+		{
+			"from": "d_edge",
+			"from_port": 0,
+			"to": "d_max",
+			"to_port": 0
+		},
+		{
+			"from": "d_cav",
+			"from_port": 0,
+			"to": "d_max",
+			"to_port": 1
+		},
+		{
+			"from": "d_max",
+			"from_port": 0,
+			"to": "d_all",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 6,
+			"to": "d_all",
+			"to_port": 1
+		},
+		{
+			"from": "patch",
+			"from_port": 0,
+			"to": "rag_s",
+			"to_port": 0
+		},
+		{
+			"from": "d_all",
+			"from_port": 0,
+			"to": "raw",
+			"to_port": 0
+		},
+		{
+			"from": "rag_s",
+			"from_port": 0,
+			"to": "raw",
+			"to_port": 1
+		},
+		{
+			"from": "fine",
+			"from_port": 0,
+			"to": "fine_c",
+			"to_port": 0
+		},
+		{
+			"from": "fine_c",
+			"from_port": 0,
+			"to": "fine_s",
+			"to_port": 0
+		},
+		{
+			"from": "raw",
+			"from_port": 0,
+			"to": "raw2",
+			"to_port": 0
+		},
+		{
+			"from": "fine_s",
+			"from_port": 0,
+			"to": "raw2",
+			"to_port": 1
+		},
+		{
+			"from": "raw2",
+			"from_port": 0,
+			"to": "rust_sub",
+			"to_port": 0
+		},
+		{
+			"from": "rust_sub",
+			"from_port": 0,
+			"to": "rust",
+			"to_port": 0
+		},
+		{
+			"from": "raw2",
+			"from_port": 0,
+			"to": "core_sub",
+			"to_port": 0
+		},
+		{
+			"from": "core_sub",
+			"from_port": 0,
+			"to": "core",
+			"to_port": 0
+		},
+		{
+			"from": "raw",
+			"from_port": 0,
+			"to": "stain0_sub",
+			"to_port": 0
+		},
+		{
+			"from": "stain0_sub",
+			"from_port": 0,
+			"to": "stain0",
+			"to_port": 0
+		},
+		{
+			"from": "stain0",
+			"from_port": 0,
+			"to": "stain",
+			"to_port": 0
+		},
+		{
+			"from": "core",
+			"from_port": 0,
+			"to": "t1",
+			"to_port": 0
+		},
+		{
+			"from": "t1",
+			"from_port": 0,
+			"to": "t2",
+			"to_port": 1
+		},
+		{
+			"from": "tone_noise",
+			"from_port": 0,
+			"to": "t3c",
+			"to_port": 0
+		},
+		{
+			"from": "t3c",
+			"from_port": 0,
+			"to": "t3",
+			"to_port": 0
+		},
+		{
+			"from": "t2",
+			"from_port": 0,
+			"to": "tone",
+			"to_port": 0
+		},
+		{
+			"from": "t3",
+			"from_port": 0,
+			"to": "tone",
+			"to_port": 1
+		},
+		{
+			"from": "tone",
+			"from_port": 0,
+			"to": "rust_ramp",
+			"to_port": 0
+		},
+		{
+			"from": "stain_col",
+			"from_port": 0,
+			"to": "stain_mix",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "stain_mix",
+			"to_port": 1
+		},
+		{
+			"from": "stain",
+			"from_port": 0,
+			"to": "stain_mix",
+			"to_port": 2
+		},
+		{
+			"from": "rust_ramp",
+			"from_port": 0,
+			"to": "rust_mix",
+			"to_port": 0
+		},
+		{
+			"from": "stain_mix",
+			"from_port": 0,
+			"to": "rust_mix",
+			"to_port": 1
+		},
+		{
+			"from": "rust",
+			"from_port": 0,
+			"to": "rust_mix",
+			"to_port": 2
+		},
+		{
+			"from": "bump_noise",
+			"from_port": 0,
+			"to": "bump_s",
+			"to_port": 0
+		},
+		{
+			"from": "bump_s",
+			"from_port": 0,
+			"to": "crust_p",
+			"to_port": 0
+		},
+		{
+			"from": "crust_p",
+			"from_port": 0,
+			"to": "crust_m",
+			"to_port": 0
+		},
+		{
+			"from": "rust",
+			"from_port": 0,
+			"to": "crust_m",
+			"to_port": 1
+		},
+		{
+			"from": "crust_m",
+			"from_port": 0,
+			"to": "crust",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "h_out",
+			"to_port": 0
+		},
+		{
+			"from": "crust",
+			"from_port": 0,
+			"to": "h_out",
+			"to_port": 1
+		},
+		{
+			"from": "stain",
+			"from_port": 0,
+			"to": "stain_h",
+			"to_port": 0
+		},
+		{
+			"from": "rust",
+			"from_port": 0,
+			"to": "dull",
+			"to_port": 0
+		},
+		{
+			"from": "stain_h",
+			"from_port": 0,
+			"to": "dull",
+			"to_port": 1
+		},
+		{
+			"from": "zero",
+			"from_port": 0,
+			"to": "metal_mix",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 3,
+			"to": "metal_mix",
+			"to_port": 1
+		},
+		{
+			"from": "dull",
+			"from_port": 0,
+			"to": "metal_mix",
+			"to_port": 2
+		},
+		{
+			"from": "rough_c",
+			"from_port": 0,
+			"to": "rough_mix",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 2,
+			"to": "rough_mix",
+			"to_port": 1
+		},
+		{
+			"from": "dull",
+			"from_port": 0,
+			"to": "rough_mix",
+			"to_port": 2
+		},
+		{
+			"from": "h_out",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "rust_mix",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		},
+		{
+			"from": "rough_mix",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 2
+		},
+		{
+			"from": "metal_mix",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 3
+		},
+		{
+			"from": "rust",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 4
+		}
+	],
+	"label": "Rust Corrosion v2",
+	"longdesc": "Overlay (overlay contract, with Metallic): rust that sits ON the metal and eats into it. It starts on exposed edges and in cracks, spreads in patches with a crisp, ragged, speckled front, and is a raised bubbly crust (it adds height). Fresh rust at the front is bright orange, old rust in the core dark brown. A thin lighter orange film creeps ahead of the front on the metal (no dark outline). Under the rust Metallic drops to 0 and roughness is high; the film dulls the metal a little. Outputs Height, Colour, Roughness, Metallic, Coverage.",
+	"name": "rust_corrosion_v2",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Surface height",
+					"name": "port0",
+					"shortdesc": "Height",
+					"type": "f"
+				},
+				{
+					"longdesc": "Surface colour",
+					"name": "port1",
+					"shortdesc": "Colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Surface roughness",
+					"name": "port2",
+					"shortdesc": "Roughness",
+					"type": "f"
+				},
+				{
+					"longdesc": "Surface metallic (1 = bare metal); rust is not metallic",
+					"name": "port3",
+					"shortdesc": "Metallic",
+					"type": "f"
+				},
+				{
+					"longdesc": "Cavity mask (Masks Kit): water pools and rust starts here",
+					"name": "port4",
+					"shortdesc": "Cavity",
+					"type": "f"
+				},
+				{
+					"longdesc": "Edges mask (Masks Kit or a baked curvature): exposed edges rust first",
+					"name": "port5",
+					"shortdesc": "Edges",
+					"type": "f"
+				},
+				{
+					"longdesc": "Optional painted mask: extra rust wherever this is white",
+					"name": "port6",
+					"shortdesc": "Mask",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 2000,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Height with the raised rust crust",
+					"name": "out0",
+					"shortdesc": "Height",
+					"type": "f"
+				},
+				{
+					"longdesc": "Colour with rust and a thin orange film ahead of it",
+					"name": "out1",
+					"shortdesc": "Colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Roughness, high where it is rusty",
+					"name": "out2",
+					"shortdesc": "Roughness",
+					"type": "f"
+				},
+				{
+					"longdesc": "Metallic, zero under the rust",
+					"name": "out3",
+					"shortdesc": "Metallic",
+					"type": "f"
+				},
+				{
+					"longdesc": "Where it is rusted",
+					"name": "out4",
+					"shortdesc": "Coverage",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"cavity_w": 0.8,
+				"core_dark": 0.6,
+				"crust": 0.08,
+				"edge_w": 1.0,
+				"patch_scale": 6,
+				"patchiness": 1.6,
+				"rust_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.05,
+							"g": 0.08,
+							"pos": 0,
+							"r": 0.2
+						},
+						{
+							"a": 1,
+							"b": 0.08,
+							"g": 0.2,
+							"pos": 0.45,
+							"r": 0.5
+						},
+						{
+							"a": 1,
+							"b": 0.12,
+							"g": 0.4,
+							"pos": 0.8,
+							"r": 0.82
+						},
+						{
+							"a": 1,
+							"b": 0.22,
+							"g": 0.6,
+							"pos": 1,
+							"r": 0.95
+						}
+					],
+					"type": "Gradient"
+				},
+				"rust_rough": 0.9,
+				"softness": 0.05,
+				"speckle": 0.3,
+				"stain_col": {
+					"a": 1,
+					"b": 0.25,
+					"g": 0.5,
+					"r": 0.85,
+					"type": "Color"
+				},
+				"stain_reach": 0.35,
+				"stain_strength": 0.35,
+				"threshold": 0.62
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Edge weight",
+					"linked_widgets": [
+						{
+							"node": "d_edge",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How strongly exposed edges rust",
+					"name": "edge_w",
+					"shortdesc": "Edge weight",
+					"type": "linked_control"
+				},
+				{
+					"label": "Cavity weight",
+					"linked_widgets": [
+						{
+							"node": "d_cav",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How strongly cracks and joints rust",
+					"name": "cavity_w",
+					"shortdesc": "Cavity weight",
+					"type": "linked_control"
+				},
+				{
+					"label": "Rust threshold",
+					"linked_widgets": [
+						{
+							"node": "rust_sub",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Lower = rust spreads further from edges and cracks",
+					"name": "threshold",
+					"shortdesc": "Rust threshold",
+					"type": "linked_control"
+				},
+				{
+					"label": "Rust edge softness",
+					"linked_widgets": [
+						{
+							"node": "rust",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Divisor: lower = crisper rust front",
+					"name": "softness",
+					"shortdesc": "Rust edge softness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Patchiness",
+					"linked_widgets": [
+						{
+							"node": "rag_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How much patchy noise breaks up the rust",
+					"name": "patchiness",
+					"shortdesc": "Patchiness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Patch scale",
+					"linked_widgets": [
+						{
+							"node": "patch",
+							"widget": "scale_x"
+						},
+						{
+							"node": "patch",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Size of the rust patches (lower = bigger)",
+					"name": "patch_scale",
+					"shortdesc": "Patch scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Speckle",
+					"linked_widgets": [
+						{
+							"node": "fine_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Fine raggedness of the rust front and small rust specks ahead of it",
+					"name": "speckle",
+					"shortdesc": "Speckle",
+					"type": "linked_control"
+				},
+				{
+					"label": "Crust height",
+					"linked_widgets": [
+						{
+							"node": "crust",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How far the rust crust stands above the metal (rust sits on top)",
+					"name": "crust",
+					"shortdesc": "Crust height",
+					"type": "linked_control"
+				},
+				{
+					"label": "Old rust darkening",
+					"linked_widgets": [
+						{
+							"node": "t1",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How much darker the rust gets away from its front (fresh rust is bright orange, old rust dark brown)",
+					"name": "core_dark",
+					"shortdesc": "Old rust darkening",
+					"type": "linked_control"
+				},
+				{
+					"label": "Film reach",
+					"linked_widgets": [
+						{
+							"node": "stain0_sub",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Lower = the thin orange film reaches further ahead of the rust",
+					"name": "stain_reach",
+					"shortdesc": "Film reach",
+					"type": "linked_control"
+				},
+				{
+					"label": "Film strength",
+					"linked_widgets": [
+						{
+							"node": "stain",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Opacity of the orange film on the metal ahead of the rust (0 = none)",
+					"name": "stain_strength",
+					"shortdesc": "Film strength",
+					"type": "linked_control"
+				},
+				{
+					"label": "Film colour",
+					"linked_widgets": [
+						{
+							"node": "stain_col",
+							"widget": "color"
+						}
+					],
+					"longdesc": "Colour of the film",
+					"name": "stain_col",
+					"shortdesc": "Film colour",
+					"type": "linked_control"
+				},
+				{
+					"label": "Rust ramp",
+					"linked_widgets": [
+						{
+							"node": "rust_ramp",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "Rust colours: old (dark) to fresh (bright)",
+					"name": "rust_ramp",
+					"shortdesc": "Rust ramp",
+					"type": "linked_control"
+				},
+				{
+					"label": "Rust roughness",
+					"linked_widgets": [
+						{
+							"node": "rough_c",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "Roughness of rusted areas",
+					"name": "rust_rough",
+					"shortdesc": "Rust roughness",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "patch",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"iterations": 5,
+				"noise": 1,
+				"persistence": 0.55,
+				"scale_x": 6,
+				"scale_y": 6
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "fine",
+			"node_position": {
+				"x": 260,
+				"y": 0
+			},
+			"parameters": {
+				"iterations": 2,
+				"noise": 1,
+				"persistence": 0.5,
+				"scale_x": 40,
+				"scale_y": 40
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "tone_noise",
+			"node_position": {
+				"x": 520,
+				"y": 0
+			},
+			"parameters": {
+				"iterations": 3,
+				"noise": 1,
+				"persistence": 0.5,
+				"scale_x": 20,
+				"scale_y": 20
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "bump_noise",
+			"node_position": {
+				"x": 780,
+				"y": 0
+			},
+			"parameters": {
+				"iterations": 1,
+				"noise": 2,
+				"persistence": 0.55,
+				"scale_x": 28,
+				"scale_y": 28
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "d_edge",
+			"node_position": {
+				"x": 1040,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 1.0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "d_cav",
+			"node_position": {
+				"x": 1300,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.8,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "d_max",
+			"node_position": {
+				"x": 1560,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "d_all",
+			"node_position": {
+				"x": 1820,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "rag_s",
+			"node_position": {
+				"x": 2080,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 1.6,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "raw",
+			"node_position": {
+				"x": 2340,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "fine_c",
+			"node_position": {
+				"x": 2600,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "fine_s",
+			"node_position": {
+				"x": 2860,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.3,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "raw2",
+			"node_position": {
+				"x": 3120,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "rust_sub",
+			"node_position": {
+				"x": 3380,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.62,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "rust",
+			"node_position": {
+				"x": 3640,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.05,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "core_sub",
+			"node_position": {
+				"x": 3900,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.85,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "core",
+			"node_position": {
+				"x": 4160,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.4,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "stain0_sub",
+			"node_position": {
+				"x": 4420,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.35,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "stain0",
+			"node_position": {
+				"x": 4680,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.35,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "stain",
+			"node_position": {
+				"x": 4940,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.35,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "t1",
+			"node_position": {
+				"x": 5200,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.6,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "t2",
+			"node_position": {
+				"x": 5460,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.85,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "t3c",
+			"node_position": {
+				"x": 5720,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "t3",
+			"node_position": {
+				"x": 5980,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.4,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "tone",
+			"node_position": {
+				"x": 6240,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "rust_ramp",
+			"node_position": {
+				"x": 6500,
+				"y": 0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.05,
+							"g": 0.08,
+							"pos": 0,
+							"r": 0.2
+						},
+						{
+							"a": 1,
+							"b": 0.08,
+							"g": 0.2,
+							"pos": 0.45,
+							"r": 0.5
+						},
+						{
+							"a": 1,
+							"b": 0.12,
+							"g": 0.4,
+							"pos": 0.8,
+							"r": 0.82
+						},
+						{
+							"a": 1,
+							"b": 0.22,
+							"g": 0.6,
+							"pos": 1,
+							"r": 0.95
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"type": "colorize"
+		},
+		{
+			"name": "stain_col",
+			"node_position": {
+				"x": 6760,
+				"y": 0
+			},
+			"parameters": {
+				"color": {
+					"a": 1,
+					"b": 0.25,
+					"g": 0.5,
+					"r": 0.85,
+					"type": "Color"
+				}
+			},
+			"type": "uniform"
+		},
+		{
+			"name": "stain_mix",
+			"node_position": {
+				"x": 7020,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 1,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "rust_mix",
+			"node_position": {
+				"x": 7280,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 1,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "bump_s",
+			"node_position": {
+				"x": 7540,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "crust_p",
+			"node_position": {
+				"x": 7800,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.6,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "crust_m",
+			"node_position": {
+				"x": 8060,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "crust",
+			"node_position": {
+				"x": 8320,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.08,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "h_out",
+			"node_position": {
+				"x": 8580,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "stain_h",
+			"node_position": {
+				"x": 8840,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.6,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "dull",
+			"node_position": {
+				"x": 9100,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "zero",
+			"node_position": {
+				"x": 9360,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "metal_mix",
+			"node_position": {
+				"x": 9620,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 1,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "rough_c",
+			"node_position": {
+				"x": 9880,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.9,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "rough_mix",
+			"node_position": {
+				"x": 10140,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 1,
+				"blend_type": 0
+			},
+			"type": "blend"
+		}
+	],
+	"parameters": {
+		"cavity_w": 0.8,
+		"core_dark": 0.6,
+		"crust": 0.08,
+		"edge_w": 1.0,
+		"patch_scale": 6,
+		"patchiness": 1.6,
+		"rust_ramp": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.05,
+					"g": 0.08,
+					"pos": 0,
+					"r": 0.2
+				},
+				{
+					"a": 1,
+					"b": 0.08,
+					"g": 0.2,
+					"pos": 0.45,
+					"r": 0.5
+				},
+				{
+					"a": 1,
+					"b": 0.12,
+					"g": 0.4,
+					"pos": 0.8,
+					"r": 0.82
+				},
+				{
+					"a": 1,
+					"b": 0.22,
+					"g": 0.6,
+					"pos": 1,
+					"r": 0.95
+				}
+			],
+			"type": "Gradient"
+		},
+		"rust_rough": 0.9,
+		"softness": 0.05,
+		"speckle": 0.3,
+		"stain_col": {
+			"a": 1,
+			"b": 0.25,
+			"g": 0.5,
+			"r": 0.85,
+			"type": "Color"
+		},
+		"stain_reach": 0.35,
+		"stain_strength": 0.35,
+		"threshold": 0.62
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Rust Corrosion v2",
+	"type": "graph"
+}
