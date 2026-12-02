@@ -49,13 +49,31 @@
 			"to_port": 0
 		},
 		{
+			"from": "stroke_rot",
+			"from_port": 0,
+			"to": "sg1",
+			"to_port": 0
+		},
+		{
+			"from": "sg1",
+			"from_port": 0,
+			"to": "sg2",
+			"to_port": 0
+		},
+		{
+			"from": "sg2",
+			"from_port": 0,
+			"to": "stroke_g",
+			"to_port": 0
+		},
+		{
 			"from": "bc",
 			"from_port": 0,
 			"to": "palette",
 			"to_port": 0
 		},
 		{
-			"from": "stroke_rot",
+			"from": "stroke_g",
 			"from_port": 0,
 			"to": "paint",
 			"to_port": 0
@@ -67,7 +85,7 @@
 			"to_port": 1
 		},
 		{
-			"from": "stroke_rot",
+			"from": "stroke_g",
 			"from_port": 0,
 			"to": "hs",
 			"to_port": 0
@@ -208,9 +226,9 @@
 				"sec_strokes": 0,
 				"stroke_amount": 0.12,
 				"stroke_angle": 35,
-				"stroke_len": 26,
+				"stroke_len": 40,
 				"stroke_relief": 0.18,
-				"stroke_width": 11
+				"stroke_width": 40
 			},
 			"seed_int": 0,
 			"type": "remote",
@@ -304,11 +322,11 @@
 					"label": "Length",
 					"linked_widgets": [
 						{
-							"node": "stroke",
-							"widget": "scale_x"
+							"node": "stroke_rot",
+							"widget": "param1"
 						}
 					],
-					"longdesc": "Stroke length (lower = longer strokes)",
+					"longdesc": "Stroke length (blur length in pixels at 512)",
 					"name": "stroke_len",
 					"shortdesc": "Length",
 					"type": "linked_control"
@@ -316,6 +334,10 @@
 				{
 					"label": "Width",
 					"linked_widgets": [
+						{
+							"node": "stroke",
+							"widget": "scale_x"
+						},
 						{
 							"node": "stroke",
 							"widget": "scale_y"
@@ -331,7 +353,7 @@
 					"linked_widgets": [
 						{
 							"node": "stroke_rot",
-							"widget": "rotate"
+							"widget": "param2"
 						}
 					],
 					"longdesc": "Direction of the strokes in degrees",
@@ -475,11 +497,11 @@
 				"y": 0
 			},
 			"parameters": {
-				"iterations": 3,
+				"iterations": 2,
 				"noise": 1,
-				"persistence": 0.55,
-				"scale_x": 26,
-				"scale_y": 11
+				"persistence": 0.5,
+				"scale_x": 40,
+				"scale_y": 40
 			},
 			"type": "fbm"
 		},
@@ -490,19 +512,59 @@
 				"y": 0
 			},
 			"parameters": {
-				"mode": 1,
-				"rotate": 35,
-				"scale_x": 1,
-				"scale_y": 1,
-				"translate_x": 0,
-				"translate_y": 0
+				"param0": 9,
+				"param1": 40,
+				"param2": 35,
+				"param3": 0
 			},
-			"type": "transform2"
+			"type": "directional_blur"
+		},
+		{
+			"name": "sg1",
+			"node_position": {
+				"x": 2600,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "sg2",
+			"node_position": {
+				"x": 2860,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 3.0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "stroke_g",
+			"node_position": {
+				"x": 3120,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 0
+			},
+			"type": "math"
 		},
 		{
 			"name": "palette",
 			"node_position": {
-				"x": 2600,
+				"x": 3380,
 				"y": 0
 			},
 			"parameters": {
@@ -560,7 +622,7 @@
 		{
 			"name": "paint",
 			"node_position": {
-				"x": 2860,
+				"x": 3640,
 				"y": 0
 			},
 			"parameters": {
@@ -572,7 +634,7 @@
 		{
 			"name": "hs",
 			"node_position": {
-				"x": 3120,
+				"x": 3900,
 				"y": 0
 			},
 			"parameters": {
@@ -586,7 +648,7 @@
 		{
 			"name": "hb",
 			"node_position": {
-				"x": 3380,
+				"x": 4160,
 				"y": 0
 			},
 			"parameters": {
@@ -600,7 +662,7 @@
 		{
 			"name": "h",
 			"node_position": {
-				"x": 3640,
+				"x": 4420,
 				"y": 0
 			},
 			"parameters": {
@@ -668,9 +730,9 @@
 		"sec_strokes": 0,
 		"stroke_amount": 0.12,
 		"stroke_angle": 35,
-		"stroke_len": 26,
+		"stroke_len": 40,
 		"stroke_relief": 0.18,
-		"stroke_width": 11
+		"stroke_width": 40
 	},
 	"scroll_offset": {
 		"x": 0,
