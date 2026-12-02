@@ -1,0 +1,835 @@
+{
+	"connections": [
+		{
+			"from": "gen_inputs",
+			"from_port": 3,
+			"to": "d_cav",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 4,
+			"to": "d_led",
+			"to_port": 0
+		},
+		{
+			"from": "d_cav",
+			"from_port": 0,
+			"to": "d_max",
+			"to_port": 0
+		},
+		{
+			"from": "d_led",
+			"from_port": 0,
+			"to": "d_max",
+			"to_port": 1
+		},
+		{
+			"from": "d_max",
+			"from_port": 0,
+			"to": "d_all",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 6,
+			"to": "d_all",
+			"to_port": 1
+		},
+		{
+			"from": "patch",
+			"from_port": 0,
+			"to": "rag_c",
+			"to_port": 0
+		},
+		{
+			"from": "rag_c",
+			"from_port": 0,
+			"to": "rag_s",
+			"to_port": 0
+		},
+		{
+			"from": "d_all",
+			"from_port": 0,
+			"to": "raw0",
+			"to_port": 0
+		},
+		{
+			"from": "rag_s",
+			"from_port": 0,
+			"to": "raw0",
+			"to_port": 1
+		},
+		{
+			"from": "raw0",
+			"from_port": 0,
+			"to": "raw",
+			"to_port": 0
+		},
+		{
+			"from": "raw",
+			"from_port": 0,
+			"to": "damp_sub",
+			"to_port": 0
+		},
+		{
+			"from": "damp_sub",
+			"from_port": 0,
+			"to": "damp",
+			"to_port": 0
+		},
+		{
+			"from": "damp",
+			"from_port": 0,
+			"to": "damp_amt",
+			"to_port": 0
+		},
+		{
+			"from": "streak_noise",
+			"from_port": 0,
+			"to": "streak_t",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 5,
+			"to": "streak_m",
+			"to_port": 0
+		},
+		{
+			"from": "streak_t",
+			"from_port": 0,
+			"to": "streak_m",
+			"to_port": 1
+		},
+		{
+			"from": "streak_m",
+			"from_port": 0,
+			"to": "streak_s",
+			"to_port": 0
+		},
+		{
+			"from": "damp_amt",
+			"from_port": 0,
+			"to": "cov",
+			"to_port": 0
+		},
+		{
+			"from": "streak_s",
+			"from_port": 0,
+			"to": "cov",
+			"to_port": 1
+		},
+		{
+			"from": "stain_col",
+			"from_port": 0,
+			"to": "stain_mix",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "stain_mix",
+			"to_port": 1
+		},
+		{
+			"from": "cov",
+			"from_port": 0,
+			"to": "stain_mix",
+			"to_port": 2
+		},
+		{
+			"from": "damp_amt",
+			"from_port": 0,
+			"to": "wet_k",
+			"to_port": 0
+		},
+		{
+			"from": "wet_c",
+			"from_port": 0,
+			"to": "rough_mix",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 2,
+			"to": "rough_mix",
+			"to_port": 1
+		},
+		{
+			"from": "wet_k",
+			"from_port": 0,
+			"to": "rough_mix",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "h_out",
+			"to_port": 0
+		},
+		{
+			"from": "h_out",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "stain_mix",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		},
+		{
+			"from": "rough_mix",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 2
+		},
+		{
+			"from": "cov",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 3
+		}
+	],
+	"label": "Stains Moisture v1",
+	"longdesc": "Overlay (overlay contract): damp patches and water streaks. Damp collects in cracks (Cavity) and on ledges and breaks into patchy blotches; streaks run down from ledges and cavities along the Flow mask. Damp areas are multiplied by the Stain colour (darker, more saturated) and get a lower roughness (wet sheen); the colour is the surface's own multiplied, never a fixed colour. Height is unchanged. Outputs Height, Colour, Roughness, Coverage.",
+	"name": "stains_moisture_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Surface height",
+					"name": "port0",
+					"shortdesc": "Height",
+					"type": "f"
+				},
+				{
+					"longdesc": "Surface colour",
+					"name": "port1",
+					"shortdesc": "Colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Surface roughness",
+					"name": "port2",
+					"shortdesc": "Roughness",
+					"type": "f"
+				},
+				{
+					"longdesc": "Cavity mask (Masks Kit): damp collects here",
+					"name": "port3",
+					"shortdesc": "Cavity",
+					"type": "f"
+				},
+				{
+					"longdesc": "Ledges mask (Masks Kit)",
+					"name": "port4",
+					"shortdesc": "Ledges",
+					"type": "f"
+				},
+				{
+					"longdesc": "Flow mask (Masks Kit): water runs down from ledges and cavities as streaks",
+					"name": "port5",
+					"shortdesc": "Flow",
+					"type": "f"
+				},
+				{
+					"longdesc": "Optional painted mask: extra damp wherever this is white",
+					"name": "port6",
+					"shortdesc": "Mask",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 2000,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Height (unchanged)",
+					"name": "out0",
+					"shortdesc": "Height",
+					"type": "f"
+				},
+				{
+					"longdesc": "Colour with damp patches and water streaks",
+					"name": "out1",
+					"shortdesc": "Colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Roughness, lower where it is damp",
+					"name": "out2",
+					"shortdesc": "Roughness",
+					"type": "f"
+				},
+				{
+					"longdesc": "Where it is stained or damp",
+					"name": "out3",
+					"shortdesc": "Coverage",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"cavity_w": 0.6,
+				"ledge_w": 0.3,
+				"patch_scale": 4,
+				"patchiness": 1.0,
+				"softness": 0.25,
+				"stain_col": {
+					"a": 1,
+					"b": 0.36,
+					"g": 0.4,
+					"r": 0.45,
+					"type": "Color"
+				},
+				"streak_scale": 20,
+				"streaks": 0.8,
+				"threshold": 0.5,
+				"wet_amount": 0.8,
+				"wet_rough": 0.3,
+				"wetness": 0.0
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Wetness",
+					"linked_widgets": [
+						{
+							"node": "raw",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Overall dampness: higher = more of the surface is damp",
+					"name": "wetness",
+					"shortdesc": "Wetness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Damp threshold",
+					"linked_widgets": [
+						{
+							"node": "damp_sub",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Lower = damp patches spread further",
+					"name": "threshold",
+					"shortdesc": "Damp threshold",
+					"type": "linked_control"
+				},
+				{
+					"label": "Edge softness",
+					"linked_widgets": [
+						{
+							"node": "damp",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Divisor: lower = crisp patch edge",
+					"name": "softness",
+					"shortdesc": "Edge softness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Patchiness",
+					"linked_widgets": [
+						{
+							"node": "rag_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How much patchy noise breaks up the damp areas",
+					"name": "patchiness",
+					"shortdesc": "Patchiness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Patch scale",
+					"linked_widgets": [
+						{
+							"node": "patch",
+							"widget": "scale_x"
+						},
+						{
+							"node": "patch",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Size of the damp patches (lower = bigger)",
+					"name": "patch_scale",
+					"shortdesc": "Patch scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Cavity weight",
+					"linked_widgets": [
+						{
+							"node": "d_cav",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How strongly cracks and joints hold damp",
+					"name": "cavity_w",
+					"shortdesc": "Cavity weight",
+					"type": "linked_control"
+				},
+				{
+					"label": "Ledge weight",
+					"linked_widgets": [
+						{
+							"node": "d_led",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How strongly upward-facing areas hold damp",
+					"name": "ledge_w",
+					"shortdesc": "Ledge weight",
+					"type": "linked_control"
+				},
+				{
+					"label": "Streak strength",
+					"linked_widgets": [
+						{
+							"node": "streak_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Water streaks running down from ledges and cavities (0 = none)",
+					"name": "streaks",
+					"shortdesc": "Streak strength",
+					"type": "linked_control"
+				},
+				{
+					"label": "Streak count",
+					"linked_widgets": [
+						{
+							"node": "streak_noise",
+							"widget": "scale_x"
+						}
+					],
+					"longdesc": "Streaks across the tile",
+					"name": "streak_scale",
+					"shortdesc": "Streak count",
+					"type": "linked_control"
+				},
+				{
+					"label": "Stain colour",
+					"linked_widgets": [
+						{
+							"node": "stain_col",
+							"widget": "color"
+						}
+					],
+					"longdesc": "Damp areas are multiplied by this colour (darker and more saturated = wetter look)",
+					"name": "stain_col",
+					"shortdesc": "Stain colour",
+					"type": "linked_control"
+				},
+				{
+					"label": "Wet roughness",
+					"linked_widgets": [
+						{
+							"node": "wet_c",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "Roughness of damp areas (lower = more sheen)",
+					"name": "wet_rough",
+					"shortdesc": "Wet roughness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Wet sheen",
+					"linked_widgets": [
+						{
+							"node": "wet_k",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How strongly damp areas take the wet roughness",
+					"name": "wet_amount",
+					"shortdesc": "Wet sheen",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "patch",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"iterations": 4,
+				"noise": 1,
+				"persistence": 0.55,
+				"scale_x": 4,
+				"scale_y": 4
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "d_cav",
+			"node_position": {
+				"x": 260,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.6,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "d_led",
+			"node_position": {
+				"x": 520,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.3,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "d_max",
+			"node_position": {
+				"x": 780,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "d_all",
+			"node_position": {
+				"x": 1040,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "rag_c",
+			"node_position": {
+				"x": 1300,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "rag_s",
+			"node_position": {
+				"x": 1560,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 1.0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "raw0",
+			"node_position": {
+				"x": 1820,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "raw",
+			"node_position": {
+				"x": 2080,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "damp_sub",
+			"node_position": {
+				"x": 2340,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "damp",
+			"node_position": {
+				"x": 2600,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.25,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "damp_amt",
+			"node_position": {
+				"x": 2860,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 1.0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "streak_noise",
+			"node_position": {
+				"x": 3120,
+				"y": 0
+			},
+			"parameters": {
+				"iterations": 3,
+				"noise": 1,
+				"persistence": 0.5,
+				"scale_x": 20,
+				"scale_y": 3
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "streak_t",
+			"node_position": {
+				"x": 3380,
+				"y": 0
+			},
+			"parameters": {
+				"invert": false,
+				"value": 0.5,
+				"width": 0.3
+			},
+			"type": "tones_step"
+		},
+		{
+			"name": "streak_m",
+			"node_position": {
+				"x": 3640,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "streak_s",
+			"node_position": {
+				"x": 3900,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.8,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "cov",
+			"node_position": {
+				"x": 4160,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "stain_col",
+			"node_position": {
+				"x": 4420,
+				"y": 0
+			},
+			"parameters": {
+				"color": {
+					"a": 1,
+					"b": 0.36,
+					"g": 0.4,
+					"r": 0.45,
+					"type": "Color"
+				}
+			},
+			"type": "uniform"
+		},
+		{
+			"name": "stain_mix",
+			"node_position": {
+				"x": 4680,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 1,
+				"blend_type": 2
+			},
+			"type": "blend"
+		},
+		{
+			"name": "wet_c",
+			"node_position": {
+				"x": 4940,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.3,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "wet_k",
+			"node_position": {
+				"x": 5200,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.8,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "rough_mix",
+			"node_position": {
+				"x": 5460,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 1,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "h_out",
+			"node_position": {
+				"x": 5720,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.0,
+				"op": 0
+			},
+			"type": "math"
+		}
+	],
+	"parameters": {
+		"cavity_w": 0.6,
+		"ledge_w": 0.3,
+		"patch_scale": 4,
+		"patchiness": 1.0,
+		"softness": 0.25,
+		"stain_col": {
+			"a": 1,
+			"b": 0.36,
+			"g": 0.4,
+			"r": 0.45,
+			"type": "Color"
+		},
+		"streak_scale": 20,
+		"streaks": 0.8,
+		"threshold": 0.5,
+		"wet_amount": 0.8,
+		"wet_rough": 0.3,
+		"wetness": 0.0
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Stains Moisture v1",
+	"type": "graph"
+}

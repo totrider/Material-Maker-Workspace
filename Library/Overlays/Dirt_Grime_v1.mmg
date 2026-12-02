@@ -1,0 +1,930 @@
+{
+	"connections": [
+		{
+			"from": "gen_inputs",
+			"from_port": 3,
+			"to": "d_cav",
+			"to_port": 0
+		},
+		{
+			"from": "patch",
+			"from_port": 0,
+			"to": "rag_c",
+			"to_port": 0
+		},
+		{
+			"from": "rag_c",
+			"from_port": 0,
+			"to": "rag_s",
+			"to_port": 0
+		},
+		{
+			"from": "d_cav",
+			"from_port": 0,
+			"to": "dirt_raw0",
+			"to_port": 0
+		},
+		{
+			"from": "rag_s",
+			"from_port": 0,
+			"to": "dirt_raw0",
+			"to_port": 1
+		},
+		{
+			"from": "dirt_raw0",
+			"from_port": 0,
+			"to": "dirt_raw",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 5,
+			"to": "dirt_raw",
+			"to_port": 1
+		},
+		{
+			"from": "dirt_raw",
+			"from_port": 0,
+			"to": "dirt0_sub",
+			"to_port": 0
+		},
+		{
+			"from": "dirt0_sub",
+			"from_port": 0,
+			"to": "dirt0",
+			"to_port": 0
+		},
+		{
+			"from": "dirt0",
+			"from_port": 0,
+			"to": "dirt_cov",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 5,
+			"to": "dirt_cov",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 4,
+			"to": "d_led",
+			"to_port": 0
+		},
+		{
+			"from": "patch2",
+			"from_port": 0,
+			"to": "rag2_c",
+			"to_port": 0
+		},
+		{
+			"from": "rag2_c",
+			"from_port": 0,
+			"to": "rag2_s",
+			"to_port": 0
+		},
+		{
+			"from": "d_led",
+			"from_port": 0,
+			"to": "dust_raw",
+			"to_port": 0
+		},
+		{
+			"from": "rag2_s",
+			"from_port": 0,
+			"to": "dust_raw",
+			"to_port": 1
+		},
+		{
+			"from": "dust_raw",
+			"from_port": 0,
+			"to": "dust0_sub",
+			"to_port": 0
+		},
+		{
+			"from": "dust0_sub",
+			"from_port": 0,
+			"to": "dust0",
+			"to_port": 0
+		},
+		{
+			"from": "dust0",
+			"from_port": 0,
+			"to": "dust_cov",
+			"to_port": 0
+		},
+		{
+			"from": "dirt_col",
+			"from_port": 0,
+			"to": "dirt_mix",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "dirt_mix",
+			"to_port": 1
+		},
+		{
+			"from": "dirt_cov",
+			"from_port": 0,
+			"to": "dirt_mix",
+			"to_port": 2
+		},
+		{
+			"from": "dust_col",
+			"from_port": 0,
+			"to": "dust_mix",
+			"to_port": 0
+		},
+		{
+			"from": "dirt_mix",
+			"from_port": 0,
+			"to": "dust_mix",
+			"to_port": 1
+		},
+		{
+			"from": "dust_cov",
+			"from_port": 0,
+			"to": "dust_mix",
+			"to_port": 2
+		},
+		{
+			"from": "dirt_cov",
+			"from_port": 0,
+			"to": "fill",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "h_out",
+			"to_port": 0
+		},
+		{
+			"from": "fill",
+			"from_port": 0,
+			"to": "h_out",
+			"to_port": 1
+		},
+		{
+			"from": "dirt_cov",
+			"from_port": 0,
+			"to": "cov",
+			"to_port": 0
+		},
+		{
+			"from": "dust_cov",
+			"from_port": 0,
+			"to": "cov",
+			"to_port": 1
+		},
+		{
+			"from": "rough_c",
+			"from_port": 0,
+			"to": "rough_mix",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 2,
+			"to": "rough_mix",
+			"to_port": 1
+		},
+		{
+			"from": "cov",
+			"from_port": 0,
+			"to": "rough_mix",
+			"to_port": 2
+		},
+		{
+			"from": "h_out",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "dust_mix",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		},
+		{
+			"from": "rough_mix",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 2
+		},
+		{
+			"from": "cov",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 3
+		}
+	],
+	"label": "Dirt Grime v1",
+	"longdesc": "Overlay (overlay contract): dirt packs into cracks and joints (Cavity) with patchy edges and raises the height there as it fills them; pale dust settles on upward-facing areas (Ledges). Dirt and dust have their own colours and a high roughness. Optional painted Mask adds dirt anywhere. Outputs Height, Colour, Roughness, Coverage.",
+	"name": "dirt_grime_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Surface height",
+					"name": "port0",
+					"shortdesc": "Height",
+					"type": "f"
+				},
+				{
+					"longdesc": "Surface colour",
+					"name": "port1",
+					"shortdesc": "Colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Surface roughness",
+					"name": "port2",
+					"shortdesc": "Roughness",
+					"type": "f"
+				},
+				{
+					"longdesc": "Cavity mask (Masks Kit): dirt packs into cracks and joints",
+					"name": "port3",
+					"shortdesc": "Cavity",
+					"type": "f"
+				},
+				{
+					"longdesc": "Ledges mask (Masks Kit): dust settles on upward-facing areas",
+					"name": "port4",
+					"shortdesc": "Ledges",
+					"type": "f"
+				},
+				{
+					"longdesc": "Optional painted mask: extra dirt wherever this is white",
+					"name": "port5",
+					"shortdesc": "Mask",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 2000,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Height with dirt filling the cavities",
+					"name": "out0",
+					"shortdesc": "Height",
+					"type": "f"
+				},
+				{
+					"longdesc": "Colour with dirt and dust",
+					"name": "out1",
+					"shortdesc": "Colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Roughness, higher where it is dirty",
+					"name": "out2",
+					"shortdesc": "Roughness",
+					"type": "f"
+				},
+				{
+					"longdesc": "Where there is dirt or dust",
+					"name": "out3",
+					"shortdesc": "Coverage",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"dirt": 1.0,
+				"dirt_col": {
+					"a": 1,
+					"b": 0.1,
+					"g": 0.14,
+					"r": 0.2,
+					"type": "Color"
+				},
+				"dirt_soft": 0.2,
+				"dirt_strength": 0.85,
+				"dirt_threshold": 0.45,
+				"dirty_rough": 0.95,
+				"dust": 0.6,
+				"dust_col": {
+					"a": 1,
+					"b": 0.44,
+					"g": 0.54,
+					"r": 0.62,
+					"type": "Color"
+				},
+				"dust_strength": 0.75,
+				"dust_threshold": 0.4,
+				"fill": 0.08,
+				"patch_scale": 6,
+				"patchiness": 1.0
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Dirt amount",
+					"linked_widgets": [
+						{
+							"node": "d_cav",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How strongly cracks and joints collect dirt",
+					"name": "dirt",
+					"shortdesc": "Dirt amount",
+					"type": "linked_control"
+				},
+				{
+					"label": "Dirt threshold",
+					"linked_widgets": [
+						{
+							"node": "dirt0_sub",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Lower = dirt spreads further from cracks",
+					"name": "dirt_threshold",
+					"shortdesc": "Dirt threshold",
+					"type": "linked_control"
+				},
+				{
+					"label": "Dirt edge softness",
+					"linked_widgets": [
+						{
+							"node": "dirt0",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Divisor: lower = crisp edge",
+					"name": "dirt_soft",
+					"shortdesc": "Dirt edge softness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Dirt patchiness",
+					"linked_widgets": [
+						{
+							"node": "rag_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How much patchy noise breaks up the dirt",
+					"name": "patchiness",
+					"shortdesc": "Dirt patchiness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Dirt colour",
+					"linked_widgets": [
+						{
+							"node": "dirt_col",
+							"widget": "color"
+						}
+					],
+					"longdesc": "Colour of the dirt in cracks and joints",
+					"name": "dirt_col",
+					"shortdesc": "Dirt colour",
+					"type": "linked_control"
+				},
+				{
+					"label": "Dirt strength",
+					"linked_widgets": [
+						{
+							"node": "dirt_mix",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "Opacity of the dirt colour",
+					"name": "dirt_strength",
+					"shortdesc": "Dirt strength",
+					"type": "linked_control"
+				},
+				{
+					"label": "Dirt fill",
+					"linked_widgets": [
+						{
+							"node": "fill",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How far dirt fills the cracks (raises the height there)",
+					"name": "fill",
+					"shortdesc": "Dirt fill",
+					"type": "linked_control"
+				},
+				{
+					"label": "Dust amount",
+					"linked_widgets": [
+						{
+							"node": "d_led",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How strongly upward-facing areas collect dust",
+					"name": "dust",
+					"shortdesc": "Dust amount",
+					"type": "linked_control"
+				},
+				{
+					"label": "Dust threshold",
+					"linked_widgets": [
+						{
+							"node": "dust0_sub",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Lower = dust spreads further",
+					"name": "dust_threshold",
+					"shortdesc": "Dust threshold",
+					"type": "linked_control"
+				},
+				{
+					"label": "Dust colour",
+					"linked_widgets": [
+						{
+							"node": "dust_col",
+							"widget": "color"
+						}
+					],
+					"longdesc": "Colour of the dust on ledges",
+					"name": "dust_col",
+					"shortdesc": "Dust colour",
+					"type": "linked_control"
+				},
+				{
+					"label": "Dust strength",
+					"linked_widgets": [
+						{
+							"node": "dust_mix",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "Opacity of the dust colour",
+					"name": "dust_strength",
+					"shortdesc": "Dust strength",
+					"type": "linked_control"
+				},
+				{
+					"label": "Patch scale",
+					"linked_widgets": [
+						{
+							"node": "patch",
+							"widget": "scale_x"
+						},
+						{
+							"node": "patch",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Size of the dirt patches (lower = bigger)",
+					"name": "patch_scale",
+					"shortdesc": "Patch scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Dirty roughness",
+					"linked_widgets": [
+						{
+							"node": "rough_c",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "Roughness of dirt and dust",
+					"name": "dirty_rough",
+					"shortdesc": "Dirty roughness",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "patch",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"iterations": 4,
+				"noise": 1,
+				"persistence": 0.55,
+				"scale_x": 6,
+				"scale_y": 6
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "patch2",
+			"node_position": {
+				"x": 260,
+				"y": 0
+			},
+			"parameters": {
+				"iterations": 4,
+				"noise": 1,
+				"persistence": 0.55,
+				"scale_x": 9,
+				"scale_y": 9
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "d_cav",
+			"node_position": {
+				"x": 520,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 1.0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "rag_c",
+			"node_position": {
+				"x": 780,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "rag_s",
+			"node_position": {
+				"x": 1040,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 1.0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "dirt_raw0",
+			"node_position": {
+				"x": 1300,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "dirt_raw",
+			"node_position": {
+				"x": 1560,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "dirt0_sub",
+			"node_position": {
+				"x": 1820,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.45,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "dirt0",
+			"node_position": {
+				"x": 2080,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.2,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "dirt_cov",
+			"node_position": {
+				"x": 2340,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "d_led",
+			"node_position": {
+				"x": 2600,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.6,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "rag2_c",
+			"node_position": {
+				"x": 2860,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "rag2_s",
+			"node_position": {
+				"x": 3120,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.8,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "dust_raw",
+			"node_position": {
+				"x": 3380,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "dust0_sub",
+			"node_position": {
+				"x": 3640,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.4,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "dust0",
+			"node_position": {
+				"x": 3900,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.3,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "dust_cov",
+			"node_position": {
+				"x": 4160,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.7,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "dirt_col",
+			"node_position": {
+				"x": 4420,
+				"y": 0
+			},
+			"parameters": {
+				"color": {
+					"a": 1,
+					"b": 0.1,
+					"g": 0.14,
+					"r": 0.2,
+					"type": "Color"
+				}
+			},
+			"type": "uniform"
+		},
+		{
+			"name": "dust_col",
+			"node_position": {
+				"x": 4680,
+				"y": 0
+			},
+			"parameters": {
+				"color": {
+					"a": 1,
+					"b": 0.44,
+					"g": 0.54,
+					"r": 0.62,
+					"type": "Color"
+				}
+			},
+			"type": "uniform"
+		},
+		{
+			"name": "dirt_mix",
+			"node_position": {
+				"x": 4940,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 0.85,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "dust_mix",
+			"node_position": {
+				"x": 5200,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 0.75,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "fill",
+			"node_position": {
+				"x": 5460,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.08,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "h_out",
+			"node_position": {
+				"x": 5720,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "cov",
+			"node_position": {
+				"x": 5980,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "rough_c",
+			"node_position": {
+				"x": 6240,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.95,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "rough_mix",
+			"node_position": {
+				"x": 6500,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 1,
+				"blend_type": 0
+			},
+			"type": "blend"
+		}
+	],
+	"parameters": {
+		"dirt": 1.0,
+		"dirt_col": {
+			"a": 1,
+			"b": 0.1,
+			"g": 0.14,
+			"r": 0.2,
+			"type": "Color"
+		},
+		"dirt_soft": 0.2,
+		"dirt_strength": 0.85,
+		"dirt_threshold": 0.45,
+		"dirty_rough": 0.95,
+		"dust": 0.6,
+		"dust_col": {
+			"a": 1,
+			"b": 0.44,
+			"g": 0.54,
+			"r": 0.62,
+			"type": "Color"
+		},
+		"dust_strength": 0.75,
+		"dust_threshold": 0.4,
+		"fill": 0.08,
+		"patch_scale": 6,
+		"patchiness": 1.0
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Dirt Grime v1",
+	"type": "graph"
+}
