@@ -9302,6 +9302,10 @@
 						"halo_strength": 0.17,
 						"halo_threshold": 0.33,
 						"raggedness": 1.43,
+						"sec_chips": 0,
+						"sec_dents": 0,
+						"sec_general": 0,
+						"sec_halo": 0,
 						"softness": 0.53,
 						"threshold": 0.48,
 						"worn_roughness": 0.47
@@ -9309,6 +9313,12 @@
 					"seed_int": 0,
 					"type": "remote",
 					"widgets": [
+						{
+							"label": "General",
+							"name": "sec_general",
+							"shortdesc": "General",
+							"type": "section"
+						},
 						{
 							"label": "Amount",
 							"linked_widgets": [
@@ -9321,6 +9331,25 @@
 							"name": "amount",
 							"shortdesc": "Amount",
 							"type": "linked_control"
+						},
+						{
+							"label": "Worn roughness",
+							"linked_widgets": [
+								{
+									"node": "rough_worn",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Roughness of the exposed core",
+							"name": "worn_roughness",
+							"shortdesc": "Worn roughness",
+							"type": "linked_control"
+						},
+						{
+							"label": "Chips",
+							"name": "sec_chips",
+							"shortdesc": "Chips",
+							"type": "section"
 						},
 						{
 							"label": "Chip threshold",
@@ -9392,6 +9421,38 @@
 							"type": "linked_control"
 						},
 						{
+							"label": "Core brightness",
+							"linked_widgets": [
+								{
+									"node": "core_adj",
+									"widget": "value"
+								}
+							],
+							"longdesc": "How much brighter the exposed core is than the surface (1 = same). Fresh material has not oxidised or collected grime. Metals and polished stone: 1.4+; dark wood and dull stone: ~1.3.",
+							"name": "core_value",
+							"shortdesc": "Core brightness",
+							"type": "linked_control"
+						},
+						{
+							"label": "Core saturation",
+							"linked_widgets": [
+								{
+									"node": "core_adj",
+									"widget": "saturation"
+								}
+							],
+							"longdesc": "Saturation of the exposed core relative to the surface (1 = same). Wood often wants more (1.2+); stone and metal slightly less.",
+							"name": "core_sat",
+							"shortdesc": "Core saturation",
+							"type": "linked_control"
+						},
+						{
+							"label": "Halo",
+							"name": "sec_halo",
+							"shortdesc": "Halo",
+							"type": "section"
+						},
+						{
 							"configurations": {
 								"False": [
 									{
@@ -9408,7 +9469,7 @@
 									}
 								]
 							},
-							"label": "Halo: Enabled",
+							"label": "Enabled",
 							"linked_widgets": [
 								{
 									"node": "halo_on_sw",
@@ -9417,7 +9478,7 @@
 							],
 							"longdesc": "Turns this feature on or off as a whole; its settings keep their values. Off also skips computing it.",
 							"name": "halo_on",
-							"shortdesc": "Halo: Enabled",
+							"shortdesc": "Halo enabled",
 							"type": "config_control"
 						},
 						{
@@ -9460,6 +9521,12 @@
 							"type": "linked_control"
 						},
 						{
+							"label": "Dents",
+							"name": "sec_dents",
+							"shortdesc": "Dents",
+							"type": "section"
+						},
+						{
 							"configurations": {
 								"False": [
 									{
@@ -9476,7 +9543,7 @@
 									}
 								]
 							},
-							"label": "Dents: Enabled",
+							"label": "Enabled",
 							"linked_widgets": [
 								{
 									"node": "dents_on_sw",
@@ -9485,7 +9552,7 @@
 							],
 							"longdesc": "Turns this feature on or off as a whole; its settings keep their values. Off also skips computing it.",
 							"name": "dents_on",
-							"shortdesc": "Dents: Enabled",
+							"shortdesc": "Dents enabled",
 							"type": "config_control"
 						},
 						{
@@ -9516,45 +9583,6 @@
 							"longdesc": "Dents across the tile",
 							"name": "dent_scale",
 							"shortdesc": "Dent scale",
-							"type": "linked_control"
-						},
-						{
-							"label": "Worn roughness",
-							"linked_widgets": [
-								{
-									"node": "rough_worn",
-									"widget": "default_in1"
-								}
-							],
-							"longdesc": "Roughness of the exposed core",
-							"name": "worn_roughness",
-							"shortdesc": "Worn roughness",
-							"type": "linked_control"
-						},
-						{
-							"label": "Core brightness",
-							"linked_widgets": [
-								{
-									"node": "core_adj",
-									"widget": "value"
-								}
-							],
-							"longdesc": "How much brighter the exposed core is than the surface (1 = same). Fresh material has not oxidised or collected grime. Metals and polished stone: 1.4+; dark wood and dull stone: ~1.3.",
-							"name": "core_value",
-							"shortdesc": "Core brightness",
-							"type": "linked_control"
-						},
-						{
-							"label": "Core saturation",
-							"linked_widgets": [
-								{
-									"node": "core_adj",
-									"widget": "saturation"
-								}
-							],
-							"longdesc": "Saturation of the exposed core relative to the surface (1 = same). Wood often wants more (1.2+); stone and metal slightly less.",
-							"name": "core_sat",
-							"shortdesc": "Core saturation",
 							"type": "linked_control"
 						}
 					]
@@ -9889,7 +9917,7 @@
 					"parameters": {
 						"choices": 2,
 						"outputs": 1,
-						"source": 1
+						"source": true
 					},
 					"type": "switch"
 				},
@@ -9916,7 +9944,7 @@
 					"parameters": {
 						"choices": 2,
 						"outputs": 1,
-						"source": 1
+						"source": true
 					},
 					"type": "switch"
 				}
@@ -9941,6 +9969,10 @@
 				"halo_strength": 0.17,
 				"halo_threshold": 0.33,
 				"raggedness": 1.43,
+				"sec_chips": 0,
+				"sec_dents": 0,
+				"sec_general": 0,
+				"sec_halo": 0,
 				"softness": 0.53,
 				"threshold": 0.48,
 				"worn_roughness": 0.47

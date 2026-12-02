@@ -314,6 +314,8 @@
 				"ledge_w": 0.3,
 				"patch_scale": 4,
 				"patchiness": 1.0,
+				"sec_damp": 0,
+				"sec_streaks": 0,
 				"softness": 0.25,
 				"stain_col": {
 					"a": 1,
@@ -333,6 +335,12 @@
 			"seed_int": 0,
 			"type": "remote",
 			"widgets": [
+				{
+					"label": "Damp",
+					"name": "sec_damp",
+					"shortdesc": "Damp",
+					"type": "section"
+				},
 				{
 					"label": "Wetness",
 					"linked_widgets": [
@@ -429,61 +437,6 @@
 					"type": "linked_control"
 				},
 				{
-					"configurations": {
-						"False": [
-							{
-								"node": "streaks_on_sw",
-								"value": 0,
-								"widget": "source"
-							}
-						],
-						"True": [
-							{
-								"node": "streaks_on_sw",
-								"value": 1,
-								"widget": "source"
-							}
-						]
-					},
-					"label": "Streaks: Enabled",
-					"linked_widgets": [
-						{
-							"node": "streaks_on_sw",
-							"widget": "source"
-						}
-					],
-					"longdesc": "Turns this feature on or off as a whole; its settings keep their values. Off also skips computing it.",
-					"name": "streaks_on",
-					"shortdesc": "Streaks: Enabled",
-					"type": "config_control"
-				},
-				{
-					"label": "Streak strength",
-					"linked_widgets": [
-						{
-							"node": "streak_s",
-							"widget": "default_in2"
-						}
-					],
-					"longdesc": "Water streaks running down from ledges and cavities (0 = none)",
-					"name": "streaks",
-					"shortdesc": "Streak strength",
-					"type": "linked_control"
-				},
-				{
-					"label": "Streak count",
-					"linked_widgets": [
-						{
-							"node": "streak_noise",
-							"widget": "scale_x"
-						}
-					],
-					"longdesc": "Streaks across the tile",
-					"name": "streak_scale",
-					"shortdesc": "Streak count",
-					"type": "linked_control"
-				},
-				{
 					"label": "Stain colour",
 					"linked_widgets": [
 						{
@@ -520,6 +473,67 @@
 					"longdesc": "How strongly damp areas take the wet roughness",
 					"name": "wet_amount",
 					"shortdesc": "Wet sheen",
+					"type": "linked_control"
+				},
+				{
+					"label": "Streaks",
+					"name": "sec_streaks",
+					"shortdesc": "Streaks",
+					"type": "section"
+				},
+				{
+					"configurations": {
+						"False": [
+							{
+								"node": "streaks_on_sw",
+								"value": 0,
+								"widget": "source"
+							}
+						],
+						"True": [
+							{
+								"node": "streaks_on_sw",
+								"value": 1,
+								"widget": "source"
+							}
+						]
+					},
+					"label": "Enabled",
+					"linked_widgets": [
+						{
+							"node": "streaks_on_sw",
+							"widget": "source"
+						}
+					],
+					"longdesc": "Turns this feature on or off as a whole; its settings keep their values. Off also skips computing it.",
+					"name": "streaks_on",
+					"shortdesc": "Streaks enabled",
+					"type": "config_control"
+				},
+				{
+					"label": "Streak strength",
+					"linked_widgets": [
+						{
+							"node": "streak_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Water streaks running down from ledges and cavities (0 = none)",
+					"name": "streaks",
+					"shortdesc": "Streak strength",
+					"type": "linked_control"
+				},
+				{
+					"label": "Streak count",
+					"linked_widgets": [
+						{
+							"node": "streak_noise",
+							"widget": "scale_x"
+						}
+					],
+					"longdesc": "Streaks across the tile",
+					"name": "streak_scale",
+					"shortdesc": "Streak count",
 					"type": "linked_control"
 				}
 			]
@@ -879,6 +893,8 @@
 		"ledge_w": 0.3,
 		"patch_scale": 4,
 		"patchiness": 1.0,
+		"sec_damp": 0,
+		"sec_streaks": 0,
 		"softness": 0.25,
 		"stain_col": {
 			"a": 1,

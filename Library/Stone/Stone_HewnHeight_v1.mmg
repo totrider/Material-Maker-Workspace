@@ -252,11 +252,20 @@
 				"facet_height": 0.35,
 				"facet_scale": 5,
 				"grit_amount": 0.1,
+				"sec_chips": 0,
+				"sec_chisel_strokes": 0,
+				"sec_facets": 0,
 				"undulation": 0.2
 			},
 			"seed_int": 0,
 			"type": "remote",
 			"widgets": [
+				{
+					"label": "Facets",
+					"name": "sec_facets",
+					"shortdesc": "Facets",
+					"type": "section"
+				},
 				{
 					"label": "Facet scale",
 					"linked_widgets": [
@@ -301,48 +310,6 @@
 					"type": "linked_control"
 				},
 				{
-					"configurations": {
-						"False": [
-							{
-								"node": "chisel_on_sw",
-								"value": 0,
-								"widget": "source"
-							}
-						],
-						"True": [
-							{
-								"node": "chisel_on_sw",
-								"value": 1,
-								"widget": "source"
-							}
-						]
-					},
-					"label": "Chisel strokes: Enabled",
-					"linked_widgets": [
-						{
-							"node": "chisel_on_sw",
-							"widget": "source"
-						}
-					],
-					"longdesc": "Turns this feature on or off as a whole; its settings keep their values. Off also skips computing it.",
-					"name": "chisel_on",
-					"shortdesc": "Chisel strokes: Enabled",
-					"type": "config_control"
-				},
-				{
-					"label": "Chisel strokes",
-					"linked_widgets": [
-						{
-							"node": "chisel_s",
-							"widget": "default_in2"
-						}
-					],
-					"longdesc": "Strength of the chisel streaks across the faces",
-					"name": "chisel_amount",
-					"shortdesc": "Chisel strokes",
-					"type": "linked_control"
-				},
-				{
 					"label": "Undulation",
 					"linked_widgets": [
 						{
@@ -369,6 +336,60 @@
 					"type": "linked_control"
 				},
 				{
+					"label": "Chisel strokes",
+					"name": "sec_chisel_strokes",
+					"shortdesc": "Chisel strokes",
+					"type": "section"
+				},
+				{
+					"configurations": {
+						"False": [
+							{
+								"node": "chisel_on_sw",
+								"value": 0,
+								"widget": "source"
+							}
+						],
+						"True": [
+							{
+								"node": "chisel_on_sw",
+								"value": 1,
+								"widget": "source"
+							}
+						]
+					},
+					"label": "Enabled",
+					"linked_widgets": [
+						{
+							"node": "chisel_on_sw",
+							"widget": "source"
+						}
+					],
+					"longdesc": "Turns this feature on or off as a whole; its settings keep their values. Off also skips computing it.",
+					"name": "chisel_on",
+					"shortdesc": "Chisel strokes enabled",
+					"type": "config_control"
+				},
+				{
+					"label": "Chisel strokes",
+					"linked_widgets": [
+						{
+							"node": "chisel_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Strength of the chisel streaks across the faces",
+					"name": "chisel_amount",
+					"shortdesc": "Chisel strokes",
+					"type": "linked_control"
+				},
+				{
+					"label": "Chips",
+					"name": "sec_chips",
+					"shortdesc": "Chips",
+					"type": "section"
+				},
+				{
 					"configurations": {
 						"False": [
 							{
@@ -385,7 +406,7 @@
 							}
 						]
 					},
-					"label": "Chips: Enabled",
+					"label": "Enabled",
 					"linked_widgets": [
 						{
 							"node": "chips_on_sw",
@@ -394,7 +415,7 @@
 					],
 					"longdesc": "Turns this feature on or off as a whole; its settings keep their values. Off also skips computing it.",
 					"name": "chips_on",
-					"shortdesc": "Chips: Enabled",
+					"shortdesc": "Chips enabled",
 					"type": "config_control"
 				},
 				{
@@ -1179,6 +1200,9 @@
 		"facet_height": 0.35,
 		"facet_scale": 5,
 		"grit_amount": 0.1,
+		"sec_chips": 0,
+		"sec_chisel_strokes": 0,
+		"sec_facets": 0,
 		"undulation": 0.2
 	},
 	"scroll_offset": {

@@ -214,12 +214,21 @@
 				"pits_on": true,
 				"pore_amount": 0.15,
 				"pore_scale": 28,
+				"sec_cracks": 0,
+				"sec_pits": 0,
+				"sec_surface": 0,
 				"undul_scale": 3,
 				"undulation": 0.45
 			},
 			"seed_int": 0,
 			"type": "remote",
 			"widgets": [
+				{
+					"label": "Surface",
+					"name": "sec_surface",
+					"shortdesc": "Surface",
+					"type": "section"
+				},
 				{
 					"label": "Undulation",
 					"linked_widgets": [
@@ -264,6 +273,12 @@
 					"type": "linked_control"
 				},
 				{
+					"label": "Pits",
+					"name": "sec_pits",
+					"shortdesc": "Pits",
+					"type": "section"
+				},
+				{
 					"configurations": {
 						"False": [
 							{
@@ -280,7 +295,7 @@
 							}
 						]
 					},
-					"label": "Pits: Enabled",
+					"label": "Enabled",
 					"linked_widgets": [
 						{
 							"node": "pits_on_sw",
@@ -289,7 +304,7 @@
 					],
 					"longdesc": "Turns this feature on or off as a whole; its settings keep their values. Off also skips computing it.",
 					"name": "pits_on",
-					"shortdesc": "Pits: Enabled",
+					"shortdesc": "Pits enabled",
 					"type": "config_control"
 				},
 				{
@@ -323,6 +338,12 @@
 					"type": "linked_control"
 				},
 				{
+					"label": "Cracks",
+					"name": "sec_cracks",
+					"shortdesc": "Cracks",
+					"type": "section"
+				},
+				{
 					"configurations": {
 						"False": [
 							{
@@ -339,7 +360,7 @@
 							}
 						]
 					},
-					"label": "Cracks: Enabled",
+					"label": "Enabled",
 					"linked_widgets": [
 						{
 							"node": "cracks_on_sw",
@@ -348,7 +369,7 @@
 					],
 					"longdesc": "Turns this feature on or off as a whole; its settings keep their values. Off also skips computing it.",
 					"name": "cracks_on",
-					"shortdesc": "Cracks: Enabled",
+					"shortdesc": "Cracks enabled",
 					"type": "config_control"
 				},
 				{
@@ -1077,6 +1098,9 @@
 		"pits_on": true,
 		"pore_amount": 0.15,
 		"pore_scale": 28,
+		"sec_cracks": 0,
+		"sec_pits": 0,
+		"sec_surface": 0,
 		"undul_scale": 3,
 		"undulation": 0.45
 	},

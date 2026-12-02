@@ -460,11 +460,19 @@
 						"rivet": 0.018,
 						"rivet_h": 0.3,
 						"rivets_on": true,
-						"rows": 2
+						"rows": 2,
+						"sec_panels": 0,
+						"sec_rivets": 0
 					},
 					"seed_int": 0,
 					"type": "remote",
 					"widgets": [
+						{
+							"label": "Panels",
+							"name": "sec_panels",
+							"shortdesc": "Panels",
+							"type": "section"
+						},
 						{
 							"label": "Columns",
 							"linked_widgets": [
@@ -526,6 +534,12 @@
 							"type": "linked_control"
 						},
 						{
+							"label": "Rivets",
+							"name": "sec_rivets",
+							"shortdesc": "Rivets",
+							"type": "section"
+						},
+						{
 							"configurations": {
 								"False": [
 									{
@@ -542,7 +556,7 @@
 									}
 								]
 							},
-							"label": "Rivets: Enabled",
+							"label": "Enabled",
 							"linked_widgets": [
 								{
 									"node": "rivets_on_sw",
@@ -551,7 +565,7 @@
 							],
 							"longdesc": "Turns this feature on or off as a whole; its settings keep their values. Off also skips computing it.",
 							"name": "rivets_on",
-							"shortdesc": "Rivets: Enabled",
+							"shortdesc": "Rivets enabled",
 							"type": "config_control"
 						},
 						{
@@ -1445,7 +1459,7 @@
 					"parameters": {
 						"choices": 2,
 						"outputs": 1,
-						"source": 1
+						"source": true
 					},
 					"type": "switch"
 				}
@@ -1458,7 +1472,9 @@
 				"rivet": 0.018,
 				"rivet_h": 0.3,
 				"rivets_on": true,
-				"rows": 2
+				"rows": 2,
+				"sec_panels": 0,
+				"sec_rivets": 0
 			},
 			"scroll_offset": {
 				"x": 0,

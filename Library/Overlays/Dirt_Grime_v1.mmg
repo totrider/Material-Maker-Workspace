@@ -359,11 +359,19 @@
 				"dust_threshold": 0.4,
 				"fill": 0.08,
 				"patch_scale": 6,
-				"patchiness": 1.0
+				"patchiness": 1.0,
+				"sec_dirt": 0,
+				"sec_dust": 0
 			},
 			"seed_int": 0,
 			"type": "remote",
 			"widgets": [
+				{
+					"label": "Dirt",
+					"name": "sec_dirt",
+					"shortdesc": "Dirt",
+					"type": "section"
+				},
 				{
 					"label": "Dirt amount",
 					"linked_widgets": [
@@ -417,6 +425,23 @@
 					"type": "linked_control"
 				},
 				{
+					"label": "Patch scale",
+					"linked_widgets": [
+						{
+							"node": "patch",
+							"widget": "scale_x"
+						},
+						{
+							"node": "patch",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Size of the dirt patches (lower = bigger)",
+					"name": "patch_scale",
+					"shortdesc": "Patch scale",
+					"type": "linked_control"
+				},
+				{
 					"label": "Dirt colour",
 					"linked_widgets": [
 						{
@@ -456,6 +481,25 @@
 					"type": "linked_control"
 				},
 				{
+					"label": "Dirty roughness",
+					"linked_widgets": [
+						{
+							"node": "rough_c",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "Roughness of dirt and dust",
+					"name": "dirty_rough",
+					"shortdesc": "Dirty roughness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Dust",
+					"name": "sec_dust",
+					"shortdesc": "Dust",
+					"type": "section"
+				},
+				{
 					"configurations": {
 						"False": [
 							{
@@ -472,7 +516,7 @@
 							}
 						]
 					},
-					"label": "Dust: Enabled",
+					"label": "Enabled",
 					"linked_widgets": [
 						{
 							"node": "dust_on_sw",
@@ -481,7 +525,7 @@
 					],
 					"longdesc": "Turns this feature on or off as a whole; its settings keep their values. Off also skips computing it.",
 					"name": "dust_on",
-					"shortdesc": "Dust: Enabled",
+					"shortdesc": "Dust enabled",
 					"type": "config_control"
 				},
 				{
@@ -534,36 +578,6 @@
 					"longdesc": "Opacity of the dust colour",
 					"name": "dust_strength",
 					"shortdesc": "Dust strength",
-					"type": "linked_control"
-				},
-				{
-					"label": "Patch scale",
-					"linked_widgets": [
-						{
-							"node": "patch",
-							"widget": "scale_x"
-						},
-						{
-							"node": "patch",
-							"widget": "scale_y"
-						}
-					],
-					"longdesc": "Size of the dirt patches (lower = bigger)",
-					"name": "patch_scale",
-					"shortdesc": "Patch scale",
-					"type": "linked_control"
-				},
-				{
-					"label": "Dirty roughness",
-					"linked_widgets": [
-						{
-							"node": "rough_c",
-							"widget": "default_in1"
-						}
-					],
-					"longdesc": "Roughness of dirt and dust",
-					"name": "dirty_rough",
-					"shortdesc": "Dirty roughness",
 					"type": "linked_control"
 				}
 			]
@@ -988,7 +1002,9 @@
 		"dust_threshold": 0.4,
 		"fill": 0.08,
 		"patch_scale": 6,
-		"patchiness": 1.0
+		"patchiness": 1.0,
+		"sec_dirt": 0,
+		"sec_dust": 0
 	},
 	"scroll_offset": {
 		"x": 0,
