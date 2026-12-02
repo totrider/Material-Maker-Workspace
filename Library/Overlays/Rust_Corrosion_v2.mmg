@@ -211,13 +211,31 @@
 			"to_port": 0
 		},
 		{
+			"from": "raw",
+			"from_port": 0,
+			"to": "crust_cov0_sub",
+			"to_port": 0
+		},
+		{
+			"from": "crust_cov0_sub",
+			"from_port": 0,
+			"to": "crust_cov0",
+			"to_port": 0
+		},
+		{
+			"from": "crust_cov0",
+			"from_port": 0,
+			"to": "crust_cov",
+			"to_port": 0
+		},
+		{
 			"from": "crust_p",
 			"from_port": 0,
 			"to": "crust_m",
 			"to_port": 0
 		},
 		{
-			"from": "rust",
+			"from": "crust_cov",
 			"from_port": 0,
 			"to": "crust_m",
 			"to_port": 1
@@ -439,6 +457,7 @@
 				"cavity_w": 0.8,
 				"core_dark": 0.6,
 				"crust": 0.08,
+				"crust_smooth": 0.35,
 				"edge_w": 1.0,
 				"patch_scale": 6,
 				"patchiness": 1.6,
@@ -525,6 +544,10 @@
 						{
 							"node": "rust_sub",
 							"widget": "default_in2"
+						},
+						{
+							"node": "crust_cov0_sub",
+							"widget": "default_in2"
 						}
 					],
 					"longdesc": "Lower = rust spreads further from edges and cracks",
@@ -586,6 +609,19 @@
 					"longdesc": "Fine raggedness of the rust front and small rust specks ahead of it",
 					"name": "speckle",
 					"shortdesc": "Speckle",
+					"type": "linked_control"
+				},
+				{
+					"label": "Crust edge smoothing",
+					"linked_widgets": [
+						{
+							"node": "crust_cov0",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How gradually the crust rises from the rust front (higher = smoother normal transition between clean metal and rust, lower = a sharper step)",
+					"name": "crust_smooth",
+					"shortdesc": "Crust edge smoothing",
 					"type": "linked_control"
 				},
 				{
@@ -1149,9 +1185,51 @@
 			"type": "math"
 		},
 		{
-			"name": "crust_m",
+			"name": "crust_cov0_sub",
 			"node_position": {
 				"x": 8060,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.62,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "crust_cov0",
+			"node_position": {
+				"x": 8320,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.35,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "crust_cov",
+			"node_position": {
+				"x": 8580,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 20
+			},
+			"type": "math"
+		},
+		{
+			"name": "crust_m",
+			"node_position": {
+				"x": 8840,
 				"y": 0
 			},
 			"parameters": {
@@ -1165,7 +1243,7 @@
 		{
 			"name": "crust",
 			"node_position": {
-				"x": 8320,
+				"x": 9100,
 				"y": 0
 			},
 			"parameters": {
@@ -1179,7 +1257,7 @@
 		{
 			"name": "h_out",
 			"node_position": {
-				"x": 8580,
+				"x": 9360,
 				"y": 0
 			},
 			"parameters": {
@@ -1193,7 +1271,7 @@
 		{
 			"name": "stain_h",
 			"node_position": {
-				"x": 8840,
+				"x": 9620,
 				"y": 0
 			},
 			"parameters": {
@@ -1207,7 +1285,7 @@
 		{
 			"name": "dull",
 			"node_position": {
-				"x": 9100,
+				"x": 9880,
 				"y": 0
 			},
 			"parameters": {
@@ -1221,7 +1299,7 @@
 		{
 			"name": "zero",
 			"node_position": {
-				"x": 9360,
+				"x": 10140,
 				"y": 0
 			},
 			"parameters": {
@@ -1235,7 +1313,7 @@
 		{
 			"name": "metal_mix",
 			"node_position": {
-				"x": 9620,
+				"x": 10400,
 				"y": 0
 			},
 			"parameters": {
@@ -1247,7 +1325,7 @@
 		{
 			"name": "rough_c",
 			"node_position": {
-				"x": 9880,
+				"x": 10660,
 				"y": 0
 			},
 			"parameters": {
@@ -1261,7 +1339,7 @@
 		{
 			"name": "rough_mix",
 			"node_position": {
-				"x": 10140,
+				"x": 10920,
 				"y": 0
 			},
 			"parameters": {
@@ -1275,6 +1353,7 @@
 		"cavity_w": 0.8,
 		"core_dark": 0.6,
 		"crust": 0.08,
+		"crust_smooth": 0.35,
 		"edge_w": 1.0,
 		"patch_scale": 6,
 		"patchiness": 1.6,
