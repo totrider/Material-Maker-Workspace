@@ -257,6 +257,12 @@
 			"from_port": 0,
 			"to": "gen_outputs",
 			"to_port": 0
+		},
+		{
+			"from": "fade",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
 		}
 	],
 	"label": "Ground Grass Colour v1",
@@ -316,6 +322,12 @@
 					"name": "out0",
 					"shortdesc": "Colour",
 					"type": "rgba"
+				},
+				{
+					"longdesc": "How much each blade shows over the ground (0 at the foot, 1 towards the tip): multiply the height for the normal map by this so the relief fades exactly like the colour",
+					"name": "out1",
+					"shortdesc": "Fade",
+					"type": "f"
 				}
 			],
 			"seed_int": 0,

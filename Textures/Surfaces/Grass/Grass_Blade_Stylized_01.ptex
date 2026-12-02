@@ -37,12 +37,6 @@
 			"to_port": 0
 		},
 		{
-			"from": "blades",
-			"from_port": 0,
-			"to": "hsum",
-			"to_port": 1
-		},
-		{
 			"from": "hsum",
 			"from_port": 0,
 			"to": "surface_maps",
@@ -83,6 +77,24 @@
 			"from_port": 1,
 			"to": "Material",
 			"to_port": 2
+		},
+		{
+			"from": "blades",
+			"from_port": 0,
+			"to": "bh",
+			"to_port": 0
+		},
+		{
+			"from": "colour",
+			"from_port": 1,
+			"to": "bh",
+			"to_port": 1
+		},
+		{
+			"from": "bh",
+			"from_port": 0,
+			"to": "hsum",
+			"to_port": 1
 		}
 	],
 	"label": "Graph",
@@ -6383,6 +6395,12 @@
 					"from_port": 0,
 					"to": "gen_outputs",
 					"to_port": 0
+				},
+				{
+					"from": "fade",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
 				}
 			],
 			"label": "Ground Grass Colour v1",
@@ -6442,6 +6460,12 @@
 							"name": "out0",
 							"shortdesc": "Colour",
 							"type": "rgba"
+						},
+						{
+							"longdesc": "How much each blade shows over the ground (0 at the foot, 1 towards the tip): multiply the height for the normal map by this so the relief fades exactly like the colour",
+							"name": "out1",
+							"shortdesc": "Fade",
+							"type": "f"
 						}
 					],
 					"seed_int": 0,
@@ -7935,6 +7959,20 @@
 				"default_in1": 0,
 				"default_in2": 0,
 				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "bh",
+			"node_position": {
+				"x": 700,
+				"y": 480
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
 			},
 			"type": "math"
 		}
