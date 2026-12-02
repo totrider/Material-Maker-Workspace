@@ -2041,6 +2041,7 @@
 				"mid_h": 0.72,
 				"mid_n": 11,
 				"mid_s": 0.24,
+				"prio": 0.0,
 				"sec_back": 0,
 				"sec_front": 0,
 				"sec_mid": 0,
@@ -2223,6 +2224,27 @@
 					"longdesc": "Random lean of the blades in degrees from straight up (180 = every direction)",
 					"name": "angle",
 					"shortdesc": "Angle spread",
+					"type": "linked_control"
+				},
+				{
+					"label": "Random priority",
+					"linked_widgets": [
+						{
+							"node": "back",
+							"widget": "value"
+						},
+						{
+							"node": "mid",
+							"widget": "value"
+						},
+						{
+							"node": "front",
+							"widget": "value"
+						}
+					],
+					"longdesc": "How much each blade gets a random overall priority within its layer. 0 = tips are always over bases (blades cross and weave through each other); higher = whole blades sit over or under their neighbours, so there is less weaving. Lower-priority blades also come out darker (the height drives tone)",
+					"name": "prio",
+					"shortdesc": "Random priority",
 					"type": "linked_control"
 				},
 				{
@@ -5610,6 +5632,7 @@
 		"mid_h": 0.72,
 		"mid_n": 11,
 		"mid_s": 0.24,
+		"prio": 0.0,
 		"sec_back": 0,
 		"sec_front": 0,
 		"sec_mid": 0,
