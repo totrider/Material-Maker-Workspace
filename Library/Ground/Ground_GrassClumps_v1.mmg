@@ -1,6 +1,12 @@
 {
 	"connections": [
 		{
+			"from": "edge_c",
+			"from_port": 0,
+			"to": "em_c",
+			"to_port": 1
+		},
+		{
 			"from": "gx",
 			"from_port": 0,
 			"to": "au",
@@ -109,12 +115,6 @@
 			"to_port": 0
 		},
 		{
-			"from": "atc",
-			"from_port": 0,
-			"to": "at2",
-			"to_port": 1
-		},
-		{
 			"from": "abd0",
 			"from_port": 0,
 			"to": "abd",
@@ -127,13 +127,25 @@
 			"to_port": 1
 		},
 		{
+			"from": "abd",
+			"from_port": 0,
+			"to": "abdl",
+			"to_port": 0
+		},
+		{
+			"from": "alen",
+			"from_port": 0,
+			"to": "abdl",
+			"to_port": 1
+		},
+		{
 			"from": "at2",
 			"from_port": 0,
 			"to": "acb",
 			"to_port": 0
 		},
 		{
-			"from": "abd",
+			"from": "abdl",
 			"from_port": 0,
 			"to": "acb",
 			"to_port": 1
@@ -259,37 +271,85 @@
 			"to_port": 0
 		},
 		{
+			"from": "atl",
+			"from_port": 0,
+			"to": "atlE",
+			"to_port": 0
+		},
+		{
+			"from": "pe_c",
+			"from_port": 0,
+			"to": "atlE",
+			"to_port": 1
+		},
+		{
+			"from": "atl",
+			"from_port": 0,
+			"to": "atlB",
+			"to_port": 0
+		},
+		{
+			"from": "pt_c",
+			"from_port": 0,
+			"to": "atlB",
+			"to_port": 1
+		},
+		{
+			"from": "atlE",
+			"from_port": 0,
+			"to": "aed",
+			"to_port": 0
+		},
+		{
+			"from": "edge_c",
+			"from_port": 0,
+			"to": "aed",
+			"to_port": 1
+		},
+		{
 			"from": "aprof",
 			"from_port": 0,
 			"to": "apk",
 			"to_port": 0
 		},
 		{
-			"from": "apk",
+			"from": "atlB",
 			"from_port": 0,
-			"to": "apl",
-			"to_port": 0
-		},
-		{
-			"from": "amask",
-			"from_port": 0,
-			"to": "al1",
-			"to_port": 0
-		},
-		{
-			"from": "apl",
-			"from_port": 0,
-			"to": "al1",
+			"to": "apk",
 			"to_port": 1
 		},
 		{
-			"from": "al1",
+			"from": "apk",
+			"from_port": 0,
+			"to": "apk2",
+			"to_port": 0
+		},
+		{
+			"from": "em_c",
+			"from_port": 0,
+			"to": "apk2",
+			"to_port": 1
+		},
+		{
+			"from": "aed",
+			"from_port": 0,
+			"to": "ahs",
+			"to_port": 0
+		},
+		{
+			"from": "apk2",
+			"from_port": 0,
+			"to": "ahs",
+			"to_port": 1
+		},
+		{
+			"from": "amask",
 			"from_port": 0,
 			"to": "aleaf",
 			"to_port": 0
 		},
 		{
-			"from": "atl",
+			"from": "ahs",
 			"from_port": 0,
 			"to": "aleaf",
 			"to_port": 1
@@ -403,12 +463,6 @@
 			"to_port": 0
 		},
 		{
-			"from": "btc",
-			"from_port": 0,
-			"to": "bt2",
-			"to_port": 1
-		},
-		{
 			"from": "bbd0",
 			"from_port": 0,
 			"to": "bbd",
@@ -421,13 +475,25 @@
 			"to_port": 1
 		},
 		{
+			"from": "bbd",
+			"from_port": 0,
+			"to": "bbdl",
+			"to_port": 0
+		},
+		{
+			"from": "blen",
+			"from_port": 0,
+			"to": "bbdl",
+			"to_port": 1
+		},
+		{
 			"from": "bt2",
 			"from_port": 0,
 			"to": "bcb",
 			"to_port": 0
 		},
 		{
-			"from": "bbd",
+			"from": "bbdl",
 			"from_port": 0,
 			"to": "bcb",
 			"to_port": 1
@@ -553,37 +619,85 @@
 			"to_port": 0
 		},
 		{
+			"from": "btl",
+			"from_port": 0,
+			"to": "btlE",
+			"to_port": 0
+		},
+		{
+			"from": "pe_c",
+			"from_port": 0,
+			"to": "btlE",
+			"to_port": 1
+		},
+		{
+			"from": "btl",
+			"from_port": 0,
+			"to": "btlB",
+			"to_port": 0
+		},
+		{
+			"from": "pt_c",
+			"from_port": 0,
+			"to": "btlB",
+			"to_port": 1
+		},
+		{
+			"from": "btlE",
+			"from_port": 0,
+			"to": "bed",
+			"to_port": 0
+		},
+		{
+			"from": "edge_c",
+			"from_port": 0,
+			"to": "bed",
+			"to_port": 1
+		},
+		{
 			"from": "bprof",
 			"from_port": 0,
 			"to": "bpk",
 			"to_port": 0
 		},
 		{
-			"from": "bpk",
+			"from": "btlB",
 			"from_port": 0,
-			"to": "bpl",
-			"to_port": 0
-		},
-		{
-			"from": "bmask",
-			"from_port": 0,
-			"to": "bl1",
-			"to_port": 0
-		},
-		{
-			"from": "bpl",
-			"from_port": 0,
-			"to": "bl1",
+			"to": "bpk",
 			"to_port": 1
 		},
 		{
-			"from": "bl1",
+			"from": "bpk",
+			"from_port": 0,
+			"to": "bpk2",
+			"to_port": 0
+		},
+		{
+			"from": "em_c",
+			"from_port": 0,
+			"to": "bpk2",
+			"to_port": 1
+		},
+		{
+			"from": "bed",
+			"from_port": 0,
+			"to": "bhs",
+			"to_port": 0
+		},
+		{
+			"from": "bpk2",
+			"from_port": 0,
+			"to": "bhs",
+			"to_port": 1
+		},
+		{
+			"from": "bmask",
 			"from_port": 0,
 			"to": "bleaf",
 			"to_port": 0
 		},
 		{
-			"from": "btl",
+			"from": "bhs",
 			"from_port": 0,
 			"to": "bleaf",
 			"to_port": 1
@@ -697,12 +811,6 @@
 			"to_port": 0
 		},
 		{
-			"from": "ctc",
-			"from_port": 0,
-			"to": "ct2",
-			"to_port": 1
-		},
-		{
 			"from": "cbd0",
 			"from_port": 0,
 			"to": "cbd",
@@ -715,13 +823,25 @@
 			"to_port": 1
 		},
 		{
+			"from": "cbd",
+			"from_port": 0,
+			"to": "cbdl",
+			"to_port": 0
+		},
+		{
+			"from": "clen",
+			"from_port": 0,
+			"to": "cbdl",
+			"to_port": 1
+		},
+		{
 			"from": "ct2",
 			"from_port": 0,
 			"to": "ccb",
 			"to_port": 0
 		},
 		{
-			"from": "cbd",
+			"from": "cbdl",
 			"from_port": 0,
 			"to": "ccb",
 			"to_port": 1
@@ -847,37 +967,85 @@
 			"to_port": 0
 		},
 		{
+			"from": "ctl",
+			"from_port": 0,
+			"to": "ctlE",
+			"to_port": 0
+		},
+		{
+			"from": "pe_c",
+			"from_port": 0,
+			"to": "ctlE",
+			"to_port": 1
+		},
+		{
+			"from": "ctl",
+			"from_port": 0,
+			"to": "ctlB",
+			"to_port": 0
+		},
+		{
+			"from": "pt_c",
+			"from_port": 0,
+			"to": "ctlB",
+			"to_port": 1
+		},
+		{
+			"from": "ctlE",
+			"from_port": 0,
+			"to": "ced",
+			"to_port": 0
+		},
+		{
+			"from": "edge_c",
+			"from_port": 0,
+			"to": "ced",
+			"to_port": 1
+		},
+		{
 			"from": "cprof",
 			"from_port": 0,
 			"to": "cpk",
 			"to_port": 0
 		},
 		{
-			"from": "cpk",
+			"from": "ctlB",
 			"from_port": 0,
-			"to": "cpl",
-			"to_port": 0
-		},
-		{
-			"from": "cmask",
-			"from_port": 0,
-			"to": "cl1",
-			"to_port": 0
-		},
-		{
-			"from": "cpl",
-			"from_port": 0,
-			"to": "cl1",
+			"to": "cpk",
 			"to_port": 1
 		},
 		{
-			"from": "cl1",
+			"from": "cpk",
+			"from_port": 0,
+			"to": "cpk2",
+			"to_port": 0
+		},
+		{
+			"from": "em_c",
+			"from_port": 0,
+			"to": "cpk2",
+			"to_port": 1
+		},
+		{
+			"from": "ced",
+			"from_port": 0,
+			"to": "chs",
+			"to_port": 0
+		},
+		{
+			"from": "cpk2",
+			"from_port": 0,
+			"to": "chs",
+			"to_port": 1
+		},
+		{
+			"from": "cmask",
 			"from_port": 0,
 			"to": "cleaf",
 			"to_port": 0
 		},
 		{
-			"from": "ctl",
+			"from": "chs",
 			"from_port": 0,
 			"to": "cleaf",
 			"to_port": 1
@@ -991,12 +1159,6 @@
 			"to_port": 0
 		},
 		{
-			"from": "dtc",
-			"from_port": 0,
-			"to": "dt2",
-			"to_port": 1
-		},
-		{
 			"from": "dbd0",
 			"from_port": 0,
 			"to": "dbd",
@@ -1009,13 +1171,25 @@
 			"to_port": 1
 		},
 		{
+			"from": "dbd",
+			"from_port": 0,
+			"to": "dbdl",
+			"to_port": 0
+		},
+		{
+			"from": "dlen",
+			"from_port": 0,
+			"to": "dbdl",
+			"to_port": 1
+		},
+		{
 			"from": "dt2",
 			"from_port": 0,
 			"to": "dcb",
 			"to_port": 0
 		},
 		{
-			"from": "dbd",
+			"from": "dbdl",
 			"from_port": 0,
 			"to": "dcb",
 			"to_port": 1
@@ -1141,37 +1315,85 @@
 			"to_port": 0
 		},
 		{
+			"from": "dtl",
+			"from_port": 0,
+			"to": "dtlE",
+			"to_port": 0
+		},
+		{
+			"from": "pe_c",
+			"from_port": 0,
+			"to": "dtlE",
+			"to_port": 1
+		},
+		{
+			"from": "dtl",
+			"from_port": 0,
+			"to": "dtlB",
+			"to_port": 0
+		},
+		{
+			"from": "pt_c",
+			"from_port": 0,
+			"to": "dtlB",
+			"to_port": 1
+		},
+		{
+			"from": "dtlE",
+			"from_port": 0,
+			"to": "ded",
+			"to_port": 0
+		},
+		{
+			"from": "edge_c",
+			"from_port": 0,
+			"to": "ded",
+			"to_port": 1
+		},
+		{
 			"from": "dprof",
 			"from_port": 0,
 			"to": "dpk",
 			"to_port": 0
 		},
 		{
-			"from": "dpk",
+			"from": "dtlB",
 			"from_port": 0,
-			"to": "dpl",
-			"to_port": 0
-		},
-		{
-			"from": "dmask",
-			"from_port": 0,
-			"to": "dl1",
-			"to_port": 0
-		},
-		{
-			"from": "dpl",
-			"from_port": 0,
-			"to": "dl1",
+			"to": "dpk",
 			"to_port": 1
 		},
 		{
-			"from": "dl1",
+			"from": "dpk",
+			"from_port": 0,
+			"to": "dpk2",
+			"to_port": 0
+		},
+		{
+			"from": "em_c",
+			"from_port": 0,
+			"to": "dpk2",
+			"to_port": 1
+		},
+		{
+			"from": "ded",
+			"from_port": 0,
+			"to": "dhs",
+			"to_port": 0
+		},
+		{
+			"from": "dpk2",
+			"from_port": 0,
+			"to": "dhs",
+			"to_port": 1
+		},
+		{
+			"from": "dmask",
 			"from_port": 0,
 			"to": "dleaf",
 			"to_port": 0
 		},
 		{
-			"from": "dtl",
+			"from": "dhs",
 			"from_port": 0,
 			"to": "dleaf",
 			"to_port": 1
@@ -1352,6 +1574,8 @@
 				"blades_n": 5,
 				"c_angle": 14,
 				"coverage": 0.35,
+				"edge_grow": 1.0,
+				"edge_h": 0.6,
 				"front_n": 7,
 				"front_s": 0.24,
 				"len": 1.0,
@@ -1361,7 +1585,9 @@
 				"sec_clump": 0,
 				"sec_cover": 0,
 				"sec_front": 0,
+				"sec_relief": 0,
 				"sec_shape": 0,
+				"tip_relief": 1.0,
 				"width": 1.0
 			},
 			"seed_int": 0,
@@ -1661,6 +1887,51 @@
 					"name": "base_taper",
 					"shortdesc": "Base taper",
 					"type": "linked_control"
+				},
+				{
+					"label": "Relief",
+					"name": "sec_relief",
+					"shortdesc": "Relief",
+					"type": "section"
+				},
+				{
+					"label": "Tip relief",
+					"linked_widgets": [
+						{
+							"node": "pt_c",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "Height gain along the blade. Above 1 the blade stays flat at the foot and steepens towards the tip, so its normal map is stronger at the tip (1 = even slope, 0 = flat)",
+					"name": "tip_relief",
+					"shortdesc": "Tip relief",
+					"type": "linked_control"
+				},
+				{
+					"label": "Edge height",
+					"linked_widgets": [
+						{
+							"node": "edge_c",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "Height of the blade edge compared with its middle: the edge step is what makes the edge normal (0 = no edge step)",
+					"name": "edge_h",
+					"shortdesc": "Edge height",
+					"type": "linked_control"
+				},
+				{
+					"label": "Edge growth",
+					"linked_widgets": [
+						{
+							"node": "pe_c",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "How the edge step grows along the blade: above 1 it is weak at the foot and strong at the tip (gradual transition), 0 = the same all along",
+					"name": "edge_grow",
+					"shortdesc": "Edge growth",
+					"type": "linked_control"
 				}
 			]
 		},
@@ -1747,9 +2018,65 @@
 			"type": "math"
 		},
 		{
-			"name": "au",
+			"name": "pt_c",
 			"node_position": {
 				"x": 1560,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1.0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "pe_c",
+			"node_position": {
+				"x": 1820,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1.0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "edge_c",
+			"node_position": {
+				"x": 2080,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.6,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "em_c",
+			"node_position": {
+				"x": 2340,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1.0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "au",
+			"node_position": {
+				"x": 2600,
 				"y": 0
 			},
 			"parameters": {
@@ -1763,12 +2090,12 @@
 		{
 			"name": "av",
 			"node_position": {
-				"x": 1820,
+				"x": 2860,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
-				"default_in1": 0.5,
+				"default_in1": 0.95,
 				"default_in2": 0,
 				"op": 1
 			},
@@ -1777,7 +2104,7 @@
 		{
 			"name": "alen0",
 			"node_position": {
-				"x": 2080,
+				"x": 3120,
 				"y": 0
 			},
 			"parameters": {
@@ -1791,7 +2118,7 @@
 		{
 			"name": "alen",
 			"node_position": {
-				"x": 2340,
+				"x": 3380,
 				"y": 0
 			},
 			"parameters": {
@@ -1805,7 +2132,7 @@
 		{
 			"name": "at",
 			"node_position": {
-				"x": 2600,
+				"x": 3640,
 				"y": 0
 			},
 			"parameters": {
@@ -1819,7 +2146,7 @@
 		{
 			"name": "atc",
 			"node_position": {
-				"x": 2860,
+				"x": 3900,
 				"y": 0
 			},
 			"parameters": {
@@ -1833,7 +2160,7 @@
 		{
 			"name": "aitc",
 			"node_position": {
-				"x": 3120,
+				"x": 4160,
 				"y": 0
 			},
 			"parameters": {
@@ -1847,7 +2174,7 @@
 		{
 			"name": "apa",
 			"node_position": {
-				"x": 3380,
+				"x": 4420,
 				"y": 0
 			},
 			"parameters": {
@@ -1861,7 +2188,7 @@
 		{
 			"name": "apb",
 			"node_position": {
-				"x": 3640,
+				"x": 4680,
 				"y": 0
 			},
 			"parameters": {
@@ -1875,7 +2202,7 @@
 		{
 			"name": "awp",
 			"node_position": {
-				"x": 3900,
+				"x": 4940,
 				"y": 0
 			},
 			"parameters": {
@@ -1889,7 +2216,7 @@
 		{
 			"name": "awp3",
 			"node_position": {
-				"x": 4160,
+				"x": 5200,
 				"y": 0
 			},
 			"parameters": {
@@ -1903,7 +2230,7 @@
 		{
 			"name": "alw0",
 			"node_position": {
-				"x": 4420,
+				"x": 5460,
 				"y": 0
 			},
 			"parameters": {
@@ -1917,7 +2244,7 @@
 		{
 			"name": "alw",
 			"node_position": {
-				"x": 4680,
+				"x": 5720,
 				"y": 0
 			},
 			"parameters": {
@@ -1931,7 +2258,7 @@
 		{
 			"name": "awid0",
 			"node_position": {
-				"x": 4940,
+				"x": 5980,
 				"y": 0
 			},
 			"parameters": {
@@ -1945,26 +2272,26 @@
 		{
 			"name": "at2",
 			"node_position": {
-				"x": 5200,
+				"x": 6240,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0,
-				"op": 2
+				"default_in2": 2.3,
+				"op": 6
 			},
 			"type": "math"
 		},
 		{
 			"name": "abd0",
 			"node_position": {
-				"x": 5460,
+				"x": 6500,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
-				"default_in1": 0.12,
+				"default_in1": 0.3,
 				"default_in2": 0,
 				"op": 0
 			},
@@ -1972,62 +2299,6 @@
 		},
 		{
 			"name": "abd",
-			"node_position": {
-				"x": 5720,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 2
-			},
-			"type": "math"
-		},
-		{
-			"name": "acb",
-			"node_position": {
-				"x": 5980,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 2
-			},
-			"type": "math"
-		},
-		{
-			"name": "aud",
-			"node_position": {
-				"x": 6240,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 1
-			},
-			"type": "math"
-		},
-		{
-			"name": "asg",
-			"node_position": {
-				"x": 6500,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 22
-			},
-			"type": "math"
-		},
-		{
-			"name": "asa",
 			"node_position": {
 				"x": 6760,
 				"y": 0
@@ -2041,7 +2312,7 @@
 			"type": "math"
 		},
 		{
-			"name": "asa1",
+			"name": "abdl",
 			"node_position": {
 				"x": 7020,
 				"y": 0
@@ -2049,13 +2320,13 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 1.0,
-				"op": 0
+				"default_in2": 0,
+				"op": 2
 			},
 			"type": "math"
 		},
 		{
-			"name": "awid",
+			"name": "acb",
 			"node_position": {
 				"x": 7280,
 				"y": 0
@@ -2069,9 +2340,79 @@
 			"type": "math"
 		},
 		{
-			"name": "ad",
+			"name": "aud",
 			"node_position": {
 				"x": 7540,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "asg",
+			"node_position": {
+				"x": 7800,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 22
+			},
+			"type": "math"
+		},
+		{
+			"name": "asa",
+			"node_position": {
+				"x": 8060,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "asa1",
+			"node_position": {
+				"x": 8320,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 1.0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "awid",
+			"node_position": {
+				"x": 8580,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "ad",
+			"node_position": {
+				"x": 8840,
 				"y": 0
 			},
 			"parameters": {
@@ -2085,7 +2426,7 @@
 		{
 			"name": "ap0",
 			"node_position": {
-				"x": 7800,
+				"x": 9100,
 				"y": 0
 			},
 			"parameters": {
@@ -2099,7 +2440,7 @@
 		{
 			"name": "aws",
 			"node_position": {
-				"x": 8060,
+				"x": 9360,
 				"y": 0
 			},
 			"parameters": {
@@ -2113,7 +2454,7 @@
 		{
 			"name": "aprof",
 			"node_position": {
-				"x": 8320,
+				"x": 9620,
 				"y": 0
 			},
 			"parameters": {
@@ -2127,7 +2468,7 @@
 		{
 			"name": "ainl",
 			"node_position": {
-				"x": 8580,
+				"x": 9880,
 				"y": 0
 			},
 			"parameters": {
@@ -2141,7 +2482,7 @@
 		{
 			"name": "am0",
 			"node_position": {
-				"x": 8840,
+				"x": 10140,
 				"y": 0
 			},
 			"parameters": {
@@ -2155,7 +2496,7 @@
 		{
 			"name": "amask",
 			"node_position": {
-				"x": 9100,
+				"x": 10400,
 				"y": 0
 			},
 			"parameters": {
@@ -2169,7 +2510,7 @@
 		{
 			"name": "atk",
 			"node_position": {
-				"x": 9360,
+				"x": 10660,
 				"y": 0
 			},
 			"parameters": {
@@ -2183,7 +2524,7 @@
 		{
 			"name": "atl",
 			"node_position": {
-				"x": 9620,
+				"x": 10920,
 				"y": 0
 			},
 			"parameters": {
@@ -2195,105 +2536,35 @@
 			"type": "math"
 		},
 		{
-			"name": "apk",
-			"node_position": {
-				"x": 9880,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0.4,
-				"op": 2
-			},
-			"type": "math"
-		},
-		{
-			"name": "apl",
-			"node_position": {
-				"x": 10140,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0.6,
-				"op": 0
-			},
-			"type": "math"
-		},
-		{
-			"name": "al1",
-			"node_position": {
-				"x": 10400,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 2
-			},
-			"type": "math"
-		},
-		{
-			"name": "aleaf",
-			"node_position": {
-				"x": 10660,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 2
-			},
-			"type": "math"
-		},
-		{
-			"name": "bu",
-			"node_position": {
-				"x": 10920,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0.5,
-				"op": 1
-			},
-			"type": "math"
-		},
-		{
-			"name": "bv",
+			"name": "atlE",
 			"node_position": {
 				"x": 11180,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
-				"default_in1": 0.5,
+				"default_in1": 0,
 				"default_in2": 0,
-				"op": 1
+				"op": 6
 			},
 			"type": "math"
 		},
 		{
-			"name": "blen0",
+			"name": "atlB",
 			"node_position": {
 				"x": 11440,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
-				"default_in1": 0.44,
+				"default_in1": 0,
 				"default_in2": 0,
-				"op": 0
+				"op": 6
 			},
 			"type": "math"
 		},
 		{
-			"name": "blen",
+			"name": "aed",
 			"node_position": {
 				"x": 11700,
 				"y": 0
@@ -2307,9 +2578,121 @@
 			"type": "math"
 		},
 		{
-			"name": "bt",
+			"name": "apk",
 			"node_position": {
 				"x": 11960,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "apk2",
+			"node_position": {
+				"x": 12220,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "ahs",
+			"node_position": {
+				"x": 12480,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "aleaf",
+			"node_position": {
+				"x": 12740,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "bu",
+			"node_position": {
+				"x": 13000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "bv",
+			"node_position": {
+				"x": 13260,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.95,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "blen0",
+			"node_position": {
+				"x": 13520,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.44,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "blen",
+			"node_position": {
+				"x": 13780,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "bt",
+			"node_position": {
+				"x": 14040,
 				"y": 0
 			},
 			"parameters": {
@@ -2323,7 +2706,7 @@
 		{
 			"name": "btc",
 			"node_position": {
-				"x": 12220,
+				"x": 14300,
 				"y": 0
 			},
 			"parameters": {
@@ -2337,7 +2720,7 @@
 		{
 			"name": "bitc",
 			"node_position": {
-				"x": 12480,
+				"x": 14560,
 				"y": 0
 			},
 			"parameters": {
@@ -2351,7 +2734,7 @@
 		{
 			"name": "bpa",
 			"node_position": {
-				"x": 12740,
+				"x": 14820,
 				"y": 0
 			},
 			"parameters": {
@@ -2365,7 +2748,7 @@
 		{
 			"name": "bpb",
 			"node_position": {
-				"x": 13000,
+				"x": 15080,
 				"y": 0
 			},
 			"parameters": {
@@ -2379,7 +2762,7 @@
 		{
 			"name": "bwp",
 			"node_position": {
-				"x": 13260,
+				"x": 15340,
 				"y": 0
 			},
 			"parameters": {
@@ -2393,7 +2776,7 @@
 		{
 			"name": "bwp3",
 			"node_position": {
-				"x": 13520,
+				"x": 15600,
 				"y": 0
 			},
 			"parameters": {
@@ -2407,7 +2790,7 @@
 		{
 			"name": "blw0",
 			"node_position": {
-				"x": 13780,
+				"x": 15860,
 				"y": 0
 			},
 			"parameters": {
@@ -2421,7 +2804,7 @@
 		{
 			"name": "blw",
 			"node_position": {
-				"x": 14040,
+				"x": 16120,
 				"y": 0
 			},
 			"parameters": {
@@ -2435,7 +2818,7 @@
 		{
 			"name": "bwid0",
 			"node_position": {
-				"x": 14300,
+				"x": 16380,
 				"y": 0
 			},
 			"parameters": {
@@ -2449,7 +2832,35 @@
 		{
 			"name": "bt2",
 			"node_position": {
-				"x": 14560,
+				"x": 16640,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 2.3,
+				"op": 6
+			},
+			"type": "math"
+		},
+		{
+			"name": "bbd0",
+			"node_position": {
+				"x": 16900,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": -0.25,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "bbd",
+			"node_position": {
+				"x": 17160,
 				"y": 0
 			},
 			"parameters": {
@@ -2461,23 +2872,9 @@
 			"type": "math"
 		},
 		{
-			"name": "bbd0",
+			"name": "bbdl",
 			"node_position": {
-				"x": 14820,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": -0.1,
-				"default_in2": 0,
-				"op": 0
-			},
-			"type": "math"
-		},
-		{
-			"name": "bbd",
-			"node_position": {
-				"x": 15080,
+				"x": 17420,
 				"y": 0
 			},
 			"parameters": {
@@ -2491,7 +2888,7 @@
 		{
 			"name": "bcb",
 			"node_position": {
-				"x": 15340,
+				"x": 17680,
 				"y": 0
 			},
 			"parameters": {
@@ -2505,7 +2902,7 @@
 		{
 			"name": "bud",
 			"node_position": {
-				"x": 15600,
+				"x": 17940,
 				"y": 0
 			},
 			"parameters": {
@@ -2519,7 +2916,7 @@
 		{
 			"name": "bsg",
 			"node_position": {
-				"x": 15860,
+				"x": 18200,
 				"y": 0
 			},
 			"parameters": {
@@ -2533,7 +2930,7 @@
 		{
 			"name": "bsa",
 			"node_position": {
-				"x": 16120,
+				"x": 18460,
 				"y": 0
 			},
 			"parameters": {
@@ -2547,7 +2944,7 @@
 		{
 			"name": "bsa1",
 			"node_position": {
-				"x": 16380,
+				"x": 18720,
 				"y": 0
 			},
 			"parameters": {
@@ -2561,7 +2958,7 @@
 		{
 			"name": "bwid",
 			"node_position": {
-				"x": 16640,
+				"x": 18980,
 				"y": 0
 			},
 			"parameters": {
@@ -2575,7 +2972,7 @@
 		{
 			"name": "bd",
 			"node_position": {
-				"x": 16900,
+				"x": 19240,
 				"y": 0
 			},
 			"parameters": {
@@ -2589,7 +2986,7 @@
 		{
 			"name": "bp0",
 			"node_position": {
-				"x": 17160,
+				"x": 19500,
 				"y": 0
 			},
 			"parameters": {
@@ -2603,7 +3000,7 @@
 		{
 			"name": "bws",
 			"node_position": {
-				"x": 17420,
+				"x": 19760,
 				"y": 0
 			},
 			"parameters": {
@@ -2617,7 +3014,7 @@
 		{
 			"name": "bprof",
 			"node_position": {
-				"x": 17680,
+				"x": 20020,
 				"y": 0
 			},
 			"parameters": {
@@ -2631,7 +3028,7 @@
 		{
 			"name": "binl",
 			"node_position": {
-				"x": 17940,
+				"x": 20280,
 				"y": 0
 			},
 			"parameters": {
@@ -2645,7 +3042,7 @@
 		{
 			"name": "bm0",
 			"node_position": {
-				"x": 18200,
+				"x": 20540,
 				"y": 0
 			},
 			"parameters": {
@@ -2659,7 +3056,7 @@
 		{
 			"name": "bmask",
 			"node_position": {
-				"x": 18460,
+				"x": 20800,
 				"y": 0
 			},
 			"parameters": {
@@ -2673,7 +3070,7 @@
 		{
 			"name": "btk",
 			"node_position": {
-				"x": 18720,
+				"x": 21060,
 				"y": 0
 			},
 			"parameters": {
@@ -2687,7 +3084,7 @@
 		{
 			"name": "btl",
 			"node_position": {
-				"x": 18980,
+				"x": 21320,
 				"y": 0
 			},
 			"parameters": {
@@ -2699,161 +3096,35 @@
 			"type": "math"
 		},
 		{
-			"name": "bpk",
-			"node_position": {
-				"x": 19240,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0.4,
-				"op": 2
-			},
-			"type": "math"
-		},
-		{
-			"name": "bpl",
-			"node_position": {
-				"x": 19500,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0.6,
-				"op": 0
-			},
-			"type": "math"
-		},
-		{
-			"name": "bl1",
-			"node_position": {
-				"x": 19760,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 2
-			},
-			"type": "math"
-		},
-		{
-			"name": "bleaf",
-			"node_position": {
-				"x": 20020,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 2
-			},
-			"type": "math"
-		},
-		{
-			"name": "cu",
-			"node_position": {
-				"x": 20280,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0.5,
-				"op": 1
-			},
-			"type": "math"
-		},
-		{
-			"name": "cv",
-			"node_position": {
-				"x": 20540,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0.5,
-				"default_in2": 0,
-				"op": 1
-			},
-			"type": "math"
-		},
-		{
-			"name": "clen0",
-			"node_position": {
-				"x": 20800,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0.55,
-				"default_in2": 0,
-				"op": 0
-			},
-			"type": "math"
-		},
-		{
-			"name": "clen",
-			"node_position": {
-				"x": 21060,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 2
-			},
-			"type": "math"
-		},
-		{
-			"name": "ct",
-			"node_position": {
-				"x": 21320,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 3
-			},
-			"type": "math"
-		},
-		{
-			"name": "ctc",
+			"name": "btlE",
 			"node_position": {
 				"x": 21580,
 				"y": 0
 			},
 			"parameters": {
-				"clamp": true,
+				"clamp": false,
 				"default_in1": 0,
 				"default_in2": 0,
-				"op": 0
+				"op": 6
 			},
 			"type": "math"
 		},
 		{
-			"name": "citc",
+			"name": "btlB",
 			"node_position": {
 				"x": 21840,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
-				"default_in1": 1.0,
+				"default_in1": 0,
 				"default_in2": 0,
-				"op": 1
+				"op": 6
 			},
 			"type": "math"
 		},
 		{
-			"name": "cpa",
+			"name": "bed",
 			"node_position": {
 				"x": 22100,
 				"y": 0
@@ -2861,13 +3132,13 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.2,
-				"op": 6
+				"default_in2": 0,
+				"op": 2
 			},
 			"type": "math"
 		},
 		{
-			"name": "cpb",
+			"name": "bpk",
 			"node_position": {
 				"x": 22360,
 				"y": 0
@@ -2875,13 +3146,13 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 1.1,
-				"op": 6
+				"default_in2": 0,
+				"op": 2
 			},
 			"type": "math"
 		},
 		{
-			"name": "cwp",
+			"name": "bpk2",
 			"node_position": {
 				"x": 22620,
 				"y": 0
@@ -2895,9 +3166,177 @@
 			"type": "math"
 		},
 		{
-			"name": "cwp3",
+			"name": "bhs",
 			"node_position": {
 				"x": 22880,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "bleaf",
+			"node_position": {
+				"x": 23140,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "cu",
+			"node_position": {
+				"x": 23400,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "cv",
+			"node_position": {
+				"x": 23660,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.95,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "clen0",
+			"node_position": {
+				"x": 23920,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.55,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "clen",
+			"node_position": {
+				"x": 24180,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "ct",
+			"node_position": {
+				"x": 24440,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "ctc",
+			"node_position": {
+				"x": 24700,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "citc",
+			"node_position": {
+				"x": 24960,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1.0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "cpa",
+			"node_position": {
+				"x": 25220,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.2,
+				"op": 6
+			},
+			"type": "math"
+		},
+		{
+			"name": "cpb",
+			"node_position": {
+				"x": 25480,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 1.1,
+				"op": 6
+			},
+			"type": "math"
+		},
+		{
+			"name": "cwp",
+			"node_position": {
+				"x": 25740,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "cwp3",
+			"node_position": {
+				"x": 26000,
 				"y": 0
 			},
 			"parameters": {
@@ -2911,7 +3350,7 @@
 		{
 			"name": "clw0",
 			"node_position": {
-				"x": 23140,
+				"x": 26260,
 				"y": 0
 			},
 			"parameters": {
@@ -2925,7 +3364,7 @@
 		{
 			"name": "clw",
 			"node_position": {
-				"x": 23400,
+				"x": 26520,
 				"y": 0
 			},
 			"parameters": {
@@ -2939,7 +3378,7 @@
 		{
 			"name": "cwid0",
 			"node_position": {
-				"x": 23660,
+				"x": 26780,
 				"y": 0
 			},
 			"parameters": {
@@ -2953,26 +3392,26 @@
 		{
 			"name": "ct2",
 			"node_position": {
-				"x": 23920,
+				"x": 27040,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0,
-				"op": 2
+				"default_in2": 2.3,
+				"op": 6
 			},
 			"type": "math"
 		},
 		{
 			"name": "cbd0",
 			"node_position": {
-				"x": 24180,
+				"x": 27300,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
-				"default_in1": 0.04,
+				"default_in1": 0.08,
 				"default_in2": 0,
 				"op": 0
 			},
@@ -2981,187 +3420,19 @@
 		{
 			"name": "cbd",
 			"node_position": {
-				"x": 24440,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 2
-			},
-			"type": "math"
-		},
-		{
-			"name": "ccb",
-			"node_position": {
-				"x": 24700,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 2
-			},
-			"type": "math"
-		},
-		{
-			"name": "cud",
-			"node_position": {
-				"x": 24960,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 1
-			},
-			"type": "math"
-		},
-		{
-			"name": "csg",
-			"node_position": {
-				"x": 25220,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 22
-			},
-			"type": "math"
-		},
-		{
-			"name": "csa",
-			"node_position": {
-				"x": 25480,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 2
-			},
-			"type": "math"
-		},
-		{
-			"name": "csa1",
-			"node_position": {
-				"x": 25740,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 1.0,
-				"op": 0
-			},
-			"type": "math"
-		},
-		{
-			"name": "cwid",
-			"node_position": {
-				"x": 26000,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 2
-			},
-			"type": "math"
-		},
-		{
-			"name": "cd",
-			"node_position": {
-				"x": 26260,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 7
-			},
-			"type": "math"
-		},
-		{
-			"name": "cp0",
-			"node_position": {
-				"x": 26520,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 1
-			},
-			"type": "math"
-		},
-		{
-			"name": "cws",
-			"node_position": {
-				"x": 26780,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0.002,
-				"op": 14
-			},
-			"type": "math"
-		},
-		{
-			"name": "cprof",
-			"node_position": {
-				"x": 27040,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": true,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 3
-			},
-			"type": "math"
-		},
-		{
-			"name": "cinl",
-			"node_position": {
-				"x": 27300,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": true,
-				"default_in1": 0,
-				"default_in2": 50,
-				"op": 2
-			},
-			"type": "math"
-		},
-		{
-			"name": "cm0",
-			"node_position": {
 				"x": 27560,
 				"y": 0
 			},
 			"parameters": {
-				"clamp": true,
+				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.004,
-				"op": 3
+				"default_in2": 0,
+				"op": 2
 			},
 			"type": "math"
 		},
 		{
-			"name": "cmask",
+			"name": "cbdl",
 			"node_position": {
 				"x": 27820,
 				"y": 0
@@ -3175,65 +3446,9 @@
 			"type": "math"
 		},
 		{
-			"name": "ctk",
+			"name": "ccb",
 			"node_position": {
 				"x": 28080,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0.92,
-				"op": 2
-			},
-			"type": "math"
-		},
-		{
-			"name": "ctl",
-			"node_position": {
-				"x": 28340,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0.08,
-				"op": 0
-			},
-			"type": "math"
-		},
-		{
-			"name": "cpk",
-			"node_position": {
-				"x": 28600,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0.4,
-				"op": 2
-			},
-			"type": "math"
-		},
-		{
-			"name": "cpl",
-			"node_position": {
-				"x": 28860,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0.6,
-				"op": 0
-			},
-			"type": "math"
-		},
-		{
-			"name": "cl1",
-			"node_position": {
-				"x": 29120,
 				"y": 0
 			},
 			"parameters": {
@@ -3245,7 +3460,63 @@
 			"type": "math"
 		},
 		{
-			"name": "cleaf",
+			"name": "cud",
+			"node_position": {
+				"x": 28340,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "csg",
+			"node_position": {
+				"x": 28600,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 22
+			},
+			"type": "math"
+		},
+		{
+			"name": "csa",
+			"node_position": {
+				"x": 28860,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "csa1",
+			"node_position": {
+				"x": 29120,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 1.0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "cwid",
 			"node_position": {
 				"x": 29380,
 				"y": 0
@@ -3259,7 +3530,7 @@
 			"type": "math"
 		},
 		{
-			"name": "du",
+			"name": "cd",
 			"node_position": {
 				"x": 29640,
 				"y": 0
@@ -3267,43 +3538,85 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.5,
-				"op": 1
+				"default_in2": 0,
+				"op": 7
 			},
 			"type": "math"
 		},
 		{
-			"name": "dv",
+			"name": "cp0",
 			"node_position": {
 				"x": 29900,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
-				"default_in1": 0.5,
+				"default_in1": 0,
 				"default_in2": 0,
 				"op": 1
 			},
 			"type": "math"
 		},
 		{
-			"name": "dlen0",
+			"name": "cws",
 			"node_position": {
 				"x": 30160,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
-				"default_in1": 0.38,
-				"default_in2": 0,
-				"op": 0
+				"default_in1": 0,
+				"default_in2": 0.002,
+				"op": 14
 			},
 			"type": "math"
 		},
 		{
-			"name": "dlen",
+			"name": "cprof",
 			"node_position": {
 				"x": 30420,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "cinl",
+			"node_position": {
+				"x": 30680,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 50,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "cm0",
+			"node_position": {
+				"x": 30940,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.004,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "cmask",
+			"node_position": {
+				"x": 31200,
 				"y": 0
 			},
 			"parameters": {
@@ -3315,49 +3628,7 @@
 			"type": "math"
 		},
 		{
-			"name": "dt",
-			"node_position": {
-				"x": 30680,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 3
-			},
-			"type": "math"
-		},
-		{
-			"name": "dtc",
-			"node_position": {
-				"x": 30940,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": true,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 0
-			},
-			"type": "math"
-		},
-		{
-			"name": "ditc",
-			"node_position": {
-				"x": 31200,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 1.0,
-				"default_in2": 0,
-				"op": 1
-			},
-			"type": "math"
-		},
-		{
-			"name": "dpa",
+			"name": "ctk",
 			"node_position": {
 				"x": 31460,
 				"y": 0
@@ -3365,13 +3636,13 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.2,
-				"op": 6
+				"default_in2": 0.92,
+				"op": 2
 			},
 			"type": "math"
 		},
 		{
-			"name": "dpb",
+			"name": "ctl",
 			"node_position": {
 				"x": 31720,
 				"y": 0
@@ -3379,13 +3650,13 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 1.1,
-				"op": 6
+				"default_in2": 0.08,
+				"op": 0
 			},
 			"type": "math"
 		},
 		{
-			"name": "dwp",
+			"name": "ctlE",
 			"node_position": {
 				"x": 31980,
 				"y": 0
@@ -3394,12 +3665,12 @@
 				"clamp": false,
 				"default_in1": 0,
 				"default_in2": 0,
-				"op": 2
+				"op": 6
 			},
 			"type": "math"
 		},
 		{
-			"name": "dwp3",
+			"name": "ctlB",
 			"node_position": {
 				"x": 32240,
 				"y": 0
@@ -3407,27 +3678,27 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 1.7,
-				"op": 2
+				"default_in2": 0,
+				"op": 6
 			},
 			"type": "math"
 		},
 		{
-			"name": "dlw0",
+			"name": "ced",
 			"node_position": {
 				"x": 32500,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
-				"default_in1": 0.085,
+				"default_in1": 0,
 				"default_in2": 0,
-				"op": 0
+				"op": 2
 			},
 			"type": "math"
 		},
 		{
-			"name": "dlw",
+			"name": "cpk",
 			"node_position": {
 				"x": 32760,
 				"y": 0
@@ -3441,7 +3712,7 @@
 			"type": "math"
 		},
 		{
-			"name": "dwid0",
+			"name": "cpk2",
 			"node_position": {
 				"x": 33020,
 				"y": 0
@@ -3455,7 +3726,7 @@
 			"type": "math"
 		},
 		{
-			"name": "dt2",
+			"name": "chs",
 			"node_position": {
 				"x": 33280,
 				"y": 0
@@ -3464,26 +3735,26 @@
 				"clamp": false,
 				"default_in1": 0,
 				"default_in2": 0,
-				"op": 2
+				"op": 0
 			},
 			"type": "math"
 		},
 		{
-			"name": "dbd0",
+			"name": "cleaf",
 			"node_position": {
 				"x": 33540,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
-				"default_in1": -0.16,
+				"default_in1": 0,
 				"default_in2": 0,
-				"op": 0
+				"op": 2
 			},
 			"type": "math"
 		},
 		{
-			"name": "dbd",
+			"name": "du",
 			"node_position": {
 				"x": 33800,
 				"y": 0
@@ -3491,41 +3762,41 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0,
-				"op": 2
+				"default_in2": 0.5,
+				"op": 1
 			},
 			"type": "math"
 		},
 		{
-			"name": "dcb",
+			"name": "dv",
 			"node_position": {
 				"x": 34060,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 2
-			},
-			"type": "math"
-		},
-		{
-			"name": "dud",
-			"node_position": {
-				"x": 34320,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
+				"default_in1": 0.95,
 				"default_in2": 0,
 				"op": 1
 			},
 			"type": "math"
 		},
 		{
-			"name": "dsg",
+			"name": "dlen0",
+			"node_position": {
+				"x": 34320,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.38,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "dlen",
 			"node_position": {
 				"x": 34580,
 				"y": 0
@@ -3534,12 +3805,12 @@
 				"clamp": false,
 				"default_in1": 0,
 				"default_in2": 0,
-				"op": 22
+				"op": 2
 			},
 			"type": "math"
 		},
 		{
-			"name": "dsa",
+			"name": "dt",
 			"node_position": {
 				"x": 34840,
 				"y": 0
@@ -3548,40 +3819,40 @@
 				"clamp": false,
 				"default_in1": 0,
 				"default_in2": 0,
-				"op": 2
+				"op": 3
 			},
 			"type": "math"
 		},
 		{
-			"name": "dsa1",
+			"name": "dtc",
 			"node_position": {
 				"x": 35100,
 				"y": 0
 			},
 			"parameters": {
-				"clamp": false,
+				"clamp": true,
 				"default_in1": 0,
-				"default_in2": 1.0,
+				"default_in2": 0,
 				"op": 0
 			},
 			"type": "math"
 		},
 		{
-			"name": "dwid",
+			"name": "ditc",
 			"node_position": {
 				"x": 35360,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
-				"default_in1": 0,
+				"default_in1": 1.0,
 				"default_in2": 0,
-				"op": 2
+				"op": 1
 			},
 			"type": "math"
 		},
 		{
-			"name": "dd",
+			"name": "dpa",
 			"node_position": {
 				"x": 35620,
 				"y": 0
@@ -3589,13 +3860,13 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0,
-				"op": 7
+				"default_in2": 0.2,
+				"op": 6
 			},
 			"type": "math"
 		},
 		{
-			"name": "dp0",
+			"name": "dpb",
 			"node_position": {
 				"x": 35880,
 				"y": 0
@@ -3603,13 +3874,13 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0,
-				"op": 1
+				"default_in2": 1.1,
+				"op": 6
 			},
 			"type": "math"
 		},
 		{
-			"name": "dws",
+			"name": "dwp",
 			"node_position": {
 				"x": 36140,
 				"y": 0
@@ -3617,55 +3888,55 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.002,
-				"op": 14
-			},
-			"type": "math"
-		},
-		{
-			"name": "dprof",
-			"node_position": {
-				"x": 36400,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": true,
-				"default_in1": 0,
 				"default_in2": 0,
-				"op": 3
-			},
-			"type": "math"
-		},
-		{
-			"name": "dinl",
-			"node_position": {
-				"x": 36660,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": true,
-				"default_in1": 0,
-				"default_in2": 50,
 				"op": 2
 			},
 			"type": "math"
 		},
 		{
-			"name": "dm0",
+			"name": "dwp3",
+			"node_position": {
+				"x": 36400,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 1.7,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "dlw0",
+			"node_position": {
+				"x": 36660,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.085,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "dlw",
 			"node_position": {
 				"x": 36920,
 				"y": 0
 			},
 			"parameters": {
-				"clamp": true,
+				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.004,
-				"op": 3
+				"default_in2": 0,
+				"op": 2
 			},
 			"type": "math"
 		},
 		{
-			"name": "dmask",
+			"name": "dwid0",
 			"node_position": {
 				"x": 37180,
 				"y": 0
@@ -3679,7 +3950,7 @@
 			"type": "math"
 		},
 		{
-			"name": "dtk",
+			"name": "dt2",
 			"node_position": {
 				"x": 37440,
 				"y": 0
@@ -3687,27 +3958,27 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.92,
-				"op": 2
+				"default_in2": 2.3,
+				"op": 6
 			},
 			"type": "math"
 		},
 		{
-			"name": "dtl",
+			"name": "dbd0",
 			"node_position": {
 				"x": 37700,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0.08,
+				"default_in1": -0.45,
+				"default_in2": 0,
 				"op": 0
 			},
 			"type": "math"
 		},
 		{
-			"name": "dpk",
+			"name": "dbd",
 			"node_position": {
 				"x": 37960,
 				"y": 0
@@ -3715,13 +3986,13 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.4,
+				"default_in2": 0,
 				"op": 2
 			},
 			"type": "math"
 		},
 		{
-			"name": "dpl",
+			"name": "dbdl",
 			"node_position": {
 				"x": 38220,
 				"y": 0
@@ -3729,13 +4000,13 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.6,
-				"op": 0
+				"default_in2": 0,
+				"op": 2
 			},
 			"type": "math"
 		},
 		{
-			"name": "dl1",
+			"name": "dcb",
 			"node_position": {
 				"x": 38480,
 				"y": 0
@@ -3749,9 +4020,289 @@
 			"type": "math"
 		},
 		{
-			"name": "dleaf",
+			"name": "dud",
 			"node_position": {
 				"x": 38740,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "dsg",
+			"node_position": {
+				"x": 39000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 22
+			},
+			"type": "math"
+		},
+		{
+			"name": "dsa",
+			"node_position": {
+				"x": 39260,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "dsa1",
+			"node_position": {
+				"x": 39520,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 1.0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "dwid",
+			"node_position": {
+				"x": 39780,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "dd",
+			"node_position": {
+				"x": 40040,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 7
+			},
+			"type": "math"
+		},
+		{
+			"name": "dp0",
+			"node_position": {
+				"x": 40300,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "dws",
+			"node_position": {
+				"x": 40560,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.002,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "dprof",
+			"node_position": {
+				"x": 40820,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "dinl",
+			"node_position": {
+				"x": 41080,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 50,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "dm0",
+			"node_position": {
+				"x": 41340,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.004,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "dmask",
+			"node_position": {
+				"x": 41600,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "dtk",
+			"node_position": {
+				"x": 41860,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.92,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "dtl",
+			"node_position": {
+				"x": 42120,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.08,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "dtlE",
+			"node_position": {
+				"x": 42380,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 6
+			},
+			"type": "math"
+		},
+		{
+			"name": "dtlB",
+			"node_position": {
+				"x": 42640,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 6
+			},
+			"type": "math"
+		},
+		{
+			"name": "ded",
+			"node_position": {
+				"x": 42900,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "dpk",
+			"node_position": {
+				"x": 43160,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "dpk2",
+			"node_position": {
+				"x": 43420,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "dhs",
+			"node_position": {
+				"x": 43680,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "dleaf",
+			"node_position": {
+				"x": 43940,
 				"y": 0
 			},
 			"parameters": {
@@ -3765,7 +4316,7 @@
 		{
 			"name": "atlas",
 			"node_position": {
-				"x": 39000,
+				"x": 44200,
 				"y": 0
 			},
 			"parameters": {},
@@ -3774,7 +4325,7 @@
 		{
 			"name": "atlas_buf",
 			"node_position": {
-				"x": 39260,
+				"x": 44460,
 				"y": 0
 			},
 			"parameters": {
@@ -3787,7 +4338,7 @@
 		{
 			"name": "clump",
 			"node_position": {
-				"x": 39520,
+				"x": 44720,
 				"y": 0
 			},
 			"parameters": {
@@ -3809,7 +4360,7 @@
 		{
 			"name": "clump_buf",
 			"node_position": {
-				"x": 39780,
+				"x": 44980,
 				"y": 0
 			},
 			"parameters": {
@@ -3822,7 +4373,7 @@
 		{
 			"name": "patch",
 			"node_position": {
-				"x": 40040,
+				"x": 45240,
 				"y": 0
 			},
 			"parameters": {
@@ -3837,7 +4388,7 @@
 		{
 			"name": "cover",
 			"node_position": {
-				"x": 40300,
+				"x": 45500,
 				"y": 0
 			},
 			"parameters": {
@@ -3850,7 +4401,7 @@
 		{
 			"name": "c_back",
 			"node_position": {
-				"x": 40560,
+				"x": 45760,
 				"y": 0
 			},
 			"parameters": {
@@ -3872,7 +4423,7 @@
 		{
 			"name": "c_front",
 			"node_position": {
-				"x": 40820,
+				"x": 46020,
 				"y": 0
 			},
 			"parameters": {
@@ -3894,7 +4445,7 @@
 		{
 			"name": "cb",
 			"node_position": {
-				"x": 41080,
+				"x": 46280,
 				"y": 0
 			},
 			"parameters": {
@@ -3908,7 +4459,7 @@
 		{
 			"name": "all",
 			"node_position": {
-				"x": 41340,
+				"x": 46540,
 				"y": 0
 			},
 			"parameters": {
@@ -3922,7 +4473,7 @@
 		{
 			"name": "h_buf",
 			"node_position": {
-				"x": 41600,
+				"x": 46800,
 				"y": 0
 			},
 			"parameters": {
@@ -3935,7 +4486,7 @@
 		{
 			"name": "mask",
 			"node_position": {
-				"x": 41860,
+				"x": 47060,
 				"y": 0
 			},
 			"parameters": {
@@ -3958,6 +4509,8 @@
 		"blades_n": 5,
 		"c_angle": 14,
 		"coverage": 0.35,
+		"edge_grow": 1.0,
+		"edge_h": 0.6,
 		"front_n": 7,
 		"front_s": 0.24,
 		"len": 1.0,
@@ -3967,7 +4520,9 @@
 		"sec_clump": 0,
 		"sec_cover": 0,
 		"sec_front": 0,
+		"sec_relief": 0,
 		"sec_shape": 0,
+		"tip_relief": 1.0,
 		"width": 1.0
 	},
 	"scroll_offset": {
