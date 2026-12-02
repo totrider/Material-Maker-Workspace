@@ -14,105 +14,285 @@
 		},
 		{
 			"from": "gen_inputs",
-			"from_port": 0,
-			"to": "cool_ramp",
+			"from_port": 4,
+			"to": "l2",
 			"to_port": 0
 		},
 		{
-			"from": "gen_inputs",
+			"from": "l2",
 			"from_port": 0,
-			"to": "warm_ramp",
-			"to_port": 0
-		},
-		{
-			"from": "dec",
-			"from_port": 0,
-			"to": "hr2",
-			"to_port": 0
-		},
-		{
-			"from": "hr2",
-			"from_port": 0,
-			"to": "mc0",
+			"to": "wb",
 			"to_port": 1
 		},
 		{
-			"from": "hr2",
+			"from": "l2",
 			"from_port": 0,
-			"to": "mw0",
+			"to": "wf",
 			"to_port": 0
 		},
 		{
-			"from": "mc0",
+			"from": "wb",
 			"from_port": 0,
-			"to": "mc",
+			"to": "wbf",
 			"to_port": 0
 		},
 		{
-			"from": "hue_c",
+			"from": "wf",
 			"from_port": 0,
-			"to": "mc",
+			"to": "wbf",
 			"to_port": 1
 		},
 		{
-			"from": "mw0",
+			"from": "wbf",
 			"from_port": 0,
-			"to": "mw",
-			"to_port": 0
-		},
-		{
-			"from": "hue_c",
-			"from_port": 0,
-			"to": "mw",
+			"to": "wm",
 			"to_port": 1
 		},
 		{
-			"from": "cool_ramp",
+			"from": "wb",
 			"from_port": 0,
-			"to": "cool_mix",
+			"to": "sb",
 			"to_port": 0
+		},
+		{
+			"from": "kb_c",
+			"from_port": 0,
+			"to": "sb",
+			"to_port": 1
+		},
+		{
+			"from": "wm",
+			"from_port": 0,
+			"to": "sm",
+			"to_port": 0
+		},
+		{
+			"from": "km_c",
+			"from_port": 0,
+			"to": "sm",
+			"to_port": 1
+		},
+		{
+			"from": "wf",
+			"from_port": 0,
+			"to": "sf",
+			"to_port": 0
+		},
+		{
+			"from": "kf_c",
+			"from_port": 0,
+			"to": "sf",
+			"to_port": 1
+		},
+		{
+			"from": "sb",
+			"from_port": 0,
+			"to": "sbm",
+			"to_port": 0
+		},
+		{
+			"from": "sm",
+			"from_port": 0,
+			"to": "sbm",
+			"to_port": 1
+		},
+		{
+			"from": "sbm",
+			"from_port": 0,
+			"to": "sc",
+			"to_port": 0
+		},
+		{
+			"from": "sf",
+			"from_port": 0,
+			"to": "sc",
+			"to_port": 1
 		},
 		{
 			"from": "base_ramp",
 			"from_port": 0,
-			"to": "cool_mix",
-			"to_port": 1
-		},
-		{
-			"from": "mc",
-			"from_port": 0,
-			"to": "cool_mix",
-			"to_port": 2
-		},
-		{
-			"from": "warm_ramp",
-			"from_port": 0,
-			"to": "warm_mix",
+			"to": "to_hsv",
 			"to_port": 0
 		},
 		{
-			"from": "cool_mix",
+			"from": "to_hsv",
 			"from_port": 0,
-			"to": "warm_mix",
+			"to": "dec_hsv",
+			"to_port": 0
+		},
+		{
+			"from": "dec",
+			"from_port": 0,
+			"to": "hd0",
+			"to_port": 0
+		},
+		{
+			"from": "hd0",
+			"from_port": 0,
+			"to": "hd1",
+			"to_port": 0
+		},
+		{
+			"from": "hue_c",
+			"from_port": 0,
+			"to": "hd1",
 			"to_port": 1
 		},
 		{
-			"from": "mw",
+			"from": "hd1",
 			"from_port": 0,
-			"to": "warm_mix",
-			"to_port": 2
+			"to": "hd2",
+			"to_port": 0
+		},
+		{
+			"from": "sc",
+			"from_port": 0,
+			"to": "hd2",
+			"to_port": 1
+		},
+		{
+			"from": "hd2",
+			"from_port": 0,
+			"to": "hd3",
+			"to_port": 0
+		},
+		{
+			"from": "dec_hsv",
+			"from_port": 0,
+			"to": "hn",
+			"to_port": 0
+		},
+		{
+			"from": "hd3",
+			"from_port": 0,
+			"to": "hn",
+			"to_port": 1
+		},
+		{
+			"from": "hn",
+			"from_port": 0,
+			"to": "comb",
+			"to_port": 0
 		},
 		{
 			"from": "dec",
 			"from_port": 1,
-			"to": "bright",
+			"to": "sd0",
 			"to_port": 0
 		},
 		{
-			"from": "warm_mix",
+			"from": "sd0",
 			"from_port": 0,
-			"to": "bright",
+			"to": "sd1",
+			"to_port": 0
+		},
+		{
+			"from": "sat_c",
+			"from_port": 0,
+			"to": "sd1",
 			"to_port": 1
+		},
+		{
+			"from": "sd1",
+			"from_port": 0,
+			"to": "sd2",
+			"to_port": 0
+		},
+		{
+			"from": "sc",
+			"from_port": 0,
+			"to": "sd2",
+			"to_port": 1
+		},
+		{
+			"from": "sd2",
+			"from_port": 0,
+			"to": "sd3",
+			"to_port": 0
+		},
+		{
+			"from": "dec_hsv",
+			"from_port": 1,
+			"to": "sn",
+			"to_port": 0
+		},
+		{
+			"from": "sd3",
+			"from_port": 0,
+			"to": "sn",
+			"to_port": 1
+		},
+		{
+			"from": "sn",
+			"from_port": 0,
+			"to": "comb",
+			"to_port": 1
+		},
+		{
+			"from": "dec",
+			"from_port": 2,
+			"to": "vd0",
+			"to_port": 0
+		},
+		{
+			"from": "vd0",
+			"from_port": 0,
+			"to": "vd1",
+			"to_port": 0
+		},
+		{
+			"from": "lit_c",
+			"from_port": 0,
+			"to": "vd1",
+			"to_port": 1
+		},
+		{
+			"from": "vd1",
+			"from_port": 0,
+			"to": "vd2",
+			"to_port": 0
+		},
+		{
+			"from": "sc",
+			"from_port": 0,
+			"to": "vd2",
+			"to_port": 1
+		},
+		{
+			"from": "vd2",
+			"from_port": 0,
+			"to": "vd3",
+			"to_port": 0
+		},
+		{
+			"from": "dec_hsv",
+			"from_port": 2,
+			"to": "vn",
+			"to_port": 0
+		},
+		{
+			"from": "vd3",
+			"from_port": 0,
+			"to": "vn",
+			"to_port": 1
+		},
+		{
+			"from": "vn",
+			"from_port": 0,
+			"to": "comb",
+			"to_port": 2
+		},
+		{
+			"from": "dec_hsv",
+			"from_port": 3,
+			"to": "comb",
+			"to_port": 3
+		},
+		{
+			"from": "comb",
+			"from_port": 0,
+			"to": "to_rgb",
+			"to_port": 0
 		},
 		{
 			"from": "gen_inputs",
@@ -127,14 +307,38 @@
 			"to_port": 0
 		},
 		{
+			"from": "dec",
+			"from_port": 1,
+			"to": "tr0",
+			"to_port": 0
+		},
+		{
+			"from": "dec",
+			"from_port": 2,
+			"to": "tr0",
+			"to_port": 1
+		},
+		{
+			"from": "tr0",
+			"from_port": 0,
+			"to": "tr1",
+			"to_port": 0
+		},
+		{
+			"from": "tr1",
+			"from_port": 0,
+			"to": "tr2",
+			"to_port": 0
+		},
+		{
 			"from": "tp1",
 			"from_port": 0,
 			"to": "tp2",
 			"to_port": 0
 		},
 		{
-			"from": "dec",
-			"from_port": 2,
+			"from": "tr2",
+			"from_port": 0,
 			"to": "tp2",
 			"to_port": 1
 		},
@@ -145,7 +349,7 @@
 			"to_port": 0
 		},
 		{
-			"from": "bright",
+			"from": "to_rgb",
 			"from_port": 0,
 			"to": "tips",
 			"to_port": 1
@@ -266,7 +470,7 @@
 		}
 	],
 	"label": "Ground Grass Colour v1",
-	"longdesc": "Colours grass blades and grows them out of the ground colour. The blade colour comes from the blade height through a palette (dark at the foot, bright at the tip); each blade gets its own random shift towards a cool (blue-green) or warm (yellow-olive) palette (Hue variation), a random darkening (Brightness variation) and, on some blades, dry bleached tips; a soft colour drift runs across the whole surface. The foot of each blade fades into the ground colour and the blades cast a soft contact shadow on it. Output: Colour.",
+	"longdesc": "Colours grass blades and grows them out of the ground colour. The blade colour comes from the blade height through ONE palette (dark at the foot, bright at the tip). Each blade then gets its own random shift in hue, saturation and lightness (like brick variation: the amount sliders set how far, each blade picks its own random value), with a multiplier per layer; some blades get dry bleached tips and a soft colour drift runs across the whole surface. The foot of each blade fades into the ground colour and the blades cast a soft contact shadow on it. Outputs Colour and Fade (how solid each blade is, for the normal map).",
 	"name": "ground_grasscolour_v1",
 	"node_position": {
 		"x": 0,
@@ -304,6 +508,12 @@
 					"name": "port3",
 					"shortdesc": "Ground",
 					"type": "rgba"
+				},
+				{
+					"longdesc": "Which layer the visible blade is on (the Layer output of a grass blade part)",
+					"name": "port4",
+					"shortdesc": "Layer",
+					"type": "f"
 				}
 			],
 			"seed_int": 0,
@@ -340,53 +550,15 @@
 				"y": -300
 			},
 			"parameters": {
-				"bright_var": 0.25,
-				"cool_palette": {
-					"interpolation": 1,
-					"points": [
-						{
-							"a": 1,
-							"b": 0.14,
-							"g": 0.28,
-							"pos": 0.0,
-							"r": 0.15
-						},
-						{
-							"a": 1,
-							"b": 0.15,
-							"g": 0.4,
-							"pos": 0.25,
-							"r": 0.23
-						},
-						{
-							"a": 1,
-							"b": 0.2,
-							"g": 0.55,
-							"pos": 0.5,
-							"r": 0.36
-						},
-						{
-							"a": 1,
-							"b": 0.26,
-							"g": 0.68,
-							"pos": 0.75,
-							"r": 0.51
-						},
-						{
-							"a": 1,
-							"b": 0.38,
-							"g": 0.82,
-							"pos": 1.0,
-							"r": 0.69
-						}
-					],
-					"type": "Gradient"
-				},
 				"drift_amt": 0.4,
 				"drift_scale": 3,
 				"foot_sharp": 3.2,
 				"foot_start": 0.05,
-				"hue_var": 0.5,
+				"hue_amt": 0.04,
+				"k_back": 1.0,
+				"k_front": 1.0,
+				"k_mid": 1.0,
+				"lit_amt": 0.12,
 				"palette": {
 					"interpolation": 1,
 					"points": [
@@ -428,8 +600,11 @@
 					],
 					"type": "Gradient"
 				},
+				"sat_amt": 0.15,
 				"sec_foot": 0,
+				"sec_lay": 0,
 				"sec_pal": 0,
+				"sec_patch": 0,
 				"sec_tip": 0,
 				"sec_var": 0,
 				"shadow": 0.3,
@@ -441,48 +616,7 @@
 					"r": 0.82,
 					"type": "Color"
 				},
-				"tip_start": 0.55,
-				"warm_palette": {
-					"interpolation": 1,
-					"points": [
-						{
-							"a": 1,
-							"b": 0.1,
-							"g": 0.3,
-							"pos": 0.0,
-							"r": 0.25
-						},
-						{
-							"a": 1,
-							"b": 0.12,
-							"g": 0.42,
-							"pos": 0.25,
-							"r": 0.36
-						},
-						{
-							"a": 1,
-							"b": 0.16,
-							"g": 0.56,
-							"pos": 0.5,
-							"r": 0.51
-						},
-						{
-							"a": 1,
-							"b": 0.22,
-							"g": 0.72,
-							"pos": 0.75,
-							"r": 0.68
-						},
-						{
-							"a": 1,
-							"b": 0.33,
-							"g": 0.86,
-							"pos": 1.0,
-							"r": 0.85
-						}
-					],
-					"type": "Gradient"
-				}
+				"tip_start": 0.55
 			},
 			"seed_int": 0,
 			"type": "remote",
@@ -501,68 +635,106 @@
 							"widget": "gradient"
 						}
 					],
-					"longdesc": "Blade colour from the foot (left) to the tip (right)",
+					"longdesc": "Blade colour from the foot (left) to the tip (right). Darker lower layers come from the blade height, not from separate palettes",
 					"name": "palette",
 					"shortdesc": "Palette",
 					"type": "linked_control"
 				},
 				{
-					"label": "Cool palette",
-					"linked_widgets": [
-						{
-							"node": "cool_ramp",
-							"widget": "gradient"
-						}
-					],
-					"longdesc": "The palette blades with a low random value shift towards (blue-green)",
-					"name": "cool_palette",
-					"shortdesc": "Cool palette",
-					"type": "linked_control"
-				},
-				{
-					"label": "Warm palette",
-					"linked_widgets": [
-						{
-							"node": "warm_ramp",
-							"widget": "gradient"
-						}
-					],
-					"longdesc": "The palette blades with a high random value shift towards (yellow-olive)",
-					"name": "warm_palette",
-					"shortdesc": "Warm palette",
-					"type": "linked_control"
-				},
-				{
-					"label": "Variation",
+					"label": "Per-blade variation",
 					"name": "sec_var",
-					"shortdesc": "Variation",
+					"shortdesc": "Per-blade variation",
 					"type": "section"
 				},
 				{
-					"label": "Hue variation",
+					"label": "Hue",
 					"linked_widgets": [
 						{
 							"node": "hue_c",
 							"widget": "default_in1"
 						}
 					],
-					"longdesc": "How far each blade shifts towards the cool or warm palette (0 = every blade the same palette)",
-					"name": "hue_var",
-					"shortdesc": "Hue variation",
+					"longdesc": "How far each blade hue is shifted at random (in turns of the colour wheel: 0.04 = about 14 degrees either way; 0 = no variation)",
+					"name": "hue_amt",
+					"shortdesc": "Hue",
 					"type": "linked_control"
 				},
 				{
-					"label": "Brightness variation",
+					"label": "Saturation",
 					"linked_widgets": [
 						{
-							"node": "bright",
-							"widget": "amount"
+							"node": "sat_c",
+							"widget": "default_in1"
 						}
 					],
-					"longdesc": "Random darkening per blade",
-					"name": "bright_var",
-					"shortdesc": "Brightness variation",
+					"longdesc": "How far each blade saturation is shifted at random (0 = none)",
+					"name": "sat_amt",
+					"shortdesc": "Saturation",
 					"type": "linked_control"
+				},
+				{
+					"label": "Lightness",
+					"linked_widgets": [
+						{
+							"node": "lit_c",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "How far each blade lightness is shifted at random (0 = none)",
+					"name": "lit_amt",
+					"shortdesc": "Lightness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Variation per layer",
+					"name": "sec_lay",
+					"shortdesc": "Variation per layer",
+					"type": "section"
+				},
+				{
+					"label": "Front layer",
+					"linked_widgets": [
+						{
+							"node": "kf_c",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "Multiplier of the variation on the front blades (1 = as set above, 0 = none)",
+					"name": "k_front",
+					"shortdesc": "Front layer",
+					"type": "linked_control"
+				},
+				{
+					"label": "Middle layer",
+					"linked_widgets": [
+						{
+							"node": "km_c",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "Multiplier of the variation on the middle blades",
+					"name": "k_mid",
+					"shortdesc": "Middle layer",
+					"type": "linked_control"
+				},
+				{
+					"label": "Back layer",
+					"linked_widgets": [
+						{
+							"node": "kb_c",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "Multiplier of the variation on the back blades",
+					"name": "k_back",
+					"shortdesc": "Back layer",
+					"type": "linked_control"
+				},
+				{
+					"label": "Patches",
+					"name": "sec_patch",
+					"shortdesc": "Patches",
+					"type": "section"
 				},
 				{
 					"label": "Patch variation",
@@ -747,111 +919,9 @@
 			"type": "colorize"
 		},
 		{
-			"name": "cool_ramp",
+			"name": "l2",
 			"node_position": {
 				"x": 520,
-				"y": 0
-			},
-			"parameters": {
-				"gradient": {
-					"interpolation": 1,
-					"points": [
-						{
-							"a": 1,
-							"b": 0.14,
-							"g": 0.28,
-							"pos": 0.0,
-							"r": 0.15
-						},
-						{
-							"a": 1,
-							"b": 0.15,
-							"g": 0.4,
-							"pos": 0.25,
-							"r": 0.23
-						},
-						{
-							"a": 1,
-							"b": 0.2,
-							"g": 0.55,
-							"pos": 0.5,
-							"r": 0.36
-						},
-						{
-							"a": 1,
-							"b": 0.26,
-							"g": 0.68,
-							"pos": 0.75,
-							"r": 0.51
-						},
-						{
-							"a": 1,
-							"b": 0.38,
-							"g": 0.82,
-							"pos": 1.0,
-							"r": 0.69
-						}
-					],
-					"type": "Gradient"
-				}
-			},
-			"type": "colorize"
-		},
-		{
-			"name": "warm_ramp",
-			"node_position": {
-				"x": 780,
-				"y": 0
-			},
-			"parameters": {
-				"gradient": {
-					"interpolation": 1,
-					"points": [
-						{
-							"a": 1,
-							"b": 0.1,
-							"g": 0.3,
-							"pos": 0.0,
-							"r": 0.25
-						},
-						{
-							"a": 1,
-							"b": 0.12,
-							"g": 0.42,
-							"pos": 0.25,
-							"r": 0.36
-						},
-						{
-							"a": 1,
-							"b": 0.16,
-							"g": 0.56,
-							"pos": 0.5,
-							"r": 0.51
-						},
-						{
-							"a": 1,
-							"b": 0.22,
-							"g": 0.72,
-							"pos": 0.75,
-							"r": 0.68
-						},
-						{
-							"a": 1,
-							"b": 0.33,
-							"g": 0.86,
-							"pos": 1.0,
-							"r": 0.85
-						}
-					],
-					"type": "Gradient"
-				}
-			},
-			"type": "colorize"
-		},
-		{
-			"name": "hr2",
-			"node_position": {
-				"x": 1040,
 				"y": 0
 			},
 			"parameters": {
@@ -863,9 +933,9 @@
 			"type": "math"
 		},
 		{
-			"name": "mc0",
+			"name": "wb",
 			"node_position": {
-				"x": 1300,
+				"x": 780,
 				"y": 0
 			},
 			"parameters": {
@@ -877,9 +947,9 @@
 			"type": "math"
 		},
 		{
-			"name": "mw0",
+			"name": "wf",
 			"node_position": {
-				"x": 1560,
+				"x": 1040,
 				"y": 0
 			},
 			"parameters": {
@@ -891,37 +961,79 @@
 			"type": "math"
 		},
 		{
-			"name": "hue_c",
+			"name": "wbf",
 			"node_position": {
-				"x": 1820,
+				"x": 1300,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
-				"default_in1": 0.5,
+				"default_in1": 0,
 				"default_in2": 0,
 				"op": 0
 			},
 			"type": "math"
 		},
 		{
-			"name": "mc",
+			"name": "wm",
+			"node_position": {
+				"x": 1560,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1.0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "kb_c",
+			"node_position": {
+				"x": 1820,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1.0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "km_c",
 			"node_position": {
 				"x": 2080,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
-				"default_in1": 0,
+				"default_in1": 1.0,
 				"default_in2": 0,
-				"op": 2
+				"op": 0
 			},
 			"type": "math"
 		},
 		{
-			"name": "mw",
+			"name": "kf_c",
 			"node_position": {
 				"x": 2340,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1.0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "sb",
+			"node_position": {
+				"x": 2600,
 				"y": 0
 			},
 			"parameters": {
@@ -933,45 +1045,357 @@
 			"type": "math"
 		},
 		{
-			"name": "cool_mix",
-			"node_position": {
-				"x": 2600,
-				"y": 0
-			},
-			"parameters": {
-				"amount": 1,
-				"blend_type": 0
-			},
-			"type": "blend"
-		},
-		{
-			"name": "warm_mix",
+			"name": "sm",
 			"node_position": {
 				"x": 2860,
 				"y": 0
 			},
 			"parameters": {
-				"amount": 1,
-				"blend_type": 0
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
 			},
-			"type": "blend"
+			"type": "math"
 		},
 		{
-			"name": "bright",
+			"name": "sf",
 			"node_position": {
 				"x": 3120,
 				"y": 0
 			},
 			"parameters": {
-				"amount": 0.25,
-				"blend_type": 2
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
 			},
-			"type": "blend"
+			"type": "math"
+		},
+		{
+			"name": "sbm",
+			"node_position": {
+				"x": 3380,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "sc",
+			"node_position": {
+				"x": 3640,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "to_hsv",
+			"node_position": {
+				"x": 3900,
+				"y": 0
+			},
+			"parameters": {
+				"param0": 1
+			},
+			"type": "convert_from_rgb"
+		},
+		{
+			"name": "dec_hsv",
+			"node_position": {
+				"x": 4160,
+				"y": 0
+			},
+			"parameters": {},
+			"type": "decompose"
+		},
+		{
+			"name": "comb",
+			"node_position": {
+				"x": 4420,
+				"y": 0
+			},
+			"parameters": {},
+			"type": "combine"
+		},
+		{
+			"name": "to_rgb",
+			"node_position": {
+				"x": 4680,
+				"y": 0
+			},
+			"parameters": {
+				"param0": 1
+			},
+			"type": "convert_to_rgb"
+		},
+		{
+			"name": "hue_c",
+			"node_position": {
+				"x": 4940,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.04,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "hd0",
+			"node_position": {
+				"x": 5200,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "hd1",
+			"node_position": {
+				"x": 5460,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "hd2",
+			"node_position": {
+				"x": 5720,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "hd3",
+			"node_position": {
+				"x": 5980,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 2.0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "hn",
+			"node_position": {
+				"x": 6240,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "sat_c",
+			"node_position": {
+				"x": 6500,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.15,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "sd0",
+			"node_position": {
+				"x": 6760,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "sd1",
+			"node_position": {
+				"x": 7020,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "sd2",
+			"node_position": {
+				"x": 7280,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "sd3",
+			"node_position": {
+				"x": 7540,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 2.0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "sn",
+			"node_position": {
+				"x": 7800,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "lit_c",
+			"node_position": {
+				"x": 8060,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.12,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "vd0",
+			"node_position": {
+				"x": 8320,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "vd1",
+			"node_position": {
+				"x": 8580,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "vd2",
+			"node_position": {
+				"x": 8840,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "vd3",
+			"node_position": {
+				"x": 9100,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 2.0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "vn",
+			"node_position": {
+				"x": 9360,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
 		},
 		{
 			"name": "tp0",
 			"node_position": {
-				"x": 3380,
+				"x": 9620,
 				"y": 0
 			},
 			"parameters": {
@@ -985,7 +1409,7 @@
 		{
 			"name": "tp1",
 			"node_position": {
-				"x": 3640,
+				"x": 9880,
 				"y": 0
 			},
 			"parameters": {
@@ -997,9 +1421,51 @@
 			"type": "math"
 		},
 		{
+			"name": "tr0",
+			"node_position": {
+				"x": 10140,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "tr1",
+			"node_position": {
+				"x": 10400,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 7
+			},
+			"type": "math"
+		},
+		{
+			"name": "tr2",
+			"node_position": {
+				"x": 10660,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 2.0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
 			"name": "tp2",
 			"node_position": {
-				"x": 3900,
+				"x": 10920,
 				"y": 0
 			},
 			"parameters": {
@@ -1013,7 +1479,7 @@
 		{
 			"name": "tip_col",
 			"node_position": {
-				"x": 4160,
+				"x": 11180,
 				"y": 0
 			},
 			"parameters": {
@@ -1030,7 +1496,7 @@
 		{
 			"name": "tips",
 			"node_position": {
-				"x": 4420,
+				"x": 11440,
 				"y": 0
 			},
 			"parameters": {
@@ -1042,7 +1508,7 @@
 		{
 			"name": "drift",
 			"node_position": {
-				"x": 4680,
+				"x": 11700,
 				"y": 0
 			},
 			"parameters": {
@@ -1057,7 +1523,7 @@
 		{
 			"name": "drift_ramp",
 			"node_position": {
-				"x": 4940,
+				"x": 11960,
 				"y": 0
 			},
 			"parameters": {
@@ -1094,7 +1560,7 @@
 		{
 			"name": "drift_mix",
 			"node_position": {
-				"x": 5200,
+				"x": 12220,
 				"y": 0
 			},
 			"parameters": {
@@ -1106,7 +1572,7 @@
 		{
 			"name": "fade0",
 			"node_position": {
-				"x": 5460,
+				"x": 12480,
 				"y": 0
 			},
 			"parameters": {
@@ -1120,7 +1586,7 @@
 		{
 			"name": "fade1",
 			"node_position": {
-				"x": 5720,
+				"x": 12740,
 				"y": 0
 			},
 			"parameters": {
@@ -1134,7 +1600,7 @@
 		{
 			"name": "fade",
 			"node_position": {
-				"x": 5980,
+				"x": 13000,
 				"y": 0
 			},
 			"parameters": {
@@ -1148,7 +1614,7 @@
 		{
 			"name": "sh_shift",
 			"node_position": {
-				"x": 6240,
+				"x": 13260,
 				"y": 0
 			},
 			"parameters": {
@@ -1164,7 +1630,7 @@
 		{
 			"name": "sh_blur",
 			"node_position": {
-				"x": 6500,
+				"x": 13520,
 				"y": 0
 			},
 			"parameters": {
@@ -1178,7 +1644,7 @@
 		{
 			"name": "sh_k",
 			"node_position": {
-				"x": 6760,
+				"x": 13780,
 				"y": 0
 			},
 			"parameters": {
@@ -1192,7 +1658,7 @@
 		{
 			"name": "sh_col",
 			"node_position": {
-				"x": 7020,
+				"x": 14040,
 				"y": 0
 			},
 			"parameters": {
@@ -1209,7 +1675,7 @@
 		{
 			"name": "ground_sh",
 			"node_position": {
-				"x": 7280,
+				"x": 14300,
 				"y": 0
 			},
 			"parameters": {
@@ -1221,7 +1687,7 @@
 		{
 			"name": "final",
 			"node_position": {
-				"x": 7540,
+				"x": 14560,
 				"y": 0
 			},
 			"parameters": {
@@ -1232,53 +1698,15 @@
 		}
 	],
 	"parameters": {
-		"bright_var": 0.25,
-		"cool_palette": {
-			"interpolation": 1,
-			"points": [
-				{
-					"a": 1,
-					"b": 0.14,
-					"g": 0.28,
-					"pos": 0.0,
-					"r": 0.15
-				},
-				{
-					"a": 1,
-					"b": 0.15,
-					"g": 0.4,
-					"pos": 0.25,
-					"r": 0.23
-				},
-				{
-					"a": 1,
-					"b": 0.2,
-					"g": 0.55,
-					"pos": 0.5,
-					"r": 0.36
-				},
-				{
-					"a": 1,
-					"b": 0.26,
-					"g": 0.68,
-					"pos": 0.75,
-					"r": 0.51
-				},
-				{
-					"a": 1,
-					"b": 0.38,
-					"g": 0.82,
-					"pos": 1.0,
-					"r": 0.69
-				}
-			],
-			"type": "Gradient"
-		},
 		"drift_amt": 0.4,
 		"drift_scale": 3,
 		"foot_sharp": 3.2,
 		"foot_start": 0.05,
-		"hue_var": 0.5,
+		"hue_amt": 0.04,
+		"k_back": 1.0,
+		"k_front": 1.0,
+		"k_mid": 1.0,
+		"lit_amt": 0.12,
 		"palette": {
 			"interpolation": 1,
 			"points": [
@@ -1320,8 +1748,11 @@
 			],
 			"type": "Gradient"
 		},
+		"sat_amt": 0.15,
 		"sec_foot": 0,
+		"sec_lay": 0,
 		"sec_pal": 0,
+		"sec_patch": 0,
 		"sec_tip": 0,
 		"sec_var": 0,
 		"shadow": 0.3,
@@ -1333,48 +1764,7 @@
 			"r": 0.82,
 			"type": "Color"
 		},
-		"tip_start": 0.55,
-		"warm_palette": {
-			"interpolation": 1,
-			"points": [
-				{
-					"a": 1,
-					"b": 0.1,
-					"g": 0.3,
-					"pos": 0.0,
-					"r": 0.25
-				},
-				{
-					"a": 1,
-					"b": 0.12,
-					"g": 0.42,
-					"pos": 0.25,
-					"r": 0.36
-				},
-				{
-					"a": 1,
-					"b": 0.16,
-					"g": 0.56,
-					"pos": 0.5,
-					"r": 0.51
-				},
-				{
-					"a": 1,
-					"b": 0.22,
-					"g": 0.72,
-					"pos": 0.75,
-					"r": 0.68
-				},
-				{
-					"a": 1,
-					"b": 0.33,
-					"g": 0.86,
-					"pos": 1.0,
-					"r": 0.85
-				}
-			],
-			"type": "Gradient"
-		}
+		"tip_start": 0.55
 	},
 	"scroll_offset": {
 		"x": 0,

@@ -1801,6 +1801,42 @@
 			"to_port": 2
 		},
 		{
+			"from": "vm",
+			"from_port": 0,
+			"to": "lyr_a",
+			"to_port": 0
+		},
+		{
+			"from": "vf",
+			"from_port": 0,
+			"to": "lyr_b",
+			"to_port": 1
+		},
+		{
+			"from": "lyr_a",
+			"from_port": 0,
+			"to": "lyr_c",
+			"to_port": 0
+		},
+		{
+			"from": "lyr_b",
+			"from_port": 0,
+			"to": "lyr_c",
+			"to_port": 1
+		},
+		{
+			"from": "lyr_c",
+			"from_port": 0,
+			"to": "lyr",
+			"to_port": 0
+		},
+		{
+			"from": "vf",
+			"from_port": 0,
+			"to": "lyr",
+			"to_port": 1
+		},
+		{
 			"from": "all",
 			"from_port": 0,
 			"to": "h_buf",
@@ -1823,6 +1859,12 @@
 			"from_port": 0,
 			"to": "gen_outputs",
 			"to_port": 2
+		},
+		{
+			"from": "lyr",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 3
 		}
 	],
 	"label": "Ground Grass Upright v1",
@@ -1869,6 +1911,12 @@
 					"name": "out2",
 					"shortdesc": "Variation",
 					"type": "rgba"
+				},
+				{
+					"longdesc": "Which layer the visible blade is on: 0 back, 0.5 middle, 1 front",
+					"name": "out3",
+					"shortdesc": "Layer",
+					"type": "f"
 				}
 			],
 			"seed_int": 0,
@@ -5223,6 +5271,62 @@
 				"blend_type": 0
 			},
 			"type": "blend"
+		},
+		{
+			"name": "lyr_a",
+			"node_position": {
+				"x": 55900,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "lyr_b",
+			"node_position": {
+				"x": 56160,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1.0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "lyr_c",
+			"node_position": {
+				"x": 56420,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "lyr",
+			"node_position": {
+				"x": 56680,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
 		}
 	],
 	"parameters": {
