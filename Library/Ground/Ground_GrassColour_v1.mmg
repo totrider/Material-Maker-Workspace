@@ -9,8 +9,104 @@
 		{
 			"from": "gen_inputs",
 			"from_port": 0,
-			"to": "base_ramp",
+			"to": "tone_ramp",
 			"to_port": 0
+		},
+		{
+			"from": "dec",
+			"from_port": 0,
+			"to": "tn1",
+			"to_port": 0
+		},
+		{
+			"from": "dec",
+			"from_port": 1,
+			"to": "tn2",
+			"to_port": 0
+		},
+		{
+			"from": "dec",
+			"from_port": 2,
+			"to": "tn3",
+			"to_port": 0
+		},
+		{
+			"from": "tn1",
+			"from_port": 0,
+			"to": "tn4",
+			"to_port": 0
+		},
+		{
+			"from": "tn2",
+			"from_port": 0,
+			"to": "tn4",
+			"to_port": 1
+		},
+		{
+			"from": "tn4",
+			"from_port": 0,
+			"to": "tn5",
+			"to_port": 0
+		},
+		{
+			"from": "tn3",
+			"from_port": 0,
+			"to": "tn5",
+			"to_port": 1
+		},
+		{
+			"from": "tn5",
+			"from_port": 0,
+			"to": "tn6",
+			"to_port": 0
+		},
+		{
+			"from": "tn6",
+			"from_port": 0,
+			"to": "tn7",
+			"to_port": 0
+		},
+		{
+			"from": "tn7",
+			"from_port": 0,
+			"to": "tn8",
+			"to_port": 0
+		},
+		{
+			"from": "tspread",
+			"from_port": 0,
+			"to": "tn8",
+			"to_port": 1
+		},
+		{
+			"from": "tn8",
+			"from_port": 0,
+			"to": "tn9",
+			"to_port": 0
+		},
+		{
+			"from": "tcenter",
+			"from_port": 0,
+			"to": "tn9",
+			"to_port": 1
+		},
+		{
+			"from": "tn9",
+			"from_port": 0,
+			"to": "tint_ramp",
+			"to_port": 0
+		},
+		{
+			"from": "tint_ramp",
+			"from_port": 0,
+			"to": "tinted",
+			"to_port": 0
+		},
+		{
+			"from": "tone_ramp",
+			"from_port": 0,
+			"to": "tinted",
+			"to_port": 1
 		},
 		{
 			"from": "gen_inputs",
@@ -109,7 +205,7 @@
 			"to_port": 1
 		},
 		{
-			"from": "base_ramp",
+			"from": "tinted",
 			"from_port": 0,
 			"to": "to_hsv",
 			"to_port": 0
@@ -211,13 +307,67 @@
 			"to_port": 0
 		},
 		{
-			"from": "dec_hsv",
-			"from_port": 1,
-			"to": "sn",
+			"from": "sd3",
+			"from_port": 0,
+			"to": "sdp",
 			"to_port": 0
 		},
 		{
 			"from": "sd3",
+			"from_port": 0,
+			"to": "sdn",
+			"to_port": 0
+		},
+		{
+			"from": "dec_hsv",
+			"from_port": 1,
+			"to": "som",
+			"to_port": 1
+		},
+		{
+			"from": "sdp",
+			"from_port": 0,
+			"to": "sup",
+			"to_port": 0
+		},
+		{
+			"from": "som",
+			"from_port": 0,
+			"to": "sup",
+			"to_port": 1
+		},
+		{
+			"from": "sdn",
+			"from_port": 0,
+			"to": "sdw",
+			"to_port": 0
+		},
+		{
+			"from": "dec_hsv",
+			"from_port": 1,
+			"to": "sdw",
+			"to_port": 1
+		},
+		{
+			"from": "dec_hsv",
+			"from_port": 1,
+			"to": "sn1",
+			"to_port": 0
+		},
+		{
+			"from": "sup",
+			"from_port": 0,
+			"to": "sn1",
+			"to_port": 1
+		},
+		{
+			"from": "sn1",
+			"from_port": 0,
+			"to": "sn",
+			"to_port": 0
+		},
+		{
+			"from": "sdw",
 			"from_port": 0,
 			"to": "sn",
 			"to_port": 1
@@ -265,13 +415,67 @@
 			"to_port": 0
 		},
 		{
-			"from": "dec_hsv",
-			"from_port": 2,
-			"to": "vn",
+			"from": "vd3",
+			"from_port": 0,
+			"to": "vdp",
 			"to_port": 0
 		},
 		{
 			"from": "vd3",
+			"from_port": 0,
+			"to": "vdn",
+			"to_port": 0
+		},
+		{
+			"from": "dec_hsv",
+			"from_port": 2,
+			"to": "vom",
+			"to_port": 1
+		},
+		{
+			"from": "vdp",
+			"from_port": 0,
+			"to": "vup",
+			"to_port": 0
+		},
+		{
+			"from": "vom",
+			"from_port": 0,
+			"to": "vup",
+			"to_port": 1
+		},
+		{
+			"from": "vdn",
+			"from_port": 0,
+			"to": "vdw",
+			"to_port": 0
+		},
+		{
+			"from": "dec_hsv",
+			"from_port": 2,
+			"to": "vdw",
+			"to_port": 1
+		},
+		{
+			"from": "dec_hsv",
+			"from_port": 2,
+			"to": "vn1",
+			"to_port": 0
+		},
+		{
+			"from": "vup",
+			"from_port": 0,
+			"to": "vn1",
+			"to_port": 1
+		},
+		{
+			"from": "vn1",
+			"from_port": 0,
+			"to": "vn",
+			"to_port": 0
+		},
+		{
+			"from": "vdw",
 			"from_port": 0,
 			"to": "vn",
 			"to_port": 1
@@ -362,6 +566,36 @@
 		},
 		{
 			"from": "drift",
+			"from_port": 0,
+			"to": "pc1",
+			"to_port": 0
+		},
+		{
+			"from": "pcenter",
+			"from_port": 0,
+			"to": "pc1",
+			"to_port": 1
+		},
+		{
+			"from": "pc1",
+			"from_port": 0,
+			"to": "pc2",
+			"to_port": 0
+		},
+		{
+			"from": "pcon",
+			"from_port": 0,
+			"to": "pc2",
+			"to_port": 1
+		},
+		{
+			"from": "pc2",
+			"from_port": 0,
+			"to": "pc3",
+			"to_port": 0
+		},
+		{
+			"from": "pc3",
 			"from_port": 0,
 			"to": "drift_ramp",
 			"to_port": 0
@@ -551,6 +785,37 @@
 			},
 			"parameters": {
 				"drift_amt": 0.4,
+				"drift_bal": 0.5,
+				"drift_col": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.9,
+							"g": 0.82,
+							"pos": 0.0,
+							"r": 0.78
+						},
+						{
+							"a": 1,
+							"b": 1.0,
+							"g": 1.0,
+							"pos": 0.5,
+							"r": 1.0
+						},
+						{
+							"a": 1,
+							"b": 0.8,
+							"g": 0.96,
+							"pos": 1.0,
+							"r": 1.0
+						}
+					],
+					"type": "Gradient"
+				},
+				"drift_con": 1.0,
+				"drift_detail": 3,
+				"drift_rough": 0.55,
 				"drift_scale": 3,
 				"foot_sharp": 3.2,
 				"foot_start": 0.05,
@@ -559,47 +824,6 @@
 				"k_front": 1.0,
 				"k_mid": 1.0,
 				"lit_amt": 0.12,
-				"palette": {
-					"interpolation": 1,
-					"points": [
-						{
-							"a": 1,
-							"b": 0.12,
-							"g": 0.3,
-							"pos": 0.0,
-							"r": 0.2
-						},
-						{
-							"a": 1,
-							"b": 0.13,
-							"g": 0.42,
-							"pos": 0.25,
-							"r": 0.3
-						},
-						{
-							"a": 1,
-							"b": 0.16,
-							"g": 0.58,
-							"pos": 0.5,
-							"r": 0.45
-						},
-						{
-							"a": 1,
-							"b": 0.22,
-							"g": 0.74,
-							"pos": 0.75,
-							"r": 0.62
-						},
-						{
-							"a": 1,
-							"b": 0.34,
-							"g": 0.86,
-							"pos": 1.0,
-							"r": 0.8
-						}
-					],
-					"type": "Gradient"
-				},
 				"sat_amt": 0.15,
 				"sec_foot": 0,
 				"sec_lay": 0,
@@ -608,6 +832,35 @@
 				"sec_tip": 0,
 				"sec_var": 0,
 				"shadow": 0.3,
+				"tint": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.42,
+							"g": 0.95,
+							"pos": 0.0,
+							"r": 0.95
+						},
+						{
+							"a": 1,
+							"b": 0.42,
+							"g": 0.93,
+							"pos": 0.5,
+							"r": 0.78
+						},
+						{
+							"a": 1,
+							"b": 0.46,
+							"g": 0.9,
+							"pos": 1.0,
+							"r": 0.6
+						}
+					],
+					"type": "Gradient"
+				},
+				"tint_center": 0.5,
+				"tint_spread": 1.0,
 				"tip_amt": 0.35,
 				"tip_colour": {
 					"a": 1,
@@ -616,28 +869,108 @@
 					"r": 0.82,
 					"type": "Color"
 				},
-				"tip_start": 0.55
+				"tip_start": 0.55,
+				"tone": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.25,
+							"g": 0.25,
+							"pos": 0.0,
+							"r": 0.25
+						},
+						{
+							"a": 1,
+							"b": 0.4,
+							"g": 0.4,
+							"pos": 0.25,
+							"r": 0.4
+						},
+						{
+							"a": 1,
+							"b": 0.6,
+							"g": 0.6,
+							"pos": 0.5,
+							"r": 0.6
+						},
+						{
+							"a": 1,
+							"b": 0.8,
+							"g": 0.8,
+							"pos": 0.75,
+							"r": 0.8
+						},
+						{
+							"a": 1,
+							"b": 1.0,
+							"g": 1.0,
+							"pos": 1.0,
+							"r": 1.0
+						}
+					],
+					"type": "Gradient"
+				}
 			},
 			"seed_int": 0,
 			"type": "remote",
 			"widgets": [
 				{
-					"label": "Palette",
+					"label": "Tone and tint",
 					"name": "sec_pal",
-					"shortdesc": "Palette",
+					"shortdesc": "Tone and tint",
 					"type": "section"
 				},
 				{
-					"label": "Palette",
+					"label": "Tone",
 					"linked_widgets": [
 						{
-							"node": "base_ramp",
+							"node": "tone_ramp",
 							"widget": "gradient"
 						}
 					],
-					"longdesc": "Blade colour from the foot (left) to the tip (right). Darker lower layers come from the blade height, not from separate palettes",
-					"name": "palette",
-					"shortdesc": "Palette",
+					"longdesc": "Light and dark along the blade: the foot is on the left, the tip on the right. Use greys; the colour comes from the Tint gradient",
+					"name": "tone",
+					"shortdesc": "Tone",
+					"type": "linked_control"
+				},
+				{
+					"label": "Tint",
+					"linked_widgets": [
+						{
+							"node": "tint_ramp",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "Each blade picks a random colour from this gradient and is tinted by it (add red, blue or any other colours for a more varied or magical look)",
+					"name": "tint",
+					"shortdesc": "Tint",
+					"type": "linked_control"
+				},
+				{
+					"label": "Tint spread",
+					"linked_widgets": [
+						{
+							"node": "tspread",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "How much of the Tint gradient the blades use (1 = all of it, 0 = every blade gets the colour at the Tint centre)",
+					"name": "tint_spread",
+					"shortdesc": "Tint spread",
+					"type": "linked_control"
+				},
+				{
+					"label": "Tint centre",
+					"linked_widgets": [
+						{
+							"node": "tcenter",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "Which part of the Tint gradient the blades centre on (0 = left end, 1 = right end)",
+					"name": "tint_center",
+					"shortdesc": "Tint centre",
 					"type": "linked_control"
 				},
 				{
@@ -767,6 +1100,71 @@
 					"type": "linked_control"
 				},
 				{
+					"label": "Patch detail",
+					"linked_widgets": [
+						{
+							"node": "drift",
+							"widget": "iterations"
+						}
+					],
+					"longdesc": "Number of noise layers: more adds finer blotches inside the big ones",
+					"name": "drift_detail",
+					"shortdesc": "Patch detail",
+					"type": "linked_control"
+				},
+				{
+					"label": "Patch roughness",
+					"linked_widgets": [
+						{
+							"node": "drift",
+							"widget": "persistence"
+						}
+					],
+					"longdesc": "How strong the finer noise layers are (higher = more ragged blotches)",
+					"name": "drift_rough",
+					"shortdesc": "Patch roughness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Blotch contrast",
+					"linked_widgets": [
+						{
+							"node": "pcon",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "How sharply the patches separate into distinct blotches (1 = soft, higher = hard edged blotches, lower = nearly flat)",
+					"name": "drift_con",
+					"shortdesc": "Blotch contrast",
+					"type": "linked_control"
+				},
+				{
+					"label": "Blotch balance",
+					"linked_widgets": [
+						{
+							"node": "pcenter",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "Moves the balance between the two ends of the patch colours: lower = more of the surface gets the bright end, higher = more gets the dark end",
+					"name": "drift_bal",
+					"shortdesc": "Blotch balance",
+					"type": "linked_control"
+				},
+				{
+					"label": "Patch colours",
+					"linked_widgets": [
+						{
+							"node": "drift_ramp",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "Colours the patches multiply the blades with (dark end, neutral middle, light end)",
+					"name": "drift_col",
+					"shortdesc": "Patch colours",
+					"type": "linked_control"
+				},
+				{
 					"label": "Tips",
 					"name": "sec_tip",
 					"shortdesc": "Tips",
@@ -868,7 +1266,7 @@
 			"type": "decompose"
 		},
 		{
-			"name": "base_ramp",
+			"name": "tone_ramp",
 			"node_position": {
 				"x": 260,
 				"y": 0
@@ -879,38 +1277,38 @@
 					"points": [
 						{
 							"a": 1,
-							"b": 0.12,
-							"g": 0.3,
+							"b": 0.25,
+							"g": 0.25,
 							"pos": 0.0,
-							"r": 0.2
+							"r": 0.25
 						},
 						{
 							"a": 1,
-							"b": 0.13,
-							"g": 0.42,
+							"b": 0.4,
+							"g": 0.4,
 							"pos": 0.25,
-							"r": 0.3
+							"r": 0.4
 						},
 						{
 							"a": 1,
-							"b": 0.16,
-							"g": 0.58,
+							"b": 0.6,
+							"g": 0.6,
 							"pos": 0.5,
-							"r": 0.45
+							"r": 0.6
 						},
 						{
 							"a": 1,
-							"b": 0.22,
-							"g": 0.74,
+							"b": 0.8,
+							"g": 0.8,
 							"pos": 0.75,
-							"r": 0.62
+							"r": 0.8
 						},
 						{
 							"a": 1,
-							"b": 0.34,
-							"g": 0.86,
+							"b": 1.0,
+							"g": 1.0,
 							"pos": 1.0,
-							"r": 0.8
+							"r": 1.0
 						}
 					],
 					"type": "Gradient"
@@ -919,7 +1317,7 @@
 			"type": "colorize"
 		},
 		{
-			"name": "l2",
+			"name": "tn1",
 			"node_position": {
 				"x": 520,
 				"y": 0
@@ -927,41 +1325,41 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 2.0,
+				"default_in2": 13.37,
 				"op": 2
 			},
 			"type": "math"
 		},
 		{
-			"name": "wb",
+			"name": "tn2",
 			"node_position": {
 				"x": 780,
 				"y": 0
 			},
 			"parameters": {
-				"clamp": true,
-				"default_in1": 1.0,
-				"default_in2": 0,
-				"op": 1
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 7.1,
+				"op": 2
 			},
 			"type": "math"
 		},
 		{
-			"name": "wf",
+			"name": "tn3",
 			"node_position": {
 				"x": 1040,
 				"y": 0
 			},
 			"parameters": {
-				"clamp": true,
+				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 1.0,
-				"op": 1
+				"default_in2": 3.7,
+				"op": 2
 			},
 			"type": "math"
 		},
 		{
-			"name": "wbf",
+			"name": "tn4",
 			"node_position": {
 				"x": 1300,
 				"y": 0
@@ -975,49 +1373,49 @@
 			"type": "math"
 		},
 		{
-			"name": "wm",
+			"name": "tn5",
 			"node_position": {
 				"x": 1560,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
-				"default_in1": 1.0,
+				"default_in1": 0,
 				"default_in2": 0,
-				"op": 1
+				"op": 0
 			},
 			"type": "math"
 		},
 		{
-			"name": "kb_c",
+			"name": "tn6",
 			"node_position": {
 				"x": 1820,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
-				"default_in1": 1.0,
+				"default_in1": 0,
 				"default_in2": 0,
-				"op": 0
+				"op": 12
 			},
 			"type": "math"
 		},
 		{
-			"name": "km_c",
+			"name": "tn7",
 			"node_position": {
 				"x": 2080,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
-				"default_in1": 1.0,
-				"default_in2": 0,
-				"op": 0
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
 			},
 			"type": "math"
 		},
 		{
-			"name": "kf_c",
+			"name": "tspread",
 			"node_position": {
 				"x": 2340,
 				"y": 0
@@ -1031,7 +1429,7 @@
 			"type": "math"
 		},
 		{
-			"name": "sb",
+			"name": "tn8",
 			"node_position": {
 				"x": 2600,
 				"y": 0
@@ -1045,9 +1443,212 @@
 			"type": "math"
 		},
 		{
-			"name": "sm",
+			"name": "tcenter",
 			"node_position": {
 				"x": 2860,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.5,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "tn9",
+			"node_position": {
+				"x": 3120,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "tint_ramp",
+			"node_position": {
+				"x": 3380,
+				"y": 0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.42,
+							"g": 0.95,
+							"pos": 0.0,
+							"r": 0.95
+						},
+						{
+							"a": 1,
+							"b": 0.42,
+							"g": 0.93,
+							"pos": 0.5,
+							"r": 0.78
+						},
+						{
+							"a": 1,
+							"b": 0.46,
+							"g": 0.9,
+							"pos": 1.0,
+							"r": 0.6
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"type": "colorize"
+		},
+		{
+			"name": "tinted",
+			"node_position": {
+				"x": 3640,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 1,
+				"blend_type": 2
+			},
+			"type": "blend"
+		},
+		{
+			"name": "l2",
+			"node_position": {
+				"x": 3900,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 2.0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "wb",
+			"node_position": {
+				"x": 4160,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 1.0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "wf",
+			"node_position": {
+				"x": 4420,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 1.0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "wbf",
+			"node_position": {
+				"x": 4680,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "wm",
+			"node_position": {
+				"x": 4940,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1.0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "kb_c",
+			"node_position": {
+				"x": 5200,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1.0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "km_c",
+			"node_position": {
+				"x": 5460,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1.0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "kf_c",
+			"node_position": {
+				"x": 5720,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1.0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "sb",
+			"node_position": {
+				"x": 5980,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "sm",
+			"node_position": {
+				"x": 6240,
 				"y": 0
 			},
 			"parameters": {
@@ -1061,7 +1662,7 @@
 		{
 			"name": "sf",
 			"node_position": {
-				"x": 3120,
+				"x": 6500,
 				"y": 0
 			},
 			"parameters": {
@@ -1075,7 +1676,7 @@
 		{
 			"name": "sbm",
 			"node_position": {
-				"x": 3380,
+				"x": 6760,
 				"y": 0
 			},
 			"parameters": {
@@ -1089,7 +1690,7 @@
 		{
 			"name": "sc",
 			"node_position": {
-				"x": 3640,
+				"x": 7020,
 				"y": 0
 			},
 			"parameters": {
@@ -1103,7 +1704,7 @@
 		{
 			"name": "to_hsv",
 			"node_position": {
-				"x": 3900,
+				"x": 7280,
 				"y": 0
 			},
 			"parameters": {
@@ -1114,7 +1715,7 @@
 		{
 			"name": "dec_hsv",
 			"node_position": {
-				"x": 4160,
+				"x": 7540,
 				"y": 0
 			},
 			"parameters": {},
@@ -1123,7 +1724,7 @@
 		{
 			"name": "comb",
 			"node_position": {
-				"x": 4420,
+				"x": 7800,
 				"y": 0
 			},
 			"parameters": {},
@@ -1132,7 +1733,7 @@
 		{
 			"name": "to_rgb",
 			"node_position": {
-				"x": 4680,
+				"x": 8060,
 				"y": 0
 			},
 			"parameters": {
@@ -1143,7 +1744,7 @@
 		{
 			"name": "hue_c",
 			"node_position": {
-				"x": 4940,
+				"x": 8320,
 				"y": 0
 			},
 			"parameters": {
@@ -1157,7 +1758,7 @@
 		{
 			"name": "hd0",
 			"node_position": {
-				"x": 5200,
+				"x": 8580,
 				"y": 0
 			},
 			"parameters": {
@@ -1171,7 +1772,7 @@
 		{
 			"name": "hd1",
 			"node_position": {
-				"x": 5460,
+				"x": 8840,
 				"y": 0
 			},
 			"parameters": {
@@ -1185,7 +1786,7 @@
 		{
 			"name": "hd2",
 			"node_position": {
-				"x": 5720,
+				"x": 9100,
 				"y": 0
 			},
 			"parameters": {
@@ -1199,7 +1800,7 @@
 		{
 			"name": "hd3",
 			"node_position": {
-				"x": 5980,
+				"x": 9360,
 				"y": 0
 			},
 			"parameters": {
@@ -1213,7 +1814,7 @@
 		{
 			"name": "hn",
 			"node_position": {
-				"x": 6240,
+				"x": 9620,
 				"y": 0
 			},
 			"parameters": {
@@ -1227,7 +1828,7 @@
 		{
 			"name": "sat_c",
 			"node_position": {
-				"x": 6500,
+				"x": 9880,
 				"y": 0
 			},
 			"parameters": {
@@ -1241,7 +1842,7 @@
 		{
 			"name": "sd0",
 			"node_position": {
-				"x": 6760,
+				"x": 10140,
 				"y": 0
 			},
 			"parameters": {
@@ -1255,7 +1856,7 @@
 		{
 			"name": "sd1",
 			"node_position": {
-				"x": 7020,
+				"x": 10400,
 				"y": 0
 			},
 			"parameters": {
@@ -1269,7 +1870,7 @@
 		{
 			"name": "sd2",
 			"node_position": {
-				"x": 7280,
+				"x": 10660,
 				"y": 0
 			},
 			"parameters": {
@@ -1283,7 +1884,7 @@
 		{
 			"name": "sd3",
 			"node_position": {
-				"x": 7540,
+				"x": 10920,
 				"y": 0
 			},
 			"parameters": {
@@ -1295,9 +1896,93 @@
 			"type": "math"
 		},
 		{
+			"name": "sdp",
+			"node_position": {
+				"x": 11180,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "sdn",
+			"node_position": {
+				"x": 11440,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.0,
+				"op": 13
+			},
+			"type": "math"
+		},
+		{
+			"name": "som",
+			"node_position": {
+				"x": 11700,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1.0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "sup",
+			"node_position": {
+				"x": 11960,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "sdw",
+			"node_position": {
+				"x": 12220,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "sn1",
+			"node_position": {
+				"x": 12480,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
 			"name": "sn",
 			"node_position": {
-				"x": 7800,
+				"x": 12740,
 				"y": 0
 			},
 			"parameters": {
@@ -1311,7 +1996,7 @@
 		{
 			"name": "lit_c",
 			"node_position": {
-				"x": 8060,
+				"x": 13000,
 				"y": 0
 			},
 			"parameters": {
@@ -1325,7 +2010,7 @@
 		{
 			"name": "vd0",
 			"node_position": {
-				"x": 8320,
+				"x": 13260,
 				"y": 0
 			},
 			"parameters": {
@@ -1339,7 +2024,7 @@
 		{
 			"name": "vd1",
 			"node_position": {
-				"x": 8580,
+				"x": 13520,
 				"y": 0
 			},
 			"parameters": {
@@ -1353,7 +2038,7 @@
 		{
 			"name": "vd2",
 			"node_position": {
-				"x": 8840,
+				"x": 13780,
 				"y": 0
 			},
 			"parameters": {
@@ -1367,7 +2052,7 @@
 		{
 			"name": "vd3",
 			"node_position": {
-				"x": 9100,
+				"x": 14040,
 				"y": 0
 			},
 			"parameters": {
@@ -1379,9 +2064,93 @@
 			"type": "math"
 		},
 		{
+			"name": "vdp",
+			"node_position": {
+				"x": 14300,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "vdn",
+			"node_position": {
+				"x": 14560,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.0,
+				"op": 13
+			},
+			"type": "math"
+		},
+		{
+			"name": "vom",
+			"node_position": {
+				"x": 14820,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1.0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "vup",
+			"node_position": {
+				"x": 15080,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "vdw",
+			"node_position": {
+				"x": 15340,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "vn1",
+			"node_position": {
+				"x": 15600,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
 			"name": "vn",
 			"node_position": {
-				"x": 9360,
+				"x": 15860,
 				"y": 0
 			},
 			"parameters": {
@@ -1395,7 +2164,7 @@
 		{
 			"name": "tp0",
 			"node_position": {
-				"x": 9620,
+				"x": 16120,
 				"y": 0
 			},
 			"parameters": {
@@ -1409,7 +2178,7 @@
 		{
 			"name": "tp1",
 			"node_position": {
-				"x": 9880,
+				"x": 16380,
 				"y": 0
 			},
 			"parameters": {
@@ -1423,7 +2192,7 @@
 		{
 			"name": "tr0",
 			"node_position": {
-				"x": 10140,
+				"x": 16640,
 				"y": 0
 			},
 			"parameters": {
@@ -1437,7 +2206,7 @@
 		{
 			"name": "tr1",
 			"node_position": {
-				"x": 10400,
+				"x": 16900,
 				"y": 0
 			},
 			"parameters": {
@@ -1451,7 +2220,7 @@
 		{
 			"name": "tr2",
 			"node_position": {
-				"x": 10660,
+				"x": 17160,
 				"y": 0
 			},
 			"parameters": {
@@ -1465,7 +2234,7 @@
 		{
 			"name": "tp2",
 			"node_position": {
-				"x": 10920,
+				"x": 17420,
 				"y": 0
 			},
 			"parameters": {
@@ -1479,7 +2248,7 @@
 		{
 			"name": "tip_col",
 			"node_position": {
-				"x": 11180,
+				"x": 17680,
 				"y": 0
 			},
 			"parameters": {
@@ -1496,7 +2265,7 @@
 		{
 			"name": "tips",
 			"node_position": {
-				"x": 11440,
+				"x": 17940,
 				"y": 0
 			},
 			"parameters": {
@@ -1508,7 +2277,7 @@
 		{
 			"name": "drift",
 			"node_position": {
-				"x": 11700,
+				"x": 18200,
 				"y": 0
 			},
 			"parameters": {
@@ -1521,9 +2290,79 @@
 			"type": "fbm"
 		},
 		{
+			"name": "pcenter",
+			"node_position": {
+				"x": 18460,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.5,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "pcon",
+			"node_position": {
+				"x": 18720,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1.0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "pc1",
+			"node_position": {
+				"x": 18980,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "pc2",
+			"node_position": {
+				"x": 19240,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "pc3",
+			"node_position": {
+				"x": 19500,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
 			"name": "drift_ramp",
 			"node_position": {
-				"x": 11960,
+				"x": 19760,
 				"y": 0
 			},
 			"parameters": {
@@ -1560,7 +2399,7 @@
 		{
 			"name": "drift_mix",
 			"node_position": {
-				"x": 12220,
+				"x": 20020,
 				"y": 0
 			},
 			"parameters": {
@@ -1572,7 +2411,7 @@
 		{
 			"name": "fade0",
 			"node_position": {
-				"x": 12480,
+				"x": 20280,
 				"y": 0
 			},
 			"parameters": {
@@ -1586,7 +2425,7 @@
 		{
 			"name": "fade1",
 			"node_position": {
-				"x": 12740,
+				"x": 20540,
 				"y": 0
 			},
 			"parameters": {
@@ -1600,7 +2439,7 @@
 		{
 			"name": "fade",
 			"node_position": {
-				"x": 13000,
+				"x": 20800,
 				"y": 0
 			},
 			"parameters": {
@@ -1614,7 +2453,7 @@
 		{
 			"name": "sh_shift",
 			"node_position": {
-				"x": 13260,
+				"x": 21060,
 				"y": 0
 			},
 			"parameters": {
@@ -1630,7 +2469,7 @@
 		{
 			"name": "sh_blur",
 			"node_position": {
-				"x": 13520,
+				"x": 21320,
 				"y": 0
 			},
 			"parameters": {
@@ -1644,7 +2483,7 @@
 		{
 			"name": "sh_k",
 			"node_position": {
-				"x": 13780,
+				"x": 21580,
 				"y": 0
 			},
 			"parameters": {
@@ -1658,7 +2497,7 @@
 		{
 			"name": "sh_col",
 			"node_position": {
-				"x": 14040,
+				"x": 21840,
 				"y": 0
 			},
 			"parameters": {
@@ -1675,7 +2514,7 @@
 		{
 			"name": "ground_sh",
 			"node_position": {
-				"x": 14300,
+				"x": 22100,
 				"y": 0
 			},
 			"parameters": {
@@ -1687,7 +2526,7 @@
 		{
 			"name": "final",
 			"node_position": {
-				"x": 14560,
+				"x": 22360,
 				"y": 0
 			},
 			"parameters": {
@@ -1699,6 +2538,37 @@
 	],
 	"parameters": {
 		"drift_amt": 0.4,
+		"drift_bal": 0.5,
+		"drift_col": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.9,
+					"g": 0.82,
+					"pos": 0.0,
+					"r": 0.78
+				},
+				{
+					"a": 1,
+					"b": 1.0,
+					"g": 1.0,
+					"pos": 0.5,
+					"r": 1.0
+				},
+				{
+					"a": 1,
+					"b": 0.8,
+					"g": 0.96,
+					"pos": 1.0,
+					"r": 1.0
+				}
+			],
+			"type": "Gradient"
+		},
+		"drift_con": 1.0,
+		"drift_detail": 3,
+		"drift_rough": 0.55,
 		"drift_scale": 3,
 		"foot_sharp": 3.2,
 		"foot_start": 0.05,
@@ -1707,47 +2577,6 @@
 		"k_front": 1.0,
 		"k_mid": 1.0,
 		"lit_amt": 0.12,
-		"palette": {
-			"interpolation": 1,
-			"points": [
-				{
-					"a": 1,
-					"b": 0.12,
-					"g": 0.3,
-					"pos": 0.0,
-					"r": 0.2
-				},
-				{
-					"a": 1,
-					"b": 0.13,
-					"g": 0.42,
-					"pos": 0.25,
-					"r": 0.3
-				},
-				{
-					"a": 1,
-					"b": 0.16,
-					"g": 0.58,
-					"pos": 0.5,
-					"r": 0.45
-				},
-				{
-					"a": 1,
-					"b": 0.22,
-					"g": 0.74,
-					"pos": 0.75,
-					"r": 0.62
-				},
-				{
-					"a": 1,
-					"b": 0.34,
-					"g": 0.86,
-					"pos": 1.0,
-					"r": 0.8
-				}
-			],
-			"type": "Gradient"
-		},
 		"sat_amt": 0.15,
 		"sec_foot": 0,
 		"sec_lay": 0,
@@ -1756,6 +2585,35 @@
 		"sec_tip": 0,
 		"sec_var": 0,
 		"shadow": 0.3,
+		"tint": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.42,
+					"g": 0.95,
+					"pos": 0.0,
+					"r": 0.95
+				},
+				{
+					"a": 1,
+					"b": 0.42,
+					"g": 0.93,
+					"pos": 0.5,
+					"r": 0.78
+				},
+				{
+					"a": 1,
+					"b": 0.46,
+					"g": 0.9,
+					"pos": 1.0,
+					"r": 0.6
+				}
+			],
+			"type": "Gradient"
+		},
+		"tint_center": 0.5,
+		"tint_spread": 1.0,
 		"tip_amt": 0.35,
 		"tip_colour": {
 			"a": 1,
@@ -1764,7 +2622,48 @@
 			"r": 0.82,
 			"type": "Color"
 		},
-		"tip_start": 0.55
+		"tip_start": 0.55,
+		"tone": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.25,
+					"g": 0.25,
+					"pos": 0.0,
+					"r": 0.25
+				},
+				{
+					"a": 1,
+					"b": 0.4,
+					"g": 0.4,
+					"pos": 0.25,
+					"r": 0.4
+				},
+				{
+					"a": 1,
+					"b": 0.6,
+					"g": 0.6,
+					"pos": 0.5,
+					"r": 0.6
+				},
+				{
+					"a": 1,
+					"b": 0.8,
+					"g": 0.8,
+					"pos": 0.75,
+					"r": 0.8
+				},
+				{
+					"a": 1,
+					"b": 1.0,
+					"g": 1.0,
+					"pos": 1.0,
+					"r": 1.0
+				}
+			],
+			"type": "Gradient"
+		}
 	},
 	"scroll_offset": {
 		"x": 0,
