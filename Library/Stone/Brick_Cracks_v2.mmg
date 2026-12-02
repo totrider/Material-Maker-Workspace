@@ -31,13 +31,19 @@
 			"to_port": 0
 		},
 		{
+			"from": "w_c",
+			"from_port": 0,
+			"to": "w_u",
+			"to_port": 0
+		},
+		{
 			"from": "wf",
 			"from_port": 0,
 			"to": "wl",
 			"to_port": 0
 		},
 		{
-			"from": "w_c",
+			"from": "w_u",
 			"from_port": 0,
 			"to": "wl",
 			"to_port": 1
@@ -55,10 +61,28 @@
 			"to_port": 1
 		},
 		{
+			"from": "soft_c",
+			"from_port": 0,
+			"to": "soft_u",
+			"to_port": 0
+		},
+		{
+			"from": "soft_u",
+			"from_port": 0,
+			"to": "soft_m",
+			"to_port": 0
+		},
+		{
 			"from": "raw",
 			"from_port": 0,
 			"to": "mask",
 			"to_port": 0
+		},
+		{
+			"from": "soft_m",
+			"from_port": 0,
+			"to": "mask",
+			"to_port": 1
 		},
 		{
 			"from": "gen_inputs",
@@ -105,6 +129,18 @@
 		{
 			"from": "wn",
 			"from_port": 0,
+			"to": "wn2",
+			"to_port": 0
+		},
+		{
+			"from": "wn",
+			"from_port": 0,
+			"to": "wn2",
+			"to_port": 1
+		},
+		{
+			"from": "wn2",
+			"from_port": 0,
 			"to": "wn_i",
 			"to_port": 1
 		},
@@ -122,6 +158,18 @@
 		},
 		{
 			"from": "d_noise",
+			"from_port": 0,
+			"to": "dn_c",
+			"to_port": 0
+		},
+		{
+			"from": "dn_c",
+			"from_port": 0,
+			"to": "dn",
+			"to_port": 0
+		},
+		{
+			"from": "dn",
 			"from_port": 0,
 			"to": "dv",
 			"to_port": 0
@@ -233,8 +281,8 @@
 			},
 			"parameters": {
 				"depth": 0.22,
-				"depth_follow": 0.7,
-				"depth_var": 0.3,
+				"depth_follow": 0.8,
+				"depth_var": 0.4,
 				"depth_var_scale": 9,
 				"gate_value": 0.75,
 				"organic": 0.12,
@@ -244,10 +292,10 @@
 				"sec_profile": 0,
 				"sec_shape": 0,
 				"sec_where": 0,
-				"softness": 0.015,
+				"softness": 0.3,
 				"var_scale": 7,
 				"variation": 0.8,
-				"width": 0.02
+				"width": 0.5
 			},
 			"seed_int": 0,
 			"type": "remote",
@@ -315,7 +363,7 @@
 							"widget": "default_in1"
 						}
 					],
-					"longdesc": "Half width of a crack, in crack-cell units",
+					"longdesc": "Crack thickness: 0.5 is the old default, 0.1 a hairline, 1 a wide split (steps of 0.01 are fine steps now)",
 					"name": "width",
 					"shortdesc": "Width",
 					"type": "linked_control"
@@ -442,8 +490,8 @@
 					"label": "Softness",
 					"linked_widgets": [
 						{
-							"node": "mask",
-							"widget": "default_in2"
+							"node": "soft_c",
+							"widget": "default_in1"
 						}
 					],
 					"longdesc": "Lower = crisp, sharp-walled cracks; higher = soft, shallow-sided cracks",
@@ -679,7 +727,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 3.0,
+				"default_in2": 5.0,
 				"op": 2
 			},
 			"type": "math"
@@ -720,16 +768,30 @@
 			},
 			"parameters": {
 				"clamp": false,
-				"default_in1": 0.02,
+				"default_in1": 0.5,
 				"default_in2": 0,
 				"op": 0
 			},
 			"type": "math"
 		},
 		{
-			"name": "wl",
+			"name": "w_u",
 			"node_position": {
 				"x": 2080,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.04,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "wl",
+			"node_position": {
+				"x": 2340,
 				"y": 0
 			},
 			"parameters": {
@@ -743,7 +805,7 @@
 		{
 			"name": "raw",
 			"node_position": {
-				"x": 2340,
+				"x": 2600,
 				"y": 0
 			},
 			"parameters": {
@@ -755,15 +817,57 @@
 			"type": "math"
 		},
 		{
+			"name": "soft_c",
+			"node_position": {
+				"x": 2860,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.3,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "soft_u",
+			"node_position": {
+				"x": 3120,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.05,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "soft_m",
+			"node_position": {
+				"x": 3380,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.0005,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
 			"name": "mask",
 			"node_position": {
-				"x": 2600,
+				"x": 3640,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": true,
 				"default_in1": 0,
-				"default_in2": 0.015,
+				"default_in2": 0,
 				"op": 3
 			},
 			"type": "math"
@@ -771,7 +875,7 @@
 		{
 			"name": "scramble",
 			"node_position": {
-				"x": 2860,
+				"x": 3900,
 				"y": 0
 			},
 			"parameters": {
@@ -785,7 +889,7 @@
 		{
 			"name": "scramble_f",
 			"node_position": {
-				"x": 3120,
+				"x": 4160,
 				"y": 0
 			},
 			"parameters": {
@@ -799,7 +903,7 @@
 		{
 			"name": "gate",
 			"node_position": {
-				"x": 3380,
+				"x": 4420,
 				"y": 0
 			},
 			"parameters": {
@@ -812,7 +916,7 @@
 		{
 			"name": "gated",
 			"node_position": {
-				"x": 3640,
+				"x": 4680,
 				"y": 0
 			},
 			"parameters": {
@@ -826,7 +930,7 @@
 		{
 			"name": "buf",
 			"node_position": {
-				"x": 3900,
+				"x": 4940,
 				"y": 0
 			},
 			"parameters": {
@@ -839,76 +943,19 @@
 		{
 			"name": "wn",
 			"node_position": {
-				"x": 4160,
+				"x": 5200,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": true,
 				"default_in1": 0,
-				"default_in2": 1.6,
+				"default_in2": 1.4,
 				"op": 3
 			},
 			"type": "math"
 		},
 		{
-			"name": "wn_i",
-			"node_position": {
-				"x": 4420,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 1.0,
-				"default_in2": 0,
-				"op": 1
-			},
-			"type": "math"
-		},
-		{
-			"name": "fol",
-			"node_position": {
-				"x": 4680,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0.7,
-				"op": 2
-			},
-			"type": "math"
-		},
-		{
-			"name": "df1",
-			"node_position": {
-				"x": 4940,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 1.0,
-				"default_in2": 0,
-				"op": 1
-			},
-			"type": "math"
-		},
-		{
-			"name": "d_noise",
-			"node_position": {
-				"x": 5200,
-				"y": 0
-			},
-			"parameters": {
-				"iterations": 3,
-				"noise": 1,
-				"persistence": 0.5,
-				"scale_x": 9,
-				"scale_y": 9
-			},
-			"type": "fbm"
-		},
-		{
-			"name": "dv",
+			"name": "wn2",
 			"node_position": {
 				"x": 5460,
 				"y": 0
@@ -916,13 +963,13 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.3,
+				"default_in2": 0,
 				"op": 2
 			},
 			"type": "math"
 		},
 		{
-			"name": "df2",
+			"name": "wn_i",
 			"node_position": {
 				"x": 5720,
 				"y": 0
@@ -936,9 +983,108 @@
 			"type": "math"
 		},
 		{
-			"name": "df",
+			"name": "fol",
 			"node_position": {
 				"x": 5980,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.8,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "df1",
+			"node_position": {
+				"x": 6240,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1.0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "d_noise",
+			"node_position": {
+				"x": 6500,
+				"y": 0
+			},
+			"parameters": {
+				"iterations": 3,
+				"noise": 1,
+				"persistence": 0.5,
+				"scale_x": 9,
+				"scale_y": 9
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "dn_c",
+			"node_position": {
+				"x": 6760,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.3,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "dn",
+			"node_position": {
+				"x": 7020,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.4,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "dv",
+			"node_position": {
+				"x": 7280,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.4,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "df2",
+			"node_position": {
+				"x": 7540,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1.0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "df",
+			"node_position": {
+				"x": 7800,
 				"y": 0
 			},
 			"parameters": {
@@ -952,7 +1098,7 @@
 		{
 			"name": "shaped",
 			"node_position": {
-				"x": 6240,
+				"x": 8060,
 				"y": 0
 			},
 			"parameters": {
@@ -966,7 +1112,7 @@
 		{
 			"name": "deep",
 			"node_position": {
-				"x": 6500,
+				"x": 8320,
 				"y": 0
 			},
 			"parameters": {
@@ -980,8 +1126,8 @@
 	],
 	"parameters": {
 		"depth": 0.22,
-		"depth_follow": 0.7,
-		"depth_var": 0.3,
+		"depth_follow": 0.8,
+		"depth_var": 0.4,
 		"depth_var_scale": 9,
 		"gate_value": 0.75,
 		"organic": 0.12,
@@ -991,10 +1137,10 @@
 		"sec_profile": 0,
 		"sec_shape": 0,
 		"sec_where": 0,
-		"softness": 0.015,
+		"softness": 0.3,
 		"var_scale": 7,
 		"variation": 0.8,
-		"width": 0.02
+		"width": 0.5
 	},
 	"scroll_offset": {
 		"x": 0,
