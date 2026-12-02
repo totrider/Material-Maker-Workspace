@@ -96,3 +96,5 @@ Mostly consistency, but not only. Real differences that matter, handled as usage
 - **Walls** are the main gravity-driven surface: stains and moss run downward or sit on ledges, painted light comes from above (bright top edges, dark bottom edges).
 - **Ceilings** are seen from below, rarely lit directly: darker, lower contrast, soot and water stains, fewer fine details.
 Hand-painted lighting is the one place a floor and a wall genuinely need different bevel shading.
+
+- Grass blades, fragments fix: the "shards" look came from the blade Width of 2.88 (blades wider than their atlas cell come out clipped into blunt wedges); at 1.5 the blades are whole and pointed. Also added a Foot priority length control (a blade foot never wins over a neighbour) and Tip priority now defaults to 0. Wide blades (fur, leaves) need a wider cell: still open.
