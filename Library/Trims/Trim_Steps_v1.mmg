@@ -1,0 +1,550 @@
+{
+	"connections": [
+		{
+			"from": "gy",
+			"from_port": 0,
+			"to": "v_sub",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "v_sub",
+			"to_port": 1
+		},
+		{
+			"from": "v_sub",
+			"from_port": 0,
+			"to": "raw",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "raw",
+			"to_port": 1
+		},
+		{
+			"from": "raw",
+			"from_port": 0,
+			"to": "lt0",
+			"to_port": 0
+		},
+		{
+			"from": "raw",
+			"from_port": 0,
+			"to": "lt1",
+			"to_port": 0
+		},
+		{
+			"from": "lt0",
+			"from_port": 0,
+			"to": "inv0",
+			"to_port": 1
+		},
+		{
+			"from": "lt1",
+			"from_port": 0,
+			"to": "inside",
+			"to_port": 0
+		},
+		{
+			"from": "inv0",
+			"from_port": 0,
+			"to": "inside",
+			"to_port": 1
+		},
+		{
+			"from": "raw",
+			"from_port": 0,
+			"to": "vl",
+			"to_port": 0
+		},
+		{
+			"from": "vl",
+			"from_port": 0,
+			"to": "vn",
+			"to_port": 0
+		},
+		{
+			"from": "n_c",
+			"from_port": 0,
+			"to": "vn",
+			"to_port": 1
+		},
+		{
+			"from": "vn",
+			"from_port": 0,
+			"to": "fl",
+			"to_port": 0
+		},
+		{
+			"from": "n_c",
+			"from_port": 0,
+			"to": "nm1",
+			"to_port": 0
+		},
+		{
+			"from": "fl",
+			"from_port": 0,
+			"to": "cap",
+			"to_port": 0
+		},
+		{
+			"from": "nm1",
+			"from_port": 0,
+			"to": "cap",
+			"to_port": 1
+		},
+		{
+			"from": "cap",
+			"from_port": 0,
+			"to": "steps_s",
+			"to_port": 0
+		},
+		{
+			"from": "nm1",
+			"from_port": 0,
+			"to": "steps_s",
+			"to_port": 1
+		},
+		{
+			"from": "steps_s",
+			"from_port": 0,
+			"to": "sh_d",
+			"to_port": 0
+		},
+		{
+			"from": "depth_c",
+			"from_port": 0,
+			"to": "sh_d",
+			"to_port": 1
+		},
+		{
+			"from": "sh_d",
+			"from_port": 0,
+			"to": "sh_b",
+			"to_port": 0
+		},
+		{
+			"from": "base_c",
+			"from_port": 0,
+			"to": "sh_b",
+			"to_port": 1
+		},
+		{
+			"from": "sh_b",
+			"from_port": 0,
+			"to": "h_out",
+			"to_port": 0
+		},
+		{
+			"from": "inside",
+			"from_port": 0,
+			"to": "h_out",
+			"to_port": 1
+		},
+		{
+			"from": "h_out",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		}
+	],
+	"label": "Trim Steps v1",
+	"longdesc": "Trim sheet strip: a stepped profile (cornice or skirting steps). Draws only inside its own strip (the Strip top and Strip height come from Trim Layout) and is 0 elsewhere, so several strips combine with max. Works in texture units, so shapes keep their proportions whatever the strip height.",
+	"name": "trim_steps_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Top of the strip as a fraction of the sheet height from the top of the image (from Trim Layout)",
+					"name": "port0",
+					"shortdesc": "Strip top",
+					"type": "f"
+				},
+				{
+					"longdesc": "Height of the strip as a fraction of the sheet height (from Trim Layout)",
+					"name": "port1",
+					"shortdesc": "Strip height",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 2000,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Strip height: 0 outside the strip",
+					"name": "out0",
+					"shortdesc": "Height",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"base": 0.25,
+				"depth": 0.5,
+				"steps": 3
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Depth",
+					"linked_widgets": [
+						{
+							"node": "depth_c",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "Height of the raised part above the base",
+					"name": "depth",
+					"shortdesc": "Depth",
+					"type": "linked_control"
+				},
+				{
+					"label": "Base height",
+					"linked_widgets": [
+						{
+							"node": "base_c",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "Height of the flat base of the strip (0 = at the bottom, 1 = at the top)",
+					"name": "base",
+					"shortdesc": "Base height",
+					"type": "linked_control"
+				},
+				{
+					"label": "Steps",
+					"linked_widgets": [
+						{
+							"node": "n_c",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "Number of steps",
+					"name": "steps",
+					"shortdesc": "Steps",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "gx",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"mirror": false,
+				"repeat": 1,
+				"rotate": 0
+			},
+			"type": "gradient"
+		},
+		{
+			"name": "gy",
+			"node_position": {
+				"x": 260,
+				"y": 0
+			},
+			"parameters": {
+				"mirror": false,
+				"repeat": 1,
+				"rotate": 90
+			},
+			"type": "gradient"
+		},
+		{
+			"name": "v_sub",
+			"node_position": {
+				"x": 520,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "raw",
+			"node_position": {
+				"x": 780,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "lt0",
+			"node_position": {
+				"x": 1040,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 15
+			},
+			"type": "math"
+		},
+		{
+			"name": "lt1",
+			"node_position": {
+				"x": 1300,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 1,
+				"op": 15
+			},
+			"type": "math"
+		},
+		{
+			"name": "inv0",
+			"node_position": {
+				"x": 1560,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "inside",
+			"node_position": {
+				"x": 1820,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "vl",
+			"node_position": {
+				"x": 2080,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "n_c",
+			"node_position": {
+				"x": 2340,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 3,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "vn",
+			"node_position": {
+				"x": 2600,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "fl",
+			"node_position": {
+				"x": 2860,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 9
+			},
+			"type": "math"
+		},
+		{
+			"name": "nm1",
+			"node_position": {
+				"x": 3120,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 1,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "cap",
+			"node_position": {
+				"x": 3380,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 13
+			},
+			"type": "math"
+		},
+		{
+			"name": "steps_s",
+			"node_position": {
+				"x": 3640,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "depth_c",
+			"node_position": {
+				"x": 3900,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.5,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "base_c",
+			"node_position": {
+				"x": 4160,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.25,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "sh_d",
+			"node_position": {
+				"x": 4420,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "sh_b",
+			"node_position": {
+				"x": 4680,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "h_out",
+			"node_position": {
+				"x": 4940,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		}
+	],
+	"parameters": {
+		"base": 0.25,
+		"depth": 0.5,
+		"steps": 3
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Trim Steps v1",
+	"type": "graph"
+}

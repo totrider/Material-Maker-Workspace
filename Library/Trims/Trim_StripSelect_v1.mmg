@@ -1,0 +1,4125 @@
+{
+	"connections": [
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "bead",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "bead",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "cove",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "cove",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "plate",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "plate",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "steps",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "steps",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "rivets",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "rivets",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "tiles",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "tiles",
+			"to_port": 1
+		},
+		{
+			"from": "bead",
+			"from_port": 0,
+			"to": "sw1",
+			"to_port": 0
+		},
+		{
+			"from": "cove",
+			"from_port": 0,
+			"to": "sw1",
+			"to_port": 1
+		},
+		{
+			"from": "plate",
+			"from_port": 0,
+			"to": "sw1",
+			"to_port": 2
+		},
+		{
+			"from": "steps",
+			"from_port": 0,
+			"to": "sw2",
+			"to_port": 0
+		},
+		{
+			"from": "rivets",
+			"from_port": 0,
+			"to": "sw2",
+			"to_port": 1
+		},
+		{
+			"from": "tiles",
+			"from_port": 0,
+			"to": "sw2",
+			"to_port": 2
+		},
+		{
+			"from": "sw1",
+			"from_port": 0,
+			"to": "swm",
+			"to_port": 0
+		},
+		{
+			"from": "sw2",
+			"from_port": 0,
+			"to": "swm",
+			"to_port": 1
+		},
+		{
+			"from": "swm",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		}
+	],
+	"label": "Trim Strip Select v1",
+	"longdesc": "One strip of a trim sheet with a dropdown for its kind: Bead, Cove, Plate, Rivets, Steps or Tiles. Strip top and Strip height come from Trim Layout; the output is the strip's height, 0 outside the strip. Depth and Base height apply to every kind; each kind has its own section for the settings that define it (section headers need the custom Material Maker build). Only the chosen kind is computed.",
+	"name": "trim_stripselect_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Strip top (from Trim Layout)",
+					"name": "port0",
+					"shortdesc": "top",
+					"type": "f"
+				},
+				{
+					"longdesc": "Strip height (from Trim Layout)",
+					"name": "port1",
+					"shortdesc": "height",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Strip height map: 0 outside the strip",
+					"name": "out0",
+					"shortdesc": "height",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"base": 0.25,
+				"depth": 0.5,
+				"kind": 0,
+				"plate_bevel": 0.15,
+				"rivets_n": 12,
+				"rivets_size": 0.35,
+				"sec_general": 0,
+				"sec_plate": 0,
+				"sec_rivets": 0,
+				"sec_steps": 0,
+				"sec_tiles": 0,
+				"steps_n": 3,
+				"tiles_bevel": 0.15,
+				"tiles_gap": 0.06,
+				"tiles_n": 6
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "General",
+					"name": "sec_general",
+					"shortdesc": "General",
+					"type": "section"
+				},
+				{
+					"configurations": {
+						"Bead": [
+							{
+								"node": "swm",
+								"value": 0,
+								"widget": "source"
+							},
+							{
+								"node": "sw1",
+								"value": 0,
+								"widget": "source"
+							},
+							{
+								"node": "sw2",
+								"value": 0,
+								"widget": "source"
+							}
+						],
+						"Cove": [
+							{
+								"node": "swm",
+								"value": 0,
+								"widget": "source"
+							},
+							{
+								"node": "sw1",
+								"value": 1,
+								"widget": "source"
+							},
+							{
+								"node": "sw2",
+								"value": 0,
+								"widget": "source"
+							}
+						],
+						"Plate": [
+							{
+								"node": "swm",
+								"value": 0,
+								"widget": "source"
+							},
+							{
+								"node": "sw1",
+								"value": 2,
+								"widget": "source"
+							},
+							{
+								"node": "sw2",
+								"value": 0,
+								"widget": "source"
+							}
+						],
+						"Rivets": [
+							{
+								"node": "swm",
+								"value": 1,
+								"widget": "source"
+							},
+							{
+								"node": "sw1",
+								"value": 0,
+								"widget": "source"
+							},
+							{
+								"node": "sw2",
+								"value": 1,
+								"widget": "source"
+							}
+						],
+						"Steps": [
+							{
+								"node": "swm",
+								"value": 1,
+								"widget": "source"
+							},
+							{
+								"node": "sw1",
+								"value": 0,
+								"widget": "source"
+							},
+							{
+								"node": "sw2",
+								"value": 0,
+								"widget": "source"
+							}
+						],
+						"Tiles": [
+							{
+								"node": "swm",
+								"value": 1,
+								"widget": "source"
+							},
+							{
+								"node": "sw1",
+								"value": 0,
+								"widget": "source"
+							},
+							{
+								"node": "sw2",
+								"value": 2,
+								"widget": "source"
+							}
+						]
+					},
+					"label": "Strip",
+					"linked_widgets": [
+						{
+							"node": "swm",
+							"widget": "source"
+						},
+						{
+							"node": "sw1",
+							"widget": "source"
+						},
+						{
+							"node": "sw2",
+							"widget": "source"
+						}
+					],
+					"longdesc": "Kind of strip: Bead, Cove, Plate, Rivets, Steps or Tiles (only the chosen one is computed).",
+					"name": "kind",
+					"shortdesc": "Strip",
+					"type": "config_control"
+				},
+				{
+					"label": "Depth",
+					"linked_widgets": [
+						{
+							"node": "bead",
+							"widget": "depth"
+						},
+						{
+							"node": "cove",
+							"widget": "depth"
+						},
+						{
+							"node": "plate",
+							"widget": "depth"
+						},
+						{
+							"node": "steps",
+							"widget": "depth"
+						},
+						{
+							"node": "rivets",
+							"widget": "depth"
+						},
+						{
+							"node": "tiles",
+							"widget": "depth"
+						}
+					],
+					"longdesc": "Height of the raised part above the base",
+					"name": "depth",
+					"shortdesc": "Depth",
+					"type": "linked_control"
+				},
+				{
+					"label": "Base height",
+					"linked_widgets": [
+						{
+							"node": "bead",
+							"widget": "base"
+						},
+						{
+							"node": "cove",
+							"widget": "base"
+						},
+						{
+							"node": "plate",
+							"widget": "base"
+						},
+						{
+							"node": "steps",
+							"widget": "base"
+						},
+						{
+							"node": "rivets",
+							"widget": "base"
+						},
+						{
+							"node": "tiles",
+							"widget": "base"
+						}
+					],
+					"longdesc": "Height of the strip's flat base (0 = bottom, 1 = top)",
+					"name": "base",
+					"shortdesc": "Base height",
+					"type": "linked_control"
+				},
+				{
+					"label": "Plate",
+					"name": "sec_plate",
+					"shortdesc": "Plate",
+					"type": "section"
+				},
+				{
+					"label": "Bevel",
+					"linked_widgets": [
+						{
+							"node": "plate",
+							"widget": "bevel"
+						}
+					],
+					"longdesc": "Bevel width as a fraction of the strip height",
+					"name": "plate_bevel",
+					"shortdesc": "Bevel",
+					"type": "linked_control"
+				},
+				{
+					"label": "Steps",
+					"name": "sec_steps",
+					"shortdesc": "Steps",
+					"type": "section"
+				},
+				{
+					"label": "Steps",
+					"linked_widgets": [
+						{
+							"node": "steps",
+							"widget": "steps"
+						}
+					],
+					"longdesc": "Number of steps",
+					"name": "steps_n",
+					"shortdesc": "Steps",
+					"type": "linked_control"
+				},
+				{
+					"label": "Rivets",
+					"name": "sec_rivets",
+					"shortdesc": "Rivets",
+					"type": "section"
+				},
+				{
+					"label": "Count",
+					"linked_widgets": [
+						{
+							"node": "rivets",
+							"widget": "count"
+						}
+					],
+					"longdesc": "Rivets along the strip",
+					"name": "rivets_n",
+					"shortdesc": "Count",
+					"type": "linked_control"
+				},
+				{
+					"label": "Rivet size",
+					"linked_widgets": [
+						{
+							"node": "rivets",
+							"widget": "size"
+						}
+					],
+					"longdesc": "Rivet radius as a fraction of the strip height",
+					"name": "rivets_size",
+					"shortdesc": "Rivet size",
+					"type": "linked_control"
+				},
+				{
+					"label": "Tiles",
+					"name": "sec_tiles",
+					"shortdesc": "Tiles",
+					"type": "section"
+				},
+				{
+					"label": "Count",
+					"linked_widgets": [
+						{
+							"node": "tiles",
+							"widget": "count"
+						}
+					],
+					"longdesc": "Tiles along the strip",
+					"name": "tiles_n",
+					"shortdesc": "Count",
+					"type": "linked_control"
+				},
+				{
+					"label": "Gap width",
+					"linked_widgets": [
+						{
+							"node": "tiles",
+							"widget": "gap"
+						}
+					],
+					"longdesc": "Gap as a fraction of a tile's width",
+					"name": "tiles_gap",
+					"shortdesc": "Gap width",
+					"type": "linked_control"
+				},
+				{
+					"label": "Bevel",
+					"linked_widgets": [
+						{
+							"node": "tiles",
+							"widget": "bevel"
+						}
+					],
+					"longdesc": "Edge bevel",
+					"name": "tiles_bevel",
+					"shortdesc": "Bevel",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"connections": [
+				{
+					"from": "gy",
+					"from_port": 0,
+					"to": "v_sub",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "v_sub",
+					"to_port": 1
+				},
+				{
+					"from": "v_sub",
+					"from_port": 0,
+					"to": "raw",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "raw",
+					"to_port": 1
+				},
+				{
+					"from": "raw",
+					"from_port": 0,
+					"to": "lt0",
+					"to_port": 0
+				},
+				{
+					"from": "raw",
+					"from_port": 0,
+					"to": "lt1",
+					"to_port": 0
+				},
+				{
+					"from": "lt0",
+					"from_port": 0,
+					"to": "inv0",
+					"to_port": 1
+				},
+				{
+					"from": "lt1",
+					"from_port": 0,
+					"to": "inside",
+					"to_port": 0
+				},
+				{
+					"from": "inv0",
+					"from_port": 0,
+					"to": "inside",
+					"to_port": 1
+				},
+				{
+					"from": "raw",
+					"from_port": 0,
+					"to": "vl",
+					"to_port": 0
+				},
+				{
+					"from": "vl",
+					"from_port": 0,
+					"to": "x2",
+					"to_port": 0
+				},
+				{
+					"from": "x2",
+					"from_port": 0,
+					"to": "xs",
+					"to_port": 0
+				},
+				{
+					"from": "xs",
+					"from_port": 0,
+					"to": "bead",
+					"to_port": 0
+				},
+				{
+					"from": "bead",
+					"from_port": 0,
+					"to": "sh_d",
+					"to_port": 0
+				},
+				{
+					"from": "depth_c",
+					"from_port": 0,
+					"to": "sh_d",
+					"to_port": 1
+				},
+				{
+					"from": "sh_d",
+					"from_port": 0,
+					"to": "sh_b",
+					"to_port": 0
+				},
+				{
+					"from": "base_c",
+					"from_port": 0,
+					"to": "sh_b",
+					"to_port": 1
+				},
+				{
+					"from": "sh_b",
+					"from_port": 0,
+					"to": "h_out",
+					"to_port": 0
+				},
+				{
+					"from": "inside",
+					"from_port": 0,
+					"to": "h_out",
+					"to_port": 1
+				},
+				{
+					"from": "h_out",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Trim Bead v1",
+			"longdesc": "Trim sheet strip: a rounded half-cylinder bead (moulding). Draws only inside its own strip (the Strip top and Strip height come from Trim Layout) and is 0 elsewhere, so several strips combine with max. Works in texture units, so shapes keep their proportions whatever the strip height.",
+			"name": "bead",
+			"node_position": {
+				"x": 0,
+				"y": -375.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Top of the strip as a fraction of the sheet height from the top of the image (from Trim Layout)",
+							"name": "port0",
+							"shortdesc": "Strip top",
+							"type": "f"
+						},
+						{
+							"longdesc": "Height of the strip as a fraction of the sheet height (from Trim Layout)",
+							"name": "port1",
+							"shortdesc": "Strip height",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 2000,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Strip height: 0 outside the strip",
+							"name": "out0",
+							"shortdesc": "Height",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"base": 0.25,
+						"depth": 0.5
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Depth",
+							"linked_widgets": [
+								{
+									"node": "depth_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Height of the raised part above the base",
+							"name": "depth",
+							"shortdesc": "Depth",
+							"type": "linked_control"
+						},
+						{
+							"label": "Base height",
+							"linked_widgets": [
+								{
+									"node": "base_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Height of the flat base of the strip (0 = at the bottom, 1 = at the top)",
+							"name": "base",
+							"shortdesc": "Base height",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "gx",
+					"node_position": {
+						"x": 0,
+						"y": 0
+					},
+					"parameters": {
+						"mirror": false,
+						"repeat": 1,
+						"rotate": 0
+					},
+					"type": "gradient"
+				},
+				{
+					"name": "gy",
+					"node_position": {
+						"x": 260,
+						"y": 0
+					},
+					"parameters": {
+						"mirror": false,
+						"repeat": 1,
+						"rotate": 90
+					},
+					"type": "gradient"
+				},
+				{
+					"name": "v_sub",
+					"node_position": {
+						"x": 520,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "raw",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "lt0",
+					"node_position": {
+						"x": 1040,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 15
+					},
+					"type": "math"
+				},
+				{
+					"name": "lt1",
+					"node_position": {
+						"x": 1300,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 1,
+						"op": 15
+					},
+					"type": "math"
+				},
+				{
+					"name": "inv0",
+					"node_position": {
+						"x": 1560,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "inside",
+					"node_position": {
+						"x": 1820,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "vl",
+					"node_position": {
+						"x": 2080,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "x2",
+					"node_position": {
+						"x": 2340,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 2,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "xs",
+					"node_position": {
+						"x": 2600,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 1,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "bead",
+					"node_position": {
+						"x": 2860,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 19
+					},
+					"type": "math"
+				},
+				{
+					"name": "depth_c",
+					"node_position": {
+						"x": 3120,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.5,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "base_c",
+					"node_position": {
+						"x": 3380,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.25,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "sh_d",
+					"node_position": {
+						"x": 3640,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "sh_b",
+					"node_position": {
+						"x": 3900,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "h_out",
+					"node_position": {
+						"x": 4160,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				}
+			],
+			"parameters": {
+				"base": 0.25,
+				"depth": 0.5
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Trim Bead v1",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "gy",
+					"from_port": 0,
+					"to": "v_sub",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "v_sub",
+					"to_port": 1
+				},
+				{
+					"from": "v_sub",
+					"from_port": 0,
+					"to": "raw",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "raw",
+					"to_port": 1
+				},
+				{
+					"from": "raw",
+					"from_port": 0,
+					"to": "lt0",
+					"to_port": 0
+				},
+				{
+					"from": "raw",
+					"from_port": 0,
+					"to": "lt1",
+					"to_port": 0
+				},
+				{
+					"from": "lt0",
+					"from_port": 0,
+					"to": "inv0",
+					"to_port": 1
+				},
+				{
+					"from": "lt1",
+					"from_port": 0,
+					"to": "inside",
+					"to_port": 0
+				},
+				{
+					"from": "inv0",
+					"from_port": 0,
+					"to": "inside",
+					"to_port": 1
+				},
+				{
+					"from": "raw",
+					"from_port": 0,
+					"to": "vl",
+					"to_port": 0
+				},
+				{
+					"from": "vl",
+					"from_port": 0,
+					"to": "x2",
+					"to_port": 0
+				},
+				{
+					"from": "x2",
+					"from_port": 0,
+					"to": "xs",
+					"to_port": 0
+				},
+				{
+					"from": "xs",
+					"from_port": 0,
+					"to": "bead",
+					"to_port": 0
+				},
+				{
+					"from": "bead",
+					"from_port": 0,
+					"to": "cove",
+					"to_port": 1
+				},
+				{
+					"from": "cove",
+					"from_port": 0,
+					"to": "sh_d",
+					"to_port": 0
+				},
+				{
+					"from": "depth_c",
+					"from_port": 0,
+					"to": "sh_d",
+					"to_port": 1
+				},
+				{
+					"from": "sh_d",
+					"from_port": 0,
+					"to": "sh_b",
+					"to_port": 0
+				},
+				{
+					"from": "base_c",
+					"from_port": 0,
+					"to": "sh_b",
+					"to_port": 1
+				},
+				{
+					"from": "sh_b",
+					"from_port": 0,
+					"to": "h_out",
+					"to_port": 0
+				},
+				{
+					"from": "inside",
+					"from_port": 0,
+					"to": "h_out",
+					"to_port": 1
+				},
+				{
+					"from": "h_out",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Trim Cove v1",
+			"longdesc": "Trim sheet strip: a concave scoop (cove moulding). Draws only inside its own strip (the Strip top and Strip height come from Trim Layout) and is 0 elsewhere, so several strips combine with max. Works in texture units, so shapes keep their proportions whatever the strip height.",
+			"name": "cove",
+			"node_position": {
+				"x": 0,
+				"y": -225.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Top of the strip as a fraction of the sheet height from the top of the image (from Trim Layout)",
+							"name": "port0",
+							"shortdesc": "Strip top",
+							"type": "f"
+						},
+						{
+							"longdesc": "Height of the strip as a fraction of the sheet height (from Trim Layout)",
+							"name": "port1",
+							"shortdesc": "Strip height",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 2000,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Strip height: 0 outside the strip",
+							"name": "out0",
+							"shortdesc": "Height",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"base": 0.25,
+						"depth": 0.5
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Depth",
+							"linked_widgets": [
+								{
+									"node": "depth_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Height of the raised part above the base",
+							"name": "depth",
+							"shortdesc": "Depth",
+							"type": "linked_control"
+						},
+						{
+							"label": "Base height",
+							"linked_widgets": [
+								{
+									"node": "base_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Height of the flat base of the strip (0 = at the bottom, 1 = at the top)",
+							"name": "base",
+							"shortdesc": "Base height",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "gx",
+					"node_position": {
+						"x": 0,
+						"y": 0
+					},
+					"parameters": {
+						"mirror": false,
+						"repeat": 1,
+						"rotate": 0
+					},
+					"type": "gradient"
+				},
+				{
+					"name": "gy",
+					"node_position": {
+						"x": 260,
+						"y": 0
+					},
+					"parameters": {
+						"mirror": false,
+						"repeat": 1,
+						"rotate": 90
+					},
+					"type": "gradient"
+				},
+				{
+					"name": "v_sub",
+					"node_position": {
+						"x": 520,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "raw",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "lt0",
+					"node_position": {
+						"x": 1040,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 15
+					},
+					"type": "math"
+				},
+				{
+					"name": "lt1",
+					"node_position": {
+						"x": 1300,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 1,
+						"op": 15
+					},
+					"type": "math"
+				},
+				{
+					"name": "inv0",
+					"node_position": {
+						"x": 1560,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "inside",
+					"node_position": {
+						"x": 1820,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "vl",
+					"node_position": {
+						"x": 2080,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "x2",
+					"node_position": {
+						"x": 2340,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 2,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "xs",
+					"node_position": {
+						"x": 2600,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 1,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "bead",
+					"node_position": {
+						"x": 2860,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 19
+					},
+					"type": "math"
+				},
+				{
+					"name": "cove",
+					"node_position": {
+						"x": 3120,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "depth_c",
+					"node_position": {
+						"x": 3380,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.5,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "base_c",
+					"node_position": {
+						"x": 3640,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.25,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "sh_d",
+					"node_position": {
+						"x": 3900,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "sh_b",
+					"node_position": {
+						"x": 4160,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "h_out",
+					"node_position": {
+						"x": 4420,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				}
+			],
+			"parameters": {
+				"base": 0.25,
+				"depth": 0.5
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Trim Cove v1",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "gy",
+					"from_port": 0,
+					"to": "v_sub",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "v_sub",
+					"to_port": 1
+				},
+				{
+					"from": "v_sub",
+					"from_port": 0,
+					"to": "raw",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "raw",
+					"to_port": 1
+				},
+				{
+					"from": "raw",
+					"from_port": 0,
+					"to": "lt0",
+					"to_port": 0
+				},
+				{
+					"from": "raw",
+					"from_port": 0,
+					"to": "lt1",
+					"to_port": 0
+				},
+				{
+					"from": "lt0",
+					"from_port": 0,
+					"to": "inv0",
+					"to_port": 1
+				},
+				{
+					"from": "lt1",
+					"from_port": 0,
+					"to": "inside",
+					"to_port": 0
+				},
+				{
+					"from": "inv0",
+					"from_port": 0,
+					"to": "inside",
+					"to_port": 1
+				},
+				{
+					"from": "raw",
+					"from_port": 0,
+					"to": "vl",
+					"to_port": 0
+				},
+				{
+					"from": "vl",
+					"from_port": 0,
+					"to": "inv_v",
+					"to_port": 1
+				},
+				{
+					"from": "vl",
+					"from_port": 0,
+					"to": "edge",
+					"to_port": 0
+				},
+				{
+					"from": "inv_v",
+					"from_port": 0,
+					"to": "edge",
+					"to_port": 1
+				},
+				{
+					"from": "edge",
+					"from_port": 0,
+					"to": "ramp",
+					"to_port": 0
+				},
+				{
+					"from": "bev_c",
+					"from_port": 0,
+					"to": "ramp",
+					"to_port": 1
+				},
+				{
+					"from": "ramp",
+					"from_port": 0,
+					"to": "plate_s",
+					"to_port": 0
+				},
+				{
+					"from": "plate_s",
+					"from_port": 0,
+					"to": "sh_d",
+					"to_port": 0
+				},
+				{
+					"from": "depth_c",
+					"from_port": 0,
+					"to": "sh_d",
+					"to_port": 1
+				},
+				{
+					"from": "sh_d",
+					"from_port": 0,
+					"to": "sh_b",
+					"to_port": 0
+				},
+				{
+					"from": "base_c",
+					"from_port": 0,
+					"to": "sh_b",
+					"to_port": 1
+				},
+				{
+					"from": "sh_b",
+					"from_port": 0,
+					"to": "h_out",
+					"to_port": 0
+				},
+				{
+					"from": "inside",
+					"from_port": 0,
+					"to": "h_out",
+					"to_port": 1
+				},
+				{
+					"from": "h_out",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Trim Plate v1",
+			"longdesc": "Trim sheet strip: a flat plate with bevelled edges. Draws only inside its own strip (the Strip top and Strip height come from Trim Layout) and is 0 elsewhere, so several strips combine with max. Works in texture units, so shapes keep their proportions whatever the strip height.",
+			"name": "plate",
+			"node_position": {
+				"x": 0,
+				"y": -75.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Top of the strip as a fraction of the sheet height from the top of the image (from Trim Layout)",
+							"name": "port0",
+							"shortdesc": "Strip top",
+							"type": "f"
+						},
+						{
+							"longdesc": "Height of the strip as a fraction of the sheet height (from Trim Layout)",
+							"name": "port1",
+							"shortdesc": "Strip height",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 2000,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Strip height: 0 outside the strip",
+							"name": "out0",
+							"shortdesc": "Height",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"base": 0.25,
+						"bevel": 0.15,
+						"depth": 0.5
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Depth",
+							"linked_widgets": [
+								{
+									"node": "depth_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Height of the raised part above the base",
+							"name": "depth",
+							"shortdesc": "Depth",
+							"type": "linked_control"
+						},
+						{
+							"label": "Base height",
+							"linked_widgets": [
+								{
+									"node": "base_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Height of the flat base of the strip (0 = at the bottom, 1 = at the top)",
+							"name": "base",
+							"shortdesc": "Base height",
+							"type": "linked_control"
+						},
+						{
+							"label": "Bevel",
+							"linked_widgets": [
+								{
+									"node": "bev_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Width of the bevel as a fraction of the strip height",
+							"name": "bevel",
+							"shortdesc": "Bevel",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "gx",
+					"node_position": {
+						"x": 0,
+						"y": 0
+					},
+					"parameters": {
+						"mirror": false,
+						"repeat": 1,
+						"rotate": 0
+					},
+					"type": "gradient"
+				},
+				{
+					"name": "gy",
+					"node_position": {
+						"x": 260,
+						"y": 0
+					},
+					"parameters": {
+						"mirror": false,
+						"repeat": 1,
+						"rotate": 90
+					},
+					"type": "gradient"
+				},
+				{
+					"name": "v_sub",
+					"node_position": {
+						"x": 520,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "raw",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "lt0",
+					"node_position": {
+						"x": 1040,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 15
+					},
+					"type": "math"
+				},
+				{
+					"name": "lt1",
+					"node_position": {
+						"x": 1300,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 1,
+						"op": 15
+					},
+					"type": "math"
+				},
+				{
+					"name": "inv0",
+					"node_position": {
+						"x": 1560,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "inside",
+					"node_position": {
+						"x": 1820,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "vl",
+					"node_position": {
+						"x": 2080,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "inv_v",
+					"node_position": {
+						"x": 2340,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "edge",
+					"node_position": {
+						"x": 2600,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 13
+					},
+					"type": "math"
+				},
+				{
+					"name": "bev_c",
+					"node_position": {
+						"x": 2860,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.15,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "ramp",
+					"node_position": {
+						"x": 3120,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "plate_s",
+					"node_position": {
+						"x": 3380,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 20
+					},
+					"type": "math"
+				},
+				{
+					"name": "depth_c",
+					"node_position": {
+						"x": 3640,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.5,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "base_c",
+					"node_position": {
+						"x": 3900,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.25,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "sh_d",
+					"node_position": {
+						"x": 4160,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "sh_b",
+					"node_position": {
+						"x": 4420,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "h_out",
+					"node_position": {
+						"x": 4680,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				}
+			],
+			"parameters": {
+				"base": 0.25,
+				"bevel": 0.15,
+				"depth": 0.5
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Trim Plate v1",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "gy",
+					"from_port": 0,
+					"to": "v_sub",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "v_sub",
+					"to_port": 1
+				},
+				{
+					"from": "v_sub",
+					"from_port": 0,
+					"to": "raw",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "raw",
+					"to_port": 1
+				},
+				{
+					"from": "raw",
+					"from_port": 0,
+					"to": "lt0",
+					"to_port": 0
+				},
+				{
+					"from": "raw",
+					"from_port": 0,
+					"to": "lt1",
+					"to_port": 0
+				},
+				{
+					"from": "lt0",
+					"from_port": 0,
+					"to": "inv0",
+					"to_port": 1
+				},
+				{
+					"from": "lt1",
+					"from_port": 0,
+					"to": "inside",
+					"to_port": 0
+				},
+				{
+					"from": "inv0",
+					"from_port": 0,
+					"to": "inside",
+					"to_port": 1
+				},
+				{
+					"from": "raw",
+					"from_port": 0,
+					"to": "vl",
+					"to_port": 0
+				},
+				{
+					"from": "vl",
+					"from_port": 0,
+					"to": "vn",
+					"to_port": 0
+				},
+				{
+					"from": "n_c",
+					"from_port": 0,
+					"to": "vn",
+					"to_port": 1
+				},
+				{
+					"from": "vn",
+					"from_port": 0,
+					"to": "fl",
+					"to_port": 0
+				},
+				{
+					"from": "n_c",
+					"from_port": 0,
+					"to": "nm1",
+					"to_port": 0
+				},
+				{
+					"from": "fl",
+					"from_port": 0,
+					"to": "cap",
+					"to_port": 0
+				},
+				{
+					"from": "nm1",
+					"from_port": 0,
+					"to": "cap",
+					"to_port": 1
+				},
+				{
+					"from": "cap",
+					"from_port": 0,
+					"to": "steps_s",
+					"to_port": 0
+				},
+				{
+					"from": "nm1",
+					"from_port": 0,
+					"to": "steps_s",
+					"to_port": 1
+				},
+				{
+					"from": "steps_s",
+					"from_port": 0,
+					"to": "sh_d",
+					"to_port": 0
+				},
+				{
+					"from": "depth_c",
+					"from_port": 0,
+					"to": "sh_d",
+					"to_port": 1
+				},
+				{
+					"from": "sh_d",
+					"from_port": 0,
+					"to": "sh_b",
+					"to_port": 0
+				},
+				{
+					"from": "base_c",
+					"from_port": 0,
+					"to": "sh_b",
+					"to_port": 1
+				},
+				{
+					"from": "sh_b",
+					"from_port": 0,
+					"to": "h_out",
+					"to_port": 0
+				},
+				{
+					"from": "inside",
+					"from_port": 0,
+					"to": "h_out",
+					"to_port": 1
+				},
+				{
+					"from": "h_out",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Trim Steps v1",
+			"longdesc": "Trim sheet strip: a stepped profile (cornice or skirting steps). Draws only inside its own strip (the Strip top and Strip height come from Trim Layout) and is 0 elsewhere, so several strips combine with max. Works in texture units, so shapes keep their proportions whatever the strip height.",
+			"name": "steps",
+			"node_position": {
+				"x": 0,
+				"y": 75.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Top of the strip as a fraction of the sheet height from the top of the image (from Trim Layout)",
+							"name": "port0",
+							"shortdesc": "Strip top",
+							"type": "f"
+						},
+						{
+							"longdesc": "Height of the strip as a fraction of the sheet height (from Trim Layout)",
+							"name": "port1",
+							"shortdesc": "Strip height",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 2000,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Strip height: 0 outside the strip",
+							"name": "out0",
+							"shortdesc": "Height",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"base": 0.25,
+						"depth": 0.5,
+						"steps": 3
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Depth",
+							"linked_widgets": [
+								{
+									"node": "depth_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Height of the raised part above the base",
+							"name": "depth",
+							"shortdesc": "Depth",
+							"type": "linked_control"
+						},
+						{
+							"label": "Base height",
+							"linked_widgets": [
+								{
+									"node": "base_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Height of the flat base of the strip (0 = at the bottom, 1 = at the top)",
+							"name": "base",
+							"shortdesc": "Base height",
+							"type": "linked_control"
+						},
+						{
+							"label": "Steps",
+							"linked_widgets": [
+								{
+									"node": "n_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Number of steps",
+							"name": "steps",
+							"shortdesc": "Steps",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "gx",
+					"node_position": {
+						"x": 0,
+						"y": 0
+					},
+					"parameters": {
+						"mirror": false,
+						"repeat": 1,
+						"rotate": 0
+					},
+					"type": "gradient"
+				},
+				{
+					"name": "gy",
+					"node_position": {
+						"x": 260,
+						"y": 0
+					},
+					"parameters": {
+						"mirror": false,
+						"repeat": 1,
+						"rotate": 90
+					},
+					"type": "gradient"
+				},
+				{
+					"name": "v_sub",
+					"node_position": {
+						"x": 520,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "raw",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "lt0",
+					"node_position": {
+						"x": 1040,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 15
+					},
+					"type": "math"
+				},
+				{
+					"name": "lt1",
+					"node_position": {
+						"x": 1300,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 1,
+						"op": 15
+					},
+					"type": "math"
+				},
+				{
+					"name": "inv0",
+					"node_position": {
+						"x": 1560,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "inside",
+					"node_position": {
+						"x": 1820,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "vl",
+					"node_position": {
+						"x": 2080,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "n_c",
+					"node_position": {
+						"x": 2340,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 3,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "vn",
+					"node_position": {
+						"x": 2600,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "fl",
+					"node_position": {
+						"x": 2860,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 9
+					},
+					"type": "math"
+				},
+				{
+					"name": "nm1",
+					"node_position": {
+						"x": 3120,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 1,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "cap",
+					"node_position": {
+						"x": 3380,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 13
+					},
+					"type": "math"
+				},
+				{
+					"name": "steps_s",
+					"node_position": {
+						"x": 3640,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "depth_c",
+					"node_position": {
+						"x": 3900,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.5,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "base_c",
+					"node_position": {
+						"x": 4160,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.25,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "sh_d",
+					"node_position": {
+						"x": 4420,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "sh_b",
+					"node_position": {
+						"x": 4680,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "h_out",
+					"node_position": {
+						"x": 4940,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				}
+			],
+			"parameters": {
+				"base": 0.25,
+				"depth": 0.5,
+				"steps": 3
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Trim Steps v1",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "gy",
+					"from_port": 0,
+					"to": "v_sub",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "v_sub",
+					"to_port": 1
+				},
+				{
+					"from": "v_sub",
+					"from_port": 0,
+					"to": "raw",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "raw",
+					"to_port": 1
+				},
+				{
+					"from": "raw",
+					"from_port": 0,
+					"to": "lt0",
+					"to_port": 0
+				},
+				{
+					"from": "raw",
+					"from_port": 0,
+					"to": "lt1",
+					"to_port": 0
+				},
+				{
+					"from": "lt0",
+					"from_port": 0,
+					"to": "inv0",
+					"to_port": 1
+				},
+				{
+					"from": "lt1",
+					"from_port": 0,
+					"to": "inside",
+					"to_port": 0
+				},
+				{
+					"from": "inv0",
+					"from_port": 0,
+					"to": "inside",
+					"to_port": 1
+				},
+				{
+					"from": "raw",
+					"from_port": 0,
+					"to": "vl",
+					"to_port": 0
+				},
+				{
+					"from": "gx",
+					"from_port": 0,
+					"to": "ux",
+					"to_port": 0
+				},
+				{
+					"from": "n_c",
+					"from_port": 0,
+					"to": "ux",
+					"to_port": 1
+				},
+				{
+					"from": "ux",
+					"from_port": 0,
+					"to": "fu",
+					"to_port": 0
+				},
+				{
+					"from": "fu",
+					"from_port": 0,
+					"to": "duc",
+					"to_port": 0
+				},
+				{
+					"from": "duc",
+					"from_port": 0,
+					"to": "du",
+					"to_port": 0
+				},
+				{
+					"from": "n_c",
+					"from_port": 0,
+					"to": "du",
+					"to_port": 1
+				},
+				{
+					"from": "vl",
+					"from_port": 0,
+					"to": "vc",
+					"to_port": 0
+				},
+				{
+					"from": "vc",
+					"from_port": 0,
+					"to": "dv",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "dv",
+					"to_port": 1
+				},
+				{
+					"from": "du",
+					"from_port": 0,
+					"to": "du2",
+					"to_port": 0
+				},
+				{
+					"from": "du",
+					"from_port": 0,
+					"to": "du2",
+					"to_port": 1
+				},
+				{
+					"from": "dv",
+					"from_port": 0,
+					"to": "dv2",
+					"to_port": 0
+				},
+				{
+					"from": "dv",
+					"from_port": 0,
+					"to": "dv2",
+					"to_port": 1
+				},
+				{
+					"from": "du2",
+					"from_port": 0,
+					"to": "r2",
+					"to_port": 0
+				},
+				{
+					"from": "dv2",
+					"from_port": 0,
+					"to": "r2",
+					"to_port": 1
+				},
+				{
+					"from": "r2",
+					"from_port": 0,
+					"to": "r",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "Rr",
+					"to_port": 0
+				},
+				{
+					"from": "rad_c",
+					"from_port": 0,
+					"to": "Rr",
+					"to_port": 1
+				},
+				{
+					"from": "r",
+					"from_port": 0,
+					"to": "q",
+					"to_port": 0
+				},
+				{
+					"from": "Rr",
+					"from_port": 0,
+					"to": "q",
+					"to_port": 1
+				},
+				{
+					"from": "q",
+					"from_port": 0,
+					"to": "dome",
+					"to_port": 0
+				},
+				{
+					"from": "dome",
+					"from_port": 0,
+					"to": "sh_d",
+					"to_port": 0
+				},
+				{
+					"from": "depth_c",
+					"from_port": 0,
+					"to": "sh_d",
+					"to_port": 1
+				},
+				{
+					"from": "sh_d",
+					"from_port": 0,
+					"to": "sh_b",
+					"to_port": 0
+				},
+				{
+					"from": "base_c",
+					"from_port": 0,
+					"to": "sh_b",
+					"to_port": 1
+				},
+				{
+					"from": "sh_b",
+					"from_port": 0,
+					"to": "h_out",
+					"to_port": 0
+				},
+				{
+					"from": "inside",
+					"from_port": 0,
+					"to": "h_out",
+					"to_port": 1
+				},
+				{
+					"from": "h_out",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Trim Rivets v1",
+			"longdesc": "Trim sheet strip: a flat plate with a row of round domed rivets or studs. Draws only inside its own strip (the Strip top and Strip height come from Trim Layout) and is 0 elsewhere, so several strips combine with max. Works in texture units, so shapes keep their proportions whatever the strip height.",
+			"name": "rivets",
+			"node_position": {
+				"x": 0,
+				"y": 225.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Top of the strip as a fraction of the sheet height from the top of the image (from Trim Layout)",
+							"name": "port0",
+							"shortdesc": "Strip top",
+							"type": "f"
+						},
+						{
+							"longdesc": "Height of the strip as a fraction of the sheet height (from Trim Layout)",
+							"name": "port1",
+							"shortdesc": "Strip height",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 2000,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Strip height: 0 outside the strip",
+							"name": "out0",
+							"shortdesc": "Height",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"base": 0.25,
+						"count": 12,
+						"depth": 0.5,
+						"size": 0.35
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Depth",
+							"linked_widgets": [
+								{
+									"node": "depth_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Height of the raised part above the base",
+							"name": "depth",
+							"shortdesc": "Depth",
+							"type": "linked_control"
+						},
+						{
+							"label": "Base height",
+							"linked_widgets": [
+								{
+									"node": "base_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Height of the flat base of the strip (0 = at the bottom, 1 = at the top)",
+							"name": "base",
+							"shortdesc": "Base height",
+							"type": "linked_control"
+						},
+						{
+							"label": "Count",
+							"linked_widgets": [
+								{
+									"node": "n_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Rivets along the strip (per sheet width)",
+							"name": "count",
+							"shortdesc": "Count",
+							"type": "linked_control"
+						},
+						{
+							"label": "Rivet size",
+							"linked_widgets": [
+								{
+									"node": "rad_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Rivet radius as a fraction of the strip height",
+							"name": "size",
+							"shortdesc": "Rivet size",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "gx",
+					"node_position": {
+						"x": 0,
+						"y": 0
+					},
+					"parameters": {
+						"mirror": false,
+						"repeat": 1,
+						"rotate": 0
+					},
+					"type": "gradient"
+				},
+				{
+					"name": "gy",
+					"node_position": {
+						"x": 260,
+						"y": 0
+					},
+					"parameters": {
+						"mirror": false,
+						"repeat": 1,
+						"rotate": 90
+					},
+					"type": "gradient"
+				},
+				{
+					"name": "v_sub",
+					"node_position": {
+						"x": 520,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "raw",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "lt0",
+					"node_position": {
+						"x": 1040,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 15
+					},
+					"type": "math"
+				},
+				{
+					"name": "lt1",
+					"node_position": {
+						"x": 1300,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 1,
+						"op": 15
+					},
+					"type": "math"
+				},
+				{
+					"name": "inv0",
+					"node_position": {
+						"x": 1560,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "inside",
+					"node_position": {
+						"x": 1820,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "vl",
+					"node_position": {
+						"x": 2080,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "n_c",
+					"node_position": {
+						"x": 2340,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 12,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "rad_c",
+					"node_position": {
+						"x": 2600,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.35,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "ux",
+					"node_position": {
+						"x": 2860,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "fu",
+					"node_position": {
+						"x": 3120,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 12
+					},
+					"type": "math"
+				},
+				{
+					"name": "duc",
+					"node_position": {
+						"x": 3380,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.5,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "du",
+					"node_position": {
+						"x": 3640,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "vc",
+					"node_position": {
+						"x": 3900,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.5,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "dv",
+					"node_position": {
+						"x": 4160,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "du2",
+					"node_position": {
+						"x": 4420,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "dv2",
+					"node_position": {
+						"x": 4680,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "r2",
+					"node_position": {
+						"x": 4940,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "r",
+					"node_position": {
+						"x": 5200,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 36
+					},
+					"type": "math"
+				},
+				{
+					"name": "Rr",
+					"node_position": {
+						"x": 5460,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "q",
+					"node_position": {
+						"x": 5720,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "dome",
+					"node_position": {
+						"x": 5980,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 19
+					},
+					"type": "math"
+				},
+				{
+					"name": "depth_c",
+					"node_position": {
+						"x": 6240,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.5,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "base_c",
+					"node_position": {
+						"x": 6500,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.25,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "sh_d",
+					"node_position": {
+						"x": 6760,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "sh_b",
+					"node_position": {
+						"x": 7020,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "h_out",
+					"node_position": {
+						"x": 7280,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				}
+			],
+			"parameters": {
+				"base": 0.25,
+				"count": 12,
+				"depth": 0.5,
+				"size": 0.35
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Trim Rivets v1",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "gy",
+					"from_port": 0,
+					"to": "v_sub",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "v_sub",
+					"to_port": 1
+				},
+				{
+					"from": "v_sub",
+					"from_port": 0,
+					"to": "raw",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "raw",
+					"to_port": 1
+				},
+				{
+					"from": "raw",
+					"from_port": 0,
+					"to": "lt0",
+					"to_port": 0
+				},
+				{
+					"from": "raw",
+					"from_port": 0,
+					"to": "lt1",
+					"to_port": 0
+				},
+				{
+					"from": "lt0",
+					"from_port": 0,
+					"to": "inv0",
+					"to_port": 1
+				},
+				{
+					"from": "lt1",
+					"from_port": 0,
+					"to": "inside",
+					"to_port": 0
+				},
+				{
+					"from": "inv0",
+					"from_port": 0,
+					"to": "inside",
+					"to_port": 1
+				},
+				{
+					"from": "raw",
+					"from_port": 0,
+					"to": "vl",
+					"to_port": 0
+				},
+				{
+					"from": "gx",
+					"from_port": 0,
+					"to": "ux",
+					"to_port": 0
+				},
+				{
+					"from": "n_c",
+					"from_port": 0,
+					"to": "ux",
+					"to_port": 1
+				},
+				{
+					"from": "ux",
+					"from_port": 0,
+					"to": "fu",
+					"to_port": 0
+				},
+				{
+					"from": "fu",
+					"from_port": 0,
+					"to": "inv_fu",
+					"to_port": 1
+				},
+				{
+					"from": "fu",
+					"from_port": 0,
+					"to": "eu",
+					"to_port": 0
+				},
+				{
+					"from": "inv_fu",
+					"from_port": 0,
+					"to": "eu",
+					"to_port": 1
+				},
+				{
+					"from": "eu",
+					"from_port": 0,
+					"to": "eu_g",
+					"to_port": 0
+				},
+				{
+					"from": "gap_c",
+					"from_port": 0,
+					"to": "eu_g",
+					"to_port": 1
+				},
+				{
+					"from": "eu_g",
+					"from_port": 0,
+					"to": "ru",
+					"to_port": 0
+				},
+				{
+					"from": "bev_c",
+					"from_port": 0,
+					"to": "ru",
+					"to_port": 1
+				},
+				{
+					"from": "vl",
+					"from_port": 0,
+					"to": "inv_v",
+					"to_port": 1
+				},
+				{
+					"from": "vl",
+					"from_port": 0,
+					"to": "ev",
+					"to_port": 0
+				},
+				{
+					"from": "inv_v",
+					"from_port": 0,
+					"to": "ev",
+					"to_port": 1
+				},
+				{
+					"from": "ev",
+					"from_port": 0,
+					"to": "rv",
+					"to_port": 0
+				},
+				{
+					"from": "bev_c",
+					"from_port": 0,
+					"to": "rv",
+					"to_port": 1
+				},
+				{
+					"from": "ru",
+					"from_port": 0,
+					"to": "rmin",
+					"to_port": 0
+				},
+				{
+					"from": "rv",
+					"from_port": 0,
+					"to": "rmin",
+					"to_port": 1
+				},
+				{
+					"from": "rmin",
+					"from_port": 0,
+					"to": "tiles_s",
+					"to_port": 0
+				},
+				{
+					"from": "tiles_s",
+					"from_port": 0,
+					"to": "sh_d",
+					"to_port": 0
+				},
+				{
+					"from": "depth_c",
+					"from_port": 0,
+					"to": "sh_d",
+					"to_port": 1
+				},
+				{
+					"from": "sh_d",
+					"from_port": 0,
+					"to": "sh_b",
+					"to_port": 0
+				},
+				{
+					"from": "base_c",
+					"from_port": 0,
+					"to": "sh_b",
+					"to_port": 1
+				},
+				{
+					"from": "sh_b",
+					"from_port": 0,
+					"to": "h_out",
+					"to_port": 0
+				},
+				{
+					"from": "inside",
+					"from_port": 0,
+					"to": "h_out",
+					"to_port": 1
+				},
+				{
+					"from": "h_out",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Trim Tiles v1",
+			"longdesc": "Trim sheet strip: a row of raised tiles, blocks or panels with gaps and bevelled edges. Draws only inside its own strip (the Strip top and Strip height come from Trim Layout) and is 0 elsewhere, so several strips combine with max. Works in texture units, so shapes keep their proportions whatever the strip height.",
+			"name": "tiles",
+			"node_position": {
+				"x": 0,
+				"y": 375.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Top of the strip as a fraction of the sheet height from the top of the image (from Trim Layout)",
+							"name": "port0",
+							"shortdesc": "Strip top",
+							"type": "f"
+						},
+						{
+							"longdesc": "Height of the strip as a fraction of the sheet height (from Trim Layout)",
+							"name": "port1",
+							"shortdesc": "Strip height",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 2000,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Strip height: 0 outside the strip",
+							"name": "out0",
+							"shortdesc": "Height",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"base": 0.25,
+						"bevel": 0.15,
+						"count": 6,
+						"depth": 0.5,
+						"gap": 0.06
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Depth",
+							"linked_widgets": [
+								{
+									"node": "depth_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Height of the raised part above the base",
+							"name": "depth",
+							"shortdesc": "Depth",
+							"type": "linked_control"
+						},
+						{
+							"label": "Base height",
+							"linked_widgets": [
+								{
+									"node": "base_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Height of the flat base of the strip (0 = at the bottom, 1 = at the top)",
+							"name": "base",
+							"shortdesc": "Base height",
+							"type": "linked_control"
+						},
+						{
+							"label": "Count",
+							"linked_widgets": [
+								{
+									"node": "n_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Tiles along the strip (per sheet width)",
+							"name": "count",
+							"shortdesc": "Count",
+							"type": "linked_control"
+						},
+						{
+							"label": "Gap width",
+							"linked_widgets": [
+								{
+									"node": "gap_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Gap between tiles as a fraction of a tile's width",
+							"name": "gap",
+							"shortdesc": "Gap width",
+							"type": "linked_control"
+						},
+						{
+							"label": "Bevel",
+							"linked_widgets": [
+								{
+									"node": "bev_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Edge bevel as a fraction of the strip height / tile width",
+							"name": "bevel",
+							"shortdesc": "Bevel",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "gx",
+					"node_position": {
+						"x": 0,
+						"y": 0
+					},
+					"parameters": {
+						"mirror": false,
+						"repeat": 1,
+						"rotate": 0
+					},
+					"type": "gradient"
+				},
+				{
+					"name": "gy",
+					"node_position": {
+						"x": 260,
+						"y": 0
+					},
+					"parameters": {
+						"mirror": false,
+						"repeat": 1,
+						"rotate": 90
+					},
+					"type": "gradient"
+				},
+				{
+					"name": "v_sub",
+					"node_position": {
+						"x": 520,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "raw",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "lt0",
+					"node_position": {
+						"x": 1040,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 15
+					},
+					"type": "math"
+				},
+				{
+					"name": "lt1",
+					"node_position": {
+						"x": 1300,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 1,
+						"op": 15
+					},
+					"type": "math"
+				},
+				{
+					"name": "inv0",
+					"node_position": {
+						"x": 1560,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "inside",
+					"node_position": {
+						"x": 1820,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "vl",
+					"node_position": {
+						"x": 2080,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "n_c",
+					"node_position": {
+						"x": 2340,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 6,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "gap_c",
+					"node_position": {
+						"x": 2600,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.06,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "bev_c",
+					"node_position": {
+						"x": 2860,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.15,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "ux",
+					"node_position": {
+						"x": 3120,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "fu",
+					"node_position": {
+						"x": 3380,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 12
+					},
+					"type": "math"
+				},
+				{
+					"name": "inv_fu",
+					"node_position": {
+						"x": 3640,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "eu",
+					"node_position": {
+						"x": 3900,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 13
+					},
+					"type": "math"
+				},
+				{
+					"name": "eu_g",
+					"node_position": {
+						"x": 4160,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "ru",
+					"node_position": {
+						"x": 4420,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "inv_v",
+					"node_position": {
+						"x": 4680,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "ev",
+					"node_position": {
+						"x": 4940,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 13
+					},
+					"type": "math"
+				},
+				{
+					"name": "rv",
+					"node_position": {
+						"x": 5200,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "rmin",
+					"node_position": {
+						"x": 5460,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 13
+					},
+					"type": "math"
+				},
+				{
+					"name": "tiles_s",
+					"node_position": {
+						"x": 5720,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 20
+					},
+					"type": "math"
+				},
+				{
+					"name": "depth_c",
+					"node_position": {
+						"x": 5980,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.5,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "base_c",
+					"node_position": {
+						"x": 6240,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.25,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "sh_d",
+					"node_position": {
+						"x": 6500,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "sh_b",
+					"node_position": {
+						"x": 6760,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "h_out",
+					"node_position": {
+						"x": 7020,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				}
+			],
+			"parameters": {
+				"base": 0.25,
+				"bevel": 0.15,
+				"count": 6,
+				"depth": 0.5,
+				"gap": 0.06
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Trim Tiles v1",
+			"type": "graph"
+		},
+		{
+			"name": "sw1",
+			"node_position": {
+				"x": 900,
+				"y": 200
+			},
+			"parameters": {
+				"choices": 3,
+				"outputs": 1,
+				"source": 0
+			},
+			"type": "switch"
+		},
+		{
+			"name": "sw2",
+			"node_position": {
+				"x": 900,
+				"y": 200
+			},
+			"parameters": {
+				"choices": 3,
+				"outputs": 1,
+				"source": 0
+			},
+			"type": "switch"
+		},
+		{
+			"name": "swm",
+			"node_position": {
+				"x": 900,
+				"y": 200
+			},
+			"parameters": {
+				"choices": 2,
+				"outputs": 1,
+				"source": 0
+			},
+			"type": "switch"
+		}
+	],
+	"parameters": {
+		"base": 0.25,
+		"depth": 0.5,
+		"kind": 0,
+		"plate_bevel": 0.15,
+		"rivets_n": 12,
+		"rivets_size": 0.35,
+		"sec_general": 0,
+		"sec_plate": 0,
+		"sec_rivets": 0,
+		"sec_steps": 0,
+		"sec_tiles": 0,
+		"steps_n": 3,
+		"tiles_bevel": 0.15,
+		"tiles_gap": 0.06,
+		"tiles_n": 6
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Trim Strip Select v1",
+	"type": "graph"
+}
