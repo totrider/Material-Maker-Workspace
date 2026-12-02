@@ -180,6 +180,8 @@
 			"parameters": {
 				"c_depth": 0.22,
 				"c_dvar": 0.4,
+				"c_floor_rough": 0.4,
+				"c_floor_v": 0.6,
 				"c_follow": 0.8,
 				"c_gate": 0.75,
 				"c_lop": 0.7,
@@ -420,6 +422,32 @@
 					"longdesc": "0 = both walls slope the same; higher = one wall steep, the other a long gentle slope (random side)",
 					"name": "c_lop",
 					"shortdesc": "Lopsided",
+					"type": "linked_control"
+				},
+				{
+					"label": "Pointed bottom",
+					"linked_widgets": [
+						{
+							"node": "cracks",
+							"widget": "floor_v"
+						}
+					],
+					"longdesc": "0 = flat floor in wide stretches; higher = deepens to a point along the centre",
+					"name": "c_floor_v",
+					"shortdesc": "Pointed bottom",
+					"type": "linked_control"
+				},
+				{
+					"label": "Rough bottom",
+					"linked_widgets": [
+						{
+							"node": "cracks",
+							"widget": "floor_rough"
+						}
+					],
+					"longdesc": "Rubble-like bumps inside the crack (0 = smooth)",
+					"name": "c_floor_rough",
+					"shortdesc": "Rough bottom",
 					"type": "linked_control"
 				},
 				{
@@ -1410,13 +1438,79 @@
 					"to_port": 0
 				},
 				{
+					"from": "core",
+					"from_port": 0,
+					"to": "core_s",
+					"to_port": 0
+				},
+				{
+					"from": "wobble",
+					"from_port": 0,
+					"to": "cd",
+					"to_port": 0
+				},
+				{
+					"from": "core_s",
+					"from_port": 0,
+					"to": "cd",
+					"to_port": 1
+				},
+				{
+					"from": "cd",
+					"from_port": 0,
+					"to": "vee",
+					"to_port": 0
+				},
+				{
+					"from": "vee",
+					"from_port": 0,
+					"to": "vf",
+					"to_port": 1
+				},
+				{
+					"from": "floor_noise",
+					"from_port": 0,
+					"to": "fr",
+					"to_port": 0
+				},
+				{
+					"from": "fr",
+					"from_port": 0,
+					"to": "ff",
+					"to_port": 1
+				},
+				{
 					"from": "wall",
+					"from_port": 0,
+					"to": "m1",
+					"to_port": 0
+				},
+				{
+					"from": "present",
+					"from_port": 0,
+					"to": "m1",
+					"to_port": 1
+				},
+				{
+					"from": "m1",
+					"from_port": 0,
+					"to": "m2",
+					"to_port": 0
+				},
+				{
+					"from": "vf",
+					"from_port": 0,
+					"to": "m2",
+					"to_port": 1
+				},
+				{
+					"from": "m2",
 					"from_port": 0,
 					"to": "mask",
 					"to_port": 0
 				},
 				{
-					"from": "present",
+					"from": "ff",
 					"from_port": 0,
 					"to": "mask",
 					"to_port": 1
@@ -1621,6 +1715,9 @@
 						"depth_follow": 0.8,
 						"depth_var": 0.4,
 						"depth_var_scale": 9,
+						"floor_rough": 0.4,
+						"floor_scale": 32,
+						"floor_v": 0.6,
 						"gate_value": 0.75,
 						"lopsided": 0.7,
 						"organic": 0.12,
@@ -1856,6 +1953,49 @@
 							"longdesc": "0 = both walls of a crack slope the same; higher = one wall steep and the other a long gentle slope, which side is random per crack",
 							"name": "lopsided",
 							"shortdesc": "Lopsided",
+							"type": "linked_control"
+						},
+						{
+							"label": "Pointed bottom",
+							"linked_widgets": [
+								{
+									"node": "vee",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "0 = flat floor in wide stretches (a cut groove); higher = the crack keeps deepening to a point along its centre",
+							"name": "floor_v",
+							"shortdesc": "Pointed bottom",
+							"type": "linked_control"
+						},
+						{
+							"label": "Rough bottom",
+							"linked_widgets": [
+								{
+									"node": "fr",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "Rubble-like bumps inside the crack so its floor and walls are not smooth (0 = smooth)",
+							"name": "floor_rough",
+							"shortdesc": "Rough bottom",
+							"type": "linked_control"
+						},
+						{
+							"label": "Rough bottom scale",
+							"linked_widgets": [
+								{
+									"node": "floor_noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "floor_noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Size of the bumps inside the crack (higher = finer)",
+							"name": "floor_scale",
+							"shortdesc": "Rough bottom scale",
 							"type": "linked_control"
 						}
 					]
@@ -2555,35 +2695,35 @@
 					"type": "math"
 				},
 				{
-					"name": "mask",
+					"name": "core_s",
 					"node_position": {
 						"x": 7020,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.001,
+						"op": 14
+					},
+					"type": "math"
+				},
+				{
+					"name": "cd",
+					"node_position": {
+						"x": 7280,
 						"y": 0
 					},
 					"parameters": {
 						"clamp": true,
 						"default_in1": 0,
 						"default_in2": 0,
-						"op": 2
-					},
-					"type": "math"
-				},
-				{
-					"name": "scramble",
-					"node_position": {
-						"x": 7280,
-						"y": 0
-					},
-					"parameters": {
-						"clamp": false,
-						"default_in1": 0,
-						"default_in2": 0.137,
 						"op": 3
 					},
 					"type": "math"
 				},
 				{
-					"name": "scramble_f",
+					"name": "vee",
 					"node_position": {
 						"x": 7540,
 						"y": 0
@@ -2591,67 +2731,70 @@
 					"parameters": {
 						"clamp": false,
 						"default_in1": 0,
-						"default_in2": 0,
-						"op": 12
-					},
-					"type": "math"
-				},
-				{
-					"name": "gate",
-					"node_position": {
-						"x": 7800,
-						"y": 0
-					},
-					"parameters": {
-						"invert": false,
-						"value": 0.75,
-						"width": 0.02
-					},
-					"type": "tones_step"
-				},
-				{
-					"name": "gated",
-					"node_position": {
-						"x": 8060,
-						"y": 0
-					},
-					"parameters": {
-						"clamp": true,
-						"default_in1": 0,
-						"default_in2": 0,
+						"default_in2": 0.6,
 						"op": 2
 					},
 					"type": "math"
 				},
 				{
-					"name": "buf",
+					"name": "vf",
+					"node_position": {
+						"x": 7800,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1.0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "floor_noise",
+					"node_position": {
+						"x": 8060,
+						"y": 0
+					},
+					"parameters": {
+						"iterations": 2,
+						"noise": 2,
+						"persistence": 0.5,
+						"scale_x": 32,
+						"scale_y": 32
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "fr",
 					"node_position": {
 						"x": 8320,
 						"y": 0
 					},
 					"parameters": {
-						"f32": true,
-						"lod": 0,
-						"size": 9
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.4,
+						"op": 2
 					},
-					"type": "buffer"
+					"type": "math"
 				},
 				{
-					"name": "wn",
+					"name": "ff",
 					"node_position": {
 						"x": 8580,
 						"y": 0
 					},
 					"parameters": {
-						"clamp": true,
-						"default_in1": 0,
-						"default_in2": 1.4,
-						"op": 3
+						"clamp": false,
+						"default_in1": 1.0,
+						"default_in2": 0,
+						"op": 1
 					},
 					"type": "math"
 				},
 				{
-					"name": "wn2",
+					"name": "m1",
 					"node_position": {
 						"x": 8840,
 						"y": 0
@@ -2665,9 +2808,133 @@
 					"type": "math"
 				},
 				{
-					"name": "wn_i",
+					"name": "m2",
 					"node_position": {
 						"x": 9100,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "mask",
+					"node_position": {
+						"x": 9360,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "scramble",
+					"node_position": {
+						"x": 9620,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.137,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "scramble_f",
+					"node_position": {
+						"x": 9880,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 12
+					},
+					"type": "math"
+				},
+				{
+					"name": "gate",
+					"node_position": {
+						"x": 10140,
+						"y": 0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.75,
+						"width": 0.02
+					},
+					"type": "tones_step"
+				},
+				{
+					"name": "gated",
+					"node_position": {
+						"x": 10400,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "buf",
+					"node_position": {
+						"x": 10660,
+						"y": 0
+					},
+					"parameters": {
+						"f32": true,
+						"lod": 0,
+						"size": 9
+					},
+					"type": "buffer"
+				},
+				{
+					"name": "wn",
+					"node_position": {
+						"x": 10920,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 1.4,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "wn2",
+					"node_position": {
+						"x": 11180,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "wn_i",
+					"node_position": {
+						"x": 11440,
 						"y": 0
 					},
 					"parameters": {
@@ -2681,7 +2948,7 @@
 				{
 					"name": "fol",
 					"node_position": {
-						"x": 9360,
+						"x": 11700,
 						"y": 0
 					},
 					"parameters": {
@@ -2695,7 +2962,7 @@
 				{
 					"name": "df1",
 					"node_position": {
-						"x": 9620,
+						"x": 11960,
 						"y": 0
 					},
 					"parameters": {
@@ -2709,7 +2976,7 @@
 				{
 					"name": "d_noise",
 					"node_position": {
-						"x": 9880,
+						"x": 12220,
 						"y": 0
 					},
 					"parameters": {
@@ -2724,7 +2991,7 @@
 				{
 					"name": "dn_c",
 					"node_position": {
-						"x": 10140,
+						"x": 12480,
 						"y": 0
 					},
 					"parameters": {
@@ -2738,7 +3005,7 @@
 				{
 					"name": "dn",
 					"node_position": {
-						"x": 10400,
+						"x": 12740,
 						"y": 0
 					},
 					"parameters": {
@@ -2752,7 +3019,7 @@
 				{
 					"name": "dv",
 					"node_position": {
-						"x": 10660,
+						"x": 13000,
 						"y": 0
 					},
 					"parameters": {
@@ -2766,7 +3033,7 @@
 				{
 					"name": "df2",
 					"node_position": {
-						"x": 10920,
+						"x": 13260,
 						"y": 0
 					},
 					"parameters": {
@@ -2780,7 +3047,7 @@
 				{
 					"name": "df",
 					"node_position": {
-						"x": 11180,
+						"x": 13520,
 						"y": 0
 					},
 					"parameters": {
@@ -2794,7 +3061,7 @@
 				{
 					"name": "shaped",
 					"node_position": {
-						"x": 11440,
+						"x": 13780,
 						"y": 0
 					},
 					"parameters": {
@@ -2808,7 +3075,7 @@
 				{
 					"name": "deep",
 					"node_position": {
-						"x": 11700,
+						"x": 14040,
 						"y": 0
 					},
 					"parameters": {
@@ -2825,6 +3092,9 @@
 				"depth_follow": 0.8,
 				"depth_var": 0.4,
 				"depth_var_scale": 9,
+				"floor_rough": 0.4,
+				"floor_scale": 32,
+				"floor_v": 0.6,
 				"gate_value": 0.75,
 				"lopsided": 0.7,
 				"organic": 0.12,
@@ -2905,6 +3175,8 @@
 	"parameters": {
 		"c_depth": 0.22,
 		"c_dvar": 0.4,
+		"c_floor_rough": 0.4,
+		"c_floor_v": 0.6,
 		"c_follow": 0.8,
 		"c_gate": 0.75,
 		"c_lop": 0.7,
