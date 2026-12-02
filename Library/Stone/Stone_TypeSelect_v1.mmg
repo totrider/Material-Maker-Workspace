@@ -1,0 +1,3314 @@
+{
+	"connections": [
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "marble",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "granite",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "sandstone",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "slate",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "clay",
+			"to_port": 0
+		},
+		{
+			"from": "marble",
+			"from_port": 0,
+			"to": "switch",
+			"to_port": 0
+		},
+		{
+			"from": "marble",
+			"from_port": 1,
+			"to": "switch",
+			"to_port": 1
+		},
+		{
+			"from": "granite",
+			"from_port": 0,
+			"to": "switch",
+			"to_port": 2
+		},
+		{
+			"from": "granite",
+			"from_port": 1,
+			"to": "switch",
+			"to_port": 3
+		},
+		{
+			"from": "sandstone",
+			"from_port": 0,
+			"to": "switch",
+			"to_port": 4
+		},
+		{
+			"from": "sandstone",
+			"from_port": 1,
+			"to": "switch",
+			"to_port": 5
+		},
+		{
+			"from": "slate",
+			"from_port": 0,
+			"to": "switch",
+			"to_port": 6
+		},
+		{
+			"from": "slate",
+			"from_port": 1,
+			"to": "switch",
+			"to_port": 7
+		},
+		{
+			"from": "clay",
+			"from_port": 0,
+			"to": "switch",
+			"to_port": 8
+		},
+		{
+			"from": "clay",
+			"from_port": 1,
+			"to": "switch",
+			"to_port": 9
+		},
+		{
+			"from": "switch",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "switch",
+			"from_port": 1,
+			"to": "gen_outputs",
+			"to_port": 1
+		}
+	],
+	"label": "Stone Type Select v1",
+	"longdesc": "All five stone types (Marble, Granite, Sandstone, Slate, Clay) behind one dropdown, in one block: stone height in; colour and roughness out. Only the chosen type is computed. Controls are grouped in sections (needs the custom Material Maker build for the headers): General (Stone, Height tone) and one section per type with its own ramp and settings.",
+	"name": "stone_typeselect_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Stone height (lightly modulates the tone)",
+					"name": "port0",
+					"shortdesc": "height",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Stone colour",
+					"name": "out0",
+					"shortdesc": "colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Stone roughness",
+					"name": "out1",
+					"shortdesc": "roughness",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"clay_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.12,
+							"g": 0.2,
+							"pos": 0,
+							"r": 0.5
+						},
+						{
+							"a": 1,
+							"b": 0.22,
+							"g": 0.4,
+							"pos": 0.5,
+							"r": 0.8
+						},
+						{
+							"a": 1,
+							"b": 0.4,
+							"g": 0.66,
+							"pos": 1,
+							"r": 0.96
+						}
+					],
+					"type": "Gradient"
+				},
+				"clay_rough": 0.85,
+				"dark_amount": 0.85,
+				"flake_rows": 32,
+				"granite_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.36,
+							"g": 0.37,
+							"pos": 0,
+							"r": 0.42
+						},
+						{
+							"a": 1,
+							"b": 0.54,
+							"g": 0.58,
+							"pos": 0.55,
+							"r": 0.66
+						},
+						{
+							"a": 1,
+							"b": 0.72,
+							"g": 0.79,
+							"pos": 1,
+							"r": 0.86
+						}
+					],
+					"type": "Gradient"
+				},
+				"granite_rough": 0.5,
+				"height_tone": 0.35,
+				"light_amount": 0.8,
+				"marble_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.62,
+							"g": 0.64,
+							"pos": 0,
+							"r": 0.68
+						},
+						{
+							"a": 1,
+							"b": 0.82,
+							"g": 0.87,
+							"pos": 0.6,
+							"r": 0.9
+						},
+						{
+							"a": 1,
+							"b": 0.93,
+							"g": 0.97,
+							"pos": 1,
+							"r": 0.99
+						}
+					],
+					"type": "Gradient"
+				},
+				"marble_rough": 0.25,
+				"mottle": 0.2,
+				"sandstone_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.2,
+							"g": 0.36,
+							"pos": 0,
+							"r": 0.58
+						},
+						{
+							"a": 1,
+							"b": 0.36,
+							"g": 0.6,
+							"pos": 0.5,
+							"r": 0.82
+						},
+						{
+							"a": 1,
+							"b": 0.58,
+							"g": 0.84,
+							"pos": 1,
+							"r": 0.96
+						}
+					],
+					"type": "Gradient"
+				},
+				"sandstone_rough": 0.85,
+				"sec_clay": 0,
+				"sec_general": 0,
+				"sec_granite": 0,
+				"sec_marble": 0,
+				"sec_sandstone": 0,
+				"sec_slate": 0,
+				"slate_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.22,
+							"g": 0.14,
+							"pos": 0,
+							"r": 0.14
+						},
+						{
+							"a": 1,
+							"b": 0.43,
+							"g": 0.33,
+							"pos": 0.5,
+							"r": 0.32
+						},
+						{
+							"a": 1,
+							"b": 0.7,
+							"g": 0.6,
+							"pos": 1,
+							"r": 0.6
+						}
+					],
+					"type": "Gradient"
+				},
+				"slate_rough": 0.6,
+				"stone": 1,
+				"strata_count": 20,
+				"vein_col": {
+					"a": 1,
+					"b": 0.36,
+					"g": 0.34,
+					"r": 0.36,
+					"type": "Color"
+				},
+				"vein_scale": 3,
+				"vein_strength": 0.8
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "General",
+					"name": "sec_general",
+					"shortdesc": "General",
+					"type": "section"
+				},
+				{
+					"configurations": {
+						"Clay": [
+							{
+								"node": "switch",
+								"value": 4,
+								"widget": "source"
+							}
+						],
+						"Granite": [
+							{
+								"node": "switch",
+								"value": 1,
+								"widget": "source"
+							}
+						],
+						"Marble": [
+							{
+								"node": "switch",
+								"value": 0,
+								"widget": "source"
+							}
+						],
+						"Sandstone": [
+							{
+								"node": "switch",
+								"value": 2,
+								"widget": "source"
+							}
+						],
+						"Slate": [
+							{
+								"node": "switch",
+								"value": 3,
+								"widget": "source"
+							}
+						]
+					},
+					"label": "Stone",
+					"linked_widgets": [
+						{
+							"node": "switch",
+							"widget": "source"
+						}
+					],
+					"longdesc": "Which stone type is active (only the chosen one is computed).",
+					"name": "stone",
+					"shortdesc": "Stone",
+					"type": "config_control"
+				},
+				{
+					"label": "Height tone",
+					"linked_widgets": [
+						{
+							"node": "marble",
+							"widget": "height_tone"
+						},
+						{
+							"node": "granite",
+							"widget": "height_tone"
+						},
+						{
+							"node": "sandstone",
+							"widget": "height_tone"
+						},
+						{
+							"node": "slate",
+							"widget": "height_tone"
+						},
+						{
+							"node": "clay",
+							"widget": "height_tone"
+						}
+					],
+					"longdesc": "How much the stone height shades the colour (all types)",
+					"name": "height_tone",
+					"shortdesc": "Height tone",
+					"type": "linked_control"
+				},
+				{
+					"label": "Marble",
+					"name": "sec_marble",
+					"shortdesc": "Marble",
+					"type": "section"
+				},
+				{
+					"label": "Stone ramp",
+					"linked_widgets": [
+						{
+							"node": "marble",
+							"widget": "stone_ramp"
+						}
+					],
+					"longdesc": "Marble base colours",
+					"name": "marble_ramp",
+					"shortdesc": "Stone ramp",
+					"type": "linked_control"
+				},
+				{
+					"label": "Vein colour",
+					"linked_widgets": [
+						{
+							"node": "marble",
+							"widget": "vein_col"
+						}
+					],
+					"longdesc": "Colour of the veins",
+					"name": "vein_col",
+					"shortdesc": "Vein colour",
+					"type": "linked_control"
+				},
+				{
+					"label": "Vein strength",
+					"linked_widgets": [
+						{
+							"node": "marble",
+							"widget": "vein_strength"
+						}
+					],
+					"longdesc": "Opacity of the veins",
+					"name": "vein_strength",
+					"shortdesc": "Vein strength",
+					"type": "linked_control"
+				},
+				{
+					"label": "Vein scale",
+					"linked_widgets": [
+						{
+							"node": "marble",
+							"widget": "vein_scale"
+						}
+					],
+					"longdesc": "Vein network size (lower = bigger sweeps)",
+					"name": "vein_scale",
+					"shortdesc": "Vein scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Roughness",
+					"linked_widgets": [
+						{
+							"node": "marble",
+							"widget": "roughness"
+						}
+					],
+					"longdesc": "Marble roughness (polished)",
+					"name": "marble_rough",
+					"shortdesc": "Roughness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Granite",
+					"name": "sec_granite",
+					"shortdesc": "Granite",
+					"type": "section"
+				},
+				{
+					"label": "Stone ramp",
+					"linked_widgets": [
+						{
+							"node": "granite",
+							"widget": "stone_ramp"
+						}
+					],
+					"longdesc": "Granite base colours",
+					"name": "granite_ramp",
+					"shortdesc": "Stone ramp",
+					"type": "linked_control"
+				},
+				{
+					"label": "Dark speck strength",
+					"linked_widgets": [
+						{
+							"node": "granite",
+							"widget": "dark_amount"
+						}
+					],
+					"longdesc": "Opacity of the dark specks",
+					"name": "dark_amount",
+					"shortdesc": "Dark speck strength",
+					"type": "linked_control"
+				},
+				{
+					"label": "Light speck strength",
+					"linked_widgets": [
+						{
+							"node": "granite",
+							"widget": "light_amount"
+						}
+					],
+					"longdesc": "Opacity of the light specks",
+					"name": "light_amount",
+					"shortdesc": "Light speck strength",
+					"type": "linked_control"
+				},
+				{
+					"label": "Roughness",
+					"linked_widgets": [
+						{
+							"node": "granite",
+							"widget": "roughness"
+						}
+					],
+					"longdesc": "Granite roughness",
+					"name": "granite_rough",
+					"shortdesc": "Roughness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Sandstone",
+					"name": "sec_sandstone",
+					"shortdesc": "Sandstone",
+					"type": "section"
+				},
+				{
+					"label": "Stone ramp",
+					"linked_widgets": [
+						{
+							"node": "sandstone",
+							"widget": "stone_ramp"
+						}
+					],
+					"longdesc": "Sandstone strata colours",
+					"name": "sandstone_ramp",
+					"shortdesc": "Stone ramp",
+					"type": "linked_control"
+				},
+				{
+					"label": "Strata count",
+					"linked_widgets": [
+						{
+							"node": "sandstone",
+							"widget": "strata_count"
+						}
+					],
+					"longdesc": "Bands down the tile",
+					"name": "strata_count",
+					"shortdesc": "Strata count",
+					"type": "linked_control"
+				},
+				{
+					"label": "Roughness",
+					"linked_widgets": [
+						{
+							"node": "sandstone",
+							"widget": "roughness"
+						}
+					],
+					"longdesc": "Sandstone roughness",
+					"name": "sandstone_rough",
+					"shortdesc": "Roughness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Slate",
+					"name": "sec_slate",
+					"shortdesc": "Slate",
+					"type": "section"
+				},
+				{
+					"label": "Stone ramp",
+					"linked_widgets": [
+						{
+							"node": "slate",
+							"widget": "stone_ramp"
+						}
+					],
+					"longdesc": "Slate colours",
+					"name": "slate_ramp",
+					"shortdesc": "Stone ramp",
+					"type": "linked_control"
+				},
+				{
+					"label": "Layer count",
+					"linked_widgets": [
+						{
+							"node": "slate",
+							"widget": "flake_rows"
+						}
+					],
+					"longdesc": "Layers down the tile",
+					"name": "flake_rows",
+					"shortdesc": "Layer count",
+					"type": "linked_control"
+				},
+				{
+					"label": "Roughness",
+					"linked_widgets": [
+						{
+							"node": "slate",
+							"widget": "roughness"
+						}
+					],
+					"longdesc": "Slate roughness",
+					"name": "slate_rough",
+					"shortdesc": "Roughness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Clay",
+					"name": "sec_clay",
+					"shortdesc": "Clay",
+					"type": "section"
+				},
+				{
+					"label": "Stone ramp",
+					"linked_widgets": [
+						{
+							"node": "clay",
+							"widget": "stone_ramp"
+						}
+					],
+					"longdesc": "Clay colours",
+					"name": "clay_ramp",
+					"shortdesc": "Stone ramp",
+					"type": "linked_control"
+				},
+				{
+					"label": "Mottle",
+					"linked_widgets": [
+						{
+							"node": "clay",
+							"widget": "mottle_amount"
+						}
+					],
+					"longdesc": "Fine mottled variation",
+					"name": "mottle",
+					"shortdesc": "Mottle",
+					"type": "linked_control"
+				},
+				{
+					"label": "Roughness",
+					"linked_widgets": [
+						{
+							"node": "clay",
+							"widget": "roughness"
+						}
+					],
+					"longdesc": "Clay roughness",
+					"name": "clay_rough",
+					"shortdesc": "Roughness",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"connections": [
+				{
+					"from": "blotch",
+					"from_port": 0,
+					"to": "tone_mix",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "tone_mix",
+					"to_port": 1
+				},
+				{
+					"from": "tone_mix",
+					"from_port": 0,
+					"to": "base_ramp",
+					"to_port": 0
+				},
+				{
+					"from": "vein_noise",
+					"from_port": 0,
+					"to": "v_sub",
+					"to_port": 0
+				},
+				{
+					"from": "v_sub",
+					"from_port": 0,
+					"to": "v_abs",
+					"to_port": 0
+				},
+				{
+					"from": "v_abs",
+					"from_port": 0,
+					"to": "vein_t",
+					"to_port": 0
+				},
+				{
+					"from": "vein_t",
+					"from_port": 0,
+					"to": "vein_w",
+					"to_port": 0
+				},
+				{
+					"from": "vein_color",
+					"from_port": 0,
+					"to": "vein_mix",
+					"to_port": 0
+				},
+				{
+					"from": "base_ramp",
+					"from_port": 0,
+					"to": "vein_mix",
+					"to_port": 1
+				},
+				{
+					"from": "vein_w",
+					"from_port": 0,
+					"to": "vein_mix",
+					"to_port": 2
+				},
+				{
+					"from": "vein_mix",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "rough_const",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				}
+			],
+			"label": "Stone Type Marble v1",
+			"longdesc": "Stone type plug-in (contract: height in; colour and roughness out; use in place of Stone Smooth Colour). Marble: pale warm base with soft cloudy tone and thin, wobbly dark veins. Polished: low roughness.",
+			"name": "marble",
+			"node_position": {
+				"x": 0,
+				"y": -300.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Stone height (lightly modulates the tone)",
+							"name": "port0",
+							"shortdesc": "height",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 1560,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Stone colour",
+							"name": "out0",
+							"shortdesc": "colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Stone roughness",
+							"name": "out1",
+							"shortdesc": "roughness",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"height_tone": 0.35,
+						"roughness": 0.25,
+						"stone_ramp": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 0.62,
+									"g": 0.64,
+									"pos": 0,
+									"r": 0.68
+								},
+								{
+									"a": 1,
+									"b": 0.82,
+									"g": 0.87,
+									"pos": 0.6,
+									"r": 0.9
+								},
+								{
+									"a": 1,
+									"b": 0.93,
+									"g": 0.97,
+									"pos": 1,
+									"r": 0.99
+								}
+							],
+							"type": "Gradient"
+						},
+						"vein_col": {
+							"a": 1,
+							"b": 0.36,
+							"g": 0.34,
+							"r": 0.36,
+							"type": "Color"
+						},
+						"vein_scale": 3,
+						"vein_strength": 0.8
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Height tone",
+							"linked_widgets": [
+								{
+									"node": "tone_mix",
+									"widget": "amount"
+								}
+							],
+							"longdesc": "How much the stone height shades the colour",
+							"name": "height_tone",
+							"shortdesc": "Height tone",
+							"type": "linked_control"
+						},
+						{
+							"label": "Vein scale",
+							"linked_widgets": [
+								{
+									"node": "vein_noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "vein_noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Vein network size (lower = bigger sweeps)",
+							"name": "vein_scale",
+							"shortdesc": "Vein scale",
+							"type": "linked_control"
+						},
+						{
+							"label": "Vein strength",
+							"linked_widgets": [
+								{
+									"node": "vein_mix",
+									"widget": "amount"
+								}
+							],
+							"longdesc": "Opacity of the veins",
+							"name": "vein_strength",
+							"shortdesc": "Vein strength",
+							"type": "linked_control"
+						},
+						{
+							"label": "Vein colour",
+							"linked_widgets": [
+								{
+									"node": "vein_color",
+									"widget": "color"
+								}
+							],
+							"longdesc": "Colour of the veins",
+							"name": "vein_col",
+							"shortdesc": "Vein colour",
+							"type": "linked_control"
+						},
+						{
+							"label": "Stone ramp",
+							"linked_widgets": [
+								{
+									"node": "base_ramp",
+									"widget": "gradient"
+								}
+							],
+							"longdesc": "Base colours dark to light",
+							"name": "stone_ramp",
+							"shortdesc": "Stone ramp",
+							"type": "linked_control"
+						},
+						{
+							"label": "Roughness",
+							"linked_widgets": [
+								{
+									"node": "rough_const",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Surface roughness (marble is polished)",
+							"name": "roughness",
+							"shortdesc": "Roughness",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "blotch",
+					"node_position": {
+						"x": 0,
+						"y": -225.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 4,
+						"noise": 1,
+						"persistence": 0.55,
+						"scale_x": 4,
+						"scale_y": 4
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "tone_mix",
+					"node_position": {
+						"x": 260,
+						"y": -75.0
+					},
+					"parameters": {
+						"amount": 0.35,
+						"blend_type": 0
+					},
+					"type": "blend"
+				},
+				{
+					"name": "base_ramp",
+					"node_position": {
+						"x": 520,
+						"y": -75.0
+					},
+					"parameters": {
+						"gradient": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 0.62,
+									"g": 0.64,
+									"pos": 0,
+									"r": 0.68
+								},
+								{
+									"a": 1,
+									"b": 0.82,
+									"g": 0.87,
+									"pos": 0.6,
+									"r": 0.9
+								},
+								{
+									"a": 1,
+									"b": 0.93,
+									"g": 0.97,
+									"pos": 1,
+									"r": 0.99
+								}
+							],
+							"type": "Gradient"
+						}
+					},
+					"type": "colorize"
+				},
+				{
+					"name": "vein_noise",
+					"node_position": {
+						"x": 0,
+						"y": -75.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 5,
+						"noise": 1,
+						"persistence": 0.5,
+						"scale_x": 3,
+						"scale_y": 3
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "v_sub",
+					"node_position": {
+						"x": 260,
+						"y": 75.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.5,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "v_abs",
+					"node_position": {
+						"x": 520,
+						"y": 75.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 7
+					},
+					"type": "math"
+				},
+				{
+					"name": "vein_t",
+					"node_position": {
+						"x": 780,
+						"y": 0.0
+					},
+					"parameters": {
+						"invert": true,
+						"value": 0.025,
+						"width": 0.04
+					},
+					"type": "tones_step"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "warp",
+							"to_port": 0
+						},
+						{
+							"from": "noise",
+							"from_port": 0,
+							"to": "strength",
+							"to_port": 0
+						},
+						{
+							"from": "strength",
+							"from_port": 0,
+							"to": "warp",
+							"to_port": 1
+						},
+						{
+							"from": "warp",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						}
+					],
+					"label": "Warp Wobble v1",
+					"longdesc": "Hand-drawn wobble: bends the edges of any input with soft low-frequency noise. Tileable.",
+					"name": "vein_w",
+					"node_position": {
+						"x": 1040,
+						"y": 0.0
+					},
+					"nodes": [
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -260,
+								"y": 0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "Image to wobble",
+									"name": "port0",
+									"shortdesc": "Image",
+									"type": "rgba"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 780,
+								"y": 0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "Wobbled image",
+									"name": "out0",
+									"shortdesc": "Wobbled",
+									"type": "rgba"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 0,
+								"y": -300
+							},
+							"parameters": {
+								"amount": 0.12,
+								"scale": 4
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Amount",
+									"linked_widgets": [
+										{
+											"node": "strength",
+											"widget": "default_in2"
+										}
+									],
+									"longdesc": "How far edges are pushed (0 = straight; 0.12 is a visible hand-drawn wobble; 0.05 is subtle)",
+									"name": "amount",
+									"shortdesc": "Amount",
+									"type": "linked_control"
+								},
+								{
+									"label": "Scale",
+									"linked_widgets": [
+										{
+											"node": "noise",
+											"widget": "scale_x"
+										},
+										{
+											"node": "noise",
+											"widget": "scale_y"
+										}
+									],
+									"longdesc": "Size of the wobbles (whole numbers keep it tileable; larger = tighter, and stronger)",
+									"name": "scale",
+									"shortdesc": "Scale",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "noise",
+							"node_position": {
+								"x": 0,
+								"y": 0.0
+							},
+							"parameters": {
+								"folds": 0,
+								"iterations": 2,
+								"noise": 1,
+								"offset": 0,
+								"persistence": 0.35,
+								"scale_x": 4,
+								"scale_y": 4
+							},
+							"type": "fbm2"
+						},
+						{
+							"name": "strength",
+							"node_position": {
+								"x": 260,
+								"y": 0.0
+							},
+							"parameters": {
+								"clamp": false,
+								"default_in1": 0,
+								"default_in2": 0.12,
+								"op": 2
+							},
+							"type": "math"
+						},
+						{
+							"name": "warp",
+							"node_position": {
+								"x": 520,
+								"y": 0.0
+							},
+							"parameters": {
+								"amount": 0.02,
+								"mode": 0
+							},
+							"type": "warp2"
+						}
+					],
+					"parameters": {
+						"amount": 0.12,
+						"scale": 4
+					},
+					"scroll_offset": {
+						"x": 0,
+						"y": 0
+					},
+					"seed_int": 0,
+					"shortdesc": "Warp Wobble v1",
+					"type": "graph"
+				},
+				{
+					"name": "vein_color",
+					"node_position": {
+						"x": 0,
+						"y": 75.0
+					},
+					"parameters": {
+						"color": {
+							"a": 1,
+							"b": 0.36,
+							"g": 0.34,
+							"r": 0.36,
+							"type": "Color"
+						}
+					},
+					"type": "uniform"
+				},
+				{
+					"name": "vein_mix",
+					"node_position": {
+						"x": 1300,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount": 0.8,
+						"blend_type": 0
+					},
+					"type": "blend"
+				},
+				{
+					"name": "rough_const",
+					"node_position": {
+						"x": 0,
+						"y": 225.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.25,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				}
+			],
+			"parameters": {
+				"height_tone": 0.35,
+				"roughness": 0.25,
+				"stone_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.62,
+							"g": 0.64,
+							"pos": 0,
+							"r": 0.68
+						},
+						{
+							"a": 1,
+							"b": 0.82,
+							"g": 0.87,
+							"pos": 0.6,
+							"r": 0.9
+						},
+						{
+							"a": 1,
+							"b": 0.93,
+							"g": 0.97,
+							"pos": 1,
+							"r": 0.99
+						}
+					],
+					"type": "Gradient"
+				},
+				"vein_col": {
+					"a": 1,
+					"b": 0.36,
+					"g": 0.34,
+					"r": 0.36,
+					"type": "Color"
+				},
+				"vein_scale": 3,
+				"vein_strength": 0.8
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Stone Type Marble v1",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "blotch",
+					"from_port": 0,
+					"to": "tone_mix",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "tone_mix",
+					"to_port": 1
+				},
+				{
+					"from": "tone_mix",
+					"from_port": 0,
+					"to": "base_ramp",
+					"to_port": 0
+				},
+				{
+					"from": "dark_noise",
+					"from_port": 0,
+					"to": "dark_t",
+					"to_port": 0
+				},
+				{
+					"from": "dark_color",
+					"from_port": 0,
+					"to": "dark_mix",
+					"to_port": 0
+				},
+				{
+					"from": "base_ramp",
+					"from_port": 0,
+					"to": "dark_mix",
+					"to_port": 1
+				},
+				{
+					"from": "dark_t",
+					"from_port": 0,
+					"to": "dark_mix",
+					"to_port": 2
+				},
+				{
+					"from": "light_noise",
+					"from_port": 0,
+					"to": "light_t",
+					"to_port": 0
+				},
+				{
+					"from": "light_color",
+					"from_port": 0,
+					"to": "light_mix",
+					"to_port": 0
+				},
+				{
+					"from": "dark_mix",
+					"from_port": 0,
+					"to": "light_mix",
+					"to_port": 1
+				},
+				{
+					"from": "light_t",
+					"from_port": 0,
+					"to": "light_mix",
+					"to_port": 2
+				},
+				{
+					"from": "light_mix",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "rough_const",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				}
+			],
+			"label": "Stone Type Granite v1",
+			"longdesc": "Stone type plug-in (height in; colour and roughness out). Granite: warm grey-pink base with fine dark and light speckles. Medium roughness.",
+			"name": "granite",
+			"node_position": {
+				"x": 0,
+				"y": -150.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Stone height (lightly modulates the tone)",
+							"name": "port0",
+							"shortdesc": "height",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 1300,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Stone colour",
+							"name": "out0",
+							"shortdesc": "colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Stone roughness",
+							"name": "out1",
+							"shortdesc": "roughness",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"dark_amount": 0.85,
+						"dark_scale": 32,
+						"height_tone": 0.35,
+						"light_amount": 0.8,
+						"light_scale": 21,
+						"roughness": 0.5,
+						"stone_ramp": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 0.36,
+									"g": 0.37,
+									"pos": 0,
+									"r": 0.42
+								},
+								{
+									"a": 1,
+									"b": 0.54,
+									"g": 0.58,
+									"pos": 0.55,
+									"r": 0.66
+								},
+								{
+									"a": 1,
+									"b": 0.72,
+									"g": 0.79,
+									"pos": 1,
+									"r": 0.86
+								}
+							],
+							"type": "Gradient"
+						}
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Height tone",
+							"linked_widgets": [
+								{
+									"node": "tone_mix",
+									"widget": "amount"
+								}
+							],
+							"longdesc": "How much the stone height shades the colour",
+							"name": "height_tone",
+							"shortdesc": "Height tone",
+							"type": "linked_control"
+						},
+						{
+							"label": "Dark speck scale",
+							"linked_widgets": [
+								{
+									"node": "dark_noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "dark_noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Dark specks across the tile",
+							"name": "dark_scale",
+							"shortdesc": "Dark speck scale",
+							"type": "linked_control"
+						},
+						{
+							"label": "Dark speck strength",
+							"linked_widgets": [
+								{
+									"node": "dark_mix",
+									"widget": "amount"
+								}
+							],
+							"longdesc": "Opacity of the dark specks",
+							"name": "dark_amount",
+							"shortdesc": "Dark speck strength",
+							"type": "linked_control"
+						},
+						{
+							"label": "Light speck scale",
+							"linked_widgets": [
+								{
+									"node": "light_noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "light_noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Light specks across the tile",
+							"name": "light_scale",
+							"shortdesc": "Light speck scale",
+							"type": "linked_control"
+						},
+						{
+							"label": "Light speck strength",
+							"linked_widgets": [
+								{
+									"node": "light_mix",
+									"widget": "amount"
+								}
+							],
+							"longdesc": "Opacity of the light specks",
+							"name": "light_amount",
+							"shortdesc": "Light speck strength",
+							"type": "linked_control"
+						},
+						{
+							"label": "Stone ramp",
+							"linked_widgets": [
+								{
+									"node": "base_ramp",
+									"widget": "gradient"
+								}
+							],
+							"longdesc": "Base colours dark to light",
+							"name": "stone_ramp",
+							"shortdesc": "Stone ramp",
+							"type": "linked_control"
+						},
+						{
+							"label": "Roughness",
+							"linked_widgets": [
+								{
+									"node": "rough_const",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Surface roughness",
+							"name": "roughness",
+							"shortdesc": "Roughness",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "blotch",
+					"node_position": {
+						"x": 0,
+						"y": -375.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 3,
+						"noise": 1,
+						"persistence": 0.5,
+						"scale_x": 5,
+						"scale_y": 5
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "tone_mix",
+					"node_position": {
+						"x": 260,
+						"y": -150.0
+					},
+					"parameters": {
+						"amount": 0.35,
+						"blend_type": 0
+					},
+					"type": "blend"
+				},
+				{
+					"name": "base_ramp",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"gradient": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 0.36,
+									"g": 0.37,
+									"pos": 0,
+									"r": 0.42
+								},
+								{
+									"a": 1,
+									"b": 0.54,
+									"g": 0.58,
+									"pos": 0.55,
+									"r": 0.66
+								},
+								{
+									"a": 1,
+									"b": 0.72,
+									"g": 0.79,
+									"pos": 1,
+									"r": 0.86
+								}
+							],
+							"type": "Gradient"
+						}
+					},
+					"type": "colorize"
+				},
+				{
+					"name": "dark_noise",
+					"node_position": {
+						"x": 0,
+						"y": -225.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 1,
+						"noise": 2,
+						"persistence": 0.5,
+						"scale_x": 32,
+						"scale_y": 32
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "dark_t",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.88,
+						"width": 0.12
+					},
+					"type": "tones_step"
+				},
+				{
+					"name": "dark_color",
+					"node_position": {
+						"x": 0,
+						"y": -75.0
+					},
+					"parameters": {
+						"color": {
+							"a": 1,
+							"b": 0.14,
+							"g": 0.13,
+							"r": 0.16,
+							"type": "Color"
+						}
+					},
+					"type": "uniform"
+				},
+				{
+					"name": "dark_mix",
+					"node_position": {
+						"x": 780,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount": 0.85,
+						"blend_type": 0
+					},
+					"type": "blend"
+				},
+				{
+					"name": "light_noise",
+					"node_position": {
+						"x": 0,
+						"y": 75.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 1,
+						"noise": 2,
+						"persistence": 0.5,
+						"scale_x": 21,
+						"scale_y": 21
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "light_t",
+					"node_position": {
+						"x": 260,
+						"y": 150.0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.9,
+						"width": 0.12
+					},
+					"type": "tones_step"
+				},
+				{
+					"name": "light_color",
+					"node_position": {
+						"x": 0,
+						"y": 225.0
+					},
+					"parameters": {
+						"color": {
+							"a": 1,
+							"b": 0.82,
+							"g": 0.9,
+							"r": 0.96,
+							"type": "Color"
+						}
+					},
+					"type": "uniform"
+				},
+				{
+					"name": "light_mix",
+					"node_position": {
+						"x": 1040,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount": 0.8,
+						"blend_type": 0
+					},
+					"type": "blend"
+				},
+				{
+					"name": "rough_const",
+					"node_position": {
+						"x": 0,
+						"y": 375.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.5,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				}
+			],
+			"parameters": {
+				"dark_amount": 0.85,
+				"dark_scale": 32,
+				"height_tone": 0.35,
+				"light_amount": 0.8,
+				"light_scale": 21,
+				"roughness": 0.5,
+				"stone_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.36,
+							"g": 0.37,
+							"pos": 0,
+							"r": 0.42
+						},
+						{
+							"a": 1,
+							"b": 0.54,
+							"g": 0.58,
+							"pos": 0.55,
+							"r": 0.66
+						},
+						{
+							"a": 1,
+							"b": 0.72,
+							"g": 0.79,
+							"pos": 1,
+							"r": 0.86
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Stone Type Granite v1",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "strata",
+					"from_port": 0,
+					"to": "strata_w",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "tone_mix",
+					"to_port": 0
+				},
+				{
+					"from": "strata_w",
+					"from_port": 0,
+					"to": "tone_mix",
+					"to_port": 1
+				},
+				{
+					"from": "tone_mix",
+					"from_port": 0,
+					"to": "base_ramp",
+					"to_port": 0
+				},
+				{
+					"from": "base_ramp",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "rough_const",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				}
+			],
+			"label": "Stone Type Sandstone v1",
+			"longdesc": "Stone type plug-in (height in; colour and roughness out). Sandstone: warm sand and orange horizontal strata, wobbled, with the stone height shading across them. Rough.",
+			"name": "sandstone",
+			"node_position": {
+				"x": 0,
+				"y": 0.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Stone height (shades the strata)",
+							"name": "port0",
+							"shortdesc": "height",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 1040,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Stone colour",
+							"name": "out0",
+							"shortdesc": "colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Stone roughness",
+							"name": "out1",
+							"shortdesc": "roughness",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"height_tone": 0.35,
+						"roughness": 0.85,
+						"stone_ramp": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 0.2,
+									"g": 0.36,
+									"pos": 0,
+									"r": 0.58
+								},
+								{
+									"a": 1,
+									"b": 0.36,
+									"g": 0.6,
+									"pos": 0.5,
+									"r": 0.82
+								},
+								{
+									"a": 1,
+									"b": 0.58,
+									"g": 0.84,
+									"pos": 1,
+									"r": 0.96
+								}
+							],
+							"type": "Gradient"
+						},
+						"strata_count": 20
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Height tone",
+							"linked_widgets": [
+								{
+									"node": "tone_mix",
+									"widget": "amount"
+								}
+							],
+							"longdesc": "How much the stone height shades the strata",
+							"name": "height_tone",
+							"shortdesc": "Height tone",
+							"type": "linked_control"
+						},
+						{
+							"label": "Strata count",
+							"linked_widgets": [
+								{
+									"node": "strata",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Bands down the tile",
+							"name": "strata_count",
+							"shortdesc": "Strata count",
+							"type": "linked_control"
+						},
+						{
+							"label": "Stone ramp",
+							"linked_widgets": [
+								{
+									"node": "base_ramp",
+									"widget": "gradient"
+								}
+							],
+							"longdesc": "Strata colours dark to light",
+							"name": "stone_ramp",
+							"shortdesc": "Stone ramp",
+							"type": "linked_control"
+						},
+						{
+							"label": "Roughness",
+							"linked_widgets": [
+								{
+									"node": "rough_const",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Surface roughness",
+							"name": "roughness",
+							"shortdesc": "Roughness",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "strata",
+					"node_position": {
+						"x": 0,
+						"y": -75.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 3,
+						"noise": 1,
+						"persistence": 0.5,
+						"scale_x": 2,
+						"scale_y": 20
+					},
+					"type": "fbm"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "warp",
+							"to_port": 0
+						},
+						{
+							"from": "noise",
+							"from_port": 0,
+							"to": "strength",
+							"to_port": 0
+						},
+						{
+							"from": "strength",
+							"from_port": 0,
+							"to": "warp",
+							"to_port": 1
+						},
+						{
+							"from": "warp",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						}
+					],
+					"label": "Warp Wobble v1",
+					"longdesc": "Hand-drawn wobble: bends the edges of any input with soft low-frequency noise. Tileable.",
+					"name": "strata_w",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"nodes": [
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -260,
+								"y": 0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "Image to wobble",
+									"name": "port0",
+									"shortdesc": "Image",
+									"type": "rgba"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 780,
+								"y": 0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "Wobbled image",
+									"name": "out0",
+									"shortdesc": "Wobbled",
+									"type": "rgba"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 0,
+								"y": -300
+							},
+							"parameters": {
+								"amount": 0.12,
+								"scale": 4
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Amount",
+									"linked_widgets": [
+										{
+											"node": "strength",
+											"widget": "default_in2"
+										}
+									],
+									"longdesc": "How far edges are pushed (0 = straight; 0.12 is a visible hand-drawn wobble; 0.05 is subtle)",
+									"name": "amount",
+									"shortdesc": "Amount",
+									"type": "linked_control"
+								},
+								{
+									"label": "Scale",
+									"linked_widgets": [
+										{
+											"node": "noise",
+											"widget": "scale_x"
+										},
+										{
+											"node": "noise",
+											"widget": "scale_y"
+										}
+									],
+									"longdesc": "Size of the wobbles (whole numbers keep it tileable; larger = tighter, and stronger)",
+									"name": "scale",
+									"shortdesc": "Scale",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "noise",
+							"node_position": {
+								"x": 0,
+								"y": 0.0
+							},
+							"parameters": {
+								"folds": 0,
+								"iterations": 2,
+								"noise": 1,
+								"offset": 0,
+								"persistence": 0.35,
+								"scale_x": 4,
+								"scale_y": 4
+							},
+							"type": "fbm2"
+						},
+						{
+							"name": "strength",
+							"node_position": {
+								"x": 260,
+								"y": 0.0
+							},
+							"parameters": {
+								"clamp": false,
+								"default_in1": 0,
+								"default_in2": 0.12,
+								"op": 2
+							},
+							"type": "math"
+						},
+						{
+							"name": "warp",
+							"node_position": {
+								"x": 520,
+								"y": 0.0
+							},
+							"parameters": {
+								"amount": 0.02,
+								"mode": 0
+							},
+							"type": "warp2"
+						}
+					],
+					"parameters": {
+						"amount": 0.12,
+						"scale": 4
+					},
+					"scroll_offset": {
+						"x": 0,
+						"y": 0
+					},
+					"seed_int": 0,
+					"shortdesc": "Warp Wobble v1",
+					"type": "graph"
+				},
+				{
+					"name": "tone_mix",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount": 0.35,
+						"blend_type": 0
+					},
+					"type": "blend"
+				},
+				{
+					"name": "base_ramp",
+					"node_position": {
+						"x": 780,
+						"y": 0.0
+					},
+					"parameters": {
+						"gradient": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 0.2,
+									"g": 0.36,
+									"pos": 0,
+									"r": 0.58
+								},
+								{
+									"a": 1,
+									"b": 0.36,
+									"g": 0.6,
+									"pos": 0.5,
+									"r": 0.82
+								},
+								{
+									"a": 1,
+									"b": 0.58,
+									"g": 0.84,
+									"pos": 1,
+									"r": 0.96
+								}
+							],
+							"type": "Gradient"
+						}
+					},
+					"type": "colorize"
+				},
+				{
+					"name": "rough_const",
+					"node_position": {
+						"x": 0,
+						"y": 75.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.85,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				}
+			],
+			"parameters": {
+				"height_tone": 0.35,
+				"roughness": 0.85,
+				"stone_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.2,
+							"g": 0.36,
+							"pos": 0,
+							"r": 0.58
+						},
+						{
+							"a": 1,
+							"b": 0.36,
+							"g": 0.6,
+							"pos": 0.5,
+							"r": 0.82
+						},
+						{
+							"a": 1,
+							"b": 0.58,
+							"g": 0.84,
+							"pos": 1,
+							"r": 0.96
+						}
+					],
+					"type": "Gradient"
+				},
+				"strata_count": 20
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Stone Type Sandstone v1",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "flakes",
+					"from_port": 0,
+					"to": "flakes_w",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "tone_mix",
+					"to_port": 0
+				},
+				{
+					"from": "flakes_w",
+					"from_port": 0,
+					"to": "tone_mix",
+					"to_port": 1
+				},
+				{
+					"from": "tone_mix",
+					"from_port": 0,
+					"to": "base_ramp",
+					"to_port": 0
+				},
+				{
+					"from": "base_ramp",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "rough_const",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				}
+			],
+			"label": "Stone Type Slate v1",
+			"longdesc": "Stone type plug-in (height in; colour and roughness out). Slate: dark blue-violet grey, fine layered flaking streaks with a strong height shading. Medium roughness.",
+			"name": "slate",
+			"node_position": {
+				"x": 0,
+				"y": 150.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Stone height (shades the layers)",
+							"name": "port0",
+							"shortdesc": "height",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 1040,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Stone colour",
+							"name": "out0",
+							"shortdesc": "colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Stone roughness",
+							"name": "out1",
+							"shortdesc": "roughness",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"flake_rows": 32,
+						"height_tone": 0.35,
+						"roughness": 0.6,
+						"stone_ramp": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 0.22,
+									"g": 0.14,
+									"pos": 0,
+									"r": 0.14
+								},
+								{
+									"a": 1,
+									"b": 0.43,
+									"g": 0.33,
+									"pos": 0.5,
+									"r": 0.32
+								},
+								{
+									"a": 1,
+									"b": 0.7,
+									"g": 0.6,
+									"pos": 1,
+									"r": 0.6
+								}
+							],
+							"type": "Gradient"
+						}
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Height tone",
+							"linked_widgets": [
+								{
+									"node": "tone_mix",
+									"widget": "amount"
+								}
+							],
+							"longdesc": "How much the stone height shades the layers",
+							"name": "height_tone",
+							"shortdesc": "Height tone",
+							"type": "linked_control"
+						},
+						{
+							"label": "Layer count",
+							"linked_widgets": [
+								{
+									"node": "flakes",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Layers down the tile",
+							"name": "flake_rows",
+							"shortdesc": "Layer count",
+							"type": "linked_control"
+						},
+						{
+							"label": "Stone ramp",
+							"linked_widgets": [
+								{
+									"node": "base_ramp",
+									"widget": "gradient"
+								}
+							],
+							"longdesc": "Colours dark to light",
+							"name": "stone_ramp",
+							"shortdesc": "Stone ramp",
+							"type": "linked_control"
+						},
+						{
+							"label": "Roughness",
+							"linked_widgets": [
+								{
+									"node": "rough_const",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Surface roughness",
+							"name": "roughness",
+							"shortdesc": "Roughness",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "flakes",
+					"node_position": {
+						"x": 0,
+						"y": -75.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 3,
+						"noise": 1,
+						"persistence": 0.55,
+						"scale_x": 6,
+						"scale_y": 32
+					},
+					"type": "fbm"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "warp",
+							"to_port": 0
+						},
+						{
+							"from": "noise",
+							"from_port": 0,
+							"to": "strength",
+							"to_port": 0
+						},
+						{
+							"from": "strength",
+							"from_port": 0,
+							"to": "warp",
+							"to_port": 1
+						},
+						{
+							"from": "warp",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						}
+					],
+					"label": "Warp Wobble v1",
+					"longdesc": "Hand-drawn wobble: bends the edges of any input with soft low-frequency noise. Tileable.",
+					"name": "flakes_w",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"nodes": [
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -260,
+								"y": 0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "Image to wobble",
+									"name": "port0",
+									"shortdesc": "Image",
+									"type": "rgba"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 780,
+								"y": 0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "Wobbled image",
+									"name": "out0",
+									"shortdesc": "Wobbled",
+									"type": "rgba"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 0,
+								"y": -300
+							},
+							"parameters": {
+								"amount": 0.12,
+								"scale": 4
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Amount",
+									"linked_widgets": [
+										{
+											"node": "strength",
+											"widget": "default_in2"
+										}
+									],
+									"longdesc": "How far edges are pushed (0 = straight; 0.12 is a visible hand-drawn wobble; 0.05 is subtle)",
+									"name": "amount",
+									"shortdesc": "Amount",
+									"type": "linked_control"
+								},
+								{
+									"label": "Scale",
+									"linked_widgets": [
+										{
+											"node": "noise",
+											"widget": "scale_x"
+										},
+										{
+											"node": "noise",
+											"widget": "scale_y"
+										}
+									],
+									"longdesc": "Size of the wobbles (whole numbers keep it tileable; larger = tighter, and stronger)",
+									"name": "scale",
+									"shortdesc": "Scale",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "noise",
+							"node_position": {
+								"x": 0,
+								"y": 0.0
+							},
+							"parameters": {
+								"folds": 0,
+								"iterations": 2,
+								"noise": 1,
+								"offset": 0,
+								"persistence": 0.35,
+								"scale_x": 4,
+								"scale_y": 4
+							},
+							"type": "fbm2"
+						},
+						{
+							"name": "strength",
+							"node_position": {
+								"x": 260,
+								"y": 0.0
+							},
+							"parameters": {
+								"clamp": false,
+								"default_in1": 0,
+								"default_in2": 0.12,
+								"op": 2
+							},
+							"type": "math"
+						},
+						{
+							"name": "warp",
+							"node_position": {
+								"x": 520,
+								"y": 0.0
+							},
+							"parameters": {
+								"amount": 0.02,
+								"mode": 0
+							},
+							"type": "warp2"
+						}
+					],
+					"parameters": {
+						"amount": 0.12,
+						"scale": 4
+					},
+					"scroll_offset": {
+						"x": 0,
+						"y": 0
+					},
+					"seed_int": 0,
+					"shortdesc": "Warp Wobble v1",
+					"type": "graph"
+				},
+				{
+					"name": "tone_mix",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount": 0.35,
+						"blend_type": 0
+					},
+					"type": "blend"
+				},
+				{
+					"name": "base_ramp",
+					"node_position": {
+						"x": 780,
+						"y": 0.0
+					},
+					"parameters": {
+						"gradient": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 0.22,
+									"g": 0.14,
+									"pos": 0,
+									"r": 0.14
+								},
+								{
+									"a": 1,
+									"b": 0.43,
+									"g": 0.33,
+									"pos": 0.5,
+									"r": 0.32
+								},
+								{
+									"a": 1,
+									"b": 0.7,
+									"g": 0.6,
+									"pos": 1,
+									"r": 0.6
+								}
+							],
+							"type": "Gradient"
+						}
+					},
+					"type": "colorize"
+				},
+				{
+					"name": "rough_const",
+					"node_position": {
+						"x": 0,
+						"y": 75.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.6,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				}
+			],
+			"parameters": {
+				"flake_rows": 32,
+				"height_tone": 0.35,
+				"roughness": 0.6,
+				"stone_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.22,
+							"g": 0.14,
+							"pos": 0,
+							"r": 0.14
+						},
+						{
+							"a": 1,
+							"b": 0.43,
+							"g": 0.33,
+							"pos": 0.5,
+							"r": 0.32
+						},
+						{
+							"a": 1,
+							"b": 0.7,
+							"g": 0.6,
+							"pos": 1,
+							"r": 0.6
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Stone Type Slate v1",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "blotch",
+					"from_port": 0,
+					"to": "tone_mix",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "tone_mix",
+					"to_port": 1
+				},
+				{
+					"from": "mottle",
+					"from_port": 0,
+					"to": "mottle_mix",
+					"to_port": 0
+				},
+				{
+					"from": "tone_mix",
+					"from_port": 0,
+					"to": "mottle_mix",
+					"to_port": 1
+				},
+				{
+					"from": "mottle_mix",
+					"from_port": 0,
+					"to": "base_ramp",
+					"to_port": 0
+				},
+				{
+					"from": "base_ramp",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "rough_const",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				}
+			],
+			"label": "Stone Type Clay v1",
+			"longdesc": "Stone type plug-in (height in; colour and roughness out). Clay / terracotta: warm orange-red with blotchy firing variation and a fine mottle. Rough.",
+			"name": "clay",
+			"node_position": {
+				"x": 0,
+				"y": 300.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Stone height (shades the tone)",
+							"name": "port0",
+							"shortdesc": "height",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 1040,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Stone colour",
+							"name": "out0",
+							"shortdesc": "colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Stone roughness",
+							"name": "out1",
+							"shortdesc": "roughness",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"height_tone": 0.35,
+						"mottle_amount": 0.2,
+						"roughness": 0.85,
+						"stone_ramp": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 0.12,
+									"g": 0.2,
+									"pos": 0,
+									"r": 0.5
+								},
+								{
+									"a": 1,
+									"b": 0.22,
+									"g": 0.4,
+									"pos": 0.5,
+									"r": 0.8
+								},
+								{
+									"a": 1,
+									"b": 0.4,
+									"g": 0.66,
+									"pos": 1,
+									"r": 0.96
+								}
+							],
+							"type": "Gradient"
+						}
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Height tone",
+							"linked_widgets": [
+								{
+									"node": "tone_mix",
+									"widget": "amount"
+								}
+							],
+							"longdesc": "How much the stone height shades the colour",
+							"name": "height_tone",
+							"shortdesc": "Height tone",
+							"type": "linked_control"
+						},
+						{
+							"label": "Mottle",
+							"linked_widgets": [
+								{
+									"node": "mottle_mix",
+									"widget": "amount"
+								}
+							],
+							"longdesc": "Fine mottled variation",
+							"name": "mottle_amount",
+							"shortdesc": "Mottle",
+							"type": "linked_control"
+						},
+						{
+							"label": "Stone ramp",
+							"linked_widgets": [
+								{
+									"node": "base_ramp",
+									"widget": "gradient"
+								}
+							],
+							"longdesc": "Colours dark to light",
+							"name": "stone_ramp",
+							"shortdesc": "Stone ramp",
+							"type": "linked_control"
+						},
+						{
+							"label": "Roughness",
+							"linked_widgets": [
+								{
+									"node": "rough_const",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Surface roughness",
+							"name": "roughness",
+							"shortdesc": "Roughness",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "blotch",
+					"node_position": {
+						"x": 0,
+						"y": -150.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 3,
+						"noise": 1,
+						"persistence": 0.55,
+						"scale_x": 6,
+						"scale_y": 6
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "tone_mix",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount": 0.35,
+						"blend_type": 0
+					},
+					"type": "blend"
+				},
+				{
+					"name": "mottle",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 2,
+						"noise": 1,
+						"persistence": 0.5,
+						"scale_x": 24,
+						"scale_y": 24
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "mottle_mix",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount": 0.2,
+						"blend_type": 0
+					},
+					"type": "blend"
+				},
+				{
+					"name": "base_ramp",
+					"node_position": {
+						"x": 780,
+						"y": 0.0
+					},
+					"parameters": {
+						"gradient": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 0.12,
+									"g": 0.2,
+									"pos": 0,
+									"r": 0.5
+								},
+								{
+									"a": 1,
+									"b": 0.22,
+									"g": 0.4,
+									"pos": 0.5,
+									"r": 0.8
+								},
+								{
+									"a": 1,
+									"b": 0.4,
+									"g": 0.66,
+									"pos": 1,
+									"r": 0.96
+								}
+							],
+							"type": "Gradient"
+						}
+					},
+					"type": "colorize"
+				},
+				{
+					"name": "rough_const",
+					"node_position": {
+						"x": 0,
+						"y": 150.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.85,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				}
+			],
+			"parameters": {
+				"height_tone": 0.35,
+				"mottle_amount": 0.2,
+				"roughness": 0.85,
+				"stone_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.12,
+							"g": 0.2,
+							"pos": 0,
+							"r": 0.5
+						},
+						{
+							"a": 1,
+							"b": 0.22,
+							"g": 0.4,
+							"pos": 0.5,
+							"r": 0.8
+						},
+						{
+							"a": 1,
+							"b": 0.4,
+							"g": 0.66,
+							"pos": 1,
+							"r": 0.96
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Stone Type Clay v1",
+			"type": "graph"
+		},
+		{
+			"name": "switch",
+			"node_position": {
+				"x": 900,
+				"y": 200
+			},
+			"parameters": {
+				"choices": 5,
+				"outputs": 2,
+				"source": 1
+			},
+			"type": "switch"
+		}
+	],
+	"parameters": {
+		"clay_ramp": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.12,
+					"g": 0.2,
+					"pos": 0,
+					"r": 0.5
+				},
+				{
+					"a": 1,
+					"b": 0.22,
+					"g": 0.4,
+					"pos": 0.5,
+					"r": 0.8
+				},
+				{
+					"a": 1,
+					"b": 0.4,
+					"g": 0.66,
+					"pos": 1,
+					"r": 0.96
+				}
+			],
+			"type": "Gradient"
+		},
+		"clay_rough": 0.85,
+		"dark_amount": 0.85,
+		"flake_rows": 32,
+		"granite_ramp": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.36,
+					"g": 0.37,
+					"pos": 0,
+					"r": 0.42
+				},
+				{
+					"a": 1,
+					"b": 0.54,
+					"g": 0.58,
+					"pos": 0.55,
+					"r": 0.66
+				},
+				{
+					"a": 1,
+					"b": 0.72,
+					"g": 0.79,
+					"pos": 1,
+					"r": 0.86
+				}
+			],
+			"type": "Gradient"
+		},
+		"granite_rough": 0.5,
+		"height_tone": 0.35,
+		"light_amount": 0.8,
+		"marble_ramp": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.62,
+					"g": 0.64,
+					"pos": 0,
+					"r": 0.68
+				},
+				{
+					"a": 1,
+					"b": 0.82,
+					"g": 0.87,
+					"pos": 0.6,
+					"r": 0.9
+				},
+				{
+					"a": 1,
+					"b": 0.93,
+					"g": 0.97,
+					"pos": 1,
+					"r": 0.99
+				}
+			],
+			"type": "Gradient"
+		},
+		"marble_rough": 0.25,
+		"mottle": 0.2,
+		"sandstone_ramp": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.2,
+					"g": 0.36,
+					"pos": 0,
+					"r": 0.58
+				},
+				{
+					"a": 1,
+					"b": 0.36,
+					"g": 0.6,
+					"pos": 0.5,
+					"r": 0.82
+				},
+				{
+					"a": 1,
+					"b": 0.58,
+					"g": 0.84,
+					"pos": 1,
+					"r": 0.96
+				}
+			],
+			"type": "Gradient"
+		},
+		"sandstone_rough": 0.85,
+		"sec_clay": 0,
+		"sec_general": 0,
+		"sec_granite": 0,
+		"sec_marble": 0,
+		"sec_sandstone": 0,
+		"sec_slate": 0,
+		"slate_ramp": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.22,
+					"g": 0.14,
+					"pos": 0,
+					"r": 0.14
+				},
+				{
+					"a": 1,
+					"b": 0.43,
+					"g": 0.33,
+					"pos": 0.5,
+					"r": 0.32
+				},
+				{
+					"a": 1,
+					"b": 0.7,
+					"g": 0.6,
+					"pos": 1,
+					"r": 0.6
+				}
+			],
+			"type": "Gradient"
+		},
+		"slate_rough": 0.6,
+		"stone": 1,
+		"strata_count": 20,
+		"vein_col": {
+			"a": 1,
+			"b": 0.36,
+			"g": 0.34,
+			"r": 0.36,
+			"type": "Color"
+		},
+		"vein_scale": 3,
+		"vein_strength": 0.8
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Stone Type Select v1",
+	"type": "graph"
+}
