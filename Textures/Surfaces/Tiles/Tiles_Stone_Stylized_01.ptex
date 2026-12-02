@@ -7471,7 +7471,7 @@
 									"type": "Color"
 								},
 								"crev_g": 0.25,
-								"crev_str": 0.6,
+								"crev_str": 1,
 								"crev_w": 2,
 								"edge_ramp": {
 									"interpolation": 1,
@@ -7494,7 +7494,7 @@
 									"type": "Gradient"
 								},
 								"edge_soft": 0.31,
-								"edge_str": 0.07,
+								"edge_str": 1,
 								"edge_thr": 0.93,
 								"gap_col": {
 									"a": 1,
@@ -7503,7 +7503,7 @@
 									"r": 0,
 									"type": "Color"
 								},
-								"gap_str": 0.85,
+								"gap_str": 1,
 								"gap_thr": 0.18,
 								"outline_col": {
 									"a": 1,
@@ -7512,7 +7512,7 @@
 									"r": 0.2,
 									"type": "Color"
 								},
-								"outline_str": 0.14
+								"outline_str": 1
 							},
 							"seed_int": 0,
 							"type": "remote",
@@ -8182,7 +8182,7 @@
 								"y": 0.0
 							},
 							"parameters": {
-								"amount": 0.07,
+								"amount": 1,
 								"blend_type": 0
 							},
 							"type": "blend"
@@ -8211,7 +8211,7 @@
 								"y": 0.0
 							},
 							"parameters": {
-								"amount": 0.14,
+								"amount": 1,
 								"blend_type": 0
 							},
 							"type": "blend"
@@ -8240,7 +8240,7 @@
 								"y": 0.0
 							},
 							"parameters": {
-								"amount": 0.6,
+								"amount": 1,
 								"blend_type": 0
 							},
 							"type": "blend"
@@ -8269,7 +8269,7 @@
 								"y": 0.0
 							},
 							"parameters": {
-								"amount": 0.85,
+								"amount": 1,
 								"blend_type": 0
 							},
 							"type": "blend"
@@ -8285,7 +8285,7 @@
 							"type": "Color"
 						},
 						"crev_g": 0.25,
-						"crev_str": 0.6,
+						"crev_str": 1,
 						"crev_w": 2,
 						"edge_ramp": {
 							"interpolation": 1,
@@ -8308,7 +8308,7 @@
 							"type": "Gradient"
 						},
 						"edge_soft": 0.31,
-						"edge_str": 0.07,
+						"edge_str": 1,
 						"edge_thr": 0.93,
 						"gap_col": {
 							"a": 1,
@@ -8317,7 +8317,7 @@
 							"r": 0,
 							"type": "Color"
 						},
-						"gap_str": 0.85,
+						"gap_str": 1,
 						"gap_thr": 0.18,
 						"outline_col": {
 							"a": 1,
@@ -8326,7 +8326,7 @@
 							"r": 0.2,
 							"type": "Color"
 						},
-						"outline_str": 0.14
+						"outline_str": 1
 					},
 					"scroll_offset": {
 						"x": 0,
@@ -8359,7 +8359,7 @@
 						"y": 0.0
 					},
 					"parameters": {
-						"amount": 0.4,
+						"amount": 1,
 						"blend_type": 4
 					},
 					"type": "blend"
@@ -8388,7 +8388,7 @@
 						"y": 0.0
 					},
 					"parameters": {
-						"amount": 0,
+						"amount": 1,
 						"blend_type": 0
 					},
 					"type": "blend"
@@ -9076,7 +9076,7 @@
 					"to_port": 0
 				},
 				{
-					"from": "dent_s",
+					"from": "dents_on_sw",
 					"from_port": 0,
 					"to": "h2",
 					"to_port": 1
@@ -9094,7 +9094,7 @@
 					"to_port": 1
 				},
 				{
-					"from": "halo",
+					"from": "halo_on_sw",
 					"from_port": 0,
 					"to": "halo_mix",
 					"to_port": 2
@@ -9164,6 +9164,30 @@
 					"from_port": 0,
 					"to": "core_mix",
 					"to_port": 0
+				},
+				{
+					"from": "dents_on_off",
+					"from_port": 0,
+					"to": "dents_on_sw",
+					"to_port": 0
+				},
+				{
+					"from": "dent_s",
+					"from_port": 0,
+					"to": "dents_on_sw",
+					"to_port": 1
+				},
+				{
+					"from": "halo_on_off",
+					"from_port": 0,
+					"to": "halo_on_sw",
+					"to_port": 0
+				},
+				{
+					"from": "halo",
+					"from_port": 0,
+					"to": "halo_on_sw",
+					"to_port": 1
 				}
 			],
 			"label": "Wear Edges v2",
@@ -9266,6 +9290,7 @@
 						"core_value": 1.35,
 						"dent_depth": 0.06,
 						"dent_scale": 13,
+						"dents_on": true,
 						"halo_col": {
 							"a": 1,
 							"b": 0.6015625,
@@ -9273,6 +9298,7 @@
 							"r": 0.6015625,
 							"type": "Color"
 						},
+						"halo_on": true,
 						"halo_strength": 0.17,
 						"halo_threshold": 0.33,
 						"raggedness": 1.43,
@@ -9366,6 +9392,35 @@
 							"type": "linked_control"
 						},
 						{
+							"configurations": {
+								"False": [
+									{
+										"node": "halo_on_sw",
+										"value": 0,
+										"widget": "source"
+									}
+								],
+								"True": [
+									{
+										"node": "halo_on_sw",
+										"value": 1,
+										"widget": "source"
+									}
+								]
+							},
+							"label": "Halo: Enabled",
+							"linked_widgets": [
+								{
+									"node": "halo_on_sw",
+									"widget": "source"
+								}
+							],
+							"longdesc": "Turns this feature on or off as a whole; its settings keep their values. Off also skips computing it.",
+							"name": "halo_on",
+							"shortdesc": "Halo: Enabled",
+							"type": "config_control"
+						},
+						{
 							"label": "Halo threshold",
 							"linked_widgets": [
 								{
@@ -9403,6 +9458,35 @@
 							"name": "halo_col",
 							"shortdesc": "Halo colour",
 							"type": "linked_control"
+						},
+						{
+							"configurations": {
+								"False": [
+									{
+										"node": "dents_on_sw",
+										"value": 0,
+										"widget": "source"
+									}
+								],
+								"True": [
+									{
+										"node": "dents_on_sw",
+										"value": 1,
+										"widget": "source"
+									}
+								]
+							},
+							"label": "Dents: Enabled",
+							"linked_widgets": [
+								{
+									"node": "dents_on_sw",
+									"widget": "source"
+								}
+							],
+							"longdesc": "Turns this feature on or off as a whole; its settings keep their values. Off also skips computing it.",
+							"name": "dents_on",
+							"shortdesc": "Dents: Enabled",
+							"type": "config_control"
 						},
 						{
 							"label": "Dent depth",
@@ -9781,6 +9865,60 @@
 						"value": 1.35
 					},
 					"type": "adjust_hsv"
+				},
+				{
+					"name": "dents_on_off",
+					"node_position": {
+						"x": 520,
+						"y": 195.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "dents_on_sw",
+					"node_position": {
+						"x": 720,
+						"y": 135.0
+					},
+					"parameters": {
+						"choices": 2,
+						"outputs": 1,
+						"source": 1
+					},
+					"type": "switch"
+				},
+				{
+					"name": "halo_on_off",
+					"node_position": {
+						"x": 1300,
+						"y": 195.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "halo_on_sw",
+					"node_position": {
+						"x": 1500,
+						"y": 135.0
+					},
+					"parameters": {
+						"choices": 2,
+						"outputs": 1,
+						"source": 1
+					},
+					"type": "switch"
 				}
 			],
 			"parameters": {
@@ -9791,6 +9929,7 @@
 				"core_value": 1.35,
 				"dent_depth": 0.06,
 				"dent_scale": 13,
+				"dents_on": true,
 				"halo_col": {
 					"a": 1,
 					"b": 0.6015625,
@@ -9798,6 +9937,7 @@
 					"r": 0.6015625,
 					"type": "Color"
 				},
+				"halo_on": true,
 				"halo_strength": 0.17,
 				"halo_threshold": 0.33,
 				"raggedness": 1.43,

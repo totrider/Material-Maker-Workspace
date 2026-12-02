@@ -181,7 +181,7 @@
 					"to_port": 0
 				},
 				{
-					"from": "chisel_s",
+					"from": "chisel_on_sw",
 					"from_port": 0,
 					"to": "s2",
 					"to_port": 1
@@ -223,7 +223,7 @@
 					"to_port": 0
 				},
 				{
-					"from": "chip_s",
+					"from": "chips_on_sw",
 					"from_port": 0,
 					"to": "s6",
 					"to_port": 1
@@ -263,6 +263,30 @@
 					"from_port": 0,
 					"to": "gen_outputs",
 					"to_port": 2
+				},
+				{
+					"from": "chisel_on_off",
+					"from_port": 0,
+					"to": "chisel_on_sw",
+					"to_port": 0
+				},
+				{
+					"from": "chisel_s",
+					"from_port": 0,
+					"to": "chisel_on_sw",
+					"to_port": 1
+				},
+				{
+					"from": "chips_on_off",
+					"from_port": 0,
+					"to": "chips_on_sw",
+					"to_port": 0
+				},
+				{
+					"from": "chip_s",
+					"from_port": 0,
+					"to": "chips_on_sw",
+					"to_port": 1
 				}
 			],
 			"label": "Stone Hewn Height v1",
@@ -323,7 +347,9 @@
 					"parameters": {
 						"chip_amount": 0.12,
 						"chip_scale": 24,
+						"chips_on": true,
 						"chisel_amount": 0.04,
+						"chisel_on": true,
 						"crease_depth": 0.25,
 						"facet_height": 0.35,
 						"facet_scale": 5,
@@ -377,6 +403,35 @@
 							"type": "linked_control"
 						},
 						{
+							"configurations": {
+								"False": [
+									{
+										"node": "chisel_on_sw",
+										"value": 0,
+										"widget": "source"
+									}
+								],
+								"True": [
+									{
+										"node": "chisel_on_sw",
+										"value": 1,
+										"widget": "source"
+									}
+								]
+							},
+							"label": "Chisel strokes: Enabled",
+							"linked_widgets": [
+								{
+									"node": "chisel_on_sw",
+									"widget": "source"
+								}
+							],
+							"longdesc": "Turns this feature on or off as a whole; its settings keep their values. Off also skips computing it.",
+							"name": "chisel_on",
+							"shortdesc": "Chisel strokes: Enabled",
+							"type": "config_control"
+						},
+						{
 							"label": "Chisel strokes",
 							"linked_widgets": [
 								{
@@ -414,6 +469,35 @@
 							"name": "grit_amount",
 							"shortdesc": "Grit",
 							"type": "linked_control"
+						},
+						{
+							"configurations": {
+								"False": [
+									{
+										"node": "chips_on_sw",
+										"value": 0,
+										"widget": "source"
+									}
+								],
+								"True": [
+									{
+										"node": "chips_on_sw",
+										"value": 1,
+										"widget": "source"
+									}
+								]
+							},
+							"label": "Chips: Enabled",
+							"linked_widgets": [
+								{
+									"node": "chips_on_sw",
+									"widget": "source"
+								}
+							],
+							"longdesc": "Turns this feature on or off as a whole; its settings keep their values. Off also skips computing it.",
+							"name": "chips_on",
+							"shortdesc": "Chips: Enabled",
+							"type": "config_control"
 						},
 						{
 							"label": "Chip depth",
@@ -1131,12 +1215,68 @@
 						"op": 1
 					},
 					"type": "math"
+				},
+				{
+					"name": "chisel_on_off",
+					"node_position": {
+						"x": 260,
+						"y": 195.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "chisel_on_sw",
+					"node_position": {
+						"x": 460,
+						"y": 135.0
+					},
+					"parameters": {
+						"choices": 2,
+						"outputs": 1,
+						"source": 1
+					},
+					"type": "switch"
+				},
+				{
+					"name": "chips_on_off",
+					"node_position": {
+						"x": 520,
+						"y": 270.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "chips_on_sw",
+					"node_position": {
+						"x": 720,
+						"y": 210.0
+					},
+					"parameters": {
+						"choices": 2,
+						"outputs": 1,
+						"source": 1
+					},
+					"type": "switch"
 				}
 			],
 			"parameters": {
 				"chip_amount": 0.12,
 				"chip_scale": 24,
+				"chips_on": true,
 				"chisel_amount": 0.04,
+				"chisel_on": true,
 				"crease_depth": 0.25,
 				"facet_height": 0.35,
 				"facet_scale": 5,

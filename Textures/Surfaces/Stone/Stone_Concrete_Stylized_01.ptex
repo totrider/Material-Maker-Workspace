@@ -169,7 +169,7 @@
 					"to_port": 0
 				},
 				{
-					"from": "pores_s",
+					"from": "pits_on_sw",
 					"from_port": 0,
 					"to": "sub_pores",
 					"to_port": 1
@@ -181,7 +181,7 @@
 					"to_port": 0
 				},
 				{
-					"from": "crack_amt",
+					"from": "cracks_on_sw",
 					"from_port": 0,
 					"to": "sub_cracks",
 					"to_port": 1
@@ -239,6 +239,30 @@
 					"from_port": 0,
 					"to": "sub_pores",
 					"to_port": 0
+				},
+				{
+					"from": "cracks_on_off",
+					"from_port": 0,
+					"to": "cracks_on_sw",
+					"to_port": 0
+				},
+				{
+					"from": "crack_amt",
+					"from_port": 0,
+					"to": "cracks_on_sw",
+					"to_port": 1
+				},
+				{
+					"from": "pits_on_off",
+					"from_port": 0,
+					"to": "pits_on_sw",
+					"to_port": 0
+				},
+				{
+					"from": "pores_s",
+					"from_port": 0,
+					"to": "pits_on_sw",
+					"to_port": 1
 				}
 			],
 			"label": "Stone Smooth Height v1",
@@ -299,7 +323,9 @@
 					"parameters": {
 						"crack_amount": 0.15,
 						"crack_scale": 2,
+						"cracks_on": true,
 						"grit_amount": 0.18,
+						"pits_on": true,
 						"pore_amount": 0.15,
 						"pore_scale": 28,
 						"undul_scale": 3,
@@ -352,6 +378,35 @@
 							"type": "linked_control"
 						},
 						{
+							"configurations": {
+								"False": [
+									{
+										"node": "pits_on_sw",
+										"value": 0,
+										"widget": "source"
+									}
+								],
+								"True": [
+									{
+										"node": "pits_on_sw",
+										"value": 1,
+										"widget": "source"
+									}
+								]
+							},
+							"label": "Pits: Enabled",
+							"linked_widgets": [
+								{
+									"node": "pits_on_sw",
+									"widget": "source"
+								}
+							],
+							"longdesc": "Turns this feature on or off as a whole; its settings keep their values. Off also skips computing it.",
+							"name": "pits_on",
+							"shortdesc": "Pits: Enabled",
+							"type": "config_control"
+						},
+						{
 							"label": "Pits",
 							"linked_widgets": [
 								{
@@ -380,6 +435,35 @@
 							"name": "pore_scale",
 							"shortdesc": "Pit scale",
 							"type": "linked_control"
+						},
+						{
+							"configurations": {
+								"False": [
+									{
+										"node": "cracks_on_sw",
+										"value": 0,
+										"widget": "source"
+									}
+								],
+								"True": [
+									{
+										"node": "cracks_on_sw",
+										"value": 1,
+										"widget": "source"
+									}
+								]
+							},
+							"label": "Cracks: Enabled",
+							"linked_widgets": [
+								{
+									"node": "cracks_on_sw",
+									"widget": "source"
+								}
+							],
+							"longdesc": "Turns this feature on or off as a whole; its settings keep their values. Off also skips computing it.",
+							"name": "cracks_on",
+							"shortdesc": "Cracks: Enabled",
+							"type": "config_control"
 						},
 						{
 							"label": "Crack depth",
@@ -1043,12 +1127,68 @@
 						"op": 0
 					},
 					"type": "math"
+				},
+				{
+					"name": "cracks_on_off",
+					"node_position": {
+						"x": 780,
+						"y": 45.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "cracks_on_sw",
+					"node_position": {
+						"x": 980,
+						"y": -15.0
+					},
+					"parameters": {
+						"choices": 2,
+						"outputs": 1,
+						"source": 1
+					},
+					"type": "switch"
+				},
+				{
+					"name": "pits_on_off",
+					"node_position": {
+						"x": 520,
+						"y": 195.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "pits_on_sw",
+					"node_position": {
+						"x": 720,
+						"y": 135.0
+					},
+					"parameters": {
+						"choices": 2,
+						"outputs": 1,
+						"source": 1
+					},
+					"type": "switch"
 				}
 			],
 			"parameters": {
 				"crack_amount": 0.15,
 				"crack_scale": 2,
+				"cracks_on": true,
 				"grit_amount": 0.18,
+				"pits_on": true,
 				"pore_amount": 0.15,
 				"pore_scale": 28,
 				"undul_scale": 3,

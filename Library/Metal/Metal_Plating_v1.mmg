@@ -193,7 +193,7 @@
 			"to_port": 0
 		},
 		{
-			"from": "dome_s",
+			"from": "rivets_on_sw",
 			"from_port": 0,
 			"to": "h",
 			"to_port": 1
@@ -221,6 +221,18 @@
 			"from_port": 0,
 			"to": "gen_outputs",
 			"to_port": 3
+		},
+		{
+			"from": "rivets_on_off",
+			"from_port": 0,
+			"to": "rivets_on_sw",
+			"to_port": 0
+		},
+		{
+			"from": "dome_s",
+			"from_port": 0,
+			"to": "rivets_on_sw",
+			"to_port": 1
 		}
 	],
 	"label": "Metal Plating v1",
@@ -291,6 +303,7 @@
 				"inset": 0.05,
 				"rivet": 0.018,
 				"rivet_h": 0.3,
+				"rivets_on": true,
 				"rows": 2
 			},
 			"seed_int": 0,
@@ -355,6 +368,35 @@
 					"name": "bevel",
 					"shortdesc": "Bevel",
 					"type": "linked_control"
+				},
+				{
+					"configurations": {
+						"False": [
+							{
+								"node": "rivets_on_sw",
+								"value": 0,
+								"widget": "source"
+							}
+						],
+						"True": [
+							{
+								"node": "rivets_on_sw",
+								"value": 1,
+								"widget": "source"
+							}
+						]
+					},
+					"label": "Rivets: Enabled",
+					"linked_widgets": [
+						{
+							"node": "rivets_on_sw",
+							"widget": "source"
+						}
+					],
+					"longdesc": "Turns this feature on or off as a whole; its settings keep their values. Off also skips computing it.",
+					"name": "rivets_on",
+					"shortdesc": "Rivets: Enabled",
+					"type": "config_control"
 				},
 				{
 					"label": "Rivet inset",
@@ -1223,6 +1265,33 @@
 				"op": 0
 			},
 			"type": "math"
+		},
+		{
+			"name": "rivets_on_off",
+			"node_position": {
+				"x": 6240,
+				"y": 120
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "rivets_on_sw",
+			"node_position": {
+				"x": 6440,
+				"y": 60
+			},
+			"parameters": {
+				"choices": 2,
+				"outputs": 1,
+				"source": 1
+			},
+			"type": "switch"
 		}
 	],
 	"parameters": {
@@ -1232,6 +1301,7 @@
 		"inset": 0.05,
 		"rivet": 0.018,
 		"rivet_h": 0.3,
+		"rivets_on": true,
 		"rows": 2
 	},
 	"scroll_offset": {

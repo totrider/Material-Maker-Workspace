@@ -145,7 +145,7 @@
 			"to_port": 1
 		},
 		{
-			"from": "dust_cov",
+			"from": "dust_on_sw",
 			"from_port": 0,
 			"to": "dust_mix",
 			"to_port": 2
@@ -175,7 +175,7 @@
 			"to_port": 0
 		},
 		{
-			"from": "dust_cov",
+			"from": "dust_on_sw",
 			"from_port": 0,
 			"to": "cov",
 			"to_port": 1
@@ -221,6 +221,18 @@
 			"from_port": 0,
 			"to": "gen_outputs",
 			"to_port": 3
+		},
+		{
+			"from": "dust_on_off",
+			"from_port": 0,
+			"to": "dust_on_sw",
+			"to_port": 0
+		},
+		{
+			"from": "dust_cov",
+			"from_port": 0,
+			"to": "dust_on_sw",
+			"to_port": 1
 		}
 	],
 	"label": "Dirt Grime v1",
@@ -342,6 +354,7 @@
 					"r": 0.62,
 					"type": "Color"
 				},
+				"dust_on": true,
 				"dust_strength": 0.75,
 				"dust_threshold": 0.4,
 				"fill": 0.08,
@@ -441,6 +454,35 @@
 					"name": "fill",
 					"shortdesc": "Dirt fill",
 					"type": "linked_control"
+				},
+				{
+					"configurations": {
+						"False": [
+							{
+								"node": "dust_on_sw",
+								"value": 0,
+								"widget": "source"
+							}
+						],
+						"True": [
+							{
+								"node": "dust_on_sw",
+								"value": 1,
+								"widget": "source"
+							}
+						]
+					},
+					"label": "Dust: Enabled",
+					"linked_widgets": [
+						{
+							"node": "dust_on_sw",
+							"widget": "source"
+						}
+					],
+					"longdesc": "Turns this feature on or off as a whole; its settings keep their values. Off also skips computing it.",
+					"name": "dust_on",
+					"shortdesc": "Dust: Enabled",
+					"type": "config_control"
 				},
 				{
 					"label": "Dust amount",
@@ -891,6 +933,33 @@
 				"blend_type": 0
 			},
 			"type": "blend"
+		},
+		{
+			"name": "dust_on_off",
+			"node_position": {
+				"x": 4160,
+				"y": 120
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "dust_on_sw",
+			"node_position": {
+				"x": 4360,
+				"y": 60
+			},
+			"parameters": {
+				"choices": 2,
+				"outputs": 1,
+				"source": 1
+			},
+			"type": "switch"
 		}
 	],
 	"parameters": {
@@ -914,6 +983,7 @@
 			"r": 0.62,
 			"type": "Color"
 		},
+		"dust_on": true,
 		"dust_strength": 0.75,
 		"dust_threshold": 0.4,
 		"fill": 0.08,

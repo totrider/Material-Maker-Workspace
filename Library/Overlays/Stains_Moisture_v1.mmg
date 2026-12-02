@@ -115,7 +115,7 @@
 			"to_port": 0
 		},
 		{
-			"from": "streak_s",
+			"from": "streaks_on_sw",
 			"from_port": 0,
 			"to": "cov",
 			"to_port": 1
@@ -191,6 +191,18 @@
 			"from_port": 0,
 			"to": "gen_outputs",
 			"to_port": 3
+		},
+		{
+			"from": "streaks_on_off",
+			"from_port": 0,
+			"to": "streaks_on_sw",
+			"to_port": 0
+		},
+		{
+			"from": "streak_s",
+			"from_port": 0,
+			"to": "streaks_on_sw",
+			"to_port": 1
 		}
 	],
 	"label": "Stains Moisture v1",
@@ -312,6 +324,7 @@
 				},
 				"streak_scale": 20,
 				"streaks": 0.8,
+				"streaks_on": true,
 				"threshold": 0.5,
 				"wet_amount": 0.8,
 				"wet_rough": 0.3,
@@ -414,6 +427,35 @@
 					"name": "ledge_w",
 					"shortdesc": "Ledge weight",
 					"type": "linked_control"
+				},
+				{
+					"configurations": {
+						"False": [
+							{
+								"node": "streaks_on_sw",
+								"value": 0,
+								"widget": "source"
+							}
+						],
+						"True": [
+							{
+								"node": "streaks_on_sw",
+								"value": 1,
+								"widget": "source"
+							}
+						]
+					},
+					"label": "Streaks: Enabled",
+					"linked_widgets": [
+						{
+							"node": "streaks_on_sw",
+							"widget": "source"
+						}
+					],
+					"longdesc": "Turns this feature on or off as a whole; its settings keep their values. Off also skips computing it.",
+					"name": "streaks_on",
+					"shortdesc": "Streaks: Enabled",
+					"type": "config_control"
 				},
 				{
 					"label": "Streak strength",
@@ -803,6 +845,33 @@
 				"op": 0
 			},
 			"type": "math"
+		},
+		{
+			"name": "streaks_on_off",
+			"node_position": {
+				"x": 3900,
+				"y": 120
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "streaks_on_sw",
+			"node_position": {
+				"x": 4100,
+				"y": 60
+			},
+			"parameters": {
+				"choices": 2,
+				"outputs": 1,
+				"source": 1
+			},
+			"type": "switch"
 		}
 	],
 	"parameters": {
@@ -820,6 +889,7 @@
 		},
 		"streak_scale": 20,
 		"streaks": 0.8,
+		"streaks_on": true,
 		"threshold": 0.5,
 		"wet_amount": 0.8,
 		"wet_rough": 0.3,
