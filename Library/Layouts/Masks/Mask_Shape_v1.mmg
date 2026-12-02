@@ -1,0 +1,216 @@
+{
+	"connections": [
+		{
+			"from": "shape",
+			"from_port": 0,
+			"to": "place",
+			"to_port": 0
+		},
+		{
+			"from": "place",
+			"from_port": 0,
+			"to": "hard",
+			"to_port": 0
+		},
+		{
+			"from": "hard",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		}
+	],
+	"label": "Mask Shape v1",
+	"longdesc": "A hard-edged (black and white) shape mask for Layout Compose: a medallion or inlay. Choose Circle, Polygon (Sides: 4 = square/diamond, 6 = hexagon, 8 = octagon), Star or Curved Star; Size, Position and Rotation place it. The shape is drawn once on the texture (it tiles with the texture).",
+	"name": "mask_shape_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 780,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "White inside the shape, black outside, hard edge",
+					"name": "out0",
+					"shortdesc": "mask",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"radius": 0.4,
+				"rotate": 0,
+				"shape": 1,
+				"sides": 8,
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Shape",
+					"linked_widgets": [
+						{
+							"node": "shape",
+							"widget": "shape"
+						}
+					],
+					"longdesc": "Circle, Polygon, Star, Curved Star",
+					"name": "shape",
+					"shortdesc": "Shape",
+					"type": "linked_control"
+				},
+				{
+					"label": "Sides",
+					"linked_widgets": [
+						{
+							"node": "shape",
+							"widget": "sides"
+						}
+					],
+					"longdesc": "Polygon sides or star points (4 = square, 6 = hexagon, 8 = octagon)",
+					"name": "sides",
+					"shortdesc": "Sides",
+					"type": "linked_control"
+				},
+				{
+					"label": "Size",
+					"linked_widgets": [
+						{
+							"node": "shape",
+							"widget": "radius"
+						}
+					],
+					"longdesc": "Size of the shape",
+					"name": "radius",
+					"shortdesc": "Size",
+					"type": "linked_control"
+				},
+				{
+					"label": "Position X",
+					"linked_widgets": [
+						{
+							"node": "place",
+							"widget": "translate_x"
+						}
+					],
+					"longdesc": "Horizontal position (0 = centre)",
+					"name": "x",
+					"shortdesc": "Position X",
+					"type": "linked_control"
+				},
+				{
+					"label": "Position Y",
+					"linked_widgets": [
+						{
+							"node": "place",
+							"widget": "translate_y"
+						}
+					],
+					"longdesc": "Vertical position (0 = centre)",
+					"name": "y",
+					"shortdesc": "Position Y",
+					"type": "linked_control"
+				},
+				{
+					"label": "Rotation",
+					"linked_widgets": [
+						{
+							"node": "place",
+							"widget": "rotate"
+						}
+					],
+					"longdesc": "Rotation in degrees",
+					"name": "rotate",
+					"shortdesc": "Rotation",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "shape",
+			"node_position": {
+				"x": 0,
+				"y": 0.0
+			},
+			"parameters": {
+				"edge": 0,
+				"radius": 0.4,
+				"shape": 1,
+				"sides": 8
+			},
+			"type": "shape"
+		},
+		{
+			"generic_size": 1,
+			"name": "place",
+			"node_position": {
+				"x": 260,
+				"y": 0.0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 0,
+				"scale_x": 1,
+				"scale_y": 1,
+				"translate_x": 0,
+				"translate_y": 0
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "hard",
+			"node_position": {
+				"x": 520,
+				"y": 0.0
+			},
+			"parameters": {
+				"invert": false,
+				"value": 0.5,
+				"width": 0
+			},
+			"type": "tones_step"
+		}
+	],
+	"parameters": {
+		"radius": 0.4,
+		"rotate": 0,
+		"shape": 1,
+		"sides": 8,
+		"x": 0,
+		"y": 0
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Mask Shape v1",
+	"type": "graph"
+}

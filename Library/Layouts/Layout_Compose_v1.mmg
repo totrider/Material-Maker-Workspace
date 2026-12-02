@@ -1,0 +1,1082 @@
+{
+	"connections": [
+		{
+			"from": "g_c",
+			"from_port": 0,
+			"to": "quarter",
+			"to_port": 0
+		},
+		{
+			"from": "quarter",
+			"from_port": 0,
+			"to": "half",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 6,
+			"to": "sh_e",
+			"to_port": 0
+		},
+		{
+			"from": "half",
+			"from_port": 0,
+			"to": "sh_e",
+			"to_port": 1
+		},
+		{
+			"from": "half",
+			"from_port": 0,
+			"to": "sh_e",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 6,
+			"to": "sh_w",
+			"to_port": 0
+		},
+		{
+			"from": "half",
+			"from_port": 0,
+			"to": "sh_w",
+			"to_port": 1
+		},
+		{
+			"from": "half",
+			"from_port": 0,
+			"to": "sh_w",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 6,
+			"to": "sh_n",
+			"to_port": 0
+		},
+		{
+			"from": "half",
+			"from_port": 0,
+			"to": "sh_n",
+			"to_port": 1
+		},
+		{
+			"from": "half",
+			"from_port": 0,
+			"to": "sh_n",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 6,
+			"to": "sh_s",
+			"to_port": 0
+		},
+		{
+			"from": "half",
+			"from_port": 0,
+			"to": "sh_s",
+			"to_port": 1
+		},
+		{
+			"from": "half",
+			"from_port": 0,
+			"to": "sh_s",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 6,
+			"to": "sh_ne",
+			"to_port": 0
+		},
+		{
+			"from": "half",
+			"from_port": 0,
+			"to": "sh_ne",
+			"to_port": 1
+		},
+		{
+			"from": "half",
+			"from_port": 0,
+			"to": "sh_ne",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 6,
+			"to": "sh_nw",
+			"to_port": 0
+		},
+		{
+			"from": "half",
+			"from_port": 0,
+			"to": "sh_nw",
+			"to_port": 1
+		},
+		{
+			"from": "half",
+			"from_port": 0,
+			"to": "sh_nw",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 6,
+			"to": "sh_se",
+			"to_port": 0
+		},
+		{
+			"from": "half",
+			"from_port": 0,
+			"to": "sh_se",
+			"to_port": 1
+		},
+		{
+			"from": "half",
+			"from_port": 0,
+			"to": "sh_se",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 6,
+			"to": "sh_sw",
+			"to_port": 0
+		},
+		{
+			"from": "half",
+			"from_port": 0,
+			"to": "sh_sw",
+			"to_port": 1
+		},
+		{
+			"from": "half",
+			"from_port": 0,
+			"to": "sh_sw",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 6,
+			"to": "dil_e",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 6,
+			"to": "ero_e",
+			"to_port": 0
+		},
+		{
+			"from": "sh_e",
+			"from_port": 0,
+			"to": "dil_e",
+			"to_port": 1
+		},
+		{
+			"from": "sh_e",
+			"from_port": 0,
+			"to": "ero_e",
+			"to_port": 1
+		},
+		{
+			"from": "dil_e",
+			"from_port": 0,
+			"to": "dil_w",
+			"to_port": 0
+		},
+		{
+			"from": "ero_e",
+			"from_port": 0,
+			"to": "ero_w",
+			"to_port": 0
+		},
+		{
+			"from": "sh_w",
+			"from_port": 0,
+			"to": "dil_w",
+			"to_port": 1
+		},
+		{
+			"from": "sh_w",
+			"from_port": 0,
+			"to": "ero_w",
+			"to_port": 1
+		},
+		{
+			"from": "dil_w",
+			"from_port": 0,
+			"to": "dil_n",
+			"to_port": 0
+		},
+		{
+			"from": "ero_w",
+			"from_port": 0,
+			"to": "ero_n",
+			"to_port": 0
+		},
+		{
+			"from": "sh_n",
+			"from_port": 0,
+			"to": "dil_n",
+			"to_port": 1
+		},
+		{
+			"from": "sh_n",
+			"from_port": 0,
+			"to": "ero_n",
+			"to_port": 1
+		},
+		{
+			"from": "dil_n",
+			"from_port": 0,
+			"to": "dil_s",
+			"to_port": 0
+		},
+		{
+			"from": "ero_n",
+			"from_port": 0,
+			"to": "ero_s",
+			"to_port": 0
+		},
+		{
+			"from": "sh_s",
+			"from_port": 0,
+			"to": "dil_s",
+			"to_port": 1
+		},
+		{
+			"from": "sh_s",
+			"from_port": 0,
+			"to": "ero_s",
+			"to_port": 1
+		},
+		{
+			"from": "dil_s",
+			"from_port": 0,
+			"to": "dil_ne",
+			"to_port": 0
+		},
+		{
+			"from": "ero_s",
+			"from_port": 0,
+			"to": "ero_ne",
+			"to_port": 0
+		},
+		{
+			"from": "sh_ne",
+			"from_port": 0,
+			"to": "dil_ne",
+			"to_port": 1
+		},
+		{
+			"from": "sh_ne",
+			"from_port": 0,
+			"to": "ero_ne",
+			"to_port": 1
+		},
+		{
+			"from": "dil_ne",
+			"from_port": 0,
+			"to": "dil_nw",
+			"to_port": 0
+		},
+		{
+			"from": "ero_ne",
+			"from_port": 0,
+			"to": "ero_nw",
+			"to_port": 0
+		},
+		{
+			"from": "sh_nw",
+			"from_port": 0,
+			"to": "dil_nw",
+			"to_port": 1
+		},
+		{
+			"from": "sh_nw",
+			"from_port": 0,
+			"to": "ero_nw",
+			"to_port": 1
+		},
+		{
+			"from": "dil_nw",
+			"from_port": 0,
+			"to": "dil_se",
+			"to_port": 0
+		},
+		{
+			"from": "ero_nw",
+			"from_port": 0,
+			"to": "ero_se",
+			"to_port": 0
+		},
+		{
+			"from": "sh_se",
+			"from_port": 0,
+			"to": "dil_se",
+			"to_port": 1
+		},
+		{
+			"from": "sh_se",
+			"from_port": 0,
+			"to": "ero_se",
+			"to_port": 1
+		},
+		{
+			"from": "dil_se",
+			"from_port": 0,
+			"to": "dil_sw",
+			"to_port": 0
+		},
+		{
+			"from": "ero_se",
+			"from_port": 0,
+			"to": "ero_sw",
+			"to_port": 0
+		},
+		{
+			"from": "sh_sw",
+			"from_port": 0,
+			"to": "dil_sw",
+			"to_port": 1
+		},
+		{
+			"from": "sh_sw",
+			"from_port": 0,
+			"to": "ero_sw",
+			"to_port": 1
+		},
+		{
+			"from": "dil_sw",
+			"from_port": 0,
+			"to": "band",
+			"to_port": 0
+		},
+		{
+			"from": "ero_sw",
+			"from_port": 0,
+			"to": "band",
+			"to_port": 1
+		},
+		{
+			"from": "band",
+			"from_port": 0,
+			"to": "keep",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 3,
+			"to": "mix_h",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "mix_h",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 6,
+			"to": "mix_h",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 4,
+			"to": "mix_r",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "mix_r",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 6,
+			"to": "mix_r",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 5,
+			"to": "mix_t",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 2,
+			"to": "mix_t",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 6,
+			"to": "mix_t",
+			"to_port": 2
+		},
+		{
+			"from": "mix_h",
+			"from_port": 0,
+			"to": "h_cut",
+			"to_port": 0
+		},
+		{
+			"from": "keep",
+			"from_port": 0,
+			"to": "h_cut",
+			"to_port": 1
+		},
+		{
+			"from": "mix_t",
+			"from_port": 0,
+			"to": "t_cut",
+			"to_port": 0
+		},
+		{
+			"from": "keep",
+			"from_port": 0,
+			"to": "t_cut",
+			"to_port": 1
+		},
+		{
+			"from": "h_cut",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "mix_r",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		},
+		{
+			"from": "t_cut",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 2
+		}
+	],
+	"label": "Layout Compose v1",
+	"longdesc": "Combines two layouts with a mask: layout B shows where the mask is white, layout A where it is black, and an empty strip (the Boundary gap) separates the two regions along the mask edge, so inlays, bands and medallions get a clean joint. Inputs and outputs use the layout contract (Height, Tile random, Tiles), so the result can be used wherever a layout is, even as input A or B of another Compose. The mask must be hard edged (black and white). The strip is measured with 8 shifted copies of the mask, so it is accurate to about 8% on diagonals.",
+	"name": "layout_compose_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Layout A height (shows where the mask is black)",
+					"name": "port0",
+					"shortdesc": "Height A",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Layout A tile random",
+					"name": "port1",
+					"shortdesc": "Tile random A",
+					"type": "f"
+				},
+				{
+					"longdesc": "Layout A tiles mask",
+					"name": "port2",
+					"shortdesc": "Tiles A",
+					"type": "f"
+				},
+				{
+					"longdesc": "Layout B height (shows where the mask is white)",
+					"name": "port3",
+					"shortdesc": "Height B",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Layout B tile random",
+					"name": "port4",
+					"shortdesc": "Tile random B",
+					"type": "f"
+				},
+				{
+					"longdesc": "Layout B tiles mask",
+					"name": "port5",
+					"shortdesc": "Tiles B",
+					"type": "f"
+				},
+				{
+					"longdesc": "Region of layout B: white = B, black = A (hard edged)",
+					"name": "port6",
+					"shortdesc": "Mask",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 2000,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Tile height of the combined layout: domed tiles, gaps at 0",
+					"name": "out0",
+					"shortdesc": "Height",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "One random value per tile",
+					"name": "out1",
+					"shortdesc": "Tile random",
+					"type": "f"
+				},
+				{
+					"longdesc": "1 inside a tile, 0 in a gap",
+					"name": "out2",
+					"shortdesc": "Tiles",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"gap": 0.02
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Boundary gap",
+					"linked_widgets": [
+						{
+							"node": "g_c",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "Width of the empty strip along the mask edge, as a fraction of the texture (0.02 = 2%, same units as the layouts' Gap width)",
+					"name": "gap",
+					"shortdesc": "Boundary gap",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "g_c",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.02,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "quarter",
+			"node_position": {
+				"x": 260,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.25,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "half",
+			"node_position": {
+				"x": 520,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "sh_e",
+			"node_position": {
+				"x": 780,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 0,
+				"scale_x": 1,
+				"scale_y": 1,
+				"translate_x": 1,
+				"translate_y": 0
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "sh_w",
+			"node_position": {
+				"x": 1040,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 0,
+				"scale_x": 1,
+				"scale_y": 1,
+				"translate_x": -1,
+				"translate_y": 0
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "sh_n",
+			"node_position": {
+				"x": 1300,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 0,
+				"scale_x": 1,
+				"scale_y": 1,
+				"translate_x": 0,
+				"translate_y": 1
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "sh_s",
+			"node_position": {
+				"x": 1560,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 0,
+				"scale_x": 1,
+				"scale_y": 1,
+				"translate_x": 0,
+				"translate_y": -1
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "sh_ne",
+			"node_position": {
+				"x": 1820,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 0,
+				"scale_x": 1,
+				"scale_y": 1,
+				"translate_x": 0.7071067811865475,
+				"translate_y": 0.7071067811865475
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "sh_nw",
+			"node_position": {
+				"x": 2080,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 0,
+				"scale_x": 1,
+				"scale_y": 1,
+				"translate_x": -0.7071067811865475,
+				"translate_y": 0.7071067811865475
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "sh_se",
+			"node_position": {
+				"x": 2340,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 0,
+				"scale_x": 1,
+				"scale_y": 1,
+				"translate_x": 0.7071067811865475,
+				"translate_y": -0.7071067811865475
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "sh_sw",
+			"node_position": {
+				"x": 2600,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 0,
+				"scale_x": 1,
+				"scale_y": 1,
+				"translate_x": -0.7071067811865475,
+				"translate_y": -0.7071067811865475
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "dil_e",
+			"node_position": {
+				"x": 2860,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "ero_e",
+			"node_position": {
+				"x": 3120,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 13
+			},
+			"type": "math"
+		},
+		{
+			"name": "dil_w",
+			"node_position": {
+				"x": 3380,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "ero_w",
+			"node_position": {
+				"x": 3640,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 13
+			},
+			"type": "math"
+		},
+		{
+			"name": "dil_n",
+			"node_position": {
+				"x": 3900,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "ero_n",
+			"node_position": {
+				"x": 4160,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 13
+			},
+			"type": "math"
+		},
+		{
+			"name": "dil_s",
+			"node_position": {
+				"x": 4420,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "ero_s",
+			"node_position": {
+				"x": 4680,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 13
+			},
+			"type": "math"
+		},
+		{
+			"name": "dil_ne",
+			"node_position": {
+				"x": 4940,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "ero_ne",
+			"node_position": {
+				"x": 5200,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 13
+			},
+			"type": "math"
+		},
+		{
+			"name": "dil_nw",
+			"node_position": {
+				"x": 5460,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "ero_nw",
+			"node_position": {
+				"x": 5720,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 13
+			},
+			"type": "math"
+		},
+		{
+			"name": "dil_se",
+			"node_position": {
+				"x": 5980,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "ero_se",
+			"node_position": {
+				"x": 6240,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 13
+			},
+			"type": "math"
+		},
+		{
+			"name": "dil_sw",
+			"node_position": {
+				"x": 6500,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "ero_sw",
+			"node_position": {
+				"x": 6760,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 13
+			},
+			"type": "math"
+		},
+		{
+			"name": "band",
+			"node_position": {
+				"x": 7020,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "keep",
+			"node_position": {
+				"x": 7280,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 1,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "mix_h",
+			"node_position": {
+				"x": 7540,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 1,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "mix_r",
+			"node_position": {
+				"x": 7800,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 1,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "mix_t",
+			"node_position": {
+				"x": 8060,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 1,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "h_cut",
+			"node_position": {
+				"x": 8320,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "t_cut",
+			"node_position": {
+				"x": 8580,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		}
+	],
+	"parameters": {
+		"gap": 0.02
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Layout Compose v1",
+	"type": "graph"
+}

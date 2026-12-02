@@ -1,0 +1,220 @@
+{
+	"connections": [
+		{
+			"from": "ramp",
+			"from_port": 0,
+			"to": "place",
+			"to_port": 0
+		},
+		{
+			"from": "place",
+			"from_port": 0,
+			"to": "hard",
+			"to_port": 0
+		},
+		{
+			"from": "hard",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		}
+	],
+	"label": "Mask Band v1",
+	"longdesc": "A hard-edged (black and white) stripe mask for Layout Compose: a band or several evenly spaced bands across the texture (a border strip, an inlaid line). Count = bands per tile, Width = how wide each is (fraction of its repeat), Rotation turns the bands (0 = horizontal, 90 = vertical), Position slides them.",
+	"name": "mask_band_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 780,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "White inside the bands, black outside, hard edge",
+					"name": "out0",
+					"shortdesc": "mask",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"count": 1,
+				"rotate": 0,
+				"width": 0.5,
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Count",
+					"linked_widgets": [
+						{
+							"node": "ramp",
+							"widget": "repeat"
+						}
+					],
+					"longdesc": "Bands per tile",
+					"name": "count",
+					"shortdesc": "Count",
+					"type": "linked_control"
+				},
+				{
+					"label": "Width",
+					"linked_widgets": [
+						{
+							"node": "hard",
+							"widget": "value"
+						}
+					],
+					"longdesc": "Width of each band: higher value = narrower (threshold of the stripe profile)",
+					"name": "width",
+					"shortdesc": "Width",
+					"type": "linked_control"
+				},
+				{
+					"label": "Rotation",
+					"linked_widgets": [
+						{
+							"node": "place",
+							"widget": "rotate"
+						}
+					],
+					"longdesc": "Rotation in degrees (0 = horizontal bands, 90 = vertical)",
+					"name": "rotate",
+					"shortdesc": "Rotation",
+					"type": "linked_control"
+				},
+				{
+					"label": "Position X",
+					"linked_widgets": [
+						{
+							"node": "place",
+							"widget": "translate_x"
+						}
+					],
+					"longdesc": "Horizontal slide",
+					"name": "x",
+					"shortdesc": "Position X",
+					"type": "linked_control"
+				},
+				{
+					"label": "Position Y",
+					"linked_widgets": [
+						{
+							"node": "place",
+							"widget": "translate_y"
+						}
+					],
+					"longdesc": "Vertical slide",
+					"name": "y",
+					"shortdesc": "Position Y",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "ramp",
+			"node_position": {
+				"x": 0,
+				"y": 0.0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0,
+							"g": 0,
+							"pos": 0,
+							"r": 0
+						},
+						{
+							"a": 1,
+							"b": 1,
+							"g": 1,
+							"pos": 1,
+							"r": 1
+						}
+					],
+					"type": "Gradient"
+				},
+				"mirror": true,
+				"repeat": 1,
+				"rotate": 90
+			},
+			"type": "gradient"
+		},
+		{
+			"generic_size": 1,
+			"name": "place",
+			"node_position": {
+				"x": 260,
+				"y": 0.0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 0,
+				"scale_x": 1,
+				"scale_y": 1,
+				"translate_x": 0,
+				"translate_y": 0
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "hard",
+			"node_position": {
+				"x": 520,
+				"y": 0.0
+			},
+			"parameters": {
+				"invert": false,
+				"value": 0.5,
+				"width": 0
+			},
+			"type": "tones_step"
+		}
+	],
+	"parameters": {
+		"count": 1,
+		"rotate": 0,
+		"width": 0.5,
+		"x": 0,
+		"y": 0
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Mask Band v1",
+	"type": "graph"
+}
