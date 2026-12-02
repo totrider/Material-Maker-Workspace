@@ -49,18 +49,6 @@
 			"to_port": 1
 		},
 		{
-			"from": "wl",
-			"from_port": 0,
-			"to": "raw",
-			"to_port": 0
-		},
-		{
-			"from": "wobble",
-			"from_port": 0,
-			"to": "raw",
-			"to_port": 1
-		},
-		{
 			"from": "soft_c",
 			"from_port": 0,
 			"to": "soft_u",
@@ -73,13 +61,121 @@
 			"to_port": 0
 		},
 		{
-			"from": "raw",
+			"from": "vor",
+			"from_port": 2,
+			"to": "cell_rand",
+			"to_port": 0
+		},
+		{
+			"from": "cell_rand",
+			"from_port": 0,
+			"to": "wobble2",
+			"to_port": 0
+		},
+		{
+			"from": "wobble2",
+			"from_port": 0,
+			"to": "s_c",
+			"to_port": 0
+		},
+		{
+			"from": "s_c",
+			"from_port": 0,
+			"to": "s_g",
+			"to_port": 0
+		},
+		{
+			"from": "s_g",
+			"from_port": 0,
+			"to": "lop",
+			"to_port": 0
+		},
+		{
+			"from": "lop",
+			"from_port": 0,
+			"to": "sf0",
+			"to_port": 0
+		},
+		{
+			"from": "sf0",
+			"from_port": 0,
+			"to": "sf",
+			"to_port": 0
+		},
+		{
+			"from": "soft_m",
+			"from_port": 0,
+			"to": "soft_side",
+			"to_port": 0
+		},
+		{
+			"from": "sf",
+			"from_port": 0,
+			"to": "soft_side",
+			"to_port": 1
+		},
+		{
+			"from": "wl",
+			"from_port": 0,
+			"to": "core0",
+			"to_port": 0
+		},
+		{
+			"from": "soft_m",
+			"from_port": 0,
+			"to": "core0",
+			"to_port": 1
+		},
+		{
+			"from": "core0",
+			"from_port": 0,
+			"to": "core",
+			"to_port": 0
+		},
+		{
+			"from": "wobble",
+			"from_port": 0,
+			"to": "d_out",
+			"to_port": 0
+		},
+		{
+			"from": "core",
+			"from_port": 0,
+			"to": "d_out",
+			"to_port": 1
+		},
+		{
+			"from": "d_out",
+			"from_port": 0,
+			"to": "ramp",
+			"to_port": 0
+		},
+		{
+			"from": "soft_side",
+			"from_port": 0,
+			"to": "ramp",
+			"to_port": 1
+		},
+		{
+			"from": "ramp",
+			"from_port": 0,
+			"to": "wall",
+			"to_port": 1
+		},
+		{
+			"from": "wf",
+			"from_port": 0,
+			"to": "present",
+			"to_port": 0
+		},
+		{
+			"from": "wall",
 			"from_port": 0,
 			"to": "mask",
 			"to_port": 0
 		},
 		{
-			"from": "soft_m",
+			"from": "present",
 			"from_port": 0,
 			"to": "mask",
 			"to_port": 1
@@ -285,6 +381,7 @@
 				"depth_var": 0.4,
 				"depth_var_scale": 9,
 				"gate_value": 0.75,
+				"lopsided": 0.7,
 				"organic": 0.12,
 				"organic_scale": 4,
 				"randomness": 1,
@@ -404,6 +501,10 @@
 						{
 							"node": "wobble",
 							"widget": "amount"
+						},
+						{
+							"node": "wobble2",
+							"widget": "amount"
 						}
 					],
 					"longdesc": "0 = straight crack segments, higher = wobbly, organic lines",
@@ -416,6 +517,10 @@
 					"linked_widgets": [
 						{
 							"node": "wobble",
+							"widget": "scale"
+						},
+						{
+							"node": "wobble2",
 							"widget": "scale"
 						}
 					],
@@ -497,6 +602,19 @@
 					"longdesc": "Lower = crisp, sharp-walled cracks; higher = soft, shallow-sided cracks",
 					"name": "softness",
 					"shortdesc": "Softness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Lopsided",
+					"linked_widgets": [
+						{
+							"node": "lop",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "0 = both walls of a crack slope the same; higher = one wall steep and the other a long gentle slope, which side is random per crack",
+					"name": "lopsided",
+					"shortdesc": "Lopsided",
 					"type": "linked_control"
 				}
 			]
@@ -803,23 +921,9 @@
 			"type": "math"
 		},
 		{
-			"name": "raw",
-			"node_position": {
-				"x": 2600,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 1
-			},
-			"type": "math"
-		},
-		{
 			"name": "soft_c",
 			"node_position": {
-				"x": 2860,
+				"x": 2600,
 				"y": 0
 			},
 			"parameters": {
@@ -833,7 +937,7 @@
 		{
 			"name": "soft_u",
 			"node_position": {
-				"x": 3120,
+				"x": 2860,
 				"y": 0
 			},
 			"parameters": {
@@ -847,7 +951,7 @@
 		{
 			"name": "soft_m",
 			"node_position": {
-				"x": 3380,
+				"x": 3120,
 				"y": 0
 			},
 			"parameters": {
@@ -859,13 +963,322 @@
 			"type": "math"
 		},
 		{
-			"name": "mask",
+			"name": "cell_rand",
 			"node_position": {
-				"x": 3640,
+				"x": 3380,
 				"y": 0
 			},
 			"parameters": {
-				"clamp": true,
+				"edgecolor": 0.5
+			},
+			"type": "fill_to_random_grey2"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 0
+				},
+				{
+					"from": "noise",
+					"from_port": 0,
+					"to": "strength",
+					"to_port": 0
+				},
+				{
+					"from": "strength",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 1
+				},
+				{
+					"from": "warp",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Warp Wobble v1",
+			"longdesc": "Hand-drawn wobble: bends the edges of any input with soft low-frequency noise. Tileable.",
+			"name": "wobble2",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Image to wobble",
+							"name": "port0",
+							"shortdesc": "Image",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Wobbled image",
+							"name": "out0",
+							"shortdesc": "Wobbled",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"amount": 0.12,
+						"scale": 4
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Amount",
+							"linked_widgets": [
+								{
+									"node": "strength",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "How far edges are pushed (0 = straight; 0.12 is a visible hand-drawn wobble; 0.05 is subtle)",
+							"name": "amount",
+							"shortdesc": "Amount",
+							"type": "linked_control"
+						},
+						{
+							"label": "Scale",
+							"linked_widgets": [
+								{
+									"node": "noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Size of the wobbles (whole numbers keep it tileable; larger = tighter, and stronger)",
+							"name": "scale",
+							"shortdesc": "Scale",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "noise",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 2,
+						"noise": 1,
+						"offset": 0,
+						"persistence": 0.35,
+						"scale_x": 4,
+						"scale_y": 4
+					},
+					"type": "fbm2"
+				},
+				{
+					"name": "strength",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.12,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "warp",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount": 0.02,
+						"mode": 0
+					},
+					"type": "warp2"
+				}
+			],
+			"parameters": {
+				"amount": 0.12,
+				"scale": 4
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Warp Wobble v1",
+			"type": "graph"
+		},
+		{
+			"name": "s_c",
+			"node_position": {
+				"x": 3900,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "s_g",
+			"node_position": {
+				"x": 4160,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 2.0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "lop",
+			"node_position": {
+				"x": 4420,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.7,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "sf0",
+			"node_position": {
+				"x": 4680,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 1.0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "sf",
+			"node_position": {
+				"x": 4940,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.08,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "soft_side",
+			"node_position": {
+				"x": 5200,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "core0",
+			"node_position": {
+				"x": 5460,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "core",
+			"node_position": {
+				"x": 5720,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "d_out",
+			"node_position": {
+				"x": 5980,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "ramp",
+			"node_position": {
+				"x": 6240,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
 				"default_in1": 0,
 				"default_in2": 0,
 				"op": 3
@@ -873,9 +1286,51 @@
 			"type": "math"
 		},
 		{
+			"name": "wall",
+			"node_position": {
+				"x": 6500,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 1.0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "present",
+			"node_position": {
+				"x": 6760,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 3.0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "mask",
+			"node_position": {
+				"x": 7020,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
 			"name": "scramble",
 			"node_position": {
-				"x": 3900,
+				"x": 7280,
 				"y": 0
 			},
 			"parameters": {
@@ -889,7 +1344,7 @@
 		{
 			"name": "scramble_f",
 			"node_position": {
-				"x": 4160,
+				"x": 7540,
 				"y": 0
 			},
 			"parameters": {
@@ -903,7 +1358,7 @@
 		{
 			"name": "gate",
 			"node_position": {
-				"x": 4420,
+				"x": 7800,
 				"y": 0
 			},
 			"parameters": {
@@ -916,7 +1371,7 @@
 		{
 			"name": "gated",
 			"node_position": {
-				"x": 4680,
+				"x": 8060,
 				"y": 0
 			},
 			"parameters": {
@@ -930,7 +1385,7 @@
 		{
 			"name": "buf",
 			"node_position": {
-				"x": 4940,
+				"x": 8320,
 				"y": 0
 			},
 			"parameters": {
@@ -943,7 +1398,7 @@
 		{
 			"name": "wn",
 			"node_position": {
-				"x": 5200,
+				"x": 8580,
 				"y": 0
 			},
 			"parameters": {
@@ -957,7 +1412,7 @@
 		{
 			"name": "wn2",
 			"node_position": {
-				"x": 5460,
+				"x": 8840,
 				"y": 0
 			},
 			"parameters": {
@@ -971,7 +1426,7 @@
 		{
 			"name": "wn_i",
 			"node_position": {
-				"x": 5720,
+				"x": 9100,
 				"y": 0
 			},
 			"parameters": {
@@ -985,7 +1440,7 @@
 		{
 			"name": "fol",
 			"node_position": {
-				"x": 5980,
+				"x": 9360,
 				"y": 0
 			},
 			"parameters": {
@@ -999,7 +1454,7 @@
 		{
 			"name": "df1",
 			"node_position": {
-				"x": 6240,
+				"x": 9620,
 				"y": 0
 			},
 			"parameters": {
@@ -1013,7 +1468,7 @@
 		{
 			"name": "d_noise",
 			"node_position": {
-				"x": 6500,
+				"x": 9880,
 				"y": 0
 			},
 			"parameters": {
@@ -1028,7 +1483,7 @@
 		{
 			"name": "dn_c",
 			"node_position": {
-				"x": 6760,
+				"x": 10140,
 				"y": 0
 			},
 			"parameters": {
@@ -1042,7 +1497,7 @@
 		{
 			"name": "dn",
 			"node_position": {
-				"x": 7020,
+				"x": 10400,
 				"y": 0
 			},
 			"parameters": {
@@ -1056,7 +1511,7 @@
 		{
 			"name": "dv",
 			"node_position": {
-				"x": 7280,
+				"x": 10660,
 				"y": 0
 			},
 			"parameters": {
@@ -1070,7 +1525,7 @@
 		{
 			"name": "df2",
 			"node_position": {
-				"x": 7540,
+				"x": 10920,
 				"y": 0
 			},
 			"parameters": {
@@ -1084,7 +1539,7 @@
 		{
 			"name": "df",
 			"node_position": {
-				"x": 7800,
+				"x": 11180,
 				"y": 0
 			},
 			"parameters": {
@@ -1098,7 +1553,7 @@
 		{
 			"name": "shaped",
 			"node_position": {
-				"x": 8060,
+				"x": 11440,
 				"y": 0
 			},
 			"parameters": {
@@ -1112,7 +1567,7 @@
 		{
 			"name": "deep",
 			"node_position": {
-				"x": 8320,
+				"x": 11700,
 				"y": 0
 			},
 			"parameters": {
@@ -1130,6 +1585,7 @@
 		"depth_var": 0.4,
 		"depth_var_scale": 9,
 		"gate_value": 0.75,
+		"lopsided": 0.7,
 		"organic": 0.12,
 		"organic_scale": 4,
 		"randomness": 1,
