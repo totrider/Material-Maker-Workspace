@@ -178,7 +178,9 @@
 				"y": -300
 			},
 			"parameters": {
-				"c_depth": 0.15,
+				"c_depth": 0.22,
+				"c_dvar": 0.3,
+				"c_follow": 0.7,
 				"c_gate": 0.75,
 				"c_organic": 0.12,
 				"c_organic_scale": 4,
@@ -365,6 +367,32 @@
 					"longdesc": "How deep the cracks cut",
 					"name": "c_depth",
 					"shortdesc": "Depth",
+					"type": "linked_control"
+				},
+				{
+					"label": "Depth follows width",
+					"linked_widgets": [
+						{
+							"node": "cracks",
+							"widget": "depth_follow"
+						}
+					],
+					"longdesc": "1 = wide stretches deep, thin stretches shallow; 0 = same depth at any width (thin but deep, a clean split)",
+					"name": "c_follow",
+					"shortdesc": "Depth follows width",
+					"type": "linked_control"
+				},
+				{
+					"label": "Depth variation",
+					"linked_widgets": [
+						{
+							"node": "cracks",
+							"widget": "depth_var"
+						}
+					],
+					"longdesc": "Random depth changes along a crack, independent of its width",
+					"name": "c_dvar",
+					"shortdesc": "Depth variation",
 					"type": "linked_control"
 				},
 				{
@@ -1296,7 +1324,67 @@
 					"to_port": 0
 				},
 				{
+					"from": "wf",
+					"from_port": 0,
+					"to": "wn",
+					"to_port": 0
+				},
+				{
+					"from": "wn",
+					"from_port": 0,
+					"to": "wn_i",
+					"to_port": 1
+				},
+				{
+					"from": "wn_i",
+					"from_port": 0,
+					"to": "fol",
+					"to_port": 0
+				},
+				{
+					"from": "fol",
+					"from_port": 0,
+					"to": "df1",
+					"to_port": 1
+				},
+				{
+					"from": "d_noise",
+					"from_port": 0,
+					"to": "dv",
+					"to_port": 0
+				},
+				{
+					"from": "dv",
+					"from_port": 0,
+					"to": "df2",
+					"to_port": 1
+				},
+				{
+					"from": "df1",
+					"from_port": 0,
+					"to": "df",
+					"to_port": 0
+				},
+				{
+					"from": "df2",
+					"from_port": 0,
+					"to": "df",
+					"to_port": 1
+				},
+				{
 					"from": "buf",
+					"from_port": 0,
+					"to": "shaped",
+					"to_port": 0
+				},
+				{
+					"from": "df",
+					"from_port": 0,
+					"to": "shaped",
+					"to_port": 1
+				},
+				{
+					"from": "shaped",
 					"from_port": 0,
 					"to": "deep",
 					"to_port": 0
@@ -1371,7 +1459,10 @@
 						"y": -300
 					},
 					"parameters": {
-						"depth": 0.15,
+						"depth": 0.22,
+						"depth_follow": 0.7,
+						"depth_var": 0.3,
+						"depth_var_scale": 9,
 						"gate_value": 0.75,
 						"organic": 0.12,
 						"organic_scale": 4,
@@ -1529,6 +1620,49 @@
 							"longdesc": "How deep the cracks cut (the Cracks output is already multiplied by this)",
 							"name": "depth",
 							"shortdesc": "Depth",
+							"type": "linked_control"
+						},
+						{
+							"label": "Depth follows width",
+							"linked_widgets": [
+								{
+									"node": "fol",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "1 = wide stretches are deep and thinning stretches shallow; 0 = the same depth at any width (a thin crack stays deep: a clean split)",
+							"name": "depth_follow",
+							"shortdesc": "Depth follows width",
+							"type": "linked_control"
+						},
+						{
+							"label": "Depth variation",
+							"linked_widgets": [
+								{
+									"node": "dv",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "Random depth changes along a crack, independent of its width",
+							"name": "depth_var",
+							"shortdesc": "Depth variation",
+							"type": "linked_control"
+						},
+						{
+							"label": "Depth variation scale",
+							"linked_widgets": [
+								{
+									"node": "d_noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "d_noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "How often the depth changes (higher = shorter stretches)",
+							"name": "depth_var_scale",
+							"shortdesc": "Depth variation scale",
 							"type": "linked_control"
 						},
 						{
@@ -1930,22 +2064,152 @@
 					"type": "buffer"
 				},
 				{
-					"name": "deep",
+					"name": "wn",
 					"node_position": {
 						"x": 4160,
 						"y": 0
 					},
 					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 1.6,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "wn_i",
+					"node_position": {
+						"x": 4420,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1.0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "fol",
+					"node_position": {
+						"x": 4680,
+						"y": 0
+					},
+					"parameters": {
 						"clamp": false,
 						"default_in1": 0,
-						"default_in2": 0.15,
+						"default_in2": 0.7,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "df1",
+					"node_position": {
+						"x": 4940,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1.0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "d_noise",
+					"node_position": {
+						"x": 5200,
+						"y": 0
+					},
+					"parameters": {
+						"iterations": 3,
+						"noise": 1,
+						"persistence": 0.5,
+						"scale_x": 9,
+						"scale_y": 9
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "dv",
+					"node_position": {
+						"x": 5460,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.3,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "df2",
+					"node_position": {
+						"x": 5720,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1.0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "df",
+					"node_position": {
+						"x": 5980,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "shaped",
+					"node_position": {
+						"x": 6240,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "deep",
+					"node_position": {
+						"x": 6500,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.22,
 						"op": 2
 					},
 					"type": "math"
 				}
 			],
 			"parameters": {
-				"depth": 0.15,
+				"depth": 0.22,
+				"depth_follow": 0.7,
+				"depth_var": 0.3,
+				"depth_var_scale": 9,
 				"gate_value": 0.75,
 				"organic": 0.12,
 				"organic_scale": 4,
@@ -2023,7 +2287,9 @@
 		}
 	],
 	"parameters": {
-		"c_depth": 0.15,
+		"c_depth": 0.22,
+		"c_dvar": 0.3,
+		"c_follow": 0.7,
 		"c_gate": 0.75,
 		"c_organic": 0.12,
 		"c_organic_scale": 4,
