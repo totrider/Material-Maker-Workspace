@@ -21,59 +21,65 @@
 		{
 			"from": "t",
 			"from_port": 0,
-			"to": "it",
-			"to_port": 1
-		},
-		{
-			"from": "t",
-			"from_port": 0,
-			"to": "tt",
+			"to": "tc",
 			"to_port": 0
 		},
 		{
-			"from": "it",
+			"from": "tc",
 			"from_port": 0,
-			"to": "tt",
+			"to": "itc",
 			"to_port": 1
 		},
 		{
-			"from": "tt",
+			"from": "tc",
 			"from_port": 0,
-			"to": "ttc",
+			"to": "pa",
 			"to_port": 0
 		},
 		{
-			"from": "ttc",
+			"from": "itc",
 			"from_port": 0,
-			"to": "sq",
+			"to": "pb",
+			"to_port": 0
+		},
+		{
+			"from": "pa",
+			"from_port": 0,
+			"to": "wp",
+			"to_port": 0
+		},
+		{
+			"from": "pb",
+			"from_port": 0,
+			"to": "wp",
+			"to_port": 1
+		},
+		{
+			"from": "wp",
+			"from_port": 0,
+			"to": "wp3",
+			"to_port": 0
+		},
+		{
+			"from": "wp3",
+			"from_port": 0,
+			"to": "wid0",
 			"to_port": 0
 		},
 		{
 			"from": "lw",
 			"from_port": 0,
-			"to": "lw2",
-			"to_port": 0
-		},
-		{
-			"from": "sq",
-			"from_port": 0,
-			"to": "wid",
-			"to_port": 0
-		},
-		{
-			"from": "lw2",
-			"from_port": 0,
-			"to": "wid",
+			"to": "wid0",
 			"to_port": 1
 		},
 		{
-			"from": "t",
+			"from": "tc",
 			"from_port": 0,
 			"to": "t2",
 			"to_port": 0
 		},
 		{
-			"from": "t",
+			"from": "tc",
 			"from_port": 0,
 			"to": "t2",
 			"to_port": 1
@@ -94,6 +100,42 @@
 			"from": "cb",
 			"from_port": 0,
 			"to": "ud",
+			"to_port": 1
+		},
+		{
+			"from": "ud",
+			"from_port": 0,
+			"to": "sg",
+			"to_port": 0
+		},
+		{
+			"from": "sg",
+			"from_port": 0,
+			"to": "sa",
+			"to_port": 0
+		},
+		{
+			"from": "asym_c",
+			"from_port": 0,
+			"to": "sa",
+			"to_port": 1
+		},
+		{
+			"from": "sa",
+			"from_port": 0,
+			"to": "sa1",
+			"to_port": 0
+		},
+		{
+			"from": "wid0",
+			"from_port": 0,
+			"to": "wid",
+			"to_port": 0
+		},
+		{
+			"from": "sa1",
+			"from_port": 0,
+			"to": "wid",
 			"to_port": 1
 		},
 		{
@@ -133,19 +175,31 @@
 			"to_port": 1
 		},
 		{
+			"from": "t",
+			"from_port": 0,
+			"to": "inl",
+			"to_port": 0
+		},
+		{
 			"from": "p0",
+			"from_port": 0,
+			"to": "mask0",
+			"to_port": 0
+		},
+		{
+			"from": "mask0",
 			"from_port": 0,
 			"to": "mask",
 			"to_port": 0
 		},
 		{
-			"from": "t",
+			"from": "inl",
 			"from_port": 0,
-			"to": "tcl",
-			"to_port": 0
+			"to": "mask",
+			"to_port": 1
 		},
 		{
-			"from": "tcl",
+			"from": "tc",
 			"from_port": 0,
 			"to": "tk",
 			"to_port": 0
@@ -199,19 +253,31 @@
 			"to_port": 0
 		},
 		{
+			"from": "fan0",
+			"from_port": 0,
+			"to": "tone0",
+			"to_port": 0
+		},
+		{
 			"from": "leaf",
 			"from_port": 0,
 			"to": "fan1",
 			"to_port": 0
 		},
 		{
-			"from": "fan0",
+			"from": "fan1",
+			"from_port": 0,
+			"to": "tone1",
+			"to_port": 0
+		},
+		{
+			"from": "tone0",
 			"from_port": 0,
 			"to": "fm1",
 			"to_port": 0
 		},
 		{
-			"from": "fan1",
+			"from": "tone1",
 			"from_port": 0,
 			"to": "fm1",
 			"to_port": 1
@@ -223,13 +289,19 @@
 			"to_port": 0
 		},
 		{
+			"from": "fan2",
+			"from_port": 0,
+			"to": "tone2",
+			"to_port": 0
+		},
+		{
 			"from": "fm1",
 			"from_port": 0,
 			"to": "fm2",
 			"to_port": 0
 		},
 		{
-			"from": "fan2",
+			"from": "tone2",
 			"from_port": 0,
 			"to": "fm2",
 			"to_port": 1
@@ -241,13 +313,19 @@
 			"to_port": 0
 		},
 		{
+			"from": "fan3",
+			"from_port": 0,
+			"to": "tone3",
+			"to_port": 0
+		},
+		{
 			"from": "fm2",
 			"from_port": 0,
 			"to": "fm3",
 			"to_port": 0
 		},
 		{
-			"from": "fan3",
+			"from": "tone3",
 			"from_port": 0,
 			"to": "fm3",
 			"to_port": 1
@@ -259,145 +337,25 @@
 			"to_port": 0
 		},
 		{
+			"from": "fan4",
+			"from_port": 0,
+			"to": "tone4",
+			"to_port": 0
+		},
+		{
 			"from": "fm3",
 			"from_port": 0,
 			"to": "fm4",
 			"to_port": 0
 		},
 		{
-			"from": "fan4",
+			"from": "tone4",
 			"from_port": 0,
 			"to": "fm4",
 			"to_port": 1
 		},
 		{
-			"from": "leaf",
-			"from_port": 0,
-			"to": "fan5",
-			"to_port": 0
-		},
-		{
 			"from": "fm4",
-			"from_port": 0,
-			"to": "fm5",
-			"to_port": 0
-		},
-		{
-			"from": "fan5",
-			"from_port": 0,
-			"to": "fm5",
-			"to_port": 1
-		},
-		{
-			"from": "leaf",
-			"from_port": 0,
-			"to": "fan6",
-			"to_port": 0
-		},
-		{
-			"from": "fm5",
-			"from_port": 0,
-			"to": "fm6",
-			"to_port": 0
-		},
-		{
-			"from": "fan6",
-			"from_port": 0,
-			"to": "fm6",
-			"to_port": 1
-		},
-		{
-			"from": "leaf",
-			"from_port": 0,
-			"to": "fan7",
-			"to_port": 0
-		},
-		{
-			"from": "fm6",
-			"from_port": 0,
-			"to": "fm7",
-			"to_port": 0
-		},
-		{
-			"from": "fan7",
-			"from_port": 0,
-			"to": "fm7",
-			"to_port": 1
-		},
-		{
-			"from": "leaf",
-			"from_port": 0,
-			"to": "fan8",
-			"to_port": 0
-		},
-		{
-			"from": "fm7",
-			"from_port": 0,
-			"to": "fm8",
-			"to_port": 0
-		},
-		{
-			"from": "fan8",
-			"from_port": 0,
-			"to": "fm8",
-			"to_port": 1
-		},
-		{
-			"from": "leaf",
-			"from_port": 0,
-			"to": "fan9",
-			"to_port": 0
-		},
-		{
-			"from": "fm8",
-			"from_port": 0,
-			"to": "fm9",
-			"to_port": 0
-		},
-		{
-			"from": "fan9",
-			"from_port": 0,
-			"to": "fm9",
-			"to_port": 1
-		},
-		{
-			"from": "leaf",
-			"from_port": 0,
-			"to": "fan10",
-			"to_port": 0
-		},
-		{
-			"from": "fm9",
-			"from_port": 0,
-			"to": "fm10",
-			"to_port": 0
-		},
-		{
-			"from": "fan10",
-			"from_port": 0,
-			"to": "fm10",
-			"to_port": 1
-		},
-		{
-			"from": "leaf",
-			"from_port": 0,
-			"to": "fan11",
-			"to_port": 0
-		},
-		{
-			"from": "fm10",
-			"from_port": 0,
-			"to": "fm11",
-			"to_port": 0
-		},
-		{
-			"from": "fan11",
-			"from_port": 0,
-			"to": "fm11",
-			"to_port": 1
-		},
-		{
-			"from": "fm11",
 			"from_port": 0,
 			"to": "tuft_buf",
 			"to_port": 0
@@ -513,21 +471,22 @@
 				"y": -300
 			},
 			"parameters": {
-				"count": 6,
+				"count": 7,
 				"height_var": 0.35,
-				"leaf_bend": 0.16,
-				"leaf_len": 0.38,
-				"leaf_w": 0.035,
-				"rot": 30,
+				"leaf_asym": 0.3,
+				"leaf_bend": 0.14,
+				"leaf_len": 0.44,
+				"leaf_w": 0.06,
+				"rot": 180,
 				"sec_big": 0,
 				"sec_leaf": 0,
 				"sec_small": 0,
-				"size": 0.36,
+				"size": 0.3,
 				"size_var": 0.4,
 				"small_count": 12,
 				"small_h": 0.85,
 				"small_on": true,
-				"small_size": 0.17
+				"small_size": 0.16
 			},
 			"seed_int": 0,
 			"type": "remote",
@@ -732,9 +691,22 @@
 							"widget": "default_in1"
 						}
 					],
-					"longdesc": "Half width of a leaf at its widest",
+					"longdesc": "Half width of a leaf at its widest point",
 					"name": "leaf_w",
 					"shortdesc": "Width",
+					"type": "linked_control"
+				},
+				{
+					"label": "Asymmetry",
+					"linked_widgets": [
+						{
+							"node": "asym_c",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "How lopsided a leaf is (0 = symmetric, higher = one side fuller)",
+					"name": "leaf_asym",
+					"shortdesc": "Asymmetry",
 					"type": "linked_control"
 				},
 				{
@@ -815,15 +787,29 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.38,
+				"default_in2": 0.44,
 				"op": 3
 			},
 			"type": "math"
 		},
 		{
-			"name": "it",
+			"name": "tc",
 			"node_position": {
 				"x": 1300,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "itc",
+			"node_position": {
+				"x": 1560,
 				"y": 0
 			},
 			"parameters": {
@@ -835,21 +821,7 @@
 			"type": "math"
 		},
 		{
-			"name": "tt",
-			"node_position": {
-				"x": 1560,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 2
-			},
-			"type": "math"
-		},
-		{
-			"name": "ttc",
+			"name": "pa",
 			"node_position": {
 				"x": 1820,
 				"y": 0
@@ -857,13 +829,13 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.0,
-				"op": 14
+				"default_in2": 0.5,
+				"op": 6
 			},
 			"type": "math"
 		},
 		{
-			"name": "sq",
+			"name": "pb",
 			"node_position": {
 				"x": 2080,
 				"y": 0
@@ -871,41 +843,41 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0,
-				"op": 36
+				"default_in2": 0.8,
+				"op": 6
 			},
 			"type": "math"
 		},
 		{
-			"name": "lw",
+			"name": "wp",
 			"node_position": {
 				"x": 2340,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
-				"default_in1": 0.035,
+				"default_in1": 0,
 				"default_in2": 0,
-				"op": 0
+				"op": 2
 			},
 			"type": "math"
 		},
 		{
-			"name": "lw2",
+			"name": "lw",
 			"node_position": {
 				"x": 2600,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
-				"default_in1": 0,
-				"default_in2": 2.0,
-				"op": 2
+				"default_in1": 0.06,
+				"default_in2": 0,
+				"op": 0
 			},
 			"type": "math"
 		},
 		{
-			"name": "wid",
+			"name": "wp3",
 			"node_position": {
 				"x": 2860,
 				"y": 0
@@ -913,13 +885,13 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0,
+				"default_in2": 2.4,
 				"op": 2
 			},
 			"type": "math"
 		},
 		{
-			"name": "t2",
+			"name": "wid0",
 			"node_position": {
 				"x": 3120,
 				"y": 0
@@ -933,7 +905,7 @@
 			"type": "math"
 		},
 		{
-			"name": "cb",
+			"name": "t2",
 			"node_position": {
 				"x": 3380,
 				"y": 0
@@ -941,7 +913,21 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.16,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "cb",
+			"node_position": {
+				"x": 3640,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.14,
 				"op": 2
 			},
 			"type": "math"
@@ -949,7 +935,7 @@
 		{
 			"name": "ud",
 			"node_position": {
-				"x": 3640,
+				"x": 3900,
 				"y": 0
 			},
 			"parameters": {
@@ -961,9 +947,79 @@
 			"type": "math"
 		},
 		{
+			"name": "sg",
+			"node_position": {
+				"x": 4160,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 22
+			},
+			"type": "math"
+		},
+		{
+			"name": "asym_c",
+			"node_position": {
+				"x": 4420,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.3,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "sa",
+			"node_position": {
+				"x": 4680,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "sa1",
+			"node_position": {
+				"x": 4940,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 1.0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "wid",
+			"node_position": {
+				"x": 5200,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
 			"name": "d",
 			"node_position": {
-				"x": 3900,
+				"x": 5460,
 				"y": 0
 			},
 			"parameters": {
@@ -977,7 +1033,7 @@
 		{
 			"name": "p0",
 			"node_position": {
-				"x": 4160,
+				"x": 5720,
 				"y": 0
 			},
 			"parameters": {
@@ -991,7 +1047,7 @@
 		{
 			"name": "ws",
 			"node_position": {
-				"x": 4420,
+				"x": 5980,
 				"y": 0
 			},
 			"parameters": {
@@ -1005,7 +1061,7 @@
 		{
 			"name": "prof",
 			"node_position": {
-				"x": 4680,
+				"x": 6240,
 				"y": 0
 			},
 			"parameters": {
@@ -1017,9 +1073,23 @@
 			"type": "math"
 		},
 		{
-			"name": "mask",
+			"name": "inl",
 			"node_position": {
-				"x": 4940,
+				"x": 6500,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 50,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "mask0",
+			"node_position": {
+				"x": 6760,
 				"y": 0
 			},
 			"parameters": {
@@ -1031,29 +1101,29 @@
 			"type": "math"
 		},
 		{
-			"name": "tcl",
+			"name": "mask",
 			"node_position": {
-				"x": 5200,
+				"x": 7020,
 				"y": 0
 			},
 			"parameters": {
-				"clamp": true,
+				"clamp": false,
 				"default_in1": 0,
 				"default_in2": 0,
-				"op": 0
+				"op": 2
 			},
 			"type": "math"
 		},
 		{
 			"name": "tk",
 			"node_position": {
-				"x": 5460,
+				"x": 7280,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.45,
+				"default_in2": 0.4,
 				"op": 2
 			},
 			"type": "math"
@@ -1061,13 +1131,13 @@
 		{
 			"name": "tl",
 			"node_position": {
-				"x": 5720,
+				"x": 7540,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.55,
+				"default_in2": 0.6,
 				"op": 0
 			},
 			"type": "math"
@@ -1075,13 +1145,13 @@
 		{
 			"name": "pk",
 			"node_position": {
-				"x": 5980,
+				"x": 7800,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.55,
+				"default_in2": 0.5,
 				"op": 2
 			},
 			"type": "math"
@@ -1089,13 +1159,13 @@
 		{
 			"name": "pl",
 			"node_position": {
-				"x": 6240,
+				"x": 8060,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.45,
+				"default_in2": 0.5,
 				"op": 0
 			},
 			"type": "math"
@@ -1103,7 +1173,7 @@
 		{
 			"name": "l1",
 			"node_position": {
-				"x": 6500,
+				"x": 8320,
 				"y": 0
 			},
 			"parameters": {
@@ -1117,7 +1187,7 @@
 		{
 			"name": "leaf",
 			"node_position": {
-				"x": 6760,
+				"x": 8580,
 				"y": 0
 			},
 			"parameters": {
@@ -1131,39 +1201,67 @@
 		{
 			"name": "fan0",
 			"node_position": {
-				"x": 7020,
+				"x": 8840,
 				"y": 0
 			},
 			"parameters": {
 				"mode": 1,
-				"rotate": -66,
-				"scale_x": 1,
-				"scale_y": 0.7,
-				"translate_x": 0,
-				"translate_y": 0
+				"rotate": -34,
+				"scale_x": -1,
+				"scale_y": 0.8,
+				"translate_x": -0.03,
+				"translate_y": -0.01
 			},
 			"type": "transform2"
+		},
+		{
+			"name": "tone0",
+			"node_position": {
+				"x": 9100,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.72,
+				"op": 2
+			},
+			"type": "math"
 		},
 		{
 			"name": "fan1",
 			"node_position": {
-				"x": 7280,
+				"x": 9360,
 				"y": 0
 			},
 			"parameters": {
 				"mode": 1,
-				"rotate": -52,
-				"scale_x": 1,
-				"scale_y": 0.88,
-				"translate_x": 0,
-				"translate_y": 0
+				"rotate": -16,
+				"scale_x": -1,
+				"scale_y": 1.0,
+				"translate_x": -0.012,
+				"translate_y": 0.012
 			},
 			"type": "transform2"
 		},
 		{
+			"name": "tone1",
+			"node_position": {
+				"x": 9620,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.9,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
 			"name": "fm1",
 			"node_position": {
-				"x": 7540,
+				"x": 9880,
 				"y": 0
 			},
 			"parameters": {
@@ -1177,171 +1275,35 @@
 		{
 			"name": "fan2",
 			"node_position": {
-				"x": 7800,
-				"y": 0
-			},
-			"parameters": {
-				"mode": 1,
-				"rotate": -38,
-				"scale_x": 1,
-				"scale_y": 0.8,
-				"translate_x": 0,
-				"translate_y": 0
-			},
-			"type": "transform2"
-		},
-		{
-			"name": "fm2",
-			"node_position": {
-				"x": 8060,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": true,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 14
-			},
-			"type": "math"
-		},
-		{
-			"name": "fan3",
-			"node_position": {
-				"x": 8320,
-				"y": 0
-			},
-			"parameters": {
-				"mode": 1,
-				"rotate": -26,
-				"scale_x": 1,
-				"scale_y": 1.0,
-				"translate_x": 0,
-				"translate_y": 0
-			},
-			"type": "transform2"
-		},
-		{
-			"name": "fm3",
-			"node_position": {
-				"x": 8580,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": true,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 14
-			},
-			"type": "math"
-		},
-		{
-			"name": "fan4",
-			"node_position": {
-				"x": 8840,
-				"y": 0
-			},
-			"parameters": {
-				"mode": 1,
-				"rotate": -14,
-				"scale_x": 1,
-				"scale_y": 0.9,
-				"translate_x": 0,
-				"translate_y": 0
-			},
-			"type": "transform2"
-		},
-		{
-			"name": "fm4",
-			"node_position": {
-				"x": 9100,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": true,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 14
-			},
-			"type": "math"
-		},
-		{
-			"name": "fan5",
-			"node_position": {
-				"x": 9360,
-				"y": 0
-			},
-			"parameters": {
-				"mode": 1,
-				"rotate": -4,
-				"scale_x": 1,
-				"scale_y": 1.1,
-				"translate_x": 0,
-				"translate_y": 0
-			},
-			"type": "transform2"
-		},
-		{
-			"name": "fm5",
-			"node_position": {
-				"x": 9620,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": true,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 14
-			},
-			"type": "math"
-		},
-		{
-			"name": "fan6",
-			"node_position": {
-				"x": 9880,
-				"y": 0
-			},
-			"parameters": {
-				"mode": 1,
-				"rotate": 6,
-				"scale_x": 1,
-				"scale_y": 0.95,
-				"translate_x": 0,
-				"translate_y": 0
-			},
-			"type": "transform2"
-		},
-		{
-			"name": "fm6",
-			"node_position": {
 				"x": 10140,
 				"y": 0
 			},
 			"parameters": {
-				"clamp": true,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 14
+				"mode": 1,
+				"rotate": 0,
+				"scale_x": 1,
+				"scale_y": 1.16,
+				"translate_x": 0.0,
+				"translate_y": -0.02
 			},
-			"type": "math"
+			"type": "transform2"
 		},
 		{
-			"name": "fan7",
+			"name": "tone2",
 			"node_position": {
 				"x": 10400,
 				"y": 0
 			},
 			"parameters": {
-				"mode": 1,
-				"rotate": 16,
-				"scale_x": 1,
-				"scale_y": 1.05,
-				"translate_x": 0,
-				"translate_y": 0
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 1.0,
+				"op": 2
 			},
-			"type": "transform2"
+			"type": "math"
 		},
 		{
-			"name": "fm7",
+			"name": "fm2",
 			"node_position": {
 				"x": 10660,
 				"y": 0
@@ -1355,58 +1317,42 @@
 			"type": "math"
 		},
 		{
-			"name": "fan8",
+			"name": "fan3",
 			"node_position": {
 				"x": 10920,
 				"y": 0
 			},
 			"parameters": {
 				"mode": 1,
-				"rotate": 28,
+				"rotate": 15,
 				"scale_x": 1,
-				"scale_y": 0.85,
-				"translate_x": 0,
-				"translate_y": 0
+				"scale_y": 0.96,
+				"translate_x": 0.016,
+				"translate_y": 0.01
 			},
 			"type": "transform2"
 		},
 		{
-			"name": "fm8",
+			"name": "tone3",
 			"node_position": {
 				"x": 11180,
 				"y": 0
 			},
 			"parameters": {
-				"clamp": true,
+				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0,
-				"op": 14
+				"default_in2": 0.84,
+				"op": 2
 			},
 			"type": "math"
 		},
 		{
-			"name": "fan9",
+			"name": "fm3",
 			"node_position": {
 				"x": 11440,
 				"y": 0
 			},
 			"parameters": {
-				"mode": 1,
-				"rotate": 40,
-				"scale_x": 1,
-				"scale_y": 0.98,
-				"translate_x": 0,
-				"translate_y": 0
-			},
-			"type": "transform2"
-		},
-		{
-			"name": "fm9",
-			"node_position": {
-				"x": 11700,
-				"y": 0
-			},
-			"parameters": {
 				"clamp": true,
 				"default_in1": 0,
 				"default_in2": 0,
@@ -1415,23 +1361,37 @@
 			"type": "math"
 		},
 		{
-			"name": "fan10",
+			"name": "fan4",
+			"node_position": {
+				"x": 11700,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 33,
+				"scale_x": 1,
+				"scale_y": 0.76,
+				"translate_x": 0.034,
+				"translate_y": -0.012
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "tone4",
 			"node_position": {
 				"x": 11960,
 				"y": 0
 			},
 			"parameters": {
-				"mode": 1,
-				"rotate": 54,
-				"scale_x": 1,
-				"scale_y": 0.78,
-				"translate_x": 0,
-				"translate_y": 0
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.68,
+				"op": 2
 			},
-			"type": "transform2"
+			"type": "math"
 		},
 		{
-			"name": "fm10",
+			"name": "fm4",
 			"node_position": {
 				"x": 12220,
 				"y": 0
@@ -1445,39 +1405,9 @@
 			"type": "math"
 		},
 		{
-			"name": "fan11",
-			"node_position": {
-				"x": 12480,
-				"y": 0
-			},
-			"parameters": {
-				"mode": 1,
-				"rotate": 68,
-				"scale_x": 1,
-				"scale_y": 0.66,
-				"translate_x": 0,
-				"translate_y": 0
-			},
-			"type": "transform2"
-		},
-		{
-			"name": "fm11",
-			"node_position": {
-				"x": 12740,
-				"y": 0
-			},
-			"parameters": {
-				"clamp": true,
-				"default_in1": 0,
-				"default_in2": 0,
-				"op": 14
-			},
-			"type": "math"
-		},
-		{
 			"name": "tuft_buf",
 			"node_position": {
-				"x": 13000,
+				"x": 12480,
 				"y": 0
 			},
 			"parameters": {
@@ -1490,20 +1420,20 @@
 		{
 			"name": "big",
 			"node_position": {
-				"x": 13260,
+				"x": 12740,
 				"y": 0
 			},
 			"parameters": {
 				"fixed_offset": 0.5,
 				"inputs": 0,
 				"offset": 0.5,
-				"overlap": 3,
-				"rotate": 30,
+				"overlap": 4,
+				"rotate": 180,
 				"scale": 0.4,
-				"scale_x": 0.36,
-				"scale_y": 0.36,
-				"tx": 6,
-				"ty": 6,
+				"scale_x": 0.3,
+				"scale_y": 0.3,
+				"tx": 7,
+				"ty": 7,
 				"value": 0.35,
 				"variations": false
 			},
@@ -1512,18 +1442,18 @@
 		{
 			"name": "small",
 			"node_position": {
-				"x": 13520,
+				"x": 13000,
 				"y": 0
 			},
 			"parameters": {
 				"fixed_offset": 0.5,
 				"inputs": 0,
 				"offset": 0.5,
-				"overlap": 3,
-				"rotate": 30,
+				"overlap": 4,
+				"rotate": 180,
 				"scale": 0.4,
-				"scale_x": 0.17,
-				"scale_y": 0.17,
+				"scale_x": 0.16,
+				"scale_y": 0.16,
 				"tx": 12,
 				"ty": 12,
 				"value": 0.35,
@@ -1534,7 +1464,7 @@
 		{
 			"name": "off",
 			"node_position": {
-				"x": 13780,
+				"x": 13260,
 				"y": 0
 			},
 			"parameters": {
@@ -1548,7 +1478,7 @@
 		{
 			"name": "small_sw",
 			"node_position": {
-				"x": 14040,
+				"x": 13520,
 				"y": 0
 			},
 			"parameters": {
@@ -1561,7 +1491,7 @@
 		{
 			"name": "sm_k",
 			"node_position": {
-				"x": 14300,
+				"x": 13780,
 				"y": 0
 			},
 			"parameters": {
@@ -1575,7 +1505,7 @@
 		{
 			"name": "all",
 			"node_position": {
-				"x": 14560,
+				"x": 14040,
 				"y": 0
 			},
 			"parameters": {
@@ -1589,7 +1519,7 @@
 		{
 			"name": "h_buf",
 			"node_position": {
-				"x": 14820,
+				"x": 14300,
 				"y": 0
 			},
 			"parameters": {
@@ -1601,21 +1531,22 @@
 		}
 	],
 	"parameters": {
-		"count": 6,
+		"count": 7,
 		"height_var": 0.35,
-		"leaf_bend": 0.16,
-		"leaf_len": 0.38,
-		"leaf_w": 0.035,
-		"rot": 30,
+		"leaf_asym": 0.3,
+		"leaf_bend": 0.14,
+		"leaf_len": 0.44,
+		"leaf_w": 0.06,
+		"rot": 180,
 		"sec_big": 0,
 		"sec_leaf": 0,
 		"sec_small": 0,
-		"size": 0.36,
+		"size": 0.3,
 		"size_var": 0.4,
 		"small_count": 12,
 		"small_h": 0.85,
 		"small_on": true,
-		"small_size": 0.17
+		"small_size": 0.16
 	},
 	"scroll_offset": {
 		"x": 0,
