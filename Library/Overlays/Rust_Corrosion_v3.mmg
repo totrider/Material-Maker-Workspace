@@ -157,13 +157,25 @@
 			"to_port": 0
 		},
 		{
+			"from": "off",
+			"from_port": 0,
+			"to": "spots_sw",
+			"to_port": 0
+		},
+		{
+			"from": "spots",
+			"from_port": 0,
+			"to": "spots_sw",
+			"to_port": 1
+		},
+		{
 			"from": "rust0",
 			"from_port": 0,
 			"to": "rust",
 			"to_port": 0
 		},
 		{
-			"from": "spots",
+			"from": "spots_sw",
 			"from_port": 0,
 			"to": "rust",
 			"to_port": 1
@@ -221,6 +233,18 @@
 			"from_port": 0,
 			"to": "streak",
 			"to_port": 0
+		},
+		{
+			"from": "off",
+			"from_port": 0,
+			"to": "streak_sw",
+			"to_port": 0
+		},
+		{
+			"from": "streak",
+			"from_port": 0,
+			"to": "streak_sw",
+			"to_port": 1
 		},
 		{
 			"from": "raw",
@@ -313,7 +337,7 @@
 			"to_port": 1
 		},
 		{
-			"from": "streak",
+			"from": "streak_sw",
 			"from_port": 0,
 			"to": "streak_mix",
 			"to_port": 2
@@ -355,7 +379,7 @@
 			"to_port": 0
 		},
 		{
-			"from": "spots",
+			"from": "spots_sw",
 			"from_port": 0,
 			"to": "spots_h",
 			"to_port": 0
@@ -421,7 +445,7 @@
 			"to_port": 0
 		},
 		{
-			"from": "streak",
+			"from": "streak_sw",
 			"from_port": 0,
 			"to": "streak_d",
 			"to_port": 0
@@ -695,6 +719,7 @@
 				"spot_scale": 30,
 				"spot_size": 0.86,
 				"spots": 1.0,
+				"spots_on": true,
 				"spread": 20,
 				"spread_gain": 1.3,
 				"streak_col": {
@@ -706,7 +731,8 @@
 				},
 				"streak_count": 30,
 				"streak_len": 50,
-				"streaks": 0.45
+				"streaks": 0.45,
+				"streaks_on": true
 			},
 			"seed_int": 0,
 			"type": "remote",
@@ -851,6 +877,35 @@
 					"type": "section"
 				},
 				{
+					"configurations": {
+						"False": [
+							{
+								"node": "spots_sw",
+								"value": 0,
+								"widget": "source"
+							}
+						],
+						"True": [
+							{
+								"node": "spots_sw",
+								"value": 1,
+								"widget": "source"
+							}
+						]
+					},
+					"label": "Enabled",
+					"linked_widgets": [
+						{
+							"node": "spots_sw",
+							"widget": "source"
+						}
+					],
+					"longdesc": "Turns the scattered rust spots on or off as a whole; the settings below keep their values. Off also skips computing them.",
+					"name": "spots_on",
+					"shortdesc": "Enabled",
+					"type": "config_control"
+				},
+				{
 					"label": "Amount",
 					"linked_widgets": [
 						{
@@ -898,6 +953,35 @@
 					"name": "sec_streaks",
 					"shortdesc": "Streaks",
 					"type": "section"
+				},
+				{
+					"configurations": {
+						"False": [
+							{
+								"node": "streak_sw",
+								"value": 0,
+								"widget": "source"
+							}
+						],
+						"True": [
+							{
+								"node": "streak_sw",
+								"value": 1,
+								"widget": "source"
+							}
+						]
+					},
+					"label": "Enabled",
+					"linked_widgets": [
+						{
+							"node": "streak_sw",
+							"widget": "source"
+						}
+					],
+					"longdesc": "Turns the rusty streaks on or off as a whole; the settings below keep their values. Off also skips computing them.",
+					"name": "streaks_on",
+					"shortdesc": "Enabled",
+					"type": "config_control"
 				},
 				{
 					"label": "Strength",
@@ -1434,9 +1518,36 @@
 			"type": "math"
 		},
 		{
-			"name": "rust",
+			"name": "off",
 			"node_position": {
 				"x": 7020,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "spots_sw",
+			"node_position": {
+				"x": 7280,
+				"y": 0
+			},
+			"parameters": {
+				"choices": 2,
+				"outputs": 1,
+				"source": 1
+			},
+			"type": "switch"
+		},
+		{
+			"name": "rust",
+			"node_position": {
+				"x": 7540,
 				"y": 0
 			},
 			"parameters": {
@@ -1450,7 +1561,7 @@
 		{
 			"name": "core_sub",
 			"node_position": {
-				"x": 7280,
+				"x": 7800,
 				"y": 0
 			},
 			"parameters": {
@@ -1464,7 +1575,7 @@
 		{
 			"name": "core",
 			"node_position": {
-				"x": 7540,
+				"x": 8060,
 				"y": 0
 			},
 			"parameters": {
@@ -1478,7 +1589,7 @@
 		{
 			"name": "streak_blur",
 			"node_position": {
-				"x": 7800,
+				"x": 8320,
 				"y": 0
 			},
 			"parameters": {
@@ -1492,7 +1603,7 @@
 		{
 			"name": "streak_drop",
 			"node_position": {
-				"x": 8060,
+				"x": 8580,
 				"y": 0
 			},
 			"parameters": {
@@ -1508,7 +1619,7 @@
 		{
 			"name": "streak_t",
 			"node_position": {
-				"x": 8320,
+				"x": 8840,
 				"y": 0
 			},
 			"parameters": {
@@ -1521,7 +1632,7 @@
 		{
 			"name": "streak_g",
 			"node_position": {
-				"x": 8580,
+				"x": 9100,
 				"y": 0
 			},
 			"parameters": {
@@ -1535,7 +1646,7 @@
 		{
 			"name": "streak_m",
 			"node_position": {
-				"x": 8840,
+				"x": 9360,
 				"y": 0
 			},
 			"parameters": {
@@ -1549,7 +1660,7 @@
 		{
 			"name": "streak",
 			"node_position": {
-				"x": 9100,
+				"x": 9620,
 				"y": 0
 			},
 			"parameters": {
@@ -1561,9 +1672,22 @@
 			"type": "math"
 		},
 		{
+			"name": "streak_sw",
+			"node_position": {
+				"x": 9880,
+				"y": 0
+			},
+			"parameters": {
+				"choices": 2,
+				"outputs": 1,
+				"source": 1
+			},
+			"type": "switch"
+		},
+		{
 			"name": "film0_sub",
 			"node_position": {
-				"x": 9360,
+				"x": 10140,
 				"y": 0
 			},
 			"parameters": {
@@ -1577,7 +1701,7 @@
 		{
 			"name": "film0",
 			"node_position": {
-				"x": 9620,
+				"x": 10400,
 				"y": 0
 			},
 			"parameters": {
@@ -1591,7 +1715,7 @@
 		{
 			"name": "film",
 			"node_position": {
-				"x": 9880,
+				"x": 10660,
 				"y": 0
 			},
 			"parameters": {
@@ -1605,7 +1729,7 @@
 		{
 			"name": "t1",
 			"node_position": {
-				"x": 10140,
+				"x": 10920,
 				"y": 0
 			},
 			"parameters": {
@@ -1619,7 +1743,7 @@
 		{
 			"name": "t2",
 			"node_position": {
-				"x": 10400,
+				"x": 11180,
 				"y": 0
 			},
 			"parameters": {
@@ -1633,7 +1757,7 @@
 		{
 			"name": "t3c",
 			"node_position": {
-				"x": 10660,
+				"x": 11440,
 				"y": 0
 			},
 			"parameters": {
@@ -1647,7 +1771,7 @@
 		{
 			"name": "t3",
 			"node_position": {
-				"x": 10920,
+				"x": 11700,
 				"y": 0
 			},
 			"parameters": {
@@ -1661,7 +1785,7 @@
 		{
 			"name": "tone",
 			"node_position": {
-				"x": 11180,
+				"x": 11960,
 				"y": 0
 			},
 			"parameters": {
@@ -1675,7 +1799,7 @@
 		{
 			"name": "rust_ramp",
 			"node_position": {
-				"x": 11440,
+				"x": 12220,
 				"y": 0
 			},
 			"parameters": {
@@ -1719,7 +1843,7 @@
 		{
 			"name": "film_col",
 			"node_position": {
-				"x": 11700,
+				"x": 12480,
 				"y": 0
 			},
 			"parameters": {
@@ -1736,7 +1860,7 @@
 		{
 			"name": "streak_col",
 			"node_position": {
-				"x": 11960,
+				"x": 12740,
 				"y": 0
 			},
 			"parameters": {
@@ -1753,7 +1877,7 @@
 		{
 			"name": "film_mix",
 			"node_position": {
-				"x": 12220,
+				"x": 13000,
 				"y": 0
 			},
 			"parameters": {
@@ -1765,7 +1889,7 @@
 		{
 			"name": "streak_mix",
 			"node_position": {
-				"x": 12480,
+				"x": 13260,
 				"y": 0
 			},
 			"parameters": {
@@ -1777,7 +1901,7 @@
 		{
 			"name": "rust_mix",
 			"node_position": {
-				"x": 12740,
+				"x": 13520,
 				"y": 0
 			},
 			"parameters": {
@@ -1789,7 +1913,7 @@
 		{
 			"name": "crust_cov0_sub",
 			"node_position": {
-				"x": 13000,
+				"x": 13780,
 				"y": 0
 			},
 			"parameters": {
@@ -1803,7 +1927,7 @@
 		{
 			"name": "crust_cov0",
 			"node_position": {
-				"x": 13260,
+				"x": 14040,
 				"y": 0
 			},
 			"parameters": {
@@ -1817,7 +1941,7 @@
 		{
 			"name": "crust_cov1",
 			"node_position": {
-				"x": 13520,
+				"x": 14300,
 				"y": 0
 			},
 			"parameters": {
@@ -1831,7 +1955,7 @@
 		{
 			"name": "spots_h",
 			"node_position": {
-				"x": 13780,
+				"x": 14560,
 				"y": 0
 			},
 			"parameters": {
@@ -1845,7 +1969,7 @@
 		{
 			"name": "crust_cov",
 			"node_position": {
-				"x": 14040,
+				"x": 14820,
 				"y": 0
 			},
 			"parameters": {
@@ -1859,7 +1983,7 @@
 		{
 			"name": "bump_s",
 			"node_position": {
-				"x": 14300,
+				"x": 15080,
 				"y": 0
 			},
 			"parameters": {
@@ -1873,7 +1997,7 @@
 		{
 			"name": "crust_p",
 			"node_position": {
-				"x": 14560,
+				"x": 15340,
 				"y": 0
 			},
 			"parameters": {
@@ -1887,7 +2011,7 @@
 		{
 			"name": "crust_m",
 			"node_position": {
-				"x": 14820,
+				"x": 15600,
 				"y": 0
 			},
 			"parameters": {
@@ -1901,7 +2025,7 @@
 		{
 			"name": "crust",
 			"node_position": {
-				"x": 15080,
+				"x": 15860,
 				"y": 0
 			},
 			"parameters": {
@@ -1915,7 +2039,7 @@
 		{
 			"name": "h_out",
 			"node_position": {
-				"x": 15340,
+				"x": 16120,
 				"y": 0
 			},
 			"parameters": {
@@ -1929,7 +2053,7 @@
 		{
 			"name": "rust_hard",
 			"node_position": {
-				"x": 15600,
+				"x": 16380,
 				"y": 0
 			},
 			"parameters": {
@@ -1943,7 +2067,7 @@
 		{
 			"name": "streak_d",
 			"node_position": {
-				"x": 15860,
+				"x": 16640,
 				"y": 0
 			},
 			"parameters": {
@@ -1957,7 +2081,7 @@
 		{
 			"name": "film_d",
 			"node_position": {
-				"x": 16120,
+				"x": 16900,
 				"y": 0
 			},
 			"parameters": {
@@ -1971,7 +2095,7 @@
 		{
 			"name": "dull_a",
 			"node_position": {
-				"x": 16380,
+				"x": 17160,
 				"y": 0
 			},
 			"parameters": {
@@ -1985,7 +2109,7 @@
 		{
 			"name": "dull",
 			"node_position": {
-				"x": 16640,
+				"x": 17420,
 				"y": 0
 			},
 			"parameters": {
@@ -1999,7 +2123,7 @@
 		{
 			"name": "zero",
 			"node_position": {
-				"x": 16900,
+				"x": 17680,
 				"y": 0
 			},
 			"parameters": {
@@ -2013,7 +2137,7 @@
 		{
 			"name": "metal_mix",
 			"node_position": {
-				"x": 17160,
+				"x": 17940,
 				"y": 0
 			},
 			"parameters": {
@@ -2025,7 +2149,7 @@
 		{
 			"name": "rough_c",
 			"node_position": {
-				"x": 17420,
+				"x": 18200,
 				"y": 0
 			},
 			"parameters": {
@@ -2039,7 +2163,7 @@
 		{
 			"name": "rough_mix",
 			"node_position": {
-				"x": 17680,
+				"x": 18460,
 				"y": 0
 			},
 			"parameters": {
@@ -2111,6 +2235,7 @@
 		"spot_scale": 30,
 		"spot_size": 0.86,
 		"spots": 1.0,
+		"spots_on": true,
 		"spread": 20,
 		"spread_gain": 1.3,
 		"streak_col": {
@@ -2122,7 +2247,8 @@
 		},
 		"streak_count": 30,
 		"streak_len": 50,
-		"streaks": 0.45
+		"streaks": 0.45,
+		"streaks_on": true
 	},
 	"scroll_offset": {
 		"x": 0,
