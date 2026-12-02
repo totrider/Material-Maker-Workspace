@@ -1,0 +1,682 @@
+{
+	"connections": [
+		{
+			"from": "blob1",
+			"from_port": 0,
+			"to": "b1",
+			"to_port": 0
+		},
+		{
+			"from": "blob2",
+			"from_port": 0,
+			"to": "b2",
+			"to_port": 0
+		},
+		{
+			"from": "b1",
+			"from_port": 0,
+			"to": "bs",
+			"to_port": 0
+		},
+		{
+			"from": "b2",
+			"from_port": 0,
+			"to": "bs",
+			"to_port": 1
+		},
+		{
+			"from": "bs",
+			"from_port": 0,
+			"to": "bc0",
+			"to_port": 0
+		},
+		{
+			"from": "bc0",
+			"from_port": 0,
+			"to": "bc1",
+			"to_port": 0
+		},
+		{
+			"from": "bc1",
+			"from_port": 0,
+			"to": "bc",
+			"to_port": 0
+		},
+		{
+			"from": "stroke",
+			"from_port": 0,
+			"to": "stroke_rot",
+			"to_port": 0
+		},
+		{
+			"from": "bc",
+			"from_port": 0,
+			"to": "palette",
+			"to_port": 0
+		},
+		{
+			"from": "stroke_rot",
+			"from_port": 0,
+			"to": "paint",
+			"to_port": 0
+		},
+		{
+			"from": "palette",
+			"from_port": 0,
+			"to": "paint",
+			"to_port": 1
+		},
+		{
+			"from": "stroke_rot",
+			"from_port": 0,
+			"to": "hs",
+			"to_port": 0
+		},
+		{
+			"from": "bc",
+			"from_port": 0,
+			"to": "hb",
+			"to_port": 0
+		},
+		{
+			"from": "hb",
+			"from_port": 0,
+			"to": "h",
+			"to_port": 0
+		},
+		{
+			"from": "hs",
+			"from_port": 0,
+			"to": "h",
+			"to_port": 1
+		},
+		{
+			"from": "paint",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "h",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		}
+	],
+	"label": "Ground Painted Meadow v1",
+	"longdesc": "A painterly flat ground cover, as an undercoat for placed grass meshes or a distant meadow: blobby noise blends a limited palette of three dark and three light greens, brush-stroke streaks add paint detail, and the same noise gives a gentle height for the normal map. Outputs Colour and Height.",
+	"name": "ground_paintedmeadow_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 2000,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Painted colour",
+					"name": "out0",
+					"shortdesc": "Colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Soft height from the blobs and strokes",
+					"name": "out1",
+					"shortdesc": "Height",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"blob_scale": 5,
+				"contrast": 2.2,
+				"detail_scale": 13,
+				"palette": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.15,
+							"g": 0.43,
+							"pos": 0.0,
+							"r": 0.33
+						},
+						{
+							"a": 1,
+							"b": 0.16,
+							"g": 0.49,
+							"pos": 0.2,
+							"r": 0.39
+						},
+						{
+							"a": 1,
+							"b": 0.17,
+							"g": 0.55,
+							"pos": 0.4,
+							"r": 0.46
+						},
+						{
+							"a": 1,
+							"b": 0.19,
+							"g": 0.61,
+							"pos": 0.6,
+							"r": 0.53
+						},
+						{
+							"a": 1,
+							"b": 0.22,
+							"g": 0.66,
+							"pos": 0.8,
+							"r": 0.6
+						},
+						{
+							"a": 1,
+							"b": 0.27,
+							"g": 0.71,
+							"pos": 1.0,
+							"r": 0.67
+						}
+					],
+					"type": "Gradient"
+				},
+				"sec_blobs": 0,
+				"sec_strokes": 0,
+				"stroke_amount": 0.12,
+				"stroke_angle": 35,
+				"stroke_len": 26,
+				"stroke_relief": 0.18,
+				"stroke_width": 11
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Colour blobs",
+					"name": "sec_blobs",
+					"shortdesc": "Colour blobs",
+					"type": "section"
+				},
+				{
+					"label": "Blob scale",
+					"linked_widgets": [
+						{
+							"node": "blob1",
+							"widget": "scale_x"
+						},
+						{
+							"node": "blob1",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Size of the large colour blobs (higher = smaller)",
+					"name": "blob_scale",
+					"shortdesc": "Blob scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Detail scale",
+					"linked_widgets": [
+						{
+							"node": "blob2",
+							"widget": "scale_x"
+						},
+						{
+							"node": "blob2",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Size of the finer blobs (higher = smaller)",
+					"name": "detail_scale",
+					"shortdesc": "Detail scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Contrast",
+					"linked_widgets": [
+						{
+							"node": "bc1",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How strongly the blobs separate into dark and light patches",
+					"name": "contrast",
+					"shortdesc": "Contrast",
+					"type": "linked_control"
+				},
+				{
+					"label": "Palette",
+					"linked_widgets": [
+						{
+							"node": "palette",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "Three dark to three light colours, mapped to the blob noise",
+					"name": "palette",
+					"shortdesc": "Palette",
+					"type": "linked_control"
+				},
+				{
+					"label": "Brush strokes",
+					"name": "sec_strokes",
+					"shortdesc": "Brush strokes",
+					"type": "section"
+				},
+				{
+					"label": "Strength",
+					"linked_widgets": [
+						{
+							"node": "paint",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "How strongly the brush strokes show in the colour",
+					"name": "stroke_amount",
+					"shortdesc": "Strength",
+					"type": "linked_control"
+				},
+				{
+					"label": "Length",
+					"linked_widgets": [
+						{
+							"node": "stroke",
+							"widget": "scale_x"
+						}
+					],
+					"longdesc": "Stroke length (lower = longer strokes)",
+					"name": "stroke_len",
+					"shortdesc": "Length",
+					"type": "linked_control"
+				},
+				{
+					"label": "Width",
+					"linked_widgets": [
+						{
+							"node": "stroke",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Stroke width (higher = thinner strokes)",
+					"name": "stroke_width",
+					"shortdesc": "Width",
+					"type": "linked_control"
+				},
+				{
+					"label": "Angle",
+					"linked_widgets": [
+						{
+							"node": "stroke_rot",
+							"widget": "rotate"
+						}
+					],
+					"longdesc": "Direction of the strokes in degrees",
+					"name": "stroke_angle",
+					"shortdesc": "Angle",
+					"type": "linked_control"
+				},
+				{
+					"label": "Relief",
+					"linked_widgets": [
+						{
+							"node": "hs",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How much the strokes show in the height and normal map",
+					"name": "stroke_relief",
+					"shortdesc": "Relief",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "blob1",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"iterations": 5,
+				"noise": 1,
+				"persistence": 0.6,
+				"scale_x": 5,
+				"scale_y": 5
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "blob2",
+			"node_position": {
+				"x": 260,
+				"y": 0
+			},
+			"parameters": {
+				"iterations": 3,
+				"noise": 1,
+				"persistence": 0.5,
+				"scale_x": 13,
+				"scale_y": 13
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "b1",
+			"node_position": {
+				"x": 520,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.65,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "b2",
+			"node_position": {
+				"x": 780,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.35,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "bs",
+			"node_position": {
+				"x": 1040,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "bc0",
+			"node_position": {
+				"x": 1300,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "bc1",
+			"node_position": {
+				"x": 1560,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 2.2,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "bc",
+			"node_position": {
+				"x": 1820,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "stroke",
+			"node_position": {
+				"x": 2080,
+				"y": 0
+			},
+			"parameters": {
+				"iterations": 3,
+				"noise": 1,
+				"persistence": 0.55,
+				"scale_x": 26,
+				"scale_y": 11
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "stroke_rot",
+			"node_position": {
+				"x": 2340,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 35,
+				"scale_x": 1,
+				"scale_y": 1,
+				"translate_x": 0,
+				"translate_y": 0
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "palette",
+			"node_position": {
+				"x": 2600,
+				"y": 0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.15,
+							"g": 0.43,
+							"pos": 0.0,
+							"r": 0.33
+						},
+						{
+							"a": 1,
+							"b": 0.16,
+							"g": 0.49,
+							"pos": 0.2,
+							"r": 0.39
+						},
+						{
+							"a": 1,
+							"b": 0.17,
+							"g": 0.55,
+							"pos": 0.4,
+							"r": 0.46
+						},
+						{
+							"a": 1,
+							"b": 0.19,
+							"g": 0.61,
+							"pos": 0.6,
+							"r": 0.53
+						},
+						{
+							"a": 1,
+							"b": 0.22,
+							"g": 0.66,
+							"pos": 0.8,
+							"r": 0.6
+						},
+						{
+							"a": 1,
+							"b": 0.27,
+							"g": 0.71,
+							"pos": 1.0,
+							"r": 0.67
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"type": "colorize"
+		},
+		{
+			"name": "paint",
+			"node_position": {
+				"x": 2860,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 0.12,
+				"blend_type": 4
+			},
+			"type": "blend"
+		},
+		{
+			"name": "hs",
+			"node_position": {
+				"x": 3120,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.18,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "hb",
+			"node_position": {
+				"x": 3380,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.7,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "h",
+			"node_position": {
+				"x": 3640,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		}
+	],
+	"parameters": {
+		"blob_scale": 5,
+		"contrast": 2.2,
+		"detail_scale": 13,
+		"palette": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.15,
+					"g": 0.43,
+					"pos": 0.0,
+					"r": 0.33
+				},
+				{
+					"a": 1,
+					"b": 0.16,
+					"g": 0.49,
+					"pos": 0.2,
+					"r": 0.39
+				},
+				{
+					"a": 1,
+					"b": 0.17,
+					"g": 0.55,
+					"pos": 0.4,
+					"r": 0.46
+				},
+				{
+					"a": 1,
+					"b": 0.19,
+					"g": 0.61,
+					"pos": 0.6,
+					"r": 0.53
+				},
+				{
+					"a": 1,
+					"b": 0.22,
+					"g": 0.66,
+					"pos": 0.8,
+					"r": 0.6
+				},
+				{
+					"a": 1,
+					"b": 0.27,
+					"g": 0.71,
+					"pos": 1.0,
+					"r": 0.67
+				}
+			],
+			"type": "Gradient"
+		},
+		"sec_blobs": 0,
+		"sec_strokes": 0,
+		"stroke_amount": 0.12,
+		"stroke_angle": 35,
+		"stroke_len": 26,
+		"stroke_relief": 0.18,
+		"stroke_width": 11
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Ground Painted Meadow v1",
+	"type": "graph"
+}
