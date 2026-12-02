@@ -1,0 +1,1374 @@
+{
+	"connections": [
+		{
+			"from": "gen_inputs",
+			"from_port": 2,
+			"to": "dec",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "base_ramp",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "cool_ramp",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "warm_ramp",
+			"to_port": 0
+		},
+		{
+			"from": "dec",
+			"from_port": 0,
+			"to": "hr2",
+			"to_port": 0
+		},
+		{
+			"from": "hr2",
+			"from_port": 0,
+			"to": "mc0",
+			"to_port": 1
+		},
+		{
+			"from": "hr2",
+			"from_port": 0,
+			"to": "mw0",
+			"to_port": 0
+		},
+		{
+			"from": "mc0",
+			"from_port": 0,
+			"to": "mc",
+			"to_port": 0
+		},
+		{
+			"from": "hue_c",
+			"from_port": 0,
+			"to": "mc",
+			"to_port": 1
+		},
+		{
+			"from": "mw0",
+			"from_port": 0,
+			"to": "mw",
+			"to_port": 0
+		},
+		{
+			"from": "hue_c",
+			"from_port": 0,
+			"to": "mw",
+			"to_port": 1
+		},
+		{
+			"from": "cool_ramp",
+			"from_port": 0,
+			"to": "cool_mix",
+			"to_port": 0
+		},
+		{
+			"from": "base_ramp",
+			"from_port": 0,
+			"to": "cool_mix",
+			"to_port": 1
+		},
+		{
+			"from": "mc",
+			"from_port": 0,
+			"to": "cool_mix",
+			"to_port": 2
+		},
+		{
+			"from": "warm_ramp",
+			"from_port": 0,
+			"to": "warm_mix",
+			"to_port": 0
+		},
+		{
+			"from": "cool_mix",
+			"from_port": 0,
+			"to": "warm_mix",
+			"to_port": 1
+		},
+		{
+			"from": "mw",
+			"from_port": 0,
+			"to": "warm_mix",
+			"to_port": 2
+		},
+		{
+			"from": "dec",
+			"from_port": 1,
+			"to": "bright",
+			"to_port": 0
+		},
+		{
+			"from": "warm_mix",
+			"from_port": 0,
+			"to": "bright",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "tp0",
+			"to_port": 0
+		},
+		{
+			"from": "tp0",
+			"from_port": 0,
+			"to": "tp1",
+			"to_port": 0
+		},
+		{
+			"from": "tp1",
+			"from_port": 0,
+			"to": "tp2",
+			"to_port": 0
+		},
+		{
+			"from": "dec",
+			"from_port": 2,
+			"to": "tp2",
+			"to_port": 1
+		},
+		{
+			"from": "tip_col",
+			"from_port": 0,
+			"to": "tips",
+			"to_port": 0
+		},
+		{
+			"from": "bright",
+			"from_port": 0,
+			"to": "tips",
+			"to_port": 1
+		},
+		{
+			"from": "tp2",
+			"from_port": 0,
+			"to": "tips",
+			"to_port": 2
+		},
+		{
+			"from": "drift",
+			"from_port": 0,
+			"to": "drift_ramp",
+			"to_port": 0
+		},
+		{
+			"from": "drift_ramp",
+			"from_port": 0,
+			"to": "drift_mix",
+			"to_port": 0
+		},
+		{
+			"from": "tips",
+			"from_port": 0,
+			"to": "drift_mix",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "fade0",
+			"to_port": 0
+		},
+		{
+			"from": "fade0",
+			"from_port": 0,
+			"to": "fade1",
+			"to_port": 0
+		},
+		{
+			"from": "fade1",
+			"from_port": 0,
+			"to": "fade",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "fade",
+			"to_port": 1
+		},
+		{
+			"from": "sh_blur",
+			"from_port": 0,
+			"to": "sh_k",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "sh_shift",
+			"to_port": 0
+		},
+		{
+			"from": "sh_shift",
+			"from_port": 0,
+			"to": "sh_blur",
+			"to_port": 0
+		},
+		{
+			"from": "sh_col",
+			"from_port": 0,
+			"to": "ground_sh",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 3,
+			"to": "ground_sh",
+			"to_port": 1
+		},
+		{
+			"from": "sh_k",
+			"from_port": 0,
+			"to": "ground_sh",
+			"to_port": 2
+		},
+		{
+			"from": "drift_mix",
+			"from_port": 0,
+			"to": "final",
+			"to_port": 0
+		},
+		{
+			"from": "ground_sh",
+			"from_port": 0,
+			"to": "final",
+			"to_port": 1
+		},
+		{
+			"from": "fade",
+			"from_port": 0,
+			"to": "final",
+			"to_port": 2
+		},
+		{
+			"from": "final",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		}
+	],
+	"label": "Ground Grass Colour v1",
+	"longdesc": "Colours grass blades and grows them out of the ground colour. The blade colour comes from the blade height through a palette (dark at the foot, bright at the tip); each blade gets its own random shift towards a cool (blue-green) or warm (yellow-olive) palette (Hue variation), a random darkening (Brightness variation) and, on some blades, dry bleached tips; a soft colour drift runs across the whole surface. The foot of each blade fades into the ground colour and the blades cast a soft contact shadow on it. Output: Colour.",
+	"name": "ground_grasscolour_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Blade height (low at the foot, high at the tip)",
+					"name": "port0",
+					"shortdesc": "Height",
+					"type": "f"
+				},
+				{
+					"longdesc": "Blade mask",
+					"name": "port1",
+					"shortdesc": "Blades",
+					"type": "f"
+				},
+				{
+					"longdesc": "Random colour per blade (the Variation output of a grass blade part)",
+					"name": "port2",
+					"shortdesc": "Variation",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "The ground colour the blades grow out of",
+					"name": "port3",
+					"shortdesc": "Ground",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 2000,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Finished colour: blades over the ground",
+					"name": "out0",
+					"shortdesc": "Colour",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"bright_var": 0.25,
+				"cool_palette": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.14,
+							"g": 0.28,
+							"pos": 0.0,
+							"r": 0.15
+						},
+						{
+							"a": 1,
+							"b": 0.15,
+							"g": 0.4,
+							"pos": 0.25,
+							"r": 0.23
+						},
+						{
+							"a": 1,
+							"b": 0.2,
+							"g": 0.55,
+							"pos": 0.5,
+							"r": 0.36
+						},
+						{
+							"a": 1,
+							"b": 0.26,
+							"g": 0.68,
+							"pos": 0.75,
+							"r": 0.51
+						},
+						{
+							"a": 1,
+							"b": 0.38,
+							"g": 0.82,
+							"pos": 1.0,
+							"r": 0.69
+						}
+					],
+					"type": "Gradient"
+				},
+				"drift_amt": 0.4,
+				"drift_scale": 3,
+				"foot_sharp": 3.2,
+				"foot_start": 0.05,
+				"hue_var": 0.5,
+				"palette": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.12,
+							"g": 0.3,
+							"pos": 0.0,
+							"r": 0.2
+						},
+						{
+							"a": 1,
+							"b": 0.13,
+							"g": 0.42,
+							"pos": 0.25,
+							"r": 0.3
+						},
+						{
+							"a": 1,
+							"b": 0.16,
+							"g": 0.58,
+							"pos": 0.5,
+							"r": 0.45
+						},
+						{
+							"a": 1,
+							"b": 0.22,
+							"g": 0.74,
+							"pos": 0.75,
+							"r": 0.62
+						},
+						{
+							"a": 1,
+							"b": 0.34,
+							"g": 0.86,
+							"pos": 1.0,
+							"r": 0.8
+						}
+					],
+					"type": "Gradient"
+				},
+				"sec_foot": 0,
+				"sec_pal": 0,
+				"sec_tip": 0,
+				"sec_var": 0,
+				"shadow": 0.3,
+				"tip_amt": 0.35,
+				"tip_colour": {
+					"a": 1,
+					"b": 0.36,
+					"g": 0.78,
+					"r": 0.82,
+					"type": "Color"
+				},
+				"tip_start": 0.55,
+				"warm_palette": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.1,
+							"g": 0.3,
+							"pos": 0.0,
+							"r": 0.25
+						},
+						{
+							"a": 1,
+							"b": 0.12,
+							"g": 0.42,
+							"pos": 0.25,
+							"r": 0.36
+						},
+						{
+							"a": 1,
+							"b": 0.16,
+							"g": 0.56,
+							"pos": 0.5,
+							"r": 0.51
+						},
+						{
+							"a": 1,
+							"b": 0.22,
+							"g": 0.72,
+							"pos": 0.75,
+							"r": 0.68
+						},
+						{
+							"a": 1,
+							"b": 0.33,
+							"g": 0.86,
+							"pos": 1.0,
+							"r": 0.85
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Palette",
+					"name": "sec_pal",
+					"shortdesc": "Palette",
+					"type": "section"
+				},
+				{
+					"label": "Palette",
+					"linked_widgets": [
+						{
+							"node": "base_ramp",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "Blade colour from the foot (left) to the tip (right)",
+					"name": "palette",
+					"shortdesc": "Palette",
+					"type": "linked_control"
+				},
+				{
+					"label": "Cool palette",
+					"linked_widgets": [
+						{
+							"node": "cool_ramp",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "The palette blades with a low random value shift towards (blue-green)",
+					"name": "cool_palette",
+					"shortdesc": "Cool palette",
+					"type": "linked_control"
+				},
+				{
+					"label": "Warm palette",
+					"linked_widgets": [
+						{
+							"node": "warm_ramp",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "The palette blades with a high random value shift towards (yellow-olive)",
+					"name": "warm_palette",
+					"shortdesc": "Warm palette",
+					"type": "linked_control"
+				},
+				{
+					"label": "Variation",
+					"name": "sec_var",
+					"shortdesc": "Variation",
+					"type": "section"
+				},
+				{
+					"label": "Hue variation",
+					"linked_widgets": [
+						{
+							"node": "hue_c",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "How far each blade shifts towards the cool or warm palette (0 = every blade the same palette)",
+					"name": "hue_var",
+					"shortdesc": "Hue variation",
+					"type": "linked_control"
+				},
+				{
+					"label": "Brightness variation",
+					"linked_widgets": [
+						{
+							"node": "bright",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "Random darkening per blade",
+					"name": "bright_var",
+					"shortdesc": "Brightness variation",
+					"type": "linked_control"
+				},
+				{
+					"label": "Patch variation",
+					"linked_widgets": [
+						{
+							"node": "drift_mix",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "Strength of the large soft colour patches across the surface",
+					"name": "drift_amt",
+					"shortdesc": "Patch variation",
+					"type": "linked_control"
+				},
+				{
+					"label": "Patch scale",
+					"linked_widgets": [
+						{
+							"node": "drift",
+							"widget": "scale_x"
+						},
+						{
+							"node": "drift",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Size of the patches (higher = smaller)",
+					"name": "drift_scale",
+					"shortdesc": "Patch scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Tips",
+					"name": "sec_tip",
+					"shortdesc": "Tips",
+					"type": "section"
+				},
+				{
+					"label": "Tip start",
+					"linked_widgets": [
+						{
+							"node": "tp0",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Height from which a blade counts as its tip (higher = only the very tip)",
+					"name": "tip_start",
+					"shortdesc": "Tip start",
+					"type": "linked_control"
+				},
+				{
+					"label": "Tip dryness",
+					"linked_widgets": [
+						{
+							"node": "tips",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "How strongly some blades get a dry, bleached tip (0 = none)",
+					"name": "tip_amt",
+					"shortdesc": "Tip dryness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Tip colour",
+					"linked_widgets": [
+						{
+							"node": "tip_col",
+							"widget": "color"
+						}
+					],
+					"longdesc": "Colour of dry tips",
+					"name": "tip_colour",
+					"shortdesc": "Tip colour",
+					"type": "linked_control"
+				},
+				{
+					"label": "Base blend",
+					"name": "sec_foot",
+					"shortdesc": "Base blend",
+					"type": "section"
+				},
+				{
+					"label": "Foot blend start",
+					"linked_widgets": [
+						{
+							"node": "fade0",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Blade height below which a blade is transparent (shows the ground)",
+					"name": "foot_start",
+					"shortdesc": "Foot blend start",
+					"type": "linked_control"
+				},
+				{
+					"label": "Foot blend sharpness",
+					"linked_widgets": [
+						{
+							"node": "fade1",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How quickly a blade becomes solid above its foot (lower = longer, softer blend)",
+					"name": "foot_sharp",
+					"shortdesc": "Foot blend sharpness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Contact shadow",
+					"linked_widgets": [
+						{
+							"node": "sh_k",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Strength of the soft shadow the blades cast on the ground",
+					"name": "shadow",
+					"shortdesc": "Contact shadow",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "dec",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {},
+			"type": "decompose"
+		},
+		{
+			"name": "base_ramp",
+			"node_position": {
+				"x": 260,
+				"y": 0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.12,
+							"g": 0.3,
+							"pos": 0.0,
+							"r": 0.2
+						},
+						{
+							"a": 1,
+							"b": 0.13,
+							"g": 0.42,
+							"pos": 0.25,
+							"r": 0.3
+						},
+						{
+							"a": 1,
+							"b": 0.16,
+							"g": 0.58,
+							"pos": 0.5,
+							"r": 0.45
+						},
+						{
+							"a": 1,
+							"b": 0.22,
+							"g": 0.74,
+							"pos": 0.75,
+							"r": 0.62
+						},
+						{
+							"a": 1,
+							"b": 0.34,
+							"g": 0.86,
+							"pos": 1.0,
+							"r": 0.8
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"type": "colorize"
+		},
+		{
+			"name": "cool_ramp",
+			"node_position": {
+				"x": 520,
+				"y": 0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.14,
+							"g": 0.28,
+							"pos": 0.0,
+							"r": 0.15
+						},
+						{
+							"a": 1,
+							"b": 0.15,
+							"g": 0.4,
+							"pos": 0.25,
+							"r": 0.23
+						},
+						{
+							"a": 1,
+							"b": 0.2,
+							"g": 0.55,
+							"pos": 0.5,
+							"r": 0.36
+						},
+						{
+							"a": 1,
+							"b": 0.26,
+							"g": 0.68,
+							"pos": 0.75,
+							"r": 0.51
+						},
+						{
+							"a": 1,
+							"b": 0.38,
+							"g": 0.82,
+							"pos": 1.0,
+							"r": 0.69
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"type": "colorize"
+		},
+		{
+			"name": "warm_ramp",
+			"node_position": {
+				"x": 780,
+				"y": 0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.1,
+							"g": 0.3,
+							"pos": 0.0,
+							"r": 0.25
+						},
+						{
+							"a": 1,
+							"b": 0.12,
+							"g": 0.42,
+							"pos": 0.25,
+							"r": 0.36
+						},
+						{
+							"a": 1,
+							"b": 0.16,
+							"g": 0.56,
+							"pos": 0.5,
+							"r": 0.51
+						},
+						{
+							"a": 1,
+							"b": 0.22,
+							"g": 0.72,
+							"pos": 0.75,
+							"r": 0.68
+						},
+						{
+							"a": 1,
+							"b": 0.33,
+							"g": 0.86,
+							"pos": 1.0,
+							"r": 0.85
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"type": "colorize"
+		},
+		{
+			"name": "hr2",
+			"node_position": {
+				"x": 1040,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 2.0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "mc0",
+			"node_position": {
+				"x": 1300,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 1.0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "mw0",
+			"node_position": {
+				"x": 1560,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 1.0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "hue_c",
+			"node_position": {
+				"x": 1820,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.5,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "mc",
+			"node_position": {
+				"x": 2080,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "mw",
+			"node_position": {
+				"x": 2340,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "cool_mix",
+			"node_position": {
+				"x": 2600,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 1,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "warm_mix",
+			"node_position": {
+				"x": 2860,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 1,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "bright",
+			"node_position": {
+				"x": 3120,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 0.25,
+				"blend_type": 2
+			},
+			"type": "blend"
+		},
+		{
+			"name": "tp0",
+			"node_position": {
+				"x": 3380,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.55,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "tp1",
+			"node_position": {
+				"x": 3640,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 3.5,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "tp2",
+			"node_position": {
+				"x": 3900,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "tip_col",
+			"node_position": {
+				"x": 4160,
+				"y": 0
+			},
+			"parameters": {
+				"color": {
+					"a": 1,
+					"b": 0.36,
+					"g": 0.78,
+					"r": 0.82,
+					"type": "Color"
+				}
+			},
+			"type": "uniform"
+		},
+		{
+			"name": "tips",
+			"node_position": {
+				"x": 4420,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 0.35,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "drift",
+			"node_position": {
+				"x": 4680,
+				"y": 0
+			},
+			"parameters": {
+				"iterations": 3,
+				"noise": 1,
+				"persistence": 0.55,
+				"scale_x": 3,
+				"scale_y": 3
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "drift_ramp",
+			"node_position": {
+				"x": 4940,
+				"y": 0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.9,
+							"g": 0.82,
+							"pos": 0.0,
+							"r": 0.78
+						},
+						{
+							"a": 1,
+							"b": 1.0,
+							"g": 1.0,
+							"pos": 0.5,
+							"r": 1.0
+						},
+						{
+							"a": 1,
+							"b": 0.8,
+							"g": 0.96,
+							"pos": 1.0,
+							"r": 1.0
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"type": "colorize"
+		},
+		{
+			"name": "drift_mix",
+			"node_position": {
+				"x": 5200,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 0.4,
+				"blend_type": 2
+			},
+			"type": "blend"
+		},
+		{
+			"name": "fade0",
+			"node_position": {
+				"x": 5460,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.05,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "fade1",
+			"node_position": {
+				"x": 5720,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 3.2,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "fade",
+			"node_position": {
+				"x": 5980,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "sh_shift",
+			"node_position": {
+				"x": 6240,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 0,
+				"scale_x": 1,
+				"scale_y": 1,
+				"translate_x": 0.01,
+				"translate_y": 0.02
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "sh_blur",
+			"node_position": {
+				"x": 6500,
+				"y": 0
+			},
+			"parameters": {
+				"param0": 9,
+				"param1": 6,
+				"param2": 0,
+				"param3": true
+			},
+			"type": "gaussian_blur"
+		},
+		{
+			"name": "sh_k",
+			"node_position": {
+				"x": 6760,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.3,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "sh_col",
+			"node_position": {
+				"x": 7020,
+				"y": 0
+			},
+			"parameters": {
+				"color": {
+					"a": 1,
+					"b": 0.07,
+					"g": 0.17,
+					"r": 0.1,
+					"type": "Color"
+				}
+			},
+			"type": "uniform"
+		},
+		{
+			"name": "ground_sh",
+			"node_position": {
+				"x": 7280,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 1,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "final",
+			"node_position": {
+				"x": 7540,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 1,
+				"blend_type": 0
+			},
+			"type": "blend"
+		}
+	],
+	"parameters": {
+		"bright_var": 0.25,
+		"cool_palette": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.14,
+					"g": 0.28,
+					"pos": 0.0,
+					"r": 0.15
+				},
+				{
+					"a": 1,
+					"b": 0.15,
+					"g": 0.4,
+					"pos": 0.25,
+					"r": 0.23
+				},
+				{
+					"a": 1,
+					"b": 0.2,
+					"g": 0.55,
+					"pos": 0.5,
+					"r": 0.36
+				},
+				{
+					"a": 1,
+					"b": 0.26,
+					"g": 0.68,
+					"pos": 0.75,
+					"r": 0.51
+				},
+				{
+					"a": 1,
+					"b": 0.38,
+					"g": 0.82,
+					"pos": 1.0,
+					"r": 0.69
+				}
+			],
+			"type": "Gradient"
+		},
+		"drift_amt": 0.4,
+		"drift_scale": 3,
+		"foot_sharp": 3.2,
+		"foot_start": 0.05,
+		"hue_var": 0.5,
+		"palette": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.12,
+					"g": 0.3,
+					"pos": 0.0,
+					"r": 0.2
+				},
+				{
+					"a": 1,
+					"b": 0.13,
+					"g": 0.42,
+					"pos": 0.25,
+					"r": 0.3
+				},
+				{
+					"a": 1,
+					"b": 0.16,
+					"g": 0.58,
+					"pos": 0.5,
+					"r": 0.45
+				},
+				{
+					"a": 1,
+					"b": 0.22,
+					"g": 0.74,
+					"pos": 0.75,
+					"r": 0.62
+				},
+				{
+					"a": 1,
+					"b": 0.34,
+					"g": 0.86,
+					"pos": 1.0,
+					"r": 0.8
+				}
+			],
+			"type": "Gradient"
+		},
+		"sec_foot": 0,
+		"sec_pal": 0,
+		"sec_tip": 0,
+		"sec_var": 0,
+		"shadow": 0.3,
+		"tip_amt": 0.35,
+		"tip_colour": {
+			"a": 1,
+			"b": 0.36,
+			"g": 0.78,
+			"r": 0.82,
+			"type": "Color"
+		},
+		"tip_start": 0.55,
+		"warm_palette": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.1,
+					"g": 0.3,
+					"pos": 0.0,
+					"r": 0.25
+				},
+				{
+					"a": 1,
+					"b": 0.12,
+					"g": 0.42,
+					"pos": 0.25,
+					"r": 0.36
+				},
+				{
+					"a": 1,
+					"b": 0.16,
+					"g": 0.56,
+					"pos": 0.5,
+					"r": 0.51
+				},
+				{
+					"a": 1,
+					"b": 0.22,
+					"g": 0.72,
+					"pos": 0.75,
+					"r": 0.68
+				},
+				{
+					"a": 1,
+					"b": 0.33,
+					"g": 0.86,
+					"pos": 1.0,
+					"r": 0.85
+				}
+			],
+			"type": "Gradient"
+		}
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Ground Grass Colour v1",
+	"type": "graph"
+}
