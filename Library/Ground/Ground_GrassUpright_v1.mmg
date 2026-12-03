@@ -2191,10 +2191,64 @@
 			"to_port": 1
 		},
 		{
+			"from": "awid0",
+			"from_port": 0,
+			"to": "ask_m",
+			"to_port": 0
+		},
+		{
+			"from": "akk",
+			"from_port": 0,
+			"to": "ask_m",
+			"to_port": 1
+		},
+		{
+			"from": "ask_m",
+			"from_port": 0,
+			"to": "ask_m2",
+			"to_port": 0
+		},
+		{
+			"from": "asym_c",
+			"from_port": 0,
+			"to": "ask_m2",
+			"to_port": 1
+		},
+		{
 			"from": "aud",
 			"from_port": 0,
 			"to": "ask_a",
 			"to_port": 0
+		},
+		{
+			"from": "ask_m2",
+			"from_port": 0,
+			"to": "ask_a",
+			"to_port": 1
+		},
+		{
+			"from": "bwid0",
+			"from_port": 0,
+			"to": "bsk_m",
+			"to_port": 0
+		},
+		{
+			"from": "bkk",
+			"from_port": 0,
+			"to": "bsk_m",
+			"to_port": 1
+		},
+		{
+			"from": "bsk_m",
+			"from_port": 0,
+			"to": "bsk_m2",
+			"to_port": 0
+		},
+		{
+			"from": "asym_c",
+			"from_port": 0,
+			"to": "bsk_m2",
+			"to_port": 1
 		},
 		{
 			"from": "bud",
@@ -2203,16 +2257,82 @@
 			"to_port": 0
 		},
 		{
+			"from": "bsk_m2",
+			"from_port": 0,
+			"to": "bsk_a",
+			"to_port": 1
+		},
+		{
+			"from": "cwid0",
+			"from_port": 0,
+			"to": "csk_m",
+			"to_port": 0
+		},
+		{
+			"from": "ckk",
+			"from_port": 0,
+			"to": "csk_m",
+			"to_port": 1
+		},
+		{
+			"from": "csk_m",
+			"from_port": 0,
+			"to": "csk_m2",
+			"to_port": 0
+		},
+		{
+			"from": "asym_c",
+			"from_port": 0,
+			"to": "csk_m2",
+			"to_port": 1
+		},
+		{
 			"from": "cud",
 			"from_port": 0,
 			"to": "csk_a",
 			"to_port": 0
 		},
 		{
+			"from": "csk_m2",
+			"from_port": 0,
+			"to": "csk_a",
+			"to_port": 1
+		},
+		{
+			"from": "dwid0",
+			"from_port": 0,
+			"to": "dsk_m",
+			"to_port": 0
+		},
+		{
+			"from": "dkk",
+			"from_port": 0,
+			"to": "dsk_m",
+			"to_port": 1
+		},
+		{
+			"from": "dsk_m",
+			"from_port": 0,
+			"to": "dsk_m2",
+			"to_port": 0
+		},
+		{
+			"from": "asym_c",
+			"from_port": 0,
+			"to": "dsk_m2",
+			"to_port": 1
+		},
+		{
 			"from": "dud",
 			"from_port": 0,
 			"to": "dsk_a",
 			"to_port": 0
+		},
+		{
+			"from": "dsk_m2",
+			"from_port": 0,
+			"to": "dsk_a",
+			"to_port": 1
 		}
 	],
 	"label": "Ground Grass Upright v1",
@@ -5866,7 +5986,7 @@
 				"clamp": false,
 				"default_in1": 0,
 				"default_in2": 0,
-				"op": 0
+				"op": 1
 			},
 			"type": "math"
 		},
@@ -5933,7 +6053,7 @@
 				"clamp": false,
 				"default_in1": 0,
 				"default_in2": 0,
-				"op": 0
+				"op": 1
 			},
 			"type": "math"
 		},
@@ -6000,7 +6120,7 @@
 				"clamp": false,
 				"default_in1": 0,
 				"default_in2": 0,
-				"op": 0
+				"op": 1
 			},
 			"type": "math"
 		},
@@ -6067,7 +6187,7 @@
 				"clamp": false,
 				"default_in1": 0,
 				"default_in2": 0,
-				"op": 0
+				"op": 1
 			},
 			"type": "math"
 		},
@@ -6190,6 +6310,118 @@
 		},
 		{
 			"name": "dsk_ch",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "ask_m",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "ask_m2",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "bsk_m",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "bsk_m2",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "csk_m",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "csk_m2",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "dsk_m",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "dsk_m2",
 			"node_position": {
 				"x": 54000,
 				"y": 0
