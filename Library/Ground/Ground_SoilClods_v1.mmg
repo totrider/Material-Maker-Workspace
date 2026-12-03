@@ -19,6 +19,12 @@
 			"to_port": 0
 		},
 		{
+			"from": "wob_r",
+			"from_port": 0,
+			"to": "rand_bl",
+			"to_port": 0
+		},
+		{
 			"from": "wob_e",
 			"from_port": 0,
 			"to": "d0",
@@ -73,7 +79,7 @@
 			"to_port": 1
 		},
 		{
-			"from": "wob_r",
+			"from": "rand_bl",
 			"from_port": 0,
 			"to": "lv",
 			"to_port": 0
@@ -151,7 +157,7 @@
 			"to_port": 0
 		},
 		{
-			"from": "wob_r",
+			"from": "rand_bl",
 			"from_port": 0,
 			"to": "tone0",
 			"to_port": 0
@@ -354,6 +360,7 @@
 				"crack_s": 0.35,
 				"crack_soft": 4,
 				"crack_w": 0.1,
+				"edge_blend": 12,
 				"grain": 0.1,
 				"grain_c": 0.25,
 				"hi_c": {
@@ -505,6 +512,19 @@
 					"longdesc": "Blends the clods into each other (higher = softer transitions)",
 					"name": "smooth",
 					"shortdesc": "Smoothing",
+					"type": "linked_control"
+				},
+				{
+					"label": "Edge blending",
+					"linked_widgets": [
+						{
+							"node": "rand_bl",
+							"widget": "param1"
+						}
+					],
+					"longdesc": "Blends the height and tone of neighbouring clods across their borders (higher = softer, no sharp steps at the edges)",
+					"name": "edge_blend",
+					"shortdesc": "Edge blending",
 					"type": "linked_control"
 				},
 				{
@@ -1053,9 +1073,23 @@
 			"type": "graph"
 		},
 		{
-			"name": "d0",
+			"name": "rand_bl",
 			"node_position": {
 				"x": 1040,
+				"y": 0
+			},
+			"parameters": {
+				"param0": 9,
+				"param1": 12,
+				"param2": 0,
+				"param3": true
+			},
+			"type": "gaussian_blur"
+		},
+		{
+			"name": "d0",
+			"node_position": {
+				"x": 1300,
 				"y": 0
 			},
 			"parameters": {
@@ -1069,7 +1103,7 @@
 		{
 			"name": "dome0",
 			"node_position": {
-				"x": 1300,
+				"x": 1560,
 				"y": 0
 			},
 			"parameters": {
@@ -1083,7 +1117,7 @@
 		{
 			"name": "dome_bl",
 			"node_position": {
-				"x": 1560,
+				"x": 1820,
 				"y": 0
 			},
 			"parameters": {
@@ -1097,7 +1131,7 @@
 		{
 			"name": "mott",
 			"node_position": {
-				"x": 1820,
+				"x": 2080,
 				"y": 0
 			},
 			"parameters": {
@@ -1112,7 +1146,7 @@
 		{
 			"name": "mott_s",
 			"node_position": {
-				"x": 2080,
+				"x": 2340,
 				"y": 0
 			},
 			"parameters": {
@@ -1126,7 +1160,7 @@
 		{
 			"name": "dome",
 			"node_position": {
-				"x": 2340,
+				"x": 2600,
 				"y": 0
 			},
 			"parameters": {
@@ -1140,7 +1174,7 @@
 		{
 			"name": "grain",
 			"node_position": {
-				"x": 2600,
+				"x": 2860,
 				"y": 0
 			},
 			"parameters": {
@@ -1155,7 +1189,7 @@
 		{
 			"name": "grain_s",
 			"node_position": {
-				"x": 2860,
+				"x": 3120,
 				"y": 0
 			},
 			"parameters": {
@@ -1169,7 +1203,7 @@
 		{
 			"name": "domeg",
 			"node_position": {
-				"x": 3120,
+				"x": 3380,
 				"y": 0
 			},
 			"parameters": {
@@ -1183,7 +1217,7 @@
 		{
 			"name": "lv",
 			"node_position": {
-				"x": 3380,
+				"x": 3640,
 				"y": 0
 			},
 			"parameters": {
@@ -1197,7 +1231,7 @@
 		{
 			"name": "ht0",
 			"node_position": {
-				"x": 3640,
+				"x": 3900,
 				"y": 0
 			},
 			"parameters": {
@@ -1211,7 +1245,7 @@
 		{
 			"name": "ht1",
 			"node_position": {
-				"x": 3900,
+				"x": 4160,
 				"y": 0
 			},
 			"parameters": {
@@ -1225,7 +1259,7 @@
 		{
 			"name": "ht2",
 			"node_position": {
-				"x": 4160,
+				"x": 4420,
 				"y": 0
 			},
 			"parameters": {
@@ -1239,7 +1273,7 @@
 		{
 			"name": "nudge",
 			"node_position": {
-				"x": 4420,
+				"x": 4680,
 				"y": 0
 			},
 			"parameters": {
@@ -1255,7 +1289,7 @@
 		{
 			"name": "slope",
 			"node_position": {
-				"x": 4680,
+				"x": 4940,
 				"y": 0
 			},
 			"parameters": {
@@ -1269,7 +1303,7 @@
 		{
 			"name": "slope2",
 			"node_position": {
-				"x": 4940,
+				"x": 5200,
 				"y": 0
 			},
 			"parameters": {
@@ -1283,7 +1317,7 @@
 		{
 			"name": "hi0",
 			"node_position": {
-				"x": 5200,
+				"x": 5460,
 				"y": 0
 			},
 			"parameters": {
@@ -1297,7 +1331,7 @@
 		{
 			"name": "sh0",
 			"node_position": {
-				"x": 5460,
+				"x": 5720,
 				"y": 0
 			},
 			"parameters": {
@@ -1311,7 +1345,7 @@
 		{
 			"name": "tone0",
 			"node_position": {
-				"x": 5720,
+				"x": 5980,
 				"y": 0
 			},
 			"parameters": {
@@ -1325,7 +1359,7 @@
 		{
 			"name": "tone1",
 			"node_position": {
-				"x": 5980,
+				"x": 6240,
 				"y": 0
 			},
 			"parameters": {
@@ -1339,7 +1373,7 @@
 		{
 			"name": "tone2",
 			"node_position": {
-				"x": 6240,
+				"x": 6500,
 				"y": 0
 			},
 			"parameters": {
@@ -1353,7 +1387,7 @@
 		{
 			"name": "tone3",
 			"node_position": {
-				"x": 6500,
+				"x": 6760,
 				"y": 0
 			},
 			"parameters": {
@@ -1367,7 +1401,7 @@
 		{
 			"name": "tone",
 			"node_position": {
-				"x": 6760,
+				"x": 7020,
 				"y": 0
 			},
 			"parameters": {
@@ -1381,7 +1415,7 @@
 		{
 			"name": "ramp",
 			"node_position": {
-				"x": 7020,
+				"x": 7280,
 				"y": 0
 			},
 			"parameters": {
@@ -1425,7 +1459,7 @@
 		{
 			"name": "hi_col",
 			"node_position": {
-				"x": 7280,
+				"x": 7540,
 				"y": 0
 			},
 			"parameters": {
@@ -1442,7 +1476,7 @@
 		{
 			"name": "sh_col",
 			"node_position": {
-				"x": 7540,
+				"x": 7800,
 				"y": 0
 			},
 			"parameters": {
@@ -1459,7 +1493,7 @@
 		{
 			"name": "crack_col",
 			"node_position": {
-				"x": 7800,
+				"x": 8060,
 				"y": 0
 			},
 			"parameters": {
@@ -1476,7 +1510,7 @@
 		{
 			"name": "b_hi",
 			"node_position": {
-				"x": 8060,
+				"x": 8320,
 				"y": 0
 			},
 			"parameters": {
@@ -1488,7 +1522,7 @@
 		{
 			"name": "b_sh",
 			"node_position": {
-				"x": 8320,
+				"x": 8580,
 				"y": 0
 			},
 			"parameters": {
@@ -1500,7 +1534,7 @@
 		{
 			"name": "cr0",
 			"node_position": {
-				"x": 8580,
+				"x": 8840,
 				"y": 0
 			},
 			"parameters": {
@@ -1514,7 +1548,7 @@
 		{
 			"name": "crack",
 			"node_position": {
-				"x": 8840,
+				"x": 9100,
 				"y": 0
 			},
 			"parameters": {
@@ -1528,7 +1562,7 @@
 		{
 			"name": "crack_bl",
 			"node_position": {
-				"x": 9100,
+				"x": 9360,
 				"y": 0
 			},
 			"parameters": {
@@ -1542,7 +1576,7 @@
 		{
 			"name": "b_cr",
 			"node_position": {
-				"x": 9360,
+				"x": 9620,
 				"y": 0
 			},
 			"parameters": {
@@ -1554,7 +1588,7 @@
 		{
 			"name": "crack_h",
 			"node_position": {
-				"x": 9620,
+				"x": 9880,
 				"y": 0
 			},
 			"parameters": {
@@ -1568,7 +1602,7 @@
 		{
 			"name": "ht",
 			"node_position": {
-				"x": 9880,
+				"x": 10140,
 				"y": 0
 			},
 			"parameters": {
@@ -1584,6 +1618,7 @@
 		"crack_s": 0.35,
 		"crack_soft": 4,
 		"crack_w": 0.1,
+		"edge_blend": 12,
 		"grain": 0.1,
 		"grain_c": 0.25,
 		"hi_c": {
