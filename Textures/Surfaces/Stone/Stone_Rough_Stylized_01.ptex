@@ -366,11 +366,23 @@
 				{
 					"from": "chip_wob",
 					"from_port": 0,
+					"to": "chip_i1",
+					"to_port": 1
+				},
+				{
+					"from": "chip_i1",
+					"from_port": 0,
 					"to": "chip_sz",
 					"to_port": 0
 				},
 				{
 					"from": "chip_sz",
+					"from_port": 0,
+					"to": "chip_i3",
+					"to_port": 1
+				},
+				{
+					"from": "chip_i3",
 					"from_port": 0,
 					"to": "chip_t",
 					"to_port": 0
@@ -660,7 +672,7 @@
 									"widget": "default_in2"
 								}
 							],
-							"longdesc": "How large each chip is, without changing how many there are (1 = default, higher = larger chips)",
+							"longdesc": "How large each chip is, keeping its shape and without changing how many there are (1 = default). Chips that grow into their neighbours merge, so lower Chip count if you want big ones.",
 							"name": "chip_size",
 							"shortdesc": "Chip size",
 							"type": "linked_control"
@@ -1797,7 +1809,35 @@
 						"clamp": false,
 						"default_in1": 0,
 						"default_in2": 1.0,
-						"op": 2
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "chip_i1",
+					"node_position": {
+						"x": 0,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1.0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "chip_i3",
+					"node_position": {
+						"x": 0,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1.0,
+						"default_in2": 0,
+						"op": 1
 					},
 					"type": "math"
 				}
