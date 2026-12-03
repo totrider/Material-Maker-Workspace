@@ -1516,6 +1516,10 @@
 							"label": "Size",
 							"linked_widgets": [
 								{
+									"node": "rg_dense_size",
+									"widget": "mortar"
+								},
+								{
 									"node": "dense",
 									"widget": "scale_x"
 								},
@@ -1635,6 +1639,10 @@
 						{
 							"label": "Size",
 							"linked_widgets": [
+								{
+									"node": "rg_coarse_size",
+									"widget": "mortar"
+								},
 								{
 									"node": "coarse",
 									"widget": "scale_x"
@@ -3939,6 +3947,30 @@
 						"width": 0.02
 					},
 					"type": "tones_step"
+				},
+				{
+					"name": "rg_dense_size",
+					"node_position": {
+						"x": 0,
+						"y": 7380
+					},
+					"parameters": {
+						"mortar": 0.13
+					},
+					"seed_int": 0,
+					"type": "bricks_uneven"
+				},
+				{
+					"name": "rg_coarse_size",
+					"node_position": {
+						"x": 0,
+						"y": 7420
+					},
+					"parameters": {
+						"mortar": 0.2
+					},
+					"seed_int": 0,
+					"type": "bricks_uneven"
 				}
 			],
 			"parameters": {

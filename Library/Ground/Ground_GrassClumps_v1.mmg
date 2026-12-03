@@ -1909,6 +1909,10 @@
 					"label": "Blade size",
 					"linked_widgets": [
 						{
+							"node": "rg_blade_s",
+							"widget": "mortar"
+						},
+						{
 							"node": "clump",
 							"widget": "scale_x"
 						},
@@ -1961,6 +1965,10 @@
 				{
 					"label": "Size",
 					"linked_widgets": [
+						{
+							"node": "rg_front_s",
+							"widget": "mortar"
+						},
 						{
 							"node": "c_front",
 							"widget": "scale_x"
@@ -2018,6 +2026,10 @@
 				{
 					"label": "Size",
 					"linked_widgets": [
+						{
+							"node": "rg_back_s",
+							"widget": "mortar"
+						},
 						{
 							"node": "c_back",
 							"widget": "scale_x"
@@ -5155,6 +5167,42 @@
 				"width": 0.02
 			},
 			"type": "tones_step"
+		},
+		{
+			"name": "rg_blade_s",
+			"node_position": {
+				"x": 0,
+				"y": 9500
+			},
+			"parameters": {
+				"mortar": 0.3
+			},
+			"seed_int": 0,
+			"type": "bricks_uneven"
+		},
+		{
+			"name": "rg_front_s",
+			"node_position": {
+				"x": 0,
+				"y": 9540
+			},
+			"parameters": {
+				"mortar": 0.24
+			},
+			"seed_int": 0,
+			"type": "bricks_uneven"
+		},
+		{
+			"name": "rg_back_s",
+			"node_position": {
+				"x": 0,
+				"y": 9580
+			},
+			"parameters": {
+				"mortar": 0.26
+			},
+			"seed_int": 0,
+			"type": "bricks_uneven"
 		}
 	],
 	"parameters": {

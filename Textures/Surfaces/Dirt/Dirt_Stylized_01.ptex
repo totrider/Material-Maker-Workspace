@@ -463,6 +463,10 @@
 							"label": "Size",
 							"linked_widgets": [
 								{
+									"node": "rg_peb_size",
+									"widget": "mortar"
+								},
+								{
 									"node": "stones",
 									"widget": "scale_x"
 								},
@@ -965,6 +969,18 @@
 						"size": 9
 					},
 					"type": "buffer"
+				},
+				{
+					"name": "rg_peb_size",
+					"node_position": {
+						"x": 0,
+						"y": 1740
+					},
+					"parameters": {
+						"mortar": 0.13
+					},
+					"seed_int": 0,
+					"type": "bricks_uneven"
 				}
 			],
 			"parameters": {

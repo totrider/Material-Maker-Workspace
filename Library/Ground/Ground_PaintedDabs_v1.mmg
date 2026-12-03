@@ -1170,6 +1170,10 @@
 					"label": "Dark patches size",
 					"linked_widgets": [
 						{
+							"node": "rg_p1_s",
+							"widget": "step"
+						},
+						{
 							"node": "p1_t",
 							"widget": "scale_x"
 						},
@@ -1375,6 +1379,10 @@
 					"label": "Mid dabs size",
 					"linked_widgets": [
 						{
+							"node": "rg_p2_s",
+							"widget": "mortar"
+						},
+						{
 							"node": "p2_t",
 							"widget": "scale_x"
 						},
@@ -1579,6 +1587,10 @@
 				{
 					"label": "Light dabs size",
 					"linked_widgets": [
+						{
+							"node": "rg_p3_s",
+							"widget": "step"
+						},
 						{
 							"node": "p3_t",
 							"widget": "scale_x"
@@ -3779,6 +3791,42 @@
 			},
 			"seed_int": 0,
 			"type": "brightness_contrast"
+		},
+		{
+			"name": "rg_p1_s",
+			"node_position": {
+				"x": 0,
+				"y": 6460
+			},
+			"parameters": {
+				"step": 0.5
+			},
+			"seed_int": 0,
+			"type": "iterate_variations"
+		},
+		{
+			"name": "rg_p2_s",
+			"node_position": {
+				"x": 0,
+				"y": 6500
+			},
+			"parameters": {
+				"mortar": 0.3
+			},
+			"seed_int": 0,
+			"type": "bricks_uneven"
+		},
+		{
+			"name": "rg_p3_s",
+			"node_position": {
+				"x": 0,
+				"y": 6540
+			},
+			"parameters": {
+				"step": 0.17
+			},
+			"seed_int": 0,
+			"type": "iterate_variations"
 		}
 	],
 	"parameters": {

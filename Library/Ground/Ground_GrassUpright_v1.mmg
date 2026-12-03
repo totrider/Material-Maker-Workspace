@@ -2478,6 +2478,10 @@
 					"label": "Size",
 					"linked_widgets": [
 						{
+							"node": "rg_front_s",
+							"widget": "mortar"
+						},
+						{
 							"node": "front",
 							"widget": "scale_x"
 						},
@@ -2517,6 +2521,10 @@
 				{
 					"label": "Size",
 					"linked_widgets": [
+						{
+							"node": "rg_mid_s",
+							"widget": "mortar"
+						},
 						{
 							"node": "mid",
 							"widget": "scale_x"
@@ -2570,6 +2578,10 @@
 				{
 					"label": "Size",
 					"linked_widgets": [
+						{
+							"node": "rg_back_s",
+							"widget": "mortar"
+						},
 						{
 							"node": "back",
 							"widget": "scale_x"
@@ -6540,6 +6552,42 @@
 			},
 			"seed_int": 0,
 			"type": "tex3d_scale"
+		},
+		{
+			"name": "rg_front_s",
+			"node_position": {
+				"x": 0,
+				"y": 11740
+			},
+			"parameters": {
+				"mortar": 0.27
+			},
+			"seed_int": 0,
+			"type": "bricks_uneven"
+		},
+		{
+			"name": "rg_mid_s",
+			"node_position": {
+				"x": 0,
+				"y": 11780
+			},
+			"parameters": {
+				"mortar": 0.24
+			},
+			"seed_int": 0,
+			"type": "bricks_uneven"
+		},
+		{
+			"name": "rg_back_s",
+			"node_position": {
+				"x": 0,
+				"y": 11820
+			},
+			"parameters": {
+				"mortar": 0.22
+			},
+			"seed_int": 0,
+			"type": "bricks_uneven"
 		}
 	],
 	"parameters": {
