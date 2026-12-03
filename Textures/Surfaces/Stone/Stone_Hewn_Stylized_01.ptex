@@ -378,19 +378,19 @@
 						"y": -300
 					},
 					"parameters": {
-						"chip_amount": 0.12,
-						"chip_scale": 24,
-						"chips_on": true,
+						"chip_amount": 0.09,
+						"chip_scale": 21.0,
+						"chips_on": 1,
 						"chisel_amount": 0.04,
-						"chisel_on": true,
-						"crease_depth": 0.25,
-						"facet_height": 0.35,
-						"facet_scale": 5,
-						"grit_amount": 0.1,
+						"chisel_on": 1,
+						"crease_depth": 0.08,
+						"facet_height": 0.27,
+						"facet_scale": 3.0,
+						"grit_amount": 0.47,
 						"sec_chips": 0,
 						"sec_chisel_strokes": 0,
 						"sec_facets": 0,
-						"undulation": 0.2
+						"undulation": 0.18
 					},
 					"seed_int": 0,
 					"type": "remote",
@@ -594,8 +594,8 @@
 					"parameters": {
 						"intensity": 0.75,
 						"randomness": 0.9,
-						"scale_x": 5,
-						"scale_y": 5,
+						"scale_x": 3.0,
+						"scale_y": 3.0,
 						"stretch_x": 1,
 						"stretch_y": 1
 					},
@@ -621,7 +621,7 @@
 					"parameters": {
 						"clamp": false,
 						"default_in1": 0,
-						"default_in2": 0.35,
+						"default_in2": 0.27,
 						"op": 2
 					},
 					"type": "math"
@@ -820,7 +820,7 @@
 					"parameters": {
 						"clamp": false,
 						"default_in1": 0,
-						"default_in2": 0.25,
+						"default_in2": 0.08,
 						"op": 2
 					},
 					"type": "math"
@@ -850,7 +850,7 @@
 					"parameters": {
 						"clamp": false,
 						"default_in1": 0,
-						"default_in2": 0.2,
+						"default_in2": 0.18,
 						"op": 2
 					},
 					"type": "math"
@@ -1111,7 +1111,7 @@
 					"parameters": {
 						"clamp": false,
 						"default_in1": 0,
-						"default_in2": 0.1,
+						"default_in2": 0.47,
 						"op": 2
 					},
 					"type": "math"
@@ -1126,8 +1126,8 @@
 						"iterations": 1,
 						"noise": 2,
 						"persistence": 0.5,
-						"scale_x": 24,
-						"scale_y": 24
+						"scale_x": 21.0,
+						"scale_y": 21.0
 					},
 					"type": "fbm"
 				},
@@ -1153,7 +1153,7 @@
 					"parameters": {
 						"clamp": false,
 						"default_in1": 0,
-						"default_in2": 0.12,
+						"default_in2": 0.09,
 						"op": 2
 					},
 					"type": "math"
@@ -4043,7 +4043,7 @@
 						"mortar_on": false,
 						"mortar_scale": 10,
 						"mortar_share": 0.55,
-						"offset": 0.05,
+						"offset": 0.0,
 						"sec_blocks": 0,
 						"sec_cracks": 0,
 						"sec_mortar": 0
@@ -5094,7 +5094,7 @@
 					"parameters": {
 						"clamp": false,
 						"default_in1": 0,
-						"default_in2": 0.05,
+						"default_in2": 0.0,
 						"op": 2
 					},
 					"type": "math"
@@ -6986,7 +6986,7 @@
 					"parameters": {
 						"choices": 2,
 						"outputs": 1,
-						"source": 1
+						"source": true
 					},
 					"type": "switch"
 				},
@@ -7038,7 +7038,7 @@
 				"mortar_on": false,
 				"mortar_scale": 10,
 				"mortar_share": 0.55,
-				"offset": 0.05,
+				"offset": 0.0,
 				"sec_blocks": 0,
 				"sec_cracks": 0,
 				"sec_mortar": 0
