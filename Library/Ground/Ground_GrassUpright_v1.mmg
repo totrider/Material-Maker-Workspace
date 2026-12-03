@@ -1699,64 +1699,16 @@
 			"to_port": 0
 		},
 		{
-			"from": "wb",
-			"from_port": 0,
-			"to": "m1",
-			"to_port": 0
-		},
-		{
-			"from": "wm",
-			"from_port": 0,
-			"to": "m1",
-			"to_port": 1
-		},
-		{
-			"from": "m1",
-			"from_port": 0,
-			"to": "all",
-			"to_port": 0
-		},
-		{
-			"from": "front",
-			"from_port": 0,
-			"to": "all",
-			"to_port": 1
-		},
-		{
 			"from": "all",
 			"from_port": 0,
 			"to": "mask",
 			"to_port": 0
 		},
 		{
-			"from": "wm",
-			"from_port": 0,
-			"to": "vm0",
-			"to_port": 0
-		},
-		{
-			"from": "wb",
-			"from_port": 0,
-			"to": "vm0",
-			"to_port": 1
-		},
-		{
 			"from": "vm0",
 			"from_port": 0,
 			"to": "vm",
 			"to_port": 0
-		},
-		{
-			"from": "front",
-			"from_port": 0,
-			"to": "vf0",
-			"to_port": 0
-		},
-		{
-			"from": "m1",
-			"from_port": 0,
-			"to": "vf0",
-			"to_port": 1
 		},
 		{
 			"from": "vf0",
@@ -1865,6 +1817,102 @@
 			"from_port": 0,
 			"to": "gen_outputs",
 			"to_port": 3
+		},
+		{
+			"from": "wm",
+			"from_port": 0,
+			"to": "pm_k",
+			"to_port": 0
+		},
+		{
+			"from": "front",
+			"from_port": 0,
+			"to": "pf_k",
+			"to_port": 0
+		},
+		{
+			"from": "wm",
+			"from_port": 0,
+			"to": "m1_d",
+			"to_port": 0
+		},
+		{
+			"from": "wb",
+			"from_port": 0,
+			"to": "m1_d",
+			"to_port": 1
+		},
+		{
+			"from": "m1_d",
+			"from_port": 0,
+			"to": "m1_p",
+			"to_port": 0
+		},
+		{
+			"from": "pm_k",
+			"from_port": 0,
+			"to": "m1_p",
+			"to_port": 1
+		},
+		{
+			"from": "wb",
+			"from_port": 0,
+			"to": "m1",
+			"to_port": 0
+		},
+		{
+			"from": "m1_p",
+			"from_port": 0,
+			"to": "m1",
+			"to_port": 1
+		},
+		{
+			"from": "front",
+			"from_port": 0,
+			"to": "all_d",
+			"to_port": 0
+		},
+		{
+			"from": "m1",
+			"from_port": 0,
+			"to": "all_d",
+			"to_port": 1
+		},
+		{
+			"from": "all_d",
+			"from_port": 0,
+			"to": "all_p",
+			"to_port": 0
+		},
+		{
+			"from": "pf_k",
+			"from_port": 0,
+			"to": "all_p",
+			"to_port": 1
+		},
+		{
+			"from": "m1",
+			"from_port": 0,
+			"to": "all",
+			"to_port": 0
+		},
+		{
+			"from": "all_p",
+			"from_port": 0,
+			"to": "all",
+			"to_port": 1
+		},
+		{
+			"from": "pm_k",
+			"from_port": 0,
+			"to": "vm0",
+			"to_port": 0
+		},
+		{
+			"from": "pf_k",
+			"from_port": 0,
+			"to": "vf0",
+			"to_port": 0
 		}
 	],
 	"label": "Ground Grass Upright v1",
@@ -5148,7 +5196,7 @@
 				"clamp": true,
 				"default_in1": 0,
 				"default_in2": 0,
-				"op": 14
+				"op": 0
 			},
 			"type": "math"
 		},
@@ -5162,7 +5210,7 @@
 				"clamp": true,
 				"default_in1": 0,
 				"default_in2": 0,
-				"op": 14
+				"op": 0
 			},
 			"type": "math"
 		},
@@ -5201,7 +5249,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0,
+				"default_in2": 0.5,
 				"op": 1
 			},
 			"type": "math"
@@ -5229,7 +5277,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0,
+				"default_in2": 0.5,
 				"op": 1
 			},
 			"type": "math"
@@ -5325,6 +5373,90 @@
 				"default_in1": 0,
 				"default_in2": 0,
 				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "pm_k",
+			"node_position": {
+				"x": 53000,
+				"y": 1020
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 30.0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "pf_k",
+			"node_position": {
+				"x": 53000,
+				"y": 1030
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 30.0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "m1_d",
+			"node_position": {
+				"x": 53000,
+				"y": 1040
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "m1_p",
+			"node_position": {
+				"x": 53000,
+				"y": 1050
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "all_d",
+			"node_position": {
+				"x": 53000,
+				"y": 1060
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "all_p",
+			"node_position": {
+				"x": 53000,
+				"y": 1070
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
 			},
 			"type": "math"
 		}
