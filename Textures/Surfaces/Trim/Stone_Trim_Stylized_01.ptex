@@ -33156,8 +33156,20 @@
 				{
 					"from": "gen_inputs",
 					"from_port": 0,
-					"to": "normals",
+					"to": "smooth_blur",
 					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "smooth_mix",
+					"to_port": 0
+				},
+				{
+					"from": "smooth_blur",
+					"from_port": 0,
+					"to": "smooth_mix",
+					"to_port": 1
 				},
 				{
 					"from": "normals",
@@ -33170,10 +33182,28 @@
 					"from_port": 0,
 					"to": "gen_outputs",
 					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "smooth_sw",
+					"to_port": 0
+				},
+				{
+					"from": "smooth_mix",
+					"from_port": 0,
+					"to": "smooth_sw",
+					"to_port": 1
+				},
+				{
+					"from": "smooth_sw",
+					"from_port": 0,
+					"to": "normals",
+					"to_port": 0
 				}
 			],
 			"label": "Surface Maps",
-			"longdesc": "The normal map from the final height and a flat roughness.",
+			"longdesc": "The normal map from the final height and a flat roughness. Optional Normal smoothing (off by default, so existing materials look the same): blurs the height (about 3 px) before the normal is made, so sharp creases stop giving hard highlights. Off skips computing the blur.",
 			"name": "surface_maps",
 			"node_position": {
 				"x": 2400,
@@ -33183,7 +33213,7 @@
 				{
 					"name": "gen_inputs",
 					"node_position": {
-						"x": -300,
+						"x": -260,
 						"y": 0
 					},
 					"parameters": {},
@@ -33201,7 +33231,7 @@
 				{
 					"name": "gen_outputs",
 					"node_position": {
-						"x": 2480.0,
+						"x": 780,
 						"y": 0
 					},
 					"parameters": {},
@@ -33230,7 +33260,10 @@
 					},
 					"parameters": {
 						"normal": 1.0,
-						"rough": 0.8
+						"rough": 0.8,
+						"sec_smooth": 0,
+						"smooth": 0.5,
+						"smooth_on": false
 					},
 					"seed_int": 0,
 					"type": "remote",
@@ -33260,19 +33293,93 @@
 							"name": "rough",
 							"shortdesc": "Roughness",
 							"type": "linked_control"
+						},
+						{
+							"label": "Normal smoothing",
+							"name": "sec_smooth",
+							"type": "section"
+						},
+						{
+							"configurations": {
+								"False": [
+									{
+										"node": "smooth_sw",
+										"value": 0,
+										"widget": "source"
+									}
+								],
+								"True": [
+									{
+										"node": "smooth_sw",
+										"value": 1,
+										"widget": "source"
+									}
+								]
+							},
+							"label": "Enabled",
+							"linked_widgets": [
+								{
+									"node": "smooth_sw",
+									"widget": "source"
+								}
+							],
+							"longdesc": "Turns the normal smoothing on or off; its setting keeps its value. Off also skips computing the blur.",
+							"name": "smooth_on",
+							"shortdesc": "Enabled",
+							"type": "config_control"
+						},
+						{
+							"label": "Smoothing",
+							"linked_widgets": [
+								{
+									"node": "smooth_mix",
+									"widget": "amount1"
+								}
+							],
+							"longdesc": "How much the height is blurred before the normal is made (0 = none, 1 = fully blurred). Applies to the whole material.",
+							"name": "smooth",
+							"shortdesc": "Smoothing",
+							"type": "linked_control"
 						}
 					]
 				},
 				{
-					"name": "normals",
+					"name": "smooth_blur",
 					"node_position": {
-						"x": 2080.0,
+						"x": 0,
+						"y": -75.0
+					},
+					"parameters": {
+						"param0": 9,
+						"param1": 3,
+						"param2": 0,
+						"param3": true
+					},
+					"type": "gaussian_blur"
+				},
+				{
+					"generic_size": 1,
+					"name": "smooth_mix",
+					"node_position": {
+						"x": 260,
 						"y": 0.0
 					},
 					"parameters": {
-						"buffer": 1.0,
-						"param2": 0.0,
-						"size": 9.0,
+						"amount1": 0.5,
+						"blend_type1": 0
+					},
+					"type": "blend2"
+				},
+				{
+					"name": "normals",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"buffer": 1,
+						"param2": 0,
+						"size": 9,
 						"strength": 1.0
 					},
 					"seed": 56182.0,
@@ -33281,19 +33388,36 @@
 				{
 					"name": "rough",
 					"node_position": {
-						"x": 0.0,
-						"y": 150.0
+						"x": 0,
+						"y": 75.0
 					},
 					"parameters": {
 						"color": 0.8
 					},
 					"seed": 300.0,
 					"type": "uniform_greyscale"
+				},
+				{
+					"name": "smooth_sw",
+					"node_position": {
+						"x": 520,
+						"y": 0
+					},
+					"parameters": {
+						"choices": 2,
+						"outputs": 1,
+						"source": false
+					},
+					"seed_int": 0,
+					"type": "switch"
 				}
 			],
 			"parameters": {
 				"normal": 1.0,
-				"rough": 0.8
+				"rough": 0.8,
+				"sec_smooth": 0,
+				"smooth": 0.5,
+				"smooth_on": false
 			},
 			"scroll_offset": {
 				"x": 0,
