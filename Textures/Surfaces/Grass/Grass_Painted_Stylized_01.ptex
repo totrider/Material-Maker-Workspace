@@ -838,31 +838,181 @@
 		{
 			"connections": [
 				{
-					"from": "p1_noise",
+					"from": "p1_noise0",
 					"from_port": 0,
-					"to": "p1_cut",
+					"to": "p1_crop0",
 					"to_port": 0
 				},
 				{
-					"from": "p1_cut",
+					"from": "p1_crop0",
 					"from_port": 0,
-					"to": "p1_brush",
+					"to": "p1_cut0",
+					"to_port": 0
+				},
+				{
+					"from": "p1_cut0",
+					"from_port": 0,
+					"to": "p1_brush0",
 					"to_port": 0
 				},
 				{
 					"from": "brush_disc",
 					"from_port": 0,
-					"to": "p1_brush",
+					"to": "p1_brush0",
 					"to_port": 1
 				},
 				{
-					"from": "p1_brush",
+					"from": "p1_brush0",
 					"from_port": 0,
-					"to": "p1_sq",
+					"to": "p1_sq0",
 					"to_port": 0
 				},
 				{
-					"from": "p1_sq",
+					"from": "p1_sq0",
+					"from_port": 0,
+					"to": "p1_shr0",
+					"to_port": 0
+				},
+				{
+					"from": "p1_noise1",
+					"from_port": 0,
+					"to": "p1_crop1",
+					"to_port": 0
+				},
+				{
+					"from": "p1_crop1",
+					"from_port": 0,
+					"to": "p1_cut1",
+					"to_port": 0
+				},
+				{
+					"from": "p1_cut1",
+					"from_port": 0,
+					"to": "p1_brush1",
+					"to_port": 0
+				},
+				{
+					"from": "brush_disc",
+					"from_port": 0,
+					"to": "p1_brush1",
+					"to_port": 1
+				},
+				{
+					"from": "p1_brush1",
+					"from_port": 0,
+					"to": "p1_sq1",
+					"to_port": 0
+				},
+				{
+					"from": "p1_sq1",
+					"from_port": 0,
+					"to": "p1_shr1",
+					"to_port": 0
+				},
+				{
+					"from": "p1_noise2",
+					"from_port": 0,
+					"to": "p1_crop2",
+					"to_port": 0
+				},
+				{
+					"from": "p1_crop2",
+					"from_port": 0,
+					"to": "p1_cut2",
+					"to_port": 0
+				},
+				{
+					"from": "p1_cut2",
+					"from_port": 0,
+					"to": "p1_brush2",
+					"to_port": 0
+				},
+				{
+					"from": "brush_disc",
+					"from_port": 0,
+					"to": "p1_brush2",
+					"to_port": 1
+				},
+				{
+					"from": "p1_brush2",
+					"from_port": 0,
+					"to": "p1_sq2",
+					"to_port": 0
+				},
+				{
+					"from": "p1_sq2",
+					"from_port": 0,
+					"to": "p1_shr2",
+					"to_port": 0
+				},
+				{
+					"from": "p1_noise3",
+					"from_port": 0,
+					"to": "p1_crop3",
+					"to_port": 0
+				},
+				{
+					"from": "p1_crop3",
+					"from_port": 0,
+					"to": "p1_cut3",
+					"to_port": 0
+				},
+				{
+					"from": "p1_cut3",
+					"from_port": 0,
+					"to": "p1_brush3",
+					"to_port": 0
+				},
+				{
+					"from": "brush_disc",
+					"from_port": 0,
+					"to": "p1_brush3",
+					"to_port": 1
+				},
+				{
+					"from": "p1_brush3",
+					"from_port": 0,
+					"to": "p1_sq3",
+					"to_port": 0
+				},
+				{
+					"from": "p1_sq3",
+					"from_port": 0,
+					"to": "p1_shr3",
+					"to_port": 0
+				},
+				{
+					"from": "p1_shr0",
+					"from_port": 0,
+					"to": "p1_atlas",
+					"to_port": 0
+				},
+				{
+					"from": "p1_shr1",
+					"from_port": 0,
+					"to": "p1_atlas",
+					"to_port": 1
+				},
+				{
+					"from": "p1_shr2",
+					"from_port": 0,
+					"to": "p1_atlas",
+					"to_port": 2
+				},
+				{
+					"from": "p1_shr3",
+					"from_port": 0,
+					"to": "p1_atlas",
+					"to_port": 3
+				},
+				{
+					"from": "p1_atlas",
+					"from_port": 0,
+					"to": "p1_atlas_buf",
+					"to_port": 0
+				},
+				{
+					"from": "p1_atlas_buf",
 					"from_port": 0,
 					"to": "p1_t",
 					"to_port": 0
@@ -952,31 +1102,181 @@
 					"to_port": 1
 				},
 				{
-					"from": "p2_noise",
+					"from": "p2_noise0",
 					"from_port": 0,
-					"to": "p2_cut",
+					"to": "p2_crop0",
 					"to_port": 0
 				},
 				{
-					"from": "p2_cut",
+					"from": "p2_crop0",
 					"from_port": 0,
-					"to": "p2_brush",
+					"to": "p2_cut0",
+					"to_port": 0
+				},
+				{
+					"from": "p2_cut0",
+					"from_port": 0,
+					"to": "p2_brush0",
 					"to_port": 0
 				},
 				{
 					"from": "brush_disc",
 					"from_port": 0,
-					"to": "p2_brush",
+					"to": "p2_brush0",
 					"to_port": 1
 				},
 				{
-					"from": "p2_brush",
+					"from": "p2_brush0",
 					"from_port": 0,
-					"to": "p2_sq",
+					"to": "p2_sq0",
 					"to_port": 0
 				},
 				{
-					"from": "p2_sq",
+					"from": "p2_sq0",
+					"from_port": 0,
+					"to": "p2_shr0",
+					"to_port": 0
+				},
+				{
+					"from": "p2_noise1",
+					"from_port": 0,
+					"to": "p2_crop1",
+					"to_port": 0
+				},
+				{
+					"from": "p2_crop1",
+					"from_port": 0,
+					"to": "p2_cut1",
+					"to_port": 0
+				},
+				{
+					"from": "p2_cut1",
+					"from_port": 0,
+					"to": "p2_brush1",
+					"to_port": 0
+				},
+				{
+					"from": "brush_disc",
+					"from_port": 0,
+					"to": "p2_brush1",
+					"to_port": 1
+				},
+				{
+					"from": "p2_brush1",
+					"from_port": 0,
+					"to": "p2_sq1",
+					"to_port": 0
+				},
+				{
+					"from": "p2_sq1",
+					"from_port": 0,
+					"to": "p2_shr1",
+					"to_port": 0
+				},
+				{
+					"from": "p2_noise2",
+					"from_port": 0,
+					"to": "p2_crop2",
+					"to_port": 0
+				},
+				{
+					"from": "p2_crop2",
+					"from_port": 0,
+					"to": "p2_cut2",
+					"to_port": 0
+				},
+				{
+					"from": "p2_cut2",
+					"from_port": 0,
+					"to": "p2_brush2",
+					"to_port": 0
+				},
+				{
+					"from": "brush_disc",
+					"from_port": 0,
+					"to": "p2_brush2",
+					"to_port": 1
+				},
+				{
+					"from": "p2_brush2",
+					"from_port": 0,
+					"to": "p2_sq2",
+					"to_port": 0
+				},
+				{
+					"from": "p2_sq2",
+					"from_port": 0,
+					"to": "p2_shr2",
+					"to_port": 0
+				},
+				{
+					"from": "p2_noise3",
+					"from_port": 0,
+					"to": "p2_crop3",
+					"to_port": 0
+				},
+				{
+					"from": "p2_crop3",
+					"from_port": 0,
+					"to": "p2_cut3",
+					"to_port": 0
+				},
+				{
+					"from": "p2_cut3",
+					"from_port": 0,
+					"to": "p2_brush3",
+					"to_port": 0
+				},
+				{
+					"from": "brush_disc",
+					"from_port": 0,
+					"to": "p2_brush3",
+					"to_port": 1
+				},
+				{
+					"from": "p2_brush3",
+					"from_port": 0,
+					"to": "p2_sq3",
+					"to_port": 0
+				},
+				{
+					"from": "p2_sq3",
+					"from_port": 0,
+					"to": "p2_shr3",
+					"to_port": 0
+				},
+				{
+					"from": "p2_shr0",
+					"from_port": 0,
+					"to": "p2_atlas",
+					"to_port": 0
+				},
+				{
+					"from": "p2_shr1",
+					"from_port": 0,
+					"to": "p2_atlas",
+					"to_port": 1
+				},
+				{
+					"from": "p2_shr2",
+					"from_port": 0,
+					"to": "p2_atlas",
+					"to_port": 2
+				},
+				{
+					"from": "p2_shr3",
+					"from_port": 0,
+					"to": "p2_atlas",
+					"to_port": 3
+				},
+				{
+					"from": "p2_atlas",
+					"from_port": 0,
+					"to": "p2_atlas_buf",
+					"to_port": 0
+				},
+				{
+					"from": "p2_atlas_buf",
 					"from_port": 0,
 					"to": "p2_t",
 					"to_port": 0
@@ -1066,31 +1366,181 @@
 					"to_port": 1
 				},
 				{
-					"from": "p3_noise",
+					"from": "p3_noise0",
 					"from_port": 0,
-					"to": "p3_cut",
+					"to": "p3_crop0",
 					"to_port": 0
 				},
 				{
-					"from": "p3_cut",
+					"from": "p3_crop0",
 					"from_port": 0,
-					"to": "p3_brush",
+					"to": "p3_cut0",
+					"to_port": 0
+				},
+				{
+					"from": "p3_cut0",
+					"from_port": 0,
+					"to": "p3_brush0",
 					"to_port": 0
 				},
 				{
 					"from": "brush_disc",
 					"from_port": 0,
-					"to": "p3_brush",
+					"to": "p3_brush0",
 					"to_port": 1
 				},
 				{
-					"from": "p3_brush",
+					"from": "p3_brush0",
 					"from_port": 0,
-					"to": "p3_sq",
+					"to": "p3_sq0",
 					"to_port": 0
 				},
 				{
-					"from": "p3_sq",
+					"from": "p3_sq0",
+					"from_port": 0,
+					"to": "p3_shr0",
+					"to_port": 0
+				},
+				{
+					"from": "p3_noise1",
+					"from_port": 0,
+					"to": "p3_crop1",
+					"to_port": 0
+				},
+				{
+					"from": "p3_crop1",
+					"from_port": 0,
+					"to": "p3_cut1",
+					"to_port": 0
+				},
+				{
+					"from": "p3_cut1",
+					"from_port": 0,
+					"to": "p3_brush1",
+					"to_port": 0
+				},
+				{
+					"from": "brush_disc",
+					"from_port": 0,
+					"to": "p3_brush1",
+					"to_port": 1
+				},
+				{
+					"from": "p3_brush1",
+					"from_port": 0,
+					"to": "p3_sq1",
+					"to_port": 0
+				},
+				{
+					"from": "p3_sq1",
+					"from_port": 0,
+					"to": "p3_shr1",
+					"to_port": 0
+				},
+				{
+					"from": "p3_noise2",
+					"from_port": 0,
+					"to": "p3_crop2",
+					"to_port": 0
+				},
+				{
+					"from": "p3_crop2",
+					"from_port": 0,
+					"to": "p3_cut2",
+					"to_port": 0
+				},
+				{
+					"from": "p3_cut2",
+					"from_port": 0,
+					"to": "p3_brush2",
+					"to_port": 0
+				},
+				{
+					"from": "brush_disc",
+					"from_port": 0,
+					"to": "p3_brush2",
+					"to_port": 1
+				},
+				{
+					"from": "p3_brush2",
+					"from_port": 0,
+					"to": "p3_sq2",
+					"to_port": 0
+				},
+				{
+					"from": "p3_sq2",
+					"from_port": 0,
+					"to": "p3_shr2",
+					"to_port": 0
+				},
+				{
+					"from": "p3_noise3",
+					"from_port": 0,
+					"to": "p3_crop3",
+					"to_port": 0
+				},
+				{
+					"from": "p3_crop3",
+					"from_port": 0,
+					"to": "p3_cut3",
+					"to_port": 0
+				},
+				{
+					"from": "p3_cut3",
+					"from_port": 0,
+					"to": "p3_brush3",
+					"to_port": 0
+				},
+				{
+					"from": "brush_disc",
+					"from_port": 0,
+					"to": "p3_brush3",
+					"to_port": 1
+				},
+				{
+					"from": "p3_brush3",
+					"from_port": 0,
+					"to": "p3_sq3",
+					"to_port": 0
+				},
+				{
+					"from": "p3_sq3",
+					"from_port": 0,
+					"to": "p3_shr3",
+					"to_port": 0
+				},
+				{
+					"from": "p3_shr0",
+					"from_port": 0,
+					"to": "p3_atlas",
+					"to_port": 0
+				},
+				{
+					"from": "p3_shr1",
+					"from_port": 0,
+					"to": "p3_atlas",
+					"to_port": 1
+				},
+				{
+					"from": "p3_shr2",
+					"from_port": 0,
+					"to": "p3_atlas",
+					"to_port": 2
+				},
+				{
+					"from": "p3_shr3",
+					"from_port": 0,
+					"to": "p3_atlas",
+					"to_port": 3
+				},
+				{
+					"from": "p3_atlas",
+					"from_port": 0,
+					"to": "p3_atlas_buf",
+					"to_port": 0
+				},
+				{
+					"from": "p3_atlas_buf",
 					"from_port": 0,
 					"to": "p3_t",
 					"to_port": 0
@@ -1421,7 +1871,19 @@
 							"label": "Dark patches squash",
 							"linked_widgets": [
 								{
-									"node": "p1_sq",
+									"node": "p1_sq0",
+									"widget": "scale_y"
+								},
+								{
+									"node": "p1_sq1",
+									"widget": "scale_y"
+								},
+								{
+									"node": "p1_sq2",
+									"widget": "scale_y"
+								},
+								{
+									"node": "p1_sq3",
 									"widget": "scale_y"
 								}
 							],
@@ -1447,11 +1909,35 @@
 							"label": "Dark patches ragged edge",
 							"linked_widgets": [
 								{
-									"node": "p1_noise",
+									"node": "p1_noise0",
 									"widget": "scale_x"
 								},
 								{
-									"node": "p1_noise",
+									"node": "p1_noise0",
+									"widget": "scale_y"
+								},
+								{
+									"node": "p1_noise1",
+									"widget": "scale_x"
+								},
+								{
+									"node": "p1_noise1",
+									"widget": "scale_y"
+								},
+								{
+									"node": "p1_noise2",
+									"widget": "scale_x"
+								},
+								{
+									"node": "p1_noise2",
+									"widget": "scale_y"
+								},
+								{
+									"node": "p1_noise3",
+									"widget": "scale_x"
+								},
+								{
+									"node": "p1_noise3",
 									"widget": "scale_y"
 								}
 							],
@@ -1543,7 +2029,19 @@
 							"label": "Mid dabs squash",
 							"linked_widgets": [
 								{
-									"node": "p2_sq",
+									"node": "p2_sq0",
+									"widget": "scale_y"
+								},
+								{
+									"node": "p2_sq1",
+									"widget": "scale_y"
+								},
+								{
+									"node": "p2_sq2",
+									"widget": "scale_y"
+								},
+								{
+									"node": "p2_sq3",
 									"widget": "scale_y"
 								}
 							],
@@ -1569,11 +2067,35 @@
 							"label": "Mid dabs ragged edge",
 							"linked_widgets": [
 								{
-									"node": "p2_noise",
+									"node": "p2_noise0",
 									"widget": "scale_x"
 								},
 								{
-									"node": "p2_noise",
+									"node": "p2_noise0",
+									"widget": "scale_y"
+								},
+								{
+									"node": "p2_noise1",
+									"widget": "scale_x"
+								},
+								{
+									"node": "p2_noise1",
+									"widget": "scale_y"
+								},
+								{
+									"node": "p2_noise2",
+									"widget": "scale_x"
+								},
+								{
+									"node": "p2_noise2",
+									"widget": "scale_y"
+								},
+								{
+									"node": "p2_noise3",
+									"widget": "scale_x"
+								},
+								{
+									"node": "p2_noise3",
 									"widget": "scale_y"
 								}
 							],
@@ -1665,7 +2187,19 @@
 							"label": "Light dabs squash",
 							"linked_widgets": [
 								{
-									"node": "p3_sq",
+									"node": "p3_sq0",
+									"widget": "scale_y"
+								},
+								{
+									"node": "p3_sq1",
+									"widget": "scale_y"
+								},
+								{
+									"node": "p3_sq2",
+									"widget": "scale_y"
+								},
+								{
+									"node": "p3_sq3",
 									"widget": "scale_y"
 								}
 							],
@@ -1691,11 +2225,35 @@
 							"label": "Light dabs ragged edge",
 							"linked_widgets": [
 								{
-									"node": "p3_noise",
+									"node": "p3_noise0",
 									"widget": "scale_x"
 								},
 								{
-									"node": "p3_noise",
+									"node": "p3_noise0",
+									"widget": "scale_y"
+								},
+								{
+									"node": "p3_noise1",
+									"widget": "scale_x"
+								},
+								{
+									"node": "p3_noise1",
+									"widget": "scale_y"
+								},
+								{
+									"node": "p3_noise2",
+									"widget": "scale_x"
+								},
+								{
+									"node": "p3_noise2",
+									"widget": "scale_y"
+								},
+								{
+									"node": "p3_noise3",
+									"widget": "scale_x"
+								},
+								{
+									"node": "p3_noise3",
 									"widget": "scale_y"
 								}
 							],
@@ -1747,7 +2305,7 @@
 					"type": "shape"
 				},
 				{
-					"name": "p1_noise",
+					"name": "p1_noise0",
 					"node_position": {
 						"x": 260,
 						"y": 0
@@ -1762,22 +2320,38 @@
 					"type": "fbm"
 				},
 				{
-					"name": "p1_cut",
+					"name": "p1_crop0",
 					"node_position": {
 						"x": 520,
 						"y": 0
 					},
 					"parameters": {
+						"mode": 1,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 1,
+						"translate_x": 0.0,
+						"translate_y": 0.0
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p1_cut0",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {
 						"invert": false,
-						"value": 0.52,
+						"value": 0.5,
 						"width": 0.14
 					},
 					"type": "tones_step"
 				},
 				{
-					"name": "p1_brush",
+					"name": "p1_brush0",
 					"node_position": {
-						"x": 780,
+						"x": 1040,
 						"y": 0
 					},
 					"parameters": {
@@ -1789,9 +2363,9 @@
 					"type": "math"
 				},
 				{
-					"name": "p1_sq",
+					"name": "p1_sq0",
 					"node_position": {
-						"x": 1040,
+						"x": 1300,
 						"y": 0
 					},
 					"parameters": {
@@ -1805,14 +2379,322 @@
 					"type": "transform2"
 				},
 				{
+					"name": "p1_shr0",
+					"node_position": {
+						"x": 1560,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 0,
+						"rotate": 0,
+						"scale_x": 0.5,
+						"scale_y": 0.5,
+						"translate_x": 0,
+						"translate_y": 0
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p1_noise1",
+					"node_position": {
+						"x": 1820,
+						"y": 0
+					},
+					"parameters": {
+						"iterations": 4,
+						"noise": 1,
+						"persistence": 0.55,
+						"scale_x": 5,
+						"scale_y": 5
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "p1_crop1",
+					"node_position": {
+						"x": 2080,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 1,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 1,
+						"translate_x": 0.37,
+						"translate_y": 0.21
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p1_cut1",
+					"node_position": {
+						"x": 2340,
+						"y": 0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.54,
+						"width": 0.14
+					},
+					"type": "tones_step"
+				},
+				{
+					"name": "p1_brush1",
+					"node_position": {
+						"x": 2600,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "p1_sq1",
+					"node_position": {
+						"x": 2860,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 0,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 0.7,
+						"translate_x": 0,
+						"translate_y": 0
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p1_shr1",
+					"node_position": {
+						"x": 3120,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 0,
+						"rotate": 0,
+						"scale_x": 0.5,
+						"scale_y": 0.5,
+						"translate_x": 0,
+						"translate_y": 0
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p1_noise2",
+					"node_position": {
+						"x": 3380,
+						"y": 0
+					},
+					"parameters": {
+						"iterations": 4,
+						"noise": 1,
+						"persistence": 0.55,
+						"scale_x": 5,
+						"scale_y": 5
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "p1_crop2",
+					"node_position": {
+						"x": 3640,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 1,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 1,
+						"translate_x": 0.71,
+						"translate_y": 0.63
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p1_cut2",
+					"node_position": {
+						"x": 3900,
+						"y": 0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.51,
+						"width": 0.14
+					},
+					"type": "tones_step"
+				},
+				{
+					"name": "p1_brush2",
+					"node_position": {
+						"x": 4160,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "p1_sq2",
+					"node_position": {
+						"x": 4420,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 0,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 0.7,
+						"translate_x": 0,
+						"translate_y": 0
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p1_shr2",
+					"node_position": {
+						"x": 4680,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 0,
+						"rotate": 0,
+						"scale_x": 0.5,
+						"scale_y": 0.5,
+						"translate_x": 0,
+						"translate_y": 0
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p1_noise3",
+					"node_position": {
+						"x": 4940,
+						"y": 0
+					},
+					"parameters": {
+						"iterations": 4,
+						"noise": 1,
+						"persistence": 0.55,
+						"scale_x": 5,
+						"scale_y": 5
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "p1_crop3",
+					"node_position": {
+						"x": 5200,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 1,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 1,
+						"translate_x": 0.19,
+						"translate_y": 0.83
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p1_cut3",
+					"node_position": {
+						"x": 5460,
+						"y": 0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.56,
+						"width": 0.14
+					},
+					"type": "tones_step"
+				},
+				{
+					"name": "p1_brush3",
+					"node_position": {
+						"x": 5720,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "p1_sq3",
+					"node_position": {
+						"x": 5980,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 0,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 0.7,
+						"translate_x": 0,
+						"translate_y": 0
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p1_shr3",
+					"node_position": {
+						"x": 6240,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 0,
+						"rotate": 0,
+						"scale_x": 0.5,
+						"scale_y": 0.5,
+						"translate_x": 0,
+						"translate_y": 0
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p1_atlas",
+					"node_position": {
+						"x": 6500,
+						"y": 0
+					},
+					"parameters": {},
+					"type": "tile2x2"
+				},
+				{
+					"name": "p1_atlas_buf",
+					"node_position": {
+						"x": 6760,
+						"y": 0
+					},
+					"parameters": {
+						"f32": true,
+						"lod": 0,
+						"size": 10
+					},
+					"type": "buffer"
+				},
+				{
 					"name": "p1_t",
 					"node_position": {
-						"x": 1300,
+						"x": 7020,
 						"y": 0
 					},
 					"parameters": {
 						"fixed_offset": 0.5,
-						"inputs": 0,
+						"inputs": 1,
 						"offset": 0.7,
 						"overlap": 2,
 						"rotate": 180,
@@ -1829,7 +2711,7 @@
 				{
 					"name": "p1_d",
 					"node_position": {
-						"x": 1560,
+						"x": 7280,
 						"y": 0
 					},
 					"parameters": {},
@@ -1838,7 +2720,7 @@
 				{
 					"name": "p1_ramp",
 					"node_position": {
-						"x": 1820,
+						"x": 7540,
 						"y": 0
 					},
 					"parameters": {
@@ -1875,7 +2757,7 @@
 				{
 					"name": "p1_sh_shift",
 					"node_position": {
-						"x": 2080,
+						"x": 7800,
 						"y": 0
 					},
 					"parameters": {
@@ -1891,7 +2773,7 @@
 				{
 					"name": "p1_sh_blur",
 					"node_position": {
-						"x": 2340,
+						"x": 8060,
 						"y": 0
 					},
 					"parameters": {
@@ -1905,7 +2787,7 @@
 				{
 					"name": "p1_sh_k",
 					"node_position": {
-						"x": 2600,
+						"x": 8320,
 						"y": 0
 					},
 					"parameters": {
@@ -1919,7 +2801,7 @@
 				{
 					"name": "p1_sh_col",
 					"node_position": {
-						"x": 2860,
+						"x": 8580,
 						"y": 0
 					},
 					"parameters": {
@@ -1936,7 +2818,7 @@
 				{
 					"name": "p1_sh_b",
 					"node_position": {
-						"x": 3120,
+						"x": 8840,
 						"y": 0
 					},
 					"parameters": {
@@ -1948,7 +2830,7 @@
 				{
 					"name": "p1_b",
 					"node_position": {
-						"x": 3380,
+						"x": 9100,
 						"y": 0
 					},
 					"parameters": {
@@ -1960,7 +2842,7 @@
 				{
 					"name": "p1_h",
 					"node_position": {
-						"x": 3640,
+						"x": 9360,
 						"y": 0
 					},
 					"parameters": {
@@ -1974,7 +2856,7 @@
 				{
 					"name": "p1_hs",
 					"node_position": {
-						"x": 3900,
+						"x": 9620,
 						"y": 0
 					},
 					"parameters": {
@@ -1986,9 +2868,9 @@
 					"type": "math"
 				},
 				{
-					"name": "p2_noise",
+					"name": "p2_noise0",
 					"node_position": {
-						"x": 4160,
+						"x": 9880,
 						"y": 0
 					},
 					"parameters": {
@@ -2001,22 +2883,38 @@
 					"type": "fbm"
 				},
 				{
-					"name": "p2_cut",
+					"name": "p2_crop0",
 					"node_position": {
-						"x": 4420,
+						"x": 10140,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 1,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 1,
+						"translate_x": 0.0,
+						"translate_y": 0.0
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p2_cut0",
+					"node_position": {
+						"x": 10400,
 						"y": 0
 					},
 					"parameters": {
 						"invert": false,
-						"value": 0.52,
+						"value": 0.5,
 						"width": 0.14
 					},
 					"type": "tones_step"
 				},
 				{
-					"name": "p2_brush",
+					"name": "p2_brush0",
 					"node_position": {
-						"x": 4680,
+						"x": 10660,
 						"y": 0
 					},
 					"parameters": {
@@ -2028,9 +2926,9 @@
 					"type": "math"
 				},
 				{
-					"name": "p2_sq",
+					"name": "p2_sq0",
 					"node_position": {
-						"x": 4940,
+						"x": 10920,
 						"y": 0
 					},
 					"parameters": {
@@ -2044,14 +2942,322 @@
 					"type": "transform2"
 				},
 				{
+					"name": "p2_shr0",
+					"node_position": {
+						"x": 11180,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 0,
+						"rotate": 0,
+						"scale_x": 0.5,
+						"scale_y": 0.5,
+						"translate_x": 0,
+						"translate_y": 0
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p2_noise1",
+					"node_position": {
+						"x": 11440,
+						"y": 0
+					},
+					"parameters": {
+						"iterations": 4,
+						"noise": 1,
+						"persistence": 0.55,
+						"scale_x": 7,
+						"scale_y": 7
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "p2_crop1",
+					"node_position": {
+						"x": 11700,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 1,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 1,
+						"translate_x": 0.37,
+						"translate_y": 0.21
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p2_cut1",
+					"node_position": {
+						"x": 11960,
+						"y": 0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.54,
+						"width": 0.14
+					},
+					"type": "tones_step"
+				},
+				{
+					"name": "p2_brush1",
+					"node_position": {
+						"x": 12220,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "p2_sq1",
+					"node_position": {
+						"x": 12480,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 0,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 0.7,
+						"translate_x": 0,
+						"translate_y": 0
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p2_shr1",
+					"node_position": {
+						"x": 12740,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 0,
+						"rotate": 0,
+						"scale_x": 0.5,
+						"scale_y": 0.5,
+						"translate_x": 0,
+						"translate_y": 0
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p2_noise2",
+					"node_position": {
+						"x": 13000,
+						"y": 0
+					},
+					"parameters": {
+						"iterations": 4,
+						"noise": 1,
+						"persistence": 0.55,
+						"scale_x": 7,
+						"scale_y": 7
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "p2_crop2",
+					"node_position": {
+						"x": 13260,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 1,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 1,
+						"translate_x": 0.71,
+						"translate_y": 0.63
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p2_cut2",
+					"node_position": {
+						"x": 13520,
+						"y": 0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.51,
+						"width": 0.14
+					},
+					"type": "tones_step"
+				},
+				{
+					"name": "p2_brush2",
+					"node_position": {
+						"x": 13780,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "p2_sq2",
+					"node_position": {
+						"x": 14040,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 0,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 0.7,
+						"translate_x": 0,
+						"translate_y": 0
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p2_shr2",
+					"node_position": {
+						"x": 14300,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 0,
+						"rotate": 0,
+						"scale_x": 0.5,
+						"scale_y": 0.5,
+						"translate_x": 0,
+						"translate_y": 0
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p2_noise3",
+					"node_position": {
+						"x": 14560,
+						"y": 0
+					},
+					"parameters": {
+						"iterations": 4,
+						"noise": 1,
+						"persistence": 0.55,
+						"scale_x": 7,
+						"scale_y": 7
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "p2_crop3",
+					"node_position": {
+						"x": 14820,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 1,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 1,
+						"translate_x": 0.19,
+						"translate_y": 0.83
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p2_cut3",
+					"node_position": {
+						"x": 15080,
+						"y": 0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.56,
+						"width": 0.14
+					},
+					"type": "tones_step"
+				},
+				{
+					"name": "p2_brush3",
+					"node_position": {
+						"x": 15340,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "p2_sq3",
+					"node_position": {
+						"x": 15600,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 0,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 0.7,
+						"translate_x": 0,
+						"translate_y": 0
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p2_shr3",
+					"node_position": {
+						"x": 15860,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 0,
+						"rotate": 0,
+						"scale_x": 0.5,
+						"scale_y": 0.5,
+						"translate_x": 0,
+						"translate_y": 0
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p2_atlas",
+					"node_position": {
+						"x": 16120,
+						"y": 0
+					},
+					"parameters": {},
+					"type": "tile2x2"
+				},
+				{
+					"name": "p2_atlas_buf",
+					"node_position": {
+						"x": 16380,
+						"y": 0
+					},
+					"parameters": {
+						"f32": true,
+						"lod": 0,
+						"size": 10
+					},
+					"type": "buffer"
+				},
+				{
 					"name": "p2_t",
 					"node_position": {
-						"x": 5200,
+						"x": 16640,
 						"y": 0
 					},
 					"parameters": {
 						"fixed_offset": 0.5,
-						"inputs": 0,
+						"inputs": 1,
 						"offset": 0.7,
 						"overlap": 2,
 						"rotate": 180,
@@ -2068,7 +3274,7 @@
 				{
 					"name": "p2_d",
 					"node_position": {
-						"x": 5460,
+						"x": 16900,
 						"y": 0
 					},
 					"parameters": {},
@@ -2077,7 +3283,7 @@
 				{
 					"name": "p2_ramp",
 					"node_position": {
-						"x": 5720,
+						"x": 17160,
 						"y": 0
 					},
 					"parameters": {
@@ -2114,7 +3320,7 @@
 				{
 					"name": "p2_sh_shift",
 					"node_position": {
-						"x": 5980,
+						"x": 17420,
 						"y": 0
 					},
 					"parameters": {
@@ -2130,7 +3336,7 @@
 				{
 					"name": "p2_sh_blur",
 					"node_position": {
-						"x": 6240,
+						"x": 17680,
 						"y": 0
 					},
 					"parameters": {
@@ -2144,7 +3350,7 @@
 				{
 					"name": "p2_sh_k",
 					"node_position": {
-						"x": 6500,
+						"x": 17940,
 						"y": 0
 					},
 					"parameters": {
@@ -2158,7 +3364,7 @@
 				{
 					"name": "p2_sh_col",
 					"node_position": {
-						"x": 6760,
+						"x": 18200,
 						"y": 0
 					},
 					"parameters": {
@@ -2175,7 +3381,7 @@
 				{
 					"name": "p2_sh_b",
 					"node_position": {
-						"x": 7020,
+						"x": 18460,
 						"y": 0
 					},
 					"parameters": {
@@ -2187,7 +3393,7 @@
 				{
 					"name": "p2_b",
 					"node_position": {
-						"x": 7280,
+						"x": 18720,
 						"y": 0
 					},
 					"parameters": {
@@ -2199,7 +3405,7 @@
 				{
 					"name": "p2_h",
 					"node_position": {
-						"x": 7540,
+						"x": 18980,
 						"y": 0
 					},
 					"parameters": {
@@ -2213,7 +3419,7 @@
 				{
 					"name": "p2_hs",
 					"node_position": {
-						"x": 7800,
+						"x": 19240,
 						"y": 0
 					},
 					"parameters": {
@@ -2225,9 +3431,9 @@
 					"type": "math"
 				},
 				{
-					"name": "p3_noise",
+					"name": "p3_noise0",
 					"node_position": {
-						"x": 8060,
+						"x": 19500,
 						"y": 0
 					},
 					"parameters": {
@@ -2240,22 +3446,38 @@
 					"type": "fbm"
 				},
 				{
-					"name": "p3_cut",
+					"name": "p3_crop0",
 					"node_position": {
-						"x": 8320,
+						"x": 19760,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 1,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 1,
+						"translate_x": 0.0,
+						"translate_y": 0.0
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p3_cut0",
+					"node_position": {
+						"x": 20020,
 						"y": 0
 					},
 					"parameters": {
 						"invert": false,
-						"value": 0.52,
+						"value": 0.5,
 						"width": 0.14
 					},
 					"type": "tones_step"
 				},
 				{
-					"name": "p3_brush",
+					"name": "p3_brush0",
 					"node_position": {
-						"x": 8580,
+						"x": 20280,
 						"y": 0
 					},
 					"parameters": {
@@ -2267,9 +3489,9 @@
 					"type": "math"
 				},
 				{
-					"name": "p3_sq",
+					"name": "p3_sq0",
 					"node_position": {
-						"x": 8840,
+						"x": 20540,
 						"y": 0
 					},
 					"parameters": {
@@ -2283,14 +3505,322 @@
 					"type": "transform2"
 				},
 				{
+					"name": "p3_shr0",
+					"node_position": {
+						"x": 20800,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 0,
+						"rotate": 0,
+						"scale_x": 0.5,
+						"scale_y": 0.5,
+						"translate_x": 0,
+						"translate_y": 0
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p3_noise1",
+					"node_position": {
+						"x": 21060,
+						"y": 0
+					},
+					"parameters": {
+						"iterations": 4,
+						"noise": 1,
+						"persistence": 0.55,
+						"scale_x": 9,
+						"scale_y": 9
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "p3_crop1",
+					"node_position": {
+						"x": 21320,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 1,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 1,
+						"translate_x": 0.37,
+						"translate_y": 0.21
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p3_cut1",
+					"node_position": {
+						"x": 21580,
+						"y": 0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.54,
+						"width": 0.14
+					},
+					"type": "tones_step"
+				},
+				{
+					"name": "p3_brush1",
+					"node_position": {
+						"x": 21840,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "p3_sq1",
+					"node_position": {
+						"x": 22100,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 0,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 0.7,
+						"translate_x": 0,
+						"translate_y": 0
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p3_shr1",
+					"node_position": {
+						"x": 22360,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 0,
+						"rotate": 0,
+						"scale_x": 0.5,
+						"scale_y": 0.5,
+						"translate_x": 0,
+						"translate_y": 0
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p3_noise2",
+					"node_position": {
+						"x": 22620,
+						"y": 0
+					},
+					"parameters": {
+						"iterations": 4,
+						"noise": 1,
+						"persistence": 0.55,
+						"scale_x": 9,
+						"scale_y": 9
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "p3_crop2",
+					"node_position": {
+						"x": 22880,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 1,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 1,
+						"translate_x": 0.71,
+						"translate_y": 0.63
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p3_cut2",
+					"node_position": {
+						"x": 23140,
+						"y": 0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.51,
+						"width": 0.14
+					},
+					"type": "tones_step"
+				},
+				{
+					"name": "p3_brush2",
+					"node_position": {
+						"x": 23400,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "p3_sq2",
+					"node_position": {
+						"x": 23660,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 0,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 0.7,
+						"translate_x": 0,
+						"translate_y": 0
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p3_shr2",
+					"node_position": {
+						"x": 23920,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 0,
+						"rotate": 0,
+						"scale_x": 0.5,
+						"scale_y": 0.5,
+						"translate_x": 0,
+						"translate_y": 0
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p3_noise3",
+					"node_position": {
+						"x": 24180,
+						"y": 0
+					},
+					"parameters": {
+						"iterations": 4,
+						"noise": 1,
+						"persistence": 0.55,
+						"scale_x": 9,
+						"scale_y": 9
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "p3_crop3",
+					"node_position": {
+						"x": 24440,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 1,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 1,
+						"translate_x": 0.19,
+						"translate_y": 0.83
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p3_cut3",
+					"node_position": {
+						"x": 24700,
+						"y": 0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.56,
+						"width": 0.14
+					},
+					"type": "tones_step"
+				},
+				{
+					"name": "p3_brush3",
+					"node_position": {
+						"x": 24960,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "p3_sq3",
+					"node_position": {
+						"x": 25220,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 0,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 0.7,
+						"translate_x": 0,
+						"translate_y": 0
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p3_shr3",
+					"node_position": {
+						"x": 25480,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 0,
+						"rotate": 0,
+						"scale_x": 0.5,
+						"scale_y": 0.5,
+						"translate_x": 0,
+						"translate_y": 0
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p3_atlas",
+					"node_position": {
+						"x": 25740,
+						"y": 0
+					},
+					"parameters": {},
+					"type": "tile2x2"
+				},
+				{
+					"name": "p3_atlas_buf",
+					"node_position": {
+						"x": 26000,
+						"y": 0
+					},
+					"parameters": {
+						"f32": true,
+						"lod": 0,
+						"size": 10
+					},
+					"type": "buffer"
+				},
+				{
 					"name": "p3_t",
 					"node_position": {
-						"x": 9100,
+						"x": 26260,
 						"y": 0
 					},
 					"parameters": {
 						"fixed_offset": 0.5,
-						"inputs": 0,
+						"inputs": 1,
 						"offset": 0.7,
 						"overlap": 2,
 						"rotate": 180,
@@ -2307,7 +3837,7 @@
 				{
 					"name": "p3_d",
 					"node_position": {
-						"x": 9360,
+						"x": 26520,
 						"y": 0
 					},
 					"parameters": {},
@@ -2316,7 +3846,7 @@
 				{
 					"name": "p3_ramp",
 					"node_position": {
-						"x": 9620,
+						"x": 26780,
 						"y": 0
 					},
 					"parameters": {
@@ -2353,7 +3883,7 @@
 				{
 					"name": "p3_sh_shift",
 					"node_position": {
-						"x": 9880,
+						"x": 27040,
 						"y": 0
 					},
 					"parameters": {
@@ -2369,7 +3899,7 @@
 				{
 					"name": "p3_sh_blur",
 					"node_position": {
-						"x": 10140,
+						"x": 27300,
 						"y": 0
 					},
 					"parameters": {
@@ -2383,7 +3913,7 @@
 				{
 					"name": "p3_sh_k",
 					"node_position": {
-						"x": 10400,
+						"x": 27560,
 						"y": 0
 					},
 					"parameters": {
@@ -2397,7 +3927,7 @@
 				{
 					"name": "p3_sh_col",
 					"node_position": {
-						"x": 10660,
+						"x": 27820,
 						"y": 0
 					},
 					"parameters": {
@@ -2414,7 +3944,7 @@
 				{
 					"name": "p3_sh_b",
 					"node_position": {
-						"x": 10920,
+						"x": 28080,
 						"y": 0
 					},
 					"parameters": {
@@ -2426,7 +3956,7 @@
 				{
 					"name": "p3_b",
 					"node_position": {
-						"x": 11180,
+						"x": 28340,
 						"y": 0
 					},
 					"parameters": {
@@ -2438,7 +3968,7 @@
 				{
 					"name": "p3_h",
 					"node_position": {
-						"x": 11440,
+						"x": 28600,
 						"y": 0
 					},
 					"parameters": {
@@ -2452,7 +3982,7 @@
 				{
 					"name": "p3_hs",
 					"node_position": {
-						"x": 11700,
+						"x": 28860,
 						"y": 0
 					},
 					"parameters": {
@@ -2564,7 +4094,7 @@
 				},
 				"p3_n": 8.0,
 				"p3_rough": 9.0,
-				"p3_s": 0.17,
+				"p3_s": 0.45,
 				"p3_shadow": 0.3,
 				"p3_v": 0.73,
 				"sec_p1": 0.0,
