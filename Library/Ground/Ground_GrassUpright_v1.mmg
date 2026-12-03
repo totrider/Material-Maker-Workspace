@@ -1913,6 +1913,60 @@
 			"from_port": 0,
 			"to": "vf0",
 			"to_port": 0
+		},
+		{
+			"from": "mid",
+			"from_port": 2,
+			"to": "uv1",
+			"to_port": 0
+		},
+		{
+			"from": "back",
+			"from_port": 2,
+			"to": "uv1",
+			"to_port": 1
+		},
+		{
+			"from": "vm",
+			"from_port": 0,
+			"to": "uv1",
+			"to_port": 2
+		},
+		{
+			"from": "front",
+			"from_port": 2,
+			"to": "uv2",
+			"to_port": 0
+		},
+		{
+			"from": "uv1",
+			"from_port": 0,
+			"to": "uv2",
+			"to_port": 1
+		},
+		{
+			"from": "vf",
+			"from_port": 0,
+			"to": "uv2",
+			"to_port": 2
+		},
+		{
+			"from": "st_noise",
+			"from_port": 0,
+			"to": "st_cu",
+			"to_port": 0
+		},
+		{
+			"from": "uv2",
+			"from_port": 0,
+			"to": "st_cu",
+			"to_port": 1
+		},
+		{
+			"from": "st_cu",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 4
 		}
 	],
 	"label": "Ground Grass Upright v1",
@@ -1965,6 +2019,12 @@
 					"name": "out3",
 					"shortdesc": "Layer",
 					"type": "f"
+				},
+				{
+					"longdesc": "A fine streak texture laid along each blade (0 to 1); use it to add grain to the colour and relief of the blades",
+					"name": "out4",
+					"shortdesc": "Streaks",
+					"type": "f"
 				}
 			],
 			"seed_int": 0,
@@ -1997,6 +2057,9 @@
 				"sec_mid": 0,
 				"sec_relief": 0,
 				"sec_shape": 0,
+				"sec_streak": 0,
+				"streak_x": 26,
+				"streak_y": 2,
 				"tip_relief": 1.0,
 				"width": 1.0
 			},
@@ -2296,6 +2359,38 @@
 					"longdesc": "How the edge step grows along the blade: above 1 it is weak at the foot and strong at the tip (gradual transition), 0 = the same all along",
 					"name": "edge_grow",
 					"shortdesc": "Edge growth",
+					"type": "linked_control"
+				},
+				{
+					"label": "Blade texture",
+					"name": "sec_streak",
+					"shortdesc": "Blade texture",
+					"type": "section"
+				},
+				{
+					"label": "Streak fineness",
+					"linked_widgets": [
+						{
+							"node": "st_noise",
+							"widget": "scale_x"
+						}
+					],
+					"longdesc": "How many fine streaks across a blade (higher = finer)",
+					"name": "streak_x",
+					"shortdesc": "Streak fineness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Streak length",
+					"linked_widgets": [
+						{
+							"node": "st_noise",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "How long the streaks run along a blade (lower = longer)",
+					"name": "streak_y",
+					"shortdesc": "Streak length",
 					"type": "linked_control"
 				}
 			]
@@ -5459,6 +5554,61 @@
 				"op": 2
 			},
 			"type": "math"
+		},
+		{
+			"name": "uv1",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 1,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "uv2",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 1,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "st_noise",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"iterations": 3,
+				"noise": 1,
+				"persistence": 0.55,
+				"scale_x": 26,
+				"scale_y": 2
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "st_cu",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"inputs": 0,
+				"rotate": 0,
+				"scale": 0,
+				"sx": 1,
+				"sy": 1,
+				"variations": false
+			},
+			"type": "custom_uv"
 		}
 	],
 	"parameters": {
@@ -5482,6 +5632,9 @@
 		"sec_mid": 0,
 		"sec_relief": 0,
 		"sec_shape": 0,
+		"sec_streak": 0,
+		"streak_x": 26,
+		"streak_y": 2,
 		"tip_relief": 1.0,
 		"width": 1.0
 	},
