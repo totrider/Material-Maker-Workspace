@@ -277,6 +277,10 @@
 					"label": "Contrast",
 					"linked_widgets": [
 						{
+							"node": "rg_contrast",
+							"widget": "sx"
+						},
+						{
 							"node": "bc1",
 							"widget": "default_in2"
 						}
@@ -334,6 +338,10 @@
 				{
 					"label": "Width",
 					"linked_widgets": [
+						{
+							"node": "rg_stroke_width",
+							"widget": "count"
+						},
 						{
 							"node": "stroke",
 							"widget": "scale_x"
@@ -672,6 +680,30 @@
 				"op": 0
 			},
 			"type": "math"
+		},
+		{
+			"name": "rg_contrast",
+			"node_position": {
+				"x": 0,
+				"y": 1440
+			},
+			"parameters": {
+				"sx": 2.2
+			},
+			"seed_int": 0,
+			"type": "custom_uv"
+		},
+		{
+			"name": "rg_stroke_width",
+			"node_position": {
+				"x": 0,
+				"y": 1480
+			},
+			"parameters": {
+				"count": 40
+			},
+			"seed_int": 0,
+			"type": "circle_splatter"
 		}
 	],
 	"parameters": {

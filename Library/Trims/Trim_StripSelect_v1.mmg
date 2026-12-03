@@ -2234,6 +2234,10 @@
 							"label": "Steps",
 							"linked_widgets": [
 								{
+									"node": "rg_steps",
+									"widget": "iterations"
+								},
+								{
 									"node": "n_c",
 									"widget": "default_in1"
 								}
@@ -2522,6 +2526,18 @@
 						"op": 2
 					},
 					"type": "math"
+				},
+				{
+					"name": "rg_steps",
+					"node_position": {
+						"x": 0,
+						"y": 1520
+					},
+					"parameters": {
+						"iterations": 3
+					},
+					"seed_int": 0,
+					"type": "bricks_uneven"
 				}
 			],
 			"parameters": {
@@ -2862,6 +2878,10 @@
 						{
 							"label": "Count",
 							"linked_widgets": [
+								{
+									"node": "rg_count",
+									"widget": "sx"
+								},
 								{
 									"node": "n_c",
 									"widget": "default_in1"
@@ -3290,6 +3310,18 @@
 						"op": 2
 					},
 					"type": "math"
+				},
+				{
+					"name": "rg_count",
+					"node_position": {
+						"x": 0,
+						"y": 1880
+					},
+					"parameters": {
+						"sx": 12
+					},
+					"seed_int": 0,
+					"type": "beehive"
 				}
 			],
 			"parameters": {
@@ -3614,6 +3646,10 @@
 						{
 							"label": "Count",
 							"linked_widgets": [
+								{
+									"node": "rg_count",
+									"widget": "repeat"
+								},
 								{
 									"node": "n_c",
 									"widget": "default_in1"
@@ -4041,6 +4077,18 @@
 						"op": 2
 					},
 					"type": "math"
+				},
+				{
+					"name": "rg_count",
+					"node_position": {
+						"x": 0,
+						"y": 1840
+					},
+					"parameters": {
+						"repeat": 6
+					},
+					"seed_int": 0,
+					"type": "circular_gradient"
 				}
 			],
 			"parameters": {

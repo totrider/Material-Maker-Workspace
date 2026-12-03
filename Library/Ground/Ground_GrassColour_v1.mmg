@@ -1219,6 +1219,10 @@
 					"label": "Foot blend start",
 					"linked_widgets": [
 						{
+							"node": "rg_foot_start",
+							"widget": "width"
+						},
+						{
 							"node": "fade0",
 							"widget": "default_in2"
 						}
@@ -1231,6 +1235,10 @@
 				{
 					"label": "Foot blend sharpness",
 					"linked_widgets": [
+						{
+							"node": "rg_foot_sharp",
+							"widget": "s"
+						},
 						{
 							"node": "fade1",
 							"widget": "default_in2"
@@ -2534,6 +2542,30 @@
 				"blend_type": 0
 			},
 			"type": "blend"
+		},
+		{
+			"name": "rg_foot_start",
+			"node_position": {
+				"x": 0,
+				"y": 4200
+			},
+			"parameters": {
+				"width": 0.05
+			},
+			"seed_int": 0,
+			"type": "mwf_mix_smooth"
+		},
+		{
+			"name": "rg_foot_sharp",
+			"node_position": {
+				"x": 0,
+				"y": 4240
+			},
+			"parameters": {
+				"s": 3.2
+			},
+			"seed_int": 0,
+			"type": "tex3d_scale"
 		}
 	],
 	"parameters": {

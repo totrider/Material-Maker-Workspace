@@ -352,6 +352,10 @@
 					"label": "Count",
 					"linked_widgets": [
 						{
+							"node": "rg_count",
+							"widget": "repeat"
+						},
+						{
 							"node": "n_c",
 							"widget": "default_in1"
 						}
@@ -910,6 +914,18 @@
 				"op": 0
 			},
 			"type": "math"
+		},
+		{
+			"name": "rg_count",
+			"node_position": {
+				"x": 0,
+				"y": 2120
+			},
+			"parameters": {
+				"repeat": 8
+			},
+			"seed_int": 0,
+			"type": "circular_gradient"
 		}
 	],
 	"parameters": {

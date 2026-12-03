@@ -496,6 +496,10 @@
 							"label": "Count",
 							"linked_widgets": [
 								{
+									"node": "rg_count",
+									"widget": "repeat"
+								},
+								{
 									"node": "n_c",
 									"widget": "default_in1"
 								}
@@ -1054,6 +1058,18 @@
 						"op": 0
 					},
 					"type": "math"
+				},
+				{
+					"name": "rg_count",
+					"node_position": {
+						"x": 0,
+						"y": 2120
+					},
+					"parameters": {
+						"repeat": 8
+					},
+					"seed_int": 0,
+					"type": "circular_gradient"
 				}
 			],
 			"parameters": {
@@ -4864,6 +4880,10 @@
 							"label": "Raggedness",
 							"linked_widgets": [
 								{
+									"node": "rg_raggedness",
+									"widget": "sx"
+								},
+								{
 									"node": "rag_s",
 									"widget": "default_in2"
 								}
@@ -5430,6 +5450,18 @@
 						"source": true
 					},
 					"type": "switch"
+				},
+				{
+					"name": "rg_raggedness",
+					"node_position": {
+						"x": 0,
+						"y": 1760
+					},
+					"parameters": {
+						"sx": 1.43
+					},
+					"seed_int": 0,
+					"type": "custom_uv"
 				}
 			],
 			"parameters": {

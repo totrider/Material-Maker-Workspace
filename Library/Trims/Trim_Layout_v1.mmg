@@ -413,6 +413,10 @@
 					"label": "Strip 1 height",
 					"linked_widgets": [
 						{
+							"node": "rg_w1",
+							"widget": "iterations"
+						},
+						{
 							"node": "w1",
 							"widget": "default_in1"
 						}
@@ -425,6 +429,10 @@
 				{
 					"label": "Strip 2 height",
 					"linked_widgets": [
+						{
+							"node": "rg_w2",
+							"widget": "repeat"
+						},
 						{
 							"node": "w2",
 							"widget": "default_in1"
@@ -439,6 +447,10 @@
 					"label": "Strip 3 height",
 					"linked_widgets": [
 						{
+							"node": "rg_w3",
+							"widget": "iterations"
+						},
+						{
 							"node": "w3",
 							"widget": "default_in1"
 						}
@@ -451,6 +463,10 @@
 				{
 					"label": "Strip 4 height",
 					"linked_widgets": [
+						{
+							"node": "rg_w4",
+							"widget": "repeat"
+						},
 						{
 							"node": "w4",
 							"widget": "default_in1"
@@ -465,6 +481,10 @@
 					"label": "Strip 5 height",
 					"linked_widgets": [
 						{
+							"node": "rg_w5",
+							"widget": "iterations"
+						},
+						{
 							"node": "w5",
 							"widget": "default_in1"
 						}
@@ -477,6 +497,10 @@
 				{
 					"label": "Strip 6 height",
 					"linked_widgets": [
+						{
+							"node": "rg_w6",
+							"widget": "repeat"
+						},
 						{
 							"node": "w6",
 							"widget": "default_in1"
@@ -838,6 +862,78 @@
 				"op": 3
 			},
 			"type": "math"
+		},
+		{
+			"name": "rg_w1",
+			"node_position": {
+				"x": 0,
+				"y": 1720
+			},
+			"parameters": {
+				"iterations": 3
+			},
+			"seed_int": 0,
+			"type": "bricks_uneven"
+		},
+		{
+			"name": "rg_w2",
+			"node_position": {
+				"x": 0,
+				"y": 1760
+			},
+			"parameters": {
+				"repeat": 2
+			},
+			"seed_int": 0,
+			"type": "bricks"
+		},
+		{
+			"name": "rg_w3",
+			"node_position": {
+				"x": 0,
+				"y": 1800
+			},
+			"parameters": {
+				"iterations": 4
+			},
+			"seed_int": 0,
+			"type": "bricks_uneven"
+		},
+		{
+			"name": "rg_w4",
+			"node_position": {
+				"x": 0,
+				"y": 1840
+			},
+			"parameters": {
+				"repeat": 2
+			},
+			"seed_int": 0,
+			"type": "bricks"
+		},
+		{
+			"name": "rg_w5",
+			"node_position": {
+				"x": 0,
+				"y": 1880
+			},
+			"parameters": {
+				"iterations": 3
+			},
+			"seed_int": 0,
+			"type": "bricks_uneven"
+		},
+		{
+			"name": "rg_w6",
+			"node_position": {
+				"x": 0,
+				"y": 1920
+			},
+			"parameters": {
+				"repeat": 2
+			},
+			"seed_int": 0,
+			"type": "bricks"
 		}
 	],
 	"parameters": {

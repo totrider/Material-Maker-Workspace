@@ -1423,6 +1423,10 @@
 					"label": "Amount",
 					"linked_widgets": [
 						{
+							"node": "rg_amount",
+							"widget": "brightness"
+						},
+						{
 							"node": "raw",
 							"widget": "default_in2"
 						}
@@ -1481,6 +1485,10 @@
 					"label": "Splotchiness",
 					"linked_widgets": [
 						{
+							"node": "rg_patchiness",
+							"widget": "sx"
+						},
+						{
 							"node": "p_s",
 							"widget": "default_in2"
 						}
@@ -1523,6 +1531,10 @@
 				{
 					"label": "Front softness",
 					"linked_widgets": [
+						{
+							"node": "rg_softness",
+							"widget": "width"
+						},
 						{
 							"node": "rust0",
 							"widget": "default_in2"
@@ -4020,6 +4032,42 @@
 				"blend_type": 0
 			},
 			"type": "blend"
+		},
+		{
+			"name": "rg_amount",
+			"node_position": {
+				"x": 0,
+				"y": 6680
+			},
+			"parameters": {
+				"brightness": -0.12
+			},
+			"seed_int": 0,
+			"type": "brightness_contrast"
+		},
+		{
+			"name": "rg_patchiness",
+			"node_position": {
+				"x": 0,
+				"y": 6720
+			},
+			"parameters": {
+				"sx": 2.2
+			},
+			"seed_int": 0,
+			"type": "custom_uv"
+		},
+		{
+			"name": "rg_softness",
+			"node_position": {
+				"x": 0,
+				"y": 6760
+			},
+			"parameters": {
+				"width": 0.05
+			},
+			"seed_int": 0,
+			"type": "mwf_mix_smooth"
 		}
 	],
 	"parameters": {

@@ -475,6 +475,10 @@
 					"label": "Patchiness",
 					"linked_widgets": [
 						{
+							"node": "rg_patchiness",
+							"widget": "sx"
+						},
+						{
 							"node": "rag_s",
 							"widget": "default_in2"
 						}
@@ -569,6 +573,10 @@
 				{
 					"label": "Pit depth",
 					"linked_widgets": [
+						{
+							"node": "rg_pit_depth",
+							"widget": "width"
+						},
 						{
 							"node": "pit_s",
 							"widget": "default_in2"
@@ -1014,6 +1022,30 @@
 				"op": 1
 			},
 			"type": "math"
+		},
+		{
+			"name": "rg_patchiness",
+			"node_position": {
+				"x": 0,
+				"y": 1880
+			},
+			"parameters": {
+				"sx": 1.6
+			},
+			"seed_int": 0,
+			"type": "custom_uv"
+		},
+		{
+			"name": "rg_pit_depth",
+			"node_position": {
+				"x": 0,
+				"y": 1920
+			},
+			"parameters": {
+				"width": 0.05
+			},
+			"seed_int": 0,
+			"type": "mwf_mix_smooth"
 		}
 	],
 	"parameters": {

@@ -479,6 +479,10 @@
 					"label": "Dome reach",
 					"linked_widgets": [
 						{
+							"node": "rg_reach",
+							"widget": "sx"
+						},
+						{
 							"node": "d0",
 							"widget": "default_in2"
 						}
@@ -607,6 +611,10 @@
 				{
 					"label": "Relief",
 					"linked_widgets": [
+						{
+							"node": "rg_relief",
+							"widget": "s"
+						},
 						{
 							"node": "hi0",
 							"widget": "default_in2"
@@ -1612,6 +1620,30 @@
 				"op": 1
 			},
 			"type": "math"
+		},
+		{
+			"name": "rg_reach",
+			"node_position": {
+				"x": 0,
+				"y": 2320
+			},
+			"parameters": {
+				"sx": 2.5
+			},
+			"seed_int": 0,
+			"type": "custom_uv"
+		},
+		{
+			"name": "rg_relief",
+			"node_position": {
+				"x": 0,
+				"y": 2360
+			},
+			"parameters": {
+				"s": 5.0
+			},
+			"seed_int": 0,
+			"type": "tex3d_scale"
 		}
 	],
 	"parameters": {

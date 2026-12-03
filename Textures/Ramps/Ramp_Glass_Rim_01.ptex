@@ -99,8 +99,8 @@
 				{
 					"name": "gen_inputs",
 					"node_position": {
-						"x": -260.0,
-						"y": 0.0
+						"x": -260,
+						"y": 0
 					},
 					"parameters": {},
 					"ports": [],
@@ -110,8 +110,8 @@
 				{
 					"name": "gen_outputs",
 					"node_position": {
-						"x": 780.0,
-						"y": 0.0
+						"x": 780,
+						"y": 0
 					},
 					"parameters": {},
 					"ports": [
@@ -134,8 +134,8 @@
 				{
 					"name": "gen_parameters",
 					"node_position": {
-						"x": 0.0,
-						"y": -300.0
+						"x": 0,
+						"y": -300
 					},
 					"parameters": {
 						"bands": 256.0,
@@ -250,6 +250,10 @@
 							"label": "Bands",
 							"linked_widgets": [
 								{
+									"node": "rg_bands",
+									"widget": "scale_y"
+								},
+								{
 									"node": "bands",
 									"widget": "steps"
 								}
@@ -290,7 +294,7 @@
 				{
 					"name": "u",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": 0.0
 					},
 					"parameters": {
@@ -315,17 +319,16 @@
 							"type": "Gradient"
 						},
 						"mirror": false,
-						"repeat": 1.0,
-						"rotate": 0.0
+						"repeat": 1,
+						"rotate": 0
 					},
 					"seed_int": 0,
 					"type": "gradient"
 				},
 				{
-					"generic_size": 1,
 					"name": "bands",
 					"node_position": {
-						"x": 260.0,
+						"x": 260,
 						"y": 0.0
 					},
 					"parameters": {
@@ -337,7 +340,7 @@
 				{
 					"name": "tint_ramp",
 					"node_position": {
-						"x": 520.0,
+						"x": 520,
 						"y": -75.0
 					},
 					"parameters": {
@@ -403,7 +406,7 @@
 				{
 					"name": "opacity_ramp",
 					"node_position": {
-						"x": 520.0,
+						"x": 520,
 						"y": 75.0
 					},
 					"parameters": {
@@ -458,6 +461,18 @@
 					},
 					"seed": 14003.0,
 					"type": "colorize"
+				},
+				{
+					"name": "rg_bands",
+					"node_position": {
+						"x": 0,
+						"y": 880
+					},
+					"parameters": {
+						"scale_y": 256.0
+					},
+					"seed_int": 0,
+					"type": "noise_anisotropic"
 				}
 			],
 			"parameters": {
@@ -565,6 +580,10 @@
 					],
 					"type": "Gradient"
 				}
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
 			},
 			"seed_int": 0,
 			"shortdesc": "Glass Rim Ramp",

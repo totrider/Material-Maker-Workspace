@@ -465,6 +465,10 @@
 									"label": "Columns",
 									"linked_widgets": [
 										{
+											"node": "rg_columns",
+											"widget": "iterations"
+										},
+										{
 											"node": "gen",
 											"widget": "columns"
 										}
@@ -508,6 +512,10 @@
 									"label": "Gap width",
 									"linked_widgets": [
 										{
+											"node": "rg_gap",
+											"widget": "width"
+										},
+										{
 											"node": "g_c",
 											"widget": "default_in1"
 										}
@@ -520,6 +528,10 @@
 								{
 									"label": "Bevel",
 									"linked_widgets": [
+										{
+											"node": "rg_bevel",
+											"widget": "width"
+										},
 										{
 											"node": "b_c",
 											"widget": "default_in1"
@@ -732,6 +744,42 @@
 								"op": 2
 							},
 							"type": "math"
+						},
+						{
+							"name": "rg_columns",
+							"node_position": {
+								"x": 0,
+								"y": 1160
+							},
+							"parameters": {
+								"iterations": 6
+							},
+							"seed_int": 0,
+							"type": "bricks_uneven"
+						},
+						{
+							"name": "rg_gap",
+							"node_position": {
+								"x": 0,
+								"y": 1200
+							},
+							"parameters": {
+								"width": 0.0
+							},
+							"seed_int": 0,
+							"type": "mwf_mix_smooth"
+						},
+						{
+							"name": "rg_bevel",
+							"node_position": {
+								"x": 0,
+								"y": 1240
+							},
+							"parameters": {
+								"width": 0.03
+							},
+							"seed_int": 0,
+							"type": "mwf_mix_smooth"
 						}
 					],
 					"parameters": {
@@ -2307,7 +2355,7 @@
 									"type": "Color"
 								},
 								"crev_g": 0.25,
-								"crev_str": 0.6,
+								"crev_str": 0,
 								"crev_w": 2,
 								"edge_ramp": {
 									"interpolation": 1,
@@ -2330,7 +2378,7 @@
 									"type": "Gradient"
 								},
 								"edge_soft": 0.31,
-								"edge_str": 0.22,
+								"edge_str": 0,
 								"edge_thr": 0.93,
 								"gap_col": {
 									"a": 1,
@@ -2339,7 +2387,7 @@
 									"r": 0,
 									"type": "Color"
 								},
-								"gap_str": 0.95,
+								"gap_str": 0,
 								"gap_thr": 0.18,
 								"outline_col": {
 									"a": 1,
@@ -2348,7 +2396,7 @@
 									"r": 0.1,
 									"type": "Color"
 								},
-								"outline_str": 0.23
+								"outline_str": 0
 							},
 							"seed_int": 0,
 							"type": "remote",
@@ -3018,7 +3066,7 @@
 								"y": 0.0
 							},
 							"parameters": {
-								"amount": 0.22,
+								"amount": 0,
 								"blend_type": 0
 							},
 							"type": "blend"
@@ -3047,7 +3095,7 @@
 								"y": 0.0
 							},
 							"parameters": {
-								"amount": 0.23,
+								"amount": 0,
 								"blend_type": 0
 							},
 							"type": "blend"
@@ -3076,7 +3124,7 @@
 								"y": 0.0
 							},
 							"parameters": {
-								"amount": 0.6,
+								"amount": 0,
 								"blend_type": 0
 							},
 							"type": "blend"
@@ -3105,7 +3153,7 @@
 								"y": 0.0
 							},
 							"parameters": {
-								"amount": 0.95,
+								"amount": 0,
 								"blend_type": 0
 							},
 							"type": "blend"
@@ -3121,7 +3169,7 @@
 							"type": "Color"
 						},
 						"crev_g": 0.25,
-						"crev_str": 0.6,
+						"crev_str": 0,
 						"crev_w": 2,
 						"edge_ramp": {
 							"interpolation": 1,
@@ -3144,7 +3192,7 @@
 							"type": "Gradient"
 						},
 						"edge_soft": 0.31,
-						"edge_str": 0.22,
+						"edge_str": 0,
 						"edge_thr": 0.93,
 						"gap_col": {
 							"a": 1,
@@ -3153,7 +3201,7 @@
 							"r": 0,
 							"type": "Color"
 						},
-						"gap_str": 0.95,
+						"gap_str": 0,
 						"gap_thr": 0.18,
 						"outline_col": {
 							"a": 1,
@@ -3162,7 +3210,7 @@
 							"r": 0.1,
 							"type": "Color"
 						},
-						"outline_str": 0.23
+						"outline_str": 0
 					},
 					"scroll_offset": {
 						"x": 0,
@@ -3195,7 +3243,7 @@
 						"y": 0.0
 					},
 					"parameters": {
-						"amount": 0.1,
+						"amount": 0,
 						"blend_type": 4
 					},
 					"type": "blend"

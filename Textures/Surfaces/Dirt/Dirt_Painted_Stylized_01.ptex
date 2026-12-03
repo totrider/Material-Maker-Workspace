@@ -572,6 +572,10 @@
 							"label": "Dome reach",
 							"linked_widgets": [
 								{
+									"node": "rg_reach",
+									"widget": "sx"
+								},
+								{
 									"node": "d0",
 									"widget": "default_in2"
 								}
@@ -700,6 +704,10 @@
 						{
 							"label": "Relief",
 							"linked_widgets": [
+								{
+									"node": "rg_relief",
+									"widget": "s"
+								},
 								{
 									"node": "hi0",
 									"widget": "default_in2"
@@ -1749,6 +1757,30 @@
 					},
 					"seed": 45028.0,
 					"type": "math"
+				},
+				{
+					"name": "rg_reach",
+					"node_position": {
+						"x": 0,
+						"y": 2320
+					},
+					"parameters": {
+						"sx": 1.65
+					},
+					"seed_int": 0,
+					"type": "custom_uv"
+				},
+				{
+					"name": "rg_relief",
+					"node_position": {
+						"x": 0,
+						"y": 2360
+					},
+					"parameters": {
+						"s": 5.0
+					},
+					"seed_int": 0,
+					"type": "tex3d_scale"
 				}
 			],
 			"parameters": {
@@ -4165,6 +4197,7 @@
 						"default_in2": 0,
 						"op": 0
 					},
+					"seed": 28144.0,
 					"type": "math"
 				},
 				{
@@ -4177,6 +4210,7 @@
 						"brightness": 0,
 						"contrast": 1.3
 					},
+					"seed": 2412.0,
 					"type": "brightness_contrast"
 				},
 				{
@@ -4189,6 +4223,7 @@
 						"sx": 2.45,
 						"sy": 1
 					},
+					"seed": 42216.0,
 					"type": "custom_uv"
 				},
 				{
@@ -5793,6 +5828,7 @@
 						"default_in2": 0,
 						"op": 0
 					},
+					"seed": 13260.0,
 					"type": "math"
 				},
 				{
@@ -5805,6 +5841,7 @@
 						"brightness": 0,
 						"contrast": 1.0
 					},
+					"seed": 53064.0,
 					"type": "brightness_contrast"
 				},
 				{
@@ -5817,6 +5854,7 @@
 						"sx": 2.5,
 						"sy": 1
 					},
+					"seed": 27332.0,
 					"type": "custom_uv"
 				},
 				{

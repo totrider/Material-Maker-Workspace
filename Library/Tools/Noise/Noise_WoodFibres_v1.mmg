@@ -173,6 +173,10 @@
 					"label": "Knots",
 					"linked_widgets": [
 						{
+							"node": "rg_knot_count",
+							"widget": "iterations"
+						},
+						{
 							"node": "knot_scatter",
 							"widget": "count"
 						}
@@ -465,6 +469,18 @@
 			},
 			"seed": 14003.0,
 			"type": "gaussian_blur"
+		},
+		{
+			"name": "rg_knot_count",
+			"node_position": {
+				"x": 0,
+				"y": 1280
+			},
+			"parameters": {
+				"iterations": 4.0
+			},
+			"seed_int": 0,
+			"type": "bricks_uneven"
 		}
 	],
 	"parameters": {

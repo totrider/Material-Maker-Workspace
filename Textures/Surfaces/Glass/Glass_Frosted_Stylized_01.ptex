@@ -207,8 +207,8 @@
 				{
 					"name": "gen_inputs",
 					"node_position": {
-						"x": -260.0,
-						"y": 0.0
+						"x": -260,
+						"y": 0
 					},
 					"parameters": {},
 					"ports": [],
@@ -218,8 +218,8 @@
 				{
 					"name": "gen_outputs",
 					"node_position": {
-						"x": 780.0,
-						"y": 0.0
+						"x": 780,
+						"y": 0
 					},
 					"parameters": {},
 					"ports": [
@@ -248,8 +248,8 @@
 				{
 					"name": "gen_parameters",
 					"node_position": {
-						"x": 0.0,
-						"y": -300.0
+						"x": 0,
+						"y": -300
 					},
 					"parameters": {
 						"dome": 9.0,
@@ -295,6 +295,10 @@
 							"label": "Lead width",
 							"linked_widgets": [
 								{
+									"node": "rg_lead",
+									"widget": "width"
+								},
+								{
 									"node": "lead_cut",
 									"widget": "value"
 								}
@@ -307,6 +311,10 @@
 						{
 							"label": "Lead soft",
 							"linked_widgets": [
+								{
+									"node": "rg_soft",
+									"widget": "width"
+								},
 								{
 									"node": "lead_cut",
 									"widget": "width"
@@ -335,7 +343,7 @@
 				{
 					"name": "cells",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": 0.0
 					},
 					"parameters": {
@@ -343,8 +351,8 @@
 						"randomness": 0.2,
 						"scale_x": 6.0,
 						"scale_y": 6.0,
-						"stretch_x": 1.0,
-						"stretch_y": 1.0
+						"stretch_x": 1,
+						"stretch_y": 1
 					},
 					"seed_int": 0,
 					"type": "voronoi2"
@@ -352,7 +360,7 @@
 				{
 					"name": "lead_cut",
 					"node_position": {
-						"x": 260.0,
+						"x": 260,
 						"y": -75.0
 					},
 					"parameters": {
@@ -366,11 +374,11 @@
 				{
 					"name": "pane_random",
 					"node_position": {
-						"x": 260.0,
+						"x": 260,
 						"y": 75.0
 					},
 					"parameters": {
-						"edgecolor": 1.0
+						"edgecolor": 1
 					},
 					"seed": 39735.0,
 					"type": "fill_to_random_grey2"
@@ -378,17 +386,41 @@
 				{
 					"name": "pane_dome",
 					"node_position": {
-						"x": 520.0,
+						"x": 520,
 						"y": 0.0
 					},
 					"parameters": {
-						"param0": 10.0,
+						"param0": 10,
 						"param1": 9.0,
-						"param2": 0.0,
+						"param2": 0,
 						"param3": false
 					},
 					"seed": 14072.0,
 					"type": "gaussian_blur"
+				},
+				{
+					"name": "rg_lead",
+					"node_position": {
+						"x": 0,
+						"y": 880
+					},
+					"parameters": {
+						"width": 0.05
+					},
+					"seed_int": 0,
+					"type": "mwf_mix_smooth"
+				},
+				{
+					"name": "rg_soft",
+					"node_position": {
+						"x": 0,
+						"y": 920
+					},
+					"parameters": {
+						"width": 0.05
+					},
+					"seed_int": 0,
+					"type": "mwf_mix_smooth"
 				}
 			],
 			"parameters": {
@@ -397,6 +429,10 @@
 				"lead": 0.05,
 				"panes": 6.0,
 				"soft": 0.05
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
 			},
 			"seed_int": 732359104,
 			"shortdesc": "Pane Layout",
@@ -470,8 +506,8 @@
 				{
 					"name": "gen_inputs",
 					"node_position": {
-						"x": -260.0,
-						"y": 0.0
+						"x": -260,
+						"y": 0
 					},
 					"parameters": {},
 					"ports": [
@@ -500,8 +536,8 @@
 				{
 					"name": "gen_outputs",
 					"node_position": {
-						"x": 1040.0,
-						"y": 0.0
+						"x": 1040,
+						"y": 0
 					},
 					"parameters": {},
 					"ports": [
@@ -518,8 +554,8 @@
 				{
 					"name": "gen_parameters",
 					"node_position": {
-						"x": 0.0,
-						"y": -300.0
+						"x": 0,
+						"y": -300
 					},
 					"parameters": {
 						"glow": 0.2,
@@ -693,7 +729,7 @@
 				{
 					"name": "pane_colours",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": -150.0
 					},
 					"parameters": {
@@ -787,15 +823,15 @@
 				{
 					"name": "mottle_noise",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": 0.0
 					},
 					"parameters": {
-						"folds": 0.0,
-						"iterations": 5.0,
+						"folds": 0,
+						"iterations": 5,
 						"lacunarity": 2.0,
-						"noise": 1.0,
-						"offset": 0.0,
+						"noise": 1,
+						"offset": 0,
 						"persistence": 0.5,
 						"scale_x": 8.0,
 						"scale_y": 8.0
@@ -807,12 +843,12 @@
 					"generic_size": 1,
 					"name": "mottle",
 					"node_position": {
-						"x": 260.0,
+						"x": 260,
 						"y": 0.0
 					},
 					"parameters": {
 						"amount1": 0.25,
-						"blend_type1": 2.0
+						"blend_type1": 2
 					},
 					"seed": 39804.0,
 					"type": "blend2"
@@ -821,12 +857,12 @@
 					"generic_size": 1,
 					"name": "edge_shade",
 					"node_position": {
-						"x": 520.0,
+						"x": 520,
 						"y": 0.0
 					},
 					"parameters": {
 						"amount1": 0.2,
-						"blend_type1": 2.0
+						"blend_type1": 2
 					},
 					"seed": 14072.0,
 					"type": "blend2"
@@ -834,7 +870,7 @@
 				{
 					"name": "lead_colour",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": 150.0
 					},
 					"parameters": {
@@ -853,12 +889,12 @@
 					"generic_size": 1,
 					"name": "lead_over",
 					"node_position": {
-						"x": 780.0,
+						"x": 780,
 						"y": 0.0
 					},
 					"parameters": {
 						"amount1": 1.0,
-						"blend_type1": 0.0
+						"blend_type1": 0
 					},
 					"seed": 53876.0,
 					"type": "blend2"
@@ -958,6 +994,10 @@
 					],
 					"type": "Gradient"
 				}
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
 			},
 			"seed_int": 3616416512,
 			"shortdesc": "Glass Colour",
@@ -1085,8 +1125,8 @@
 				{
 					"name": "gen_inputs",
 					"node_position": {
-						"x": -260.0,
-						"y": 0.0
+						"x": -260,
+						"y": 0
 					},
 					"parameters": {},
 					"ports": [
@@ -1109,8 +1149,8 @@
 				{
 					"name": "gen_outputs",
 					"node_position": {
-						"x": 780.0,
-						"y": 0.0
+						"x": 780,
+						"y": 0
 					},
 					"parameters": {},
 					"ports": [
@@ -1145,8 +1185,8 @@
 				{
 					"name": "gen_parameters",
 					"node_position": {
-						"x": 0.0,
-						"y": -300.0
+						"x": 0,
+						"y": -300
 					},
 					"parameters": {
 						"bump": 0.8,
@@ -1260,7 +1300,7 @@
 				{
 					"name": "lead_alpha",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": -525.0
 					},
 					"parameters": {
@@ -1272,7 +1312,7 @@
 				{
 					"name": "glass_alpha",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": -375.0
 					},
 					"parameters": {
@@ -1285,12 +1325,12 @@
 					"generic_size": 1,
 					"name": "opacity",
 					"node_position": {
-						"x": 260.0,
+						"x": 260,
 						"y": -225.0
 					},
 					"parameters": {
 						"amount1": 1.0,
-						"blend_type1": 0.0
+						"blend_type1": 0
 					},
 					"seed": -39837.0,
 					"type": "blend2"
@@ -1298,7 +1338,7 @@
 				{
 					"name": "lead_rough",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": -225.0
 					},
 					"parameters": {
@@ -1310,7 +1350,7 @@
 				{
 					"name": "glass_rough",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": -75.0
 					},
 					"parameters": {
@@ -1323,12 +1363,12 @@
 					"generic_size": 1,
 					"name": "roughness",
 					"node_position": {
-						"x": 260.0,
+						"x": 260,
 						"y": -75.0
 					},
 					"parameters": {
 						"amount1": 1.0,
-						"blend_type1": 0.0
+						"blend_type1": 0
 					},
 					"seed": -39735.0,
 					"type": "blend2"
@@ -1336,7 +1376,7 @@
 				{
 					"name": "lead_metal",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": 75.0
 					},
 					"parameters": {
@@ -1348,7 +1388,7 @@
 				{
 					"name": "glass_metal",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": 225.0
 					},
 					"parameters": {
@@ -1361,12 +1401,12 @@
 					"generic_size": 1,
 					"name": "metallic",
 					"node_position": {
-						"x": 260.0,
+						"x": 260,
 						"y": 75.0
 					},
 					"parameters": {
 						"amount1": 1.0,
-						"blend_type1": 0.0
+						"blend_type1": 0
 					},
 					"seed": 39735.0,
 					"type": "blend2"
@@ -1374,7 +1414,7 @@
 				{
 					"name": "dome_normals",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": 375.0
 					},
 					"parameters": {
@@ -1389,15 +1429,15 @@
 				{
 					"name": "ripple_noise",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": 525.0
 					},
 					"parameters": {
-						"folds": 0.0,
-						"iterations": 4.0,
+						"folds": 0,
+						"iterations": 4,
 						"lacunarity": 2.0,
-						"noise": 2.0,
-						"offset": 0.0,
+						"noise": 2,
+						"offset": 0,
 						"persistence": 0.5,
 						"scale_x": 3.0,
 						"scale_y": 3.0
@@ -1408,7 +1448,7 @@
 				{
 					"name": "ripple_normals",
 					"node_position": {
-						"x": 260.0,
+						"x": 260,
 						"y": 225.0
 					},
 					"parameters": {
@@ -1424,7 +1464,7 @@
 					"generic_size": 1,
 					"name": "normals",
 					"node_position": {
-						"x": 520.0,
+						"x": 520,
 						"y": 0.0
 					},
 					"parameters": {
@@ -1442,6 +1482,10 @@
 				"ripple_size": 3.0,
 				"ripple_str": 0.21,
 				"rough": 0.12
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
 			},
 			"seed_int": 0,
 			"shortdesc": "Glass Surface",
@@ -1611,8 +1655,8 @@
 				{
 					"name": "gen_inputs",
 					"node_position": {
-						"x": -260.0,
-						"y": 0.0
+						"x": -260,
+						"y": 0
 					},
 					"parameters": {},
 					"ports": [
@@ -1653,8 +1697,8 @@
 				{
 					"name": "gen_outputs",
 					"node_position": {
-						"x": 1300.0,
-						"y": 0.0
+						"x": 1300,
+						"y": 0
 					},
 					"parameters": {},
 					"ports": [
@@ -1689,8 +1733,8 @@
 				{
 					"name": "gen_parameters",
 					"node_position": {
-						"x": 0.0,
-						"y": -300.0
+						"x": 0,
+						"y": -300
 					},
 					"parameters": {
 						"cloud_size": 3.0,
@@ -1832,15 +1876,15 @@
 				{
 					"name": "cloud_noise",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": -375.0
 					},
 					"parameters": {
-						"folds": 0.0,
-						"iterations": 4.0,
+						"folds": 0,
+						"iterations": 4,
 						"lacunarity": 2.0,
-						"noise": 2.0,
-						"offset": 0.0,
+						"noise": 2,
+						"offset": 0,
 						"persistence": 0.55,
 						"scale_x": 3.0,
 						"scale_y": 3.0
@@ -1851,7 +1895,7 @@
 				{
 					"name": "cloud_patches",
 					"node_position": {
-						"x": 260.0,
+						"x": 260,
 						"y": -150.0
 					},
 					"parameters": {
@@ -1865,13 +1909,13 @@
 				{
 					"name": "mask_soft",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": -225.0
 					},
 					"parameters": {
-						"param0": 10.0,
+						"param0": 10,
 						"param1": 22.0,
-						"param2": 0.0,
+						"param2": 0,
 						"param3": false
 					},
 					"seed": -225.0,
@@ -1880,7 +1924,7 @@
 				{
 					"name": "edge_frost",
 					"node_position": {
-						"x": 260.0,
+						"x": 260,
 						"y": 0.0
 					},
 					"parameters": {},
@@ -1891,12 +1935,12 @@
 					"generic_size": 1,
 					"name": "frost_mix",
 					"node_position": {
-						"x": 520.0,
+						"x": 520,
 						"y": -75.0
 					},
 					"parameters": {
 						"amount1": 0.35,
-						"blend_type1": 0.0
+						"blend_type1": 0
 					},
 					"seed": -14003.0,
 					"type": "blend2"
@@ -1905,12 +1949,12 @@
 					"generic_size": 1,
 					"name": "frost_on_glass",
 					"node_position": {
-						"x": 780.0,
+						"x": 780,
 						"y": 0.0
 					},
 					"parameters": {
 						"amount1": 1.0,
-						"blend_type1": 2.0
+						"blend_type1": 2
 					},
 					"seed": 53876.0,
 					"type": "blend2"
@@ -1918,11 +1962,11 @@
 				{
 					"name": "grain_noise",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": -75.0
 					},
 					"parameters": {
-						"size": 9.0
+						"size": 9
 					},
 					"seed": -75.0,
 					"type": "noise_white"
@@ -1930,13 +1974,13 @@
 				{
 					"name": "grain_soft",
 					"node_position": {
-						"x": 260.0,
+						"x": 260,
 						"y": 150.0
 					},
 					"parameters": {
-						"param0": 9.0,
+						"param0": 9,
 						"param1": 1.2,
-						"param2": 0.0,
+						"param2": 0,
 						"param3": false
 					},
 					"seed": 39914.0,
@@ -1945,7 +1989,7 @@
 				{
 					"name": "grain_normals",
 					"node_position": {
-						"x": 520.0,
+						"x": 520,
 						"y": 75.0
 					},
 					"parameters": {
@@ -1960,15 +2004,15 @@
 				{
 					"name": "milk",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": 75.0
 					},
 					"parameters": {
 						"color": {
 							"a": 1.0,
-							"b": 0.917647063732147,
-							"g": 0.945098042488098,
-							"r": 0.95686274766922,
+							"b": 0.9176470588235294,
+							"g": 0.9450980392156862,
+							"r": 0.9568627450980393,
 							"type": "Color"
 						}
 					},
@@ -1979,12 +2023,12 @@
 					"generic_size": 1,
 					"name": "colour_out",
 					"node_position": {
-						"x": 1040.0,
+						"x": 1040,
 						"y": -225.0
 					},
 					"parameters": {
 						"amount1": 0.3,
-						"blend_type1": 0.0
+						"blend_type1": 0
 					},
 					"seed": -27921.0,
 					"type": "blend2"
@@ -1992,7 +2036,7 @@
 				{
 					"name": "frost_opacity",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": 225.0
 					},
 					"parameters": {
@@ -2005,12 +2049,12 @@
 					"generic_size": 1,
 					"name": "opacity_out",
 					"node_position": {
-						"x": 1040.0,
+						"x": 1040,
 						"y": -75.0
 					},
 					"parameters": {
 						"amount1": 1.0,
-						"blend_type1": 0.0
+						"blend_type1": 0
 					},
 					"seed": -28091.0,
 					"type": "blend2"
@@ -2018,7 +2062,7 @@
 				{
 					"name": "frost_rough",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": 375.0
 					},
 					"parameters": {
@@ -2031,12 +2075,12 @@
 					"generic_size": 1,
 					"name": "roughness_out",
 					"node_position": {
-						"x": 1040.0,
+						"x": 1040,
 						"y": 75.0
 					},
 					"parameters": {
 						"amount1": 1.0,
-						"blend_type1": 0.0
+						"blend_type1": 0
 					},
 					"seed": 28091.0,
 					"type": "blend2"
@@ -2045,7 +2089,7 @@
 					"generic_size": 1,
 					"name": "normal_out",
 					"node_position": {
-						"x": 1040.0,
+						"x": 1040,
 						"y": 225.0
 					},
 					"parameters": {
@@ -2065,6 +2109,10 @@
 				"frost_rough": 0.8,
 				"grain": 0.5,
 				"milk": 0.3
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
 			},
 			"seed_int": 0,
 			"shortdesc": "Glass Frost",
@@ -2126,8 +2174,8 @@
 				{
 					"name": "gen_inputs",
 					"node_position": {
-						"x": -260.0,
-						"y": 0.0
+						"x": -260,
+						"y": 0
 					},
 					"parameters": {},
 					"ports": [
@@ -2174,8 +2222,8 @@
 				{
 					"name": "gen_outputs",
 					"node_position": {
-						"x": 520.0,
-						"y": 0.0
+						"x": 520,
+						"y": 0
 					},
 					"parameters": {},
 					"ports": [],
@@ -2185,8 +2233,8 @@
 				{
 					"name": "gen_parameters",
 					"node_position": {
-						"x": 0.0,
-						"y": -300.0
+						"x": 0,
+						"y": -300
 					},
 					"parameters": {
 						"size": 9.0
@@ -2232,11 +2280,11 @@
 				{
 					"name": "export_color",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": -375.0
 					},
 					"parameters": {
-						"format": 0.0,
+						"format": 0,
 						"size": 9.0,
 						"suffix": "$project_Color"
 					},
@@ -2246,11 +2294,11 @@
 				{
 					"name": "export_opacity",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": -225.0
 					},
 					"parameters": {
-						"format": 0.0,
+						"format": 0,
 						"size": 9.0,
 						"suffix": "$project_Opacity"
 					},
@@ -2260,11 +2308,11 @@
 				{
 					"name": "normal_to_opengl",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": -75.0
 					},
 					"parameters": {
-						"op": 0.0
+						"op": 0
 					},
 					"seed": -75.0,
 					"type": "normal_map_convert"
@@ -2272,11 +2320,11 @@
 				{
 					"name": "export_normal",
 					"node_position": {
-						"x": 260.0,
+						"x": 260,
 						"y": 0.0
 					},
 					"parameters": {
-						"format": 0.0,
+						"format": 0,
 						"size": 9.0,
 						"suffix": "$project_NormalGL"
 					},
@@ -2286,11 +2334,11 @@
 				{
 					"name": "export_roughness",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": 75.0
 					},
 					"parameters": {
-						"format": 0.0,
+						"format": 0,
 						"size": 9.0,
 						"suffix": "$project_Roughness"
 					},
@@ -2300,11 +2348,11 @@
 				{
 					"name": "export_metallic",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": 225.0
 					},
 					"parameters": {
-						"format": 0.0,
+						"format": 0,
 						"size": 9.0,
 						"suffix": "$project_Metallic"
 					},
@@ -2314,11 +2362,11 @@
 				{
 					"name": "export_emission",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": 375.0
 					},
 					"parameters": {
-						"format": 0.0,
+						"format": 0,
 						"size": 9.0,
 						"suffix": "$project_Emission"
 					},
@@ -2328,6 +2376,10 @@
 			],
 			"parameters": {
 				"size": 9.0
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
 			},
 			"seed_int": 0,
 			"shortdesc": "Export Standard",

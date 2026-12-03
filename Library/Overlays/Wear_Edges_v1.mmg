@@ -352,6 +352,10 @@
 					"label": "Raggedness",
 					"linked_widgets": [
 						{
+							"node": "rg_raggedness",
+							"widget": "sx"
+						},
+						{
 							"node": "rag_s",
 							"widget": "default_in2"
 						}
@@ -798,6 +802,18 @@
 				"blend_type": 0
 			},
 			"type": "blend"
+		},
+		{
+			"name": "rg_raggedness",
+			"node_position": {
+				"x": 0,
+				"y": 1600
+			},
+			"parameters": {
+				"sx": 1.43
+			},
+			"seed_int": 0,
+			"type": "custom_uv"
 		}
 	],
 	"parameters": {

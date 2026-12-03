@@ -329,6 +329,10 @@
 							"label": "Knots",
 							"linked_widgets": [
 								{
+									"node": "rg_knot_count",
+									"widget": "iterations"
+								},
+								{
 									"node": "knot_scatter",
 									"widget": "count"
 								}
@@ -621,6 +625,18 @@
 					},
 					"seed": 14003.0,
 					"type": "gaussian_blur"
+				},
+				{
+					"name": "rg_knot_count",
+					"node_position": {
+						"x": 0,
+						"y": 1280
+					},
+					"parameters": {
+						"iterations": 4.0
+					},
+					"seed_int": 0,
+					"type": "bricks_uneven"
 				}
 			],
 			"parameters": {
@@ -754,6 +770,10 @@
 							"label": "Columns",
 							"linked_widgets": [
 								{
+									"node": "rg_columns",
+									"widget": "iterations"
+								},
+								{
 									"node": "bricks",
 									"widget": "columns"
 								}
@@ -792,6 +812,10 @@
 						{
 							"label": "Gap width",
 							"linked_widgets": [
+								{
+									"node": "rg_mortar",
+									"widget": "width"
+								},
 								{
 									"node": "bricks",
 									"widget": "mortar"
@@ -911,6 +935,30 @@
 					},
 					"seed": 39837.0,
 					"type": "fill_to_random_grey2"
+				},
+				{
+					"name": "rg_columns",
+					"node_position": {
+						"x": 0,
+						"y": 880
+					},
+					"parameters": {
+						"iterations": 2.0
+					},
+					"seed_int": 0,
+					"type": "bricks_uneven"
+				},
+				{
+					"name": "rg_mortar",
+					"node_position": {
+						"x": 0,
+						"y": 920
+					},
+					"parameters": {
+						"width": 0.012
+					},
+					"seed_int": 0,
+					"type": "mwf_mix_smooth"
 				}
 			],
 			"parameters": {
@@ -2905,7 +2953,7 @@
 				}
 			],
 			"label": "Export Standard",
-			"longdesc": "Export_Standard_v1. One PNG per connected input, unconnected write nothing: _Color (opaque; the Export node would blend alpha over white), _Opacity (only when connected; mm_bake_opacity folds it into Color's alpha), _NormalGL (OpenGL Y+), _Roughness, _Metallic, _Emission. Named after the saved project. File > Export with any target.",
+			"longdesc": "Export_Standard_v1. One PNG per connected input, unconnected write nothing: _Color (opaque), _Opacity (its own map, only when connected; mm_bake_opacity can optionally fold it into Color's alpha), _NormalGL (OpenGL Y+), _Roughness, _Metallic, _Emission. Named after the saved project. File > Export with any target.",
 			"name": "export_standard",
 			"node_position": {
 				"x": 1300,
@@ -2927,7 +2975,7 @@
 							"type": "rgba"
 						},
 						{
-							"longdesc": "Optional opacity, exported as _Opacity (mm_bake_opacity folds it into Color's alpha)",
+							"longdesc": "Optional opacity, exported as its own _Opacity map",
 							"name": "port1",
 							"shortdesc": "opacity",
 							"type": "f"

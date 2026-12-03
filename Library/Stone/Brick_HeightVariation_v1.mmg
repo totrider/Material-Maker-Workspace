@@ -215,6 +215,10 @@
 					"label": "Height offset",
 					"linked_widgets": [
 						{
+							"node": "rg_offset",
+							"widget": "width"
+						},
+						{
 							"node": "off_s",
 							"widget": "default_in2"
 						}
@@ -3170,6 +3174,18 @@
 				"size": 9
 			},
 			"type": "buffer"
+		},
+		{
+			"name": "rg_offset",
+			"node_position": {
+				"x": 0,
+				"y": 1160
+			},
+			"parameters": {
+				"width": 0.05
+			},
+			"seed_int": 0,
+			"type": "mwf_mix_smooth"
 		}
 	],
 	"parameters": {

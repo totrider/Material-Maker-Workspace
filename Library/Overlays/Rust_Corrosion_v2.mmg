@@ -559,6 +559,10 @@
 					"label": "Rust edge softness",
 					"linked_widgets": [
 						{
+							"node": "rg_softness",
+							"widget": "width"
+						},
+						{
 							"node": "rust",
 							"widget": "default_in2"
 						}
@@ -571,6 +575,10 @@
 				{
 					"label": "Patchiness",
 					"linked_widgets": [
+						{
+							"node": "rg_patchiness",
+							"widget": "sx"
+						},
 						{
 							"node": "rag_s",
 							"widget": "default_in2"
@@ -1347,6 +1355,30 @@
 				"blend_type": 0
 			},
 			"type": "blend"
+		},
+		{
+			"name": "rg_softness",
+			"node_position": {
+				"x": 0,
+				"y": 2440
+			},
+			"parameters": {
+				"width": 0.05
+			},
+			"seed_int": 0,
+			"type": "mwf_mix_smooth"
+		},
+		{
+			"name": "rg_patchiness",
+			"node_position": {
+				"x": 0,
+				"y": 2480
+			},
+			"parameters": {
+				"sx": 1.6
+			},
+			"seed_int": 0,
+			"type": "custom_uv"
 		}
 	],
 	"parameters": {

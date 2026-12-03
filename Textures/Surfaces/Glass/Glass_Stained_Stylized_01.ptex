@@ -268,6 +268,10 @@
 							"label": "Lead width",
 							"linked_widgets": [
 								{
+									"node": "rg_lead",
+									"widget": "width"
+								},
+								{
 									"node": "lead_cut",
 									"widget": "value"
 								}
@@ -280,6 +284,10 @@
 						{
 							"label": "Lead soft",
 							"linked_widgets": [
+								{
+									"node": "rg_soft",
+									"widget": "width"
+								},
 								{
 									"node": "lead_cut",
 									"widget": "width"
@@ -362,6 +370,30 @@
 					},
 					"seed": 14072.0,
 					"type": "gaussian_blur"
+				},
+				{
+					"name": "rg_lead",
+					"node_position": {
+						"x": 0,
+						"y": 880
+					},
+					"parameters": {
+						"width": 0.05
+					},
+					"seed_int": 0,
+					"type": "mwf_mix_smooth"
+				},
+				{
+					"name": "rg_soft",
+					"node_position": {
+						"x": 0,
+						"y": 920
+					},
+					"parameters": {
+						"width": 0.05
+					},
+					"seed_int": 0,
+					"type": "mwf_mix_smooth"
 				}
 			],
 			"parameters": {
@@ -989,7 +1021,7 @@
 				}
 			],
 			"label": "Export Standard",
-			"longdesc": "Export_Standard_v1. One PNG per connected input, unconnected write nothing: _Color (opaque; the Export node would blend alpha over white), _Opacity (only when connected; mm_bake_opacity folds it into Color's alpha), _NormalGL (OpenGL Y+), _Roughness, _Metallic, _Emission. Named after the saved project. File > Export with any target.",
+			"longdesc": "Export_Standard_v1. One PNG per connected input, unconnected write nothing: _Color (opaque), _Opacity (its own map, only when connected; mm_bake_opacity can optionally fold it into Color's alpha), _NormalGL (OpenGL Y+), _Roughness, _Metallic, _Emission. Named after the saved project. File > Export with any target.",
 			"name": "export_standard",
 			"node_position": {
 				"x": 606.929016113281,
@@ -1011,7 +1043,7 @@
 							"type": "rgba"
 						},
 						{
-							"longdesc": "Optional opacity, exported as _Opacity (mm_bake_opacity folds it into Color's alpha)",
+							"longdesc": "Optional opacity, exported as its own _Opacity map",
 							"name": "port1",
 							"shortdesc": "opacity",
 							"type": "f"

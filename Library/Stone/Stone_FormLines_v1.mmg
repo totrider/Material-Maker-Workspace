@@ -173,6 +173,10 @@
 					"label": "Panel columns",
 					"linked_widgets": [
 						{
+							"node": "rg_columns",
+							"widget": "repeat"
+						},
+						{
 							"node": "panels",
 							"widget": "columns"
 						}
@@ -198,6 +202,10 @@
 				{
 					"label": "Seam width",
 					"linked_widgets": [
+						{
+							"node": "rg_seam_width",
+							"widget": "width"
+						},
 						{
 							"node": "panels",
 							"widget": "mortar"
@@ -535,6 +543,30 @@
 				"op": 1
 			},
 			"type": "math"
+		},
+		{
+			"name": "rg_columns",
+			"node_position": {
+				"x": 0,
+				"y": 1120
+			},
+			"parameters": {
+				"repeat": 2
+			},
+			"seed_int": 0,
+			"type": "bricks"
+		},
+		{
+			"name": "rg_seam_width",
+			"node_position": {
+				"x": 0,
+				"y": 1160
+			},
+			"parameters": {
+				"width": 0.012
+			},
+			"seed_int": 0,
+			"type": "mwf_mix_smooth"
 		}
 	],
 	"parameters": {

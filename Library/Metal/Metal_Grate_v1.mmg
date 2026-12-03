@@ -345,6 +345,10 @@
 							"label": "Columns",
 							"linked_widgets": [
 								{
+									"node": "rg_columns",
+									"widget": "iterations"
+								},
+								{
 									"node": "gen",
 									"widget": "columns"
 								}
@@ -388,6 +392,10 @@
 							"label": "Gap width",
 							"linked_widgets": [
 								{
+									"node": "rg_gap",
+									"widget": "width"
+								},
+								{
 									"node": "g_c",
 									"widget": "default_in1"
 								}
@@ -400,6 +408,10 @@
 						{
 							"label": "Bevel",
 							"linked_widgets": [
+								{
+									"node": "rg_bevel",
+									"widget": "width"
+								},
 								{
 									"node": "b_c",
 									"widget": "default_in1"
@@ -612,6 +624,42 @@
 						"op": 2
 					},
 					"type": "math"
+				},
+				{
+					"name": "rg_columns",
+					"node_position": {
+						"x": 0,
+						"y": 1160
+					},
+					"parameters": {
+						"iterations": 6
+					},
+					"seed_int": 0,
+					"type": "bricks_uneven"
+				},
+				{
+					"name": "rg_gap",
+					"node_position": {
+						"x": 0,
+						"y": 1200
+					},
+					"parameters": {
+						"width": 0.0
+					},
+					"seed_int": 0,
+					"type": "mwf_mix_smooth"
+				},
+				{
+					"name": "rg_bevel",
+					"node_position": {
+						"x": 0,
+						"y": 1240
+					},
+					"parameters": {
+						"width": 0.03
+					},
+					"seed_int": 0,
+					"type": "mwf_mix_smooth"
 				}
 			],
 			"parameters": {

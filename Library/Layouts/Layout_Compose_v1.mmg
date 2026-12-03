@@ -571,6 +571,10 @@
 					"label": "Boundary gap",
 					"linked_widgets": [
 						{
+							"node": "rg_gap",
+							"widget": "width"
+						},
+						{
 							"node": "g_c",
 							"widget": "default_in1"
 						}
@@ -1067,6 +1071,18 @@
 				"op": 2
 			},
 			"type": "math"
+		},
+		{
+			"name": "rg_gap",
+			"node_position": {
+				"x": 0,
+				"y": 2080
+			},
+			"parameters": {
+				"width": 0.02
+			},
+			"seed_int": 0,
+			"type": "mwf_mix_smooth"
 		}
 	],
 	"parameters": {

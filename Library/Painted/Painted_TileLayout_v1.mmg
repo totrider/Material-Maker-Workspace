@@ -115,6 +115,10 @@
 					"label": "Columns",
 					"linked_widgets": [
 						{
+							"node": "rg_columns",
+							"widget": "iterations"
+						},
+						{
 							"node": "bricks",
 							"widget": "columns"
 						}
@@ -153,6 +157,10 @@
 				{
 					"label": "Gap width",
 					"linked_widgets": [
+						{
+							"node": "rg_mortar",
+							"widget": "width"
+						},
 						{
 							"node": "bricks",
 							"widget": "mortar"
@@ -272,6 +280,30 @@
 			},
 			"seed": 39837.0,
 			"type": "fill_to_random_grey2"
+		},
+		{
+			"name": "rg_columns",
+			"node_position": {
+				"x": 0,
+				"y": 880
+			},
+			"parameters": {
+				"iterations": 2.0
+			},
+			"seed_int": 0,
+			"type": "bricks_uneven"
+		},
+		{
+			"name": "rg_mortar",
+			"node_position": {
+				"x": 0,
+				"y": 920
+			},
+			"parameters": {
+				"width": 0.012
+			},
+			"seed_int": 0,
+			"type": "mwf_mix_smooth"
 		}
 	],
 	"parameters": {

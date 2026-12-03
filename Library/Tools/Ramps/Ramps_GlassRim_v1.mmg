@@ -193,6 +193,10 @@
 					"label": "Bands",
 					"linked_widgets": [
 						{
+							"node": "rg_bands",
+							"widget": "scale_y"
+						},
+						{
 							"node": "bands",
 							"widget": "steps"
 						}
@@ -396,6 +400,18 @@
 				}
 			},
 			"type": "colorize"
+		},
+		{
+			"name": "rg_bands",
+			"node_position": {
+				"x": 0,
+				"y": 880
+			},
+			"parameters": {
+				"scale_y": 256
+			},
+			"seed_int": 0,
+			"type": "noise_anisotropic"
 		}
 	],
 	"parameters": {

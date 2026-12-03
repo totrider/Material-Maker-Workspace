@@ -88,6 +88,10 @@
 					"label": "Density",
 					"linked_widgets": [
 						{
+							"node": "rg_density",
+							"widget": "count"
+						},
+						{
 							"node": "streak",
 							"widget": "scale_y"
 						}
@@ -323,6 +327,18 @@
 				"width": 0.12
 			},
 			"type": "tones_step"
+		},
+		{
+			"name": "rg_density",
+			"node_position": {
+				"x": 0,
+				"y": 840
+			},
+			"parameters": {
+				"count": 28
+			},
+			"seed_int": 0,
+			"type": "circle_splatter"
 		}
 	],
 	"parameters": {

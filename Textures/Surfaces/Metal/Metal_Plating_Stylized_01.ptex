@@ -572,6 +572,10 @@
 							"label": "Rivet inset",
 							"linked_widgets": [
 								{
+									"node": "rg_inset",
+									"widget": "width"
+								},
+								{
 									"node": "inset_c",
 									"widget": "default_in1"
 								}
@@ -584,6 +588,10 @@
 						{
 							"label": "Rivet size",
 							"linked_widgets": [
+								{
+									"node": "rg_rivet",
+									"widget": "width"
+								},
 								{
 									"node": "q",
 									"widget": "default_in2"
@@ -813,6 +821,10 @@
 									"label": "Columns",
 									"linked_widgets": [
 										{
+											"node": "rg_columns",
+											"widget": "iterations"
+										},
+										{
 											"node": "gen",
 											"widget": "columns"
 										}
@@ -856,6 +868,10 @@
 									"label": "Gap width",
 									"linked_widgets": [
 										{
+											"node": "rg_gap",
+											"widget": "width"
+										},
+										{
 											"node": "g_c",
 											"widget": "default_in1"
 										}
@@ -868,6 +884,10 @@
 								{
 									"label": "Bevel",
 									"linked_widgets": [
+										{
+											"node": "rg_bevel",
+											"widget": "width"
+										},
 										{
 											"node": "b_c",
 											"widget": "default_in1"
@@ -1080,6 +1100,42 @@
 								"op": 2
 							},
 							"type": "math"
+						},
+						{
+							"name": "rg_columns",
+							"node_position": {
+								"x": 0,
+								"y": 1160
+							},
+							"parameters": {
+								"iterations": 2
+							},
+							"seed_int": 0,
+							"type": "bricks_uneven"
+						},
+						{
+							"name": "rg_gap",
+							"node_position": {
+								"x": 0,
+								"y": 1200
+							},
+							"parameters": {
+								"width": 0.012
+							},
+							"seed_int": 0,
+							"type": "mwf_mix_smooth"
+						},
+						{
+							"name": "rg_bevel",
+							"node_position": {
+								"x": 0,
+								"y": 1240
+							},
+							"parameters": {
+								"width": 0.012
+							},
+							"seed_int": 0,
+							"type": "mwf_mix_smooth"
 						}
 					],
 					"parameters": {
@@ -1462,6 +1518,30 @@
 						"source": true
 					},
 					"type": "switch"
+				},
+				{
+					"name": "rg_inset",
+					"node_position": {
+						"x": 0,
+						"y": 1880
+					},
+					"parameters": {
+						"width": 0.05
+					},
+					"seed_int": 0,
+					"type": "mwf_mix_smooth"
+				},
+				{
+					"name": "rg_rivet",
+					"node_position": {
+						"x": 0,
+						"y": 1920
+					},
+					"parameters": {
+						"width": 0.018
+					},
+					"seed_int": 0,
+					"type": "mwf_mix_smooth"
 				}
 			],
 			"parameters": {
@@ -6292,6 +6372,10 @@
 							"label": "Amount",
 							"linked_widgets": [
 								{
+									"node": "rg_amount",
+									"widget": "brightness"
+								},
+								{
 									"node": "raw",
 									"widget": "default_in2"
 								}
@@ -6350,6 +6434,10 @@
 							"label": "Splotchiness",
 							"linked_widgets": [
 								{
+									"node": "rg_patchiness",
+									"widget": "sx"
+								},
+								{
 									"node": "p_s",
 									"widget": "default_in2"
 								}
@@ -6392,6 +6480,10 @@
 						{
 							"label": "Front softness",
 							"linked_widgets": [
+								{
+									"node": "rg_softness",
+									"widget": "width"
+								},
 								{
 									"node": "rust0",
 									"widget": "default_in2"
@@ -8889,6 +8981,42 @@
 						"blend_type": 0
 					},
 					"type": "blend"
+				},
+				{
+					"name": "rg_amount",
+					"node_position": {
+						"x": 0,
+						"y": 6680
+					},
+					"parameters": {
+						"brightness": -0.25
+					},
+					"seed_int": 0,
+					"type": "brightness_contrast"
+				},
+				{
+					"name": "rg_patchiness",
+					"node_position": {
+						"x": 0,
+						"y": 6720
+					},
+					"parameters": {
+						"sx": 2.2
+					},
+					"seed_int": 0,
+					"type": "custom_uv"
+				},
+				{
+					"name": "rg_softness",
+					"node_position": {
+						"x": 0,
+						"y": 6760
+					},
+					"parameters": {
+						"width": 0.05
+					},
+					"seed_int": 0,
+					"type": "mwf_mix_smooth"
 				}
 			],
 			"parameters": {

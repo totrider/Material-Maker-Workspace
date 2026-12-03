@@ -324,6 +324,10 @@
 					"label": "Count",
 					"linked_widgets": [
 						{
+							"node": "rg_count",
+							"widget": "sx"
+						},
+						{
 							"node": "n_c",
 							"widget": "default_in1"
 						}
@@ -751,6 +755,18 @@
 				"op": 2
 			},
 			"type": "math"
+		},
+		{
+			"name": "rg_count",
+			"node_position": {
+				"x": 0,
+				"y": 1880
+			},
+			"parameters": {
+				"sx": 12
+			},
+			"seed_int": 0,
+			"type": "beehive"
 		}
 	],
 	"parameters": {

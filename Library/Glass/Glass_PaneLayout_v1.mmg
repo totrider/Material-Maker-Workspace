@@ -136,6 +136,10 @@
 					"label": "Lead width",
 					"linked_widgets": [
 						{
+							"node": "rg_lead",
+							"widget": "width"
+						},
+						{
 							"node": "lead_cut",
 							"widget": "value"
 						}
@@ -148,6 +152,10 @@
 				{
 					"label": "Lead soft",
 					"linked_widgets": [
+						{
+							"node": "rg_soft",
+							"widget": "width"
+						},
 						{
 							"node": "lead_cut",
 							"widget": "width"
@@ -226,6 +234,30 @@
 				"param3": false
 			},
 			"type": "gaussian_blur"
+		},
+		{
+			"name": "rg_lead",
+			"node_position": {
+				"x": 0,
+				"y": 880
+			},
+			"parameters": {
+				"width": 0.05
+			},
+			"seed_int": 0,
+			"type": "mwf_mix_smooth"
+		},
+		{
+			"name": "rg_soft",
+			"node_position": {
+				"x": 0,
+				"y": 920
+			},
+			"parameters": {
+				"width": 0.02
+			},
+			"seed_int": 0,
+			"type": "mwf_mix_smooth"
 		}
 	],
 	"parameters": {

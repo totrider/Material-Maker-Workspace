@@ -2628,6 +2628,10 @@
 					"label": "Length",
 					"linked_widgets": [
 						{
+							"node": "rg_len",
+							"widget": "sx"
+						},
+						{
 							"node": "len_s",
 							"widget": "default_in1"
 						}
@@ -2640,6 +2644,10 @@
 				{
 					"label": "Width",
 					"linked_widgets": [
+						{
+							"node": "rg_width",
+							"widget": "s"
+						},
 						{
 							"node": "lw_s",
 							"widget": "default_in1"
@@ -6508,6 +6516,30 @@
 				"op": 1
 			},
 			"type": "math"
+		},
+		{
+			"name": "rg_len",
+			"node_position": {
+				"x": 0,
+				"y": 11360
+			},
+			"parameters": {
+				"sx": 1.0
+			},
+			"seed_int": 0,
+			"type": "custom_uv"
+		},
+		{
+			"name": "rg_width",
+			"node_position": {
+				"x": 0,
+				"y": 11400
+			},
+			"parameters": {
+				"s": 1.0
+			},
+			"seed_int": 0,
+			"type": "tex3d_scale"
 		}
 	],
 	"parameters": {

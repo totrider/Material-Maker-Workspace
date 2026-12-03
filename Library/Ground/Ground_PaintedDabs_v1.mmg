@@ -1187,6 +1187,10 @@
 					"label": "Dark patches squash",
 					"linked_widgets": [
 						{
+							"node": "rg_p1_aspect",
+							"widget": "contrast"
+						},
+						{
 							"node": "p1_sq0",
 							"widget": "scale_y"
 						},
@@ -1388,6 +1392,10 @@
 					"label": "Mid dabs squash",
 					"linked_widgets": [
 						{
+							"node": "rg_p2_aspect",
+							"widget": "contrast"
+						},
+						{
 							"node": "p2_sq0",
 							"widget": "scale_y"
 						},
@@ -1588,6 +1596,10 @@
 				{
 					"label": "Light dabs squash",
 					"linked_widgets": [
+						{
+							"node": "rg_p3_aspect",
+							"widget": "contrast"
+						},
 						{
 							"node": "p3_sq0",
 							"widget": "scale_y"
@@ -3731,6 +3743,42 @@
 				"op": 0
 			},
 			"type": "math"
+		},
+		{
+			"name": "rg_p1_aspect",
+			"node_position": {
+				"x": 0,
+				"y": 6040
+			},
+			"parameters": {
+				"contrast": 0.7
+			},
+			"seed_int": 0,
+			"type": "brightness_contrast"
+		},
+		{
+			"name": "rg_p2_aspect",
+			"node_position": {
+				"x": 0,
+				"y": 6080
+			},
+			"parameters": {
+				"contrast": 0.7
+			},
+			"seed_int": 0,
+			"type": "brightness_contrast"
+		},
+		{
+			"name": "rg_p3_aspect",
+			"node_position": {
+				"x": 0,
+				"y": 6120
+			},
+			"parameters": {
+				"contrast": 0.7
+			},
+			"seed_int": 0,
+			"type": "brightness_contrast"
 		}
 	],
 	"parameters": {

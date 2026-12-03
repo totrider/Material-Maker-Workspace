@@ -469,6 +469,10 @@
 					"label": "Chisel strokes",
 					"linked_widgets": [
 						{
+							"node": "rg_chisel_amount",
+							"widget": "width"
+						},
+						{
 							"node": "chisel_s",
 							"widget": "default_in2"
 						}
@@ -550,6 +554,10 @@
 				{
 					"label": "Chip size",
 					"linked_widgets": [
+						{
+							"node": "rg_chip_size",
+							"widget": "sx"
+						},
 						{
 							"node": "chip_cap",
 							"widget": "default_in1"
@@ -1694,6 +1702,30 @@
 				"op": 13
 			},
 			"type": "math"
+		},
+		{
+			"name": "rg_chisel_amount",
+			"node_position": {
+				"x": 0,
+				"y": 2320
+			},
+			"parameters": {
+				"width": 0.04
+			},
+			"seed_int": 0,
+			"type": "mwf_mix_smooth"
+		},
+		{
+			"name": "rg_chip_size",
+			"node_position": {
+				"x": 0,
+				"y": 2360
+			},
+			"parameters": {
+				"sx": 1.0
+			},
+			"seed_int": 0,
+			"type": "custom_uv"
 		}
 	],
 	"parameters": {
