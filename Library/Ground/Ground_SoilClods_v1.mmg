@@ -1,0 +1,1295 @@
+{
+	"connections": [
+		{
+			"from": "vor",
+			"from_port": 3,
+			"to": "rand",
+			"to_port": 0
+		},
+		{
+			"from": "vor",
+			"from_port": 1,
+			"to": "wob_e",
+			"to_port": 0
+		},
+		{
+			"from": "rand",
+			"from_port": 0,
+			"to": "wob_r",
+			"to_port": 0
+		},
+		{
+			"from": "wob_e",
+			"from_port": 0,
+			"to": "d0",
+			"to_port": 0
+		},
+		{
+			"from": "d0",
+			"from_port": 0,
+			"to": "dome0",
+			"to_port": 0
+		},
+		{
+			"from": "dome0",
+			"from_port": 0,
+			"to": "dome_bl",
+			"to_port": 0
+		},
+		{
+			"from": "mott",
+			"from_port": 0,
+			"to": "mott_s",
+			"to_port": 0
+		},
+		{
+			"from": "dome_bl",
+			"from_port": 0,
+			"to": "dome",
+			"to_port": 0
+		},
+		{
+			"from": "mott_s",
+			"from_port": 0,
+			"to": "dome",
+			"to_port": 1
+		},
+		{
+			"from": "wob_r",
+			"from_port": 0,
+			"to": "lv",
+			"to_port": 0
+		},
+		{
+			"from": "dome",
+			"from_port": 0,
+			"to": "ht0",
+			"to_port": 0
+		},
+		{
+			"from": "ht0",
+			"from_port": 0,
+			"to": "ht",
+			"to_port": 0
+		},
+		{
+			"from": "lv",
+			"from_port": 0,
+			"to": "ht",
+			"to_port": 1
+		},
+		{
+			"from": "dome",
+			"from_port": 0,
+			"to": "nudge",
+			"to_port": 0
+		},
+		{
+			"from": "dome",
+			"from_port": 0,
+			"to": "slope",
+			"to_port": 0
+		},
+		{
+			"from": "nudge",
+			"from_port": 0,
+			"to": "slope",
+			"to_port": 1
+		},
+		{
+			"from": "slope",
+			"from_port": 0,
+			"to": "hi0",
+			"to_port": 0
+		},
+		{
+			"from": "slope",
+			"from_port": 0,
+			"to": "sh0",
+			"to_port": 0
+		},
+		{
+			"from": "wob_r",
+			"from_port": 0,
+			"to": "tone0",
+			"to_port": 0
+		},
+		{
+			"from": "dome",
+			"from_port": 0,
+			"to": "tone1",
+			"to_port": 0
+		},
+		{
+			"from": "tone0",
+			"from_port": 0,
+			"to": "tone",
+			"to_port": 0
+		},
+		{
+			"from": "tone1",
+			"from_port": 0,
+			"to": "tone",
+			"to_port": 1
+		},
+		{
+			"from": "tone",
+			"from_port": 0,
+			"to": "ramp",
+			"to_port": 0
+		},
+		{
+			"from": "hi_col",
+			"from_port": 0,
+			"to": "b_hi",
+			"to_port": 0
+		},
+		{
+			"from": "ramp",
+			"from_port": 0,
+			"to": "b_hi",
+			"to_port": 1
+		},
+		{
+			"from": "hi0",
+			"from_port": 0,
+			"to": "b_hi",
+			"to_port": 2
+		},
+		{
+			"from": "sh_col",
+			"from_port": 0,
+			"to": "b_sh",
+			"to_port": 0
+		},
+		{
+			"from": "b_hi",
+			"from_port": 0,
+			"to": "b_sh",
+			"to_port": 1
+		},
+		{
+			"from": "sh0",
+			"from_port": 0,
+			"to": "b_sh",
+			"to_port": 2
+		},
+		{
+			"from": "wob_e",
+			"from_port": 0,
+			"to": "cr0",
+			"to_port": 0
+		},
+		{
+			"from": "cr0",
+			"from_port": 0,
+			"to": "crack",
+			"to_port": 1
+		},
+		{
+			"from": "crack_col",
+			"from_port": 0,
+			"to": "b_cr",
+			"to_port": 0
+		},
+		{
+			"from": "b_sh",
+			"from_port": 0,
+			"to": "b_cr",
+			"to_port": 1
+		},
+		{
+			"from": "crack",
+			"from_port": 0,
+			"to": "b_cr",
+			"to_port": 2
+		},
+		{
+			"from": "b_cr",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "ht",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		}
+	],
+	"label": "Ground Soil Clods v1",
+	"longdesc": "Hand-painted soil: irregular rounded clods of earth with wobbly outlines, each lit from the upper left, separated by dark cracks, with a random tone and height per clod. Outputs Colour and Height.",
+	"name": "ground_soilclods_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 2000,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Clod colour",
+					"name": "out0",
+					"shortdesc": "Colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Clod height",
+					"name": "out1",
+					"shortdesc": "Height",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"crack_s": 0.75,
+				"crack_w": 8.0,
+				"hi_c": {
+					"a": 1,
+					"b": 0.3,
+					"g": 0.42,
+					"r": 0.62,
+					"type": "Color"
+				},
+				"light": 0.55,
+				"ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.075,
+							"g": 0.11,
+							"pos": 0.0,
+							"r": 0.2
+						},
+						{
+							"a": 1,
+							"b": 0.11,
+							"g": 0.17,
+							"pos": 0.3333333333333333,
+							"r": 0.3
+						},
+						{
+							"a": 1,
+							"b": 0.15,
+							"g": 0.23,
+							"pos": 0.6666666666666666,
+							"r": 0.4
+						},
+						{
+							"a": 1,
+							"b": 0.19,
+							"g": 0.29,
+							"pos": 1.0,
+							"r": 0.48
+						}
+					],
+					"type": "Gradient"
+				},
+				"rand": 0.9,
+				"round": 0.6,
+				"scale": 7,
+				"sec_clods": 0,
+				"sec_light": 0,
+				"shade": 0.5,
+				"wob": 0.45
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Clods",
+					"name": "sec_clods",
+					"shortdesc": "Clods",
+					"type": "section"
+				},
+				{
+					"label": "Clod count",
+					"linked_widgets": [
+						{
+							"node": "vor",
+							"widget": "scale_x"
+						},
+						{
+							"node": "vor",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Clods across the texture (whole numbers tile; lower = bigger clods)",
+					"name": "scale",
+					"shortdesc": "Clod count",
+					"type": "linked_control"
+				},
+				{
+					"label": "Irregularity",
+					"linked_widgets": [
+						{
+							"node": "vor",
+							"widget": "randomness"
+						}
+					],
+					"longdesc": "How irregular the clod layout is (0 = even grid, 1 = fully random)",
+					"name": "rand",
+					"shortdesc": "Irregularity",
+					"type": "linked_control"
+				},
+				{
+					"label": "Outline wobble",
+					"linked_widgets": [
+						{
+							"node": "wob_e",
+							"widget": "amount"
+						},
+						{
+							"node": "wob_r",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "How much the clod outlines wobble",
+					"name": "wob",
+					"shortdesc": "Outline wobble",
+					"type": "linked_control"
+				},
+				{
+					"label": "Roundness",
+					"linked_widgets": [
+						{
+							"node": "dome",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Shape of the clod dome (lower = flatter top, steeper sides)",
+					"name": "round",
+					"shortdesc": "Roundness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Clod colours",
+					"linked_widgets": [
+						{
+							"node": "ramp",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "Clod base colours, dark to light",
+					"name": "ramp",
+					"shortdesc": "Clod colours",
+					"type": "linked_control"
+				},
+				{
+					"label": "Light and cracks",
+					"name": "sec_light",
+					"shortdesc": "Light and cracks",
+					"type": "section"
+				},
+				{
+					"label": "Light strength",
+					"linked_widgets": [
+						{
+							"node": "b_hi",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "Strength of the light and shade on each clod",
+					"name": "light",
+					"shortdesc": "Light strength",
+					"type": "linked_control"
+				},
+				{
+					"label": "Shade strength",
+					"linked_widgets": [
+						{
+							"node": "b_sh",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "Strength of the shaded side of each clod",
+					"name": "shade",
+					"shortdesc": "Shade strength",
+					"type": "linked_control"
+				},
+				{
+					"label": "Light colour",
+					"linked_widgets": [
+						{
+							"node": "hi_col",
+							"widget": "color"
+						}
+					],
+					"longdesc": "Colour of the lit side",
+					"name": "hi_c",
+					"shortdesc": "Light colour",
+					"type": "linked_control"
+				},
+				{
+					"label": "Crack width",
+					"linked_widgets": [
+						{
+							"node": "cr0",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Width of the dark cracks between clods (higher = thinner)",
+					"name": "crack_w",
+					"shortdesc": "Crack width",
+					"type": "linked_control"
+				},
+				{
+					"label": "Crack strength",
+					"linked_widgets": [
+						{
+							"node": "b_cr",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "Darkness of the cracks",
+					"name": "crack_s",
+					"shortdesc": "Crack strength",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "vor",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"intensity": 1,
+				"randomness": 0.9,
+				"scale_x": 7,
+				"scale_y": 7,
+				"stretch_x": 1,
+				"stretch_y": 1
+			},
+			"type": "voronoi"
+		},
+		{
+			"name": "rand",
+			"node_position": {
+				"x": 260,
+				"y": 0
+			},
+			"parameters": {
+				"edgecolor": 0.5
+			},
+			"type": "fill_to_random_grey"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 0
+				},
+				{
+					"from": "noise",
+					"from_port": 0,
+					"to": "strength",
+					"to_port": 0
+				},
+				{
+					"from": "strength",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 1
+				},
+				{
+					"from": "warp",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Warp Wobble v1",
+			"longdesc": "Hand-drawn wobble: bends the edges of any input with soft low-frequency noise. Tileable.",
+			"name": "wob_e",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Image to wobble",
+							"name": "port0",
+							"shortdesc": "Image",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Wobbled image",
+							"name": "out0",
+							"shortdesc": "Wobbled",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"amount": 0.45,
+						"scale": 5
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Amount",
+							"linked_widgets": [
+								{
+									"node": "strength",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "How far edges are pushed (0 = straight; 0.12 is a visible hand-drawn wobble; 0.05 is subtle)",
+							"name": "amount",
+							"shortdesc": "Amount",
+							"type": "linked_control"
+						},
+						{
+							"label": "Scale",
+							"linked_widgets": [
+								{
+									"node": "noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Size of the wobbles (whole numbers keep it tileable; larger = tighter, and stronger)",
+							"name": "scale",
+							"shortdesc": "Scale",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "noise",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 2,
+						"noise": 1,
+						"offset": 0,
+						"persistence": 0.35,
+						"scale_x": 5,
+						"scale_y": 5
+					},
+					"type": "fbm2"
+				},
+				{
+					"name": "strength",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.45,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "warp",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount": 0.02,
+						"mode": 0
+					},
+					"type": "warp2"
+				}
+			],
+			"parameters": {
+				"amount": 0.45,
+				"scale": 5
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Warp Wobble v1",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 0
+				},
+				{
+					"from": "noise",
+					"from_port": 0,
+					"to": "strength",
+					"to_port": 0
+				},
+				{
+					"from": "strength",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 1
+				},
+				{
+					"from": "warp",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Warp Wobble v1",
+			"longdesc": "Hand-drawn wobble: bends the edges of any input with soft low-frequency noise. Tileable.",
+			"name": "wob_r",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Image to wobble",
+							"name": "port0",
+							"shortdesc": "Image",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Wobbled image",
+							"name": "out0",
+							"shortdesc": "Wobbled",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"amount": 0.45,
+						"scale": 5
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Amount",
+							"linked_widgets": [
+								{
+									"node": "strength",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "How far edges are pushed (0 = straight; 0.12 is a visible hand-drawn wobble; 0.05 is subtle)",
+							"name": "amount",
+							"shortdesc": "Amount",
+							"type": "linked_control"
+						},
+						{
+							"label": "Scale",
+							"linked_widgets": [
+								{
+									"node": "noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Size of the wobbles (whole numbers keep it tileable; larger = tighter, and stronger)",
+							"name": "scale",
+							"shortdesc": "Scale",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "noise",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 2,
+						"noise": 1,
+						"offset": 0,
+						"persistence": 0.35,
+						"scale_x": 5,
+						"scale_y": 5
+					},
+					"type": "fbm2"
+				},
+				{
+					"name": "strength",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.45,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "warp",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount": 0.02,
+						"mode": 0
+					},
+					"type": "warp2"
+				}
+			],
+			"parameters": {
+				"amount": 0.45,
+				"scale": 5
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Warp Wobble v1",
+			"type": "graph"
+		},
+		{
+			"name": "d0",
+			"node_position": {
+				"x": 1040,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 4.0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "dome0",
+			"node_position": {
+				"x": 1300,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.6,
+				"op": 6
+			},
+			"type": "math"
+		},
+		{
+			"name": "dome_bl",
+			"node_position": {
+				"x": 1560,
+				"y": 0
+			},
+			"parameters": {
+				"param0": 9,
+				"param1": 9,
+				"param2": 0,
+				"param3": true
+			},
+			"type": "gaussian_blur"
+		},
+		{
+			"name": "mott",
+			"node_position": {
+				"x": 1820,
+				"y": 0
+			},
+			"parameters": {
+				"iterations": 3,
+				"noise": 1,
+				"persistence": 0.55,
+				"scale_x": 14,
+				"scale_y": 14
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "mott_s",
+			"node_position": {
+				"x": 2080,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.16,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "dome",
+			"node_position": {
+				"x": 2340,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "lv",
+			"node_position": {
+				"x": 2600,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.3,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "ht0",
+			"node_position": {
+				"x": 2860,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.7,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "ht",
+			"node_position": {
+				"x": 3120,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "nudge",
+			"node_position": {
+				"x": 3380,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 0,
+				"scale_x": 1,
+				"scale_y": 1,
+				"translate_x": 0.012,
+				"translate_y": 0.012
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "slope",
+			"node_position": {
+				"x": 3640,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "hi0",
+			"node_position": {
+				"x": 3900,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 14.0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "sh0",
+			"node_position": {
+				"x": 4160,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": -14.0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "tone0",
+			"node_position": {
+				"x": 4420,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.7,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "tone1",
+			"node_position": {
+				"x": 4680,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.3,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "tone",
+			"node_position": {
+				"x": 4940,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "ramp",
+			"node_position": {
+				"x": 5200,
+				"y": 0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.075,
+							"g": 0.11,
+							"pos": 0.0,
+							"r": 0.2
+						},
+						{
+							"a": 1,
+							"b": 0.11,
+							"g": 0.17,
+							"pos": 0.3333333333333333,
+							"r": 0.3
+						},
+						{
+							"a": 1,
+							"b": 0.15,
+							"g": 0.23,
+							"pos": 0.6666666666666666,
+							"r": 0.4
+						},
+						{
+							"a": 1,
+							"b": 0.19,
+							"g": 0.29,
+							"pos": 1.0,
+							"r": 0.48
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"type": "colorize"
+		},
+		{
+			"name": "hi_col",
+			"node_position": {
+				"x": 5460,
+				"y": 0
+			},
+			"parameters": {
+				"color": {
+					"a": 1,
+					"b": 0.3,
+					"g": 0.42,
+					"r": 0.62,
+					"type": "Color"
+				}
+			},
+			"type": "uniform"
+		},
+		{
+			"name": "sh_col",
+			"node_position": {
+				"x": 5720,
+				"y": 0
+			},
+			"parameters": {
+				"color": {
+					"a": 1,
+					"b": 0.035,
+					"g": 0.05,
+					"r": 0.1,
+					"type": "Color"
+				}
+			},
+			"type": "uniform"
+		},
+		{
+			"name": "crack_col",
+			"node_position": {
+				"x": 5980,
+				"y": 0
+			},
+			"parameters": {
+				"color": {
+					"a": 1,
+					"b": 0.03,
+					"g": 0.045,
+					"r": 0.09,
+					"type": "Color"
+				}
+			},
+			"type": "uniform"
+		},
+		{
+			"name": "b_hi",
+			"node_position": {
+				"x": 6240,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 0.55,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "b_sh",
+			"node_position": {
+				"x": 6500,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 0.5,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "cr0",
+			"node_position": {
+				"x": 6760,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 8.0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "crack",
+			"node_position": {
+				"x": 7020,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 1.0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "b_cr",
+			"node_position": {
+				"x": 7280,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 0.9,
+				"blend_type": 0
+			},
+			"type": "blend"
+		}
+	],
+	"parameters": {
+		"crack_s": 0.75,
+		"crack_w": 8.0,
+		"hi_c": {
+			"a": 1,
+			"b": 0.3,
+			"g": 0.42,
+			"r": 0.62,
+			"type": "Color"
+		},
+		"light": 0.55,
+		"ramp": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.075,
+					"g": 0.11,
+					"pos": 0.0,
+					"r": 0.2
+				},
+				{
+					"a": 1,
+					"b": 0.11,
+					"g": 0.17,
+					"pos": 0.3333333333333333,
+					"r": 0.3
+				},
+				{
+					"a": 1,
+					"b": 0.15,
+					"g": 0.23,
+					"pos": 0.6666666666666666,
+					"r": 0.4
+				},
+				{
+					"a": 1,
+					"b": 0.19,
+					"g": 0.29,
+					"pos": 1.0,
+					"r": 0.48
+				}
+			],
+			"type": "Gradient"
+		},
+		"rand": 0.9,
+		"round": 0.6,
+		"scale": 7,
+		"sec_clods": 0,
+		"sec_light": 0,
+		"shade": 0.5,
+		"wob": 0.45
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Ground Soil Clods v1",
+	"type": "graph"
+}
