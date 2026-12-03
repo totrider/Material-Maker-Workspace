@@ -310,12 +310,6 @@
 					"to_port": 0
 				},
 				{
-					"from": "chip_wob",
-					"from_port": 0,
-					"to": "chip_t",
-					"to_port": 0
-				},
-				{
 					"from": "chip_dn",
 					"from_port": 0,
 					"to": "chip_dm",
@@ -367,6 +361,18 @@
 					"from": "chip_x2",
 					"from_port": 0,
 					"to": "chip_s",
+					"to_port": 0
+				},
+				{
+					"from": "chip_wob",
+					"from_port": 0,
+					"to": "chip_sz",
+					"to_port": 0
+				},
+				{
+					"from": "chip_sz",
+					"from_port": 0,
+					"to": "chip_t",
 					"to_port": 0
 				}
 			],
@@ -437,6 +443,7 @@
 						"chip_organic": 0.01,
 						"chip_rough": 0.15,
 						"chip_scale": 21.0,
+						"chip_size": 1.0,
 						"chip_soft": 0.15,
 						"chips_on": 1,
 						"chisel_amount": 0.04,
@@ -643,6 +650,19 @@
 							"longdesc": "Number of chip spots across the texture (higher = more, smaller chips; lower = fewer, larger ones). The outline wobble follows it.",
 							"name": "chip_scale",
 							"shortdesc": "Chip count",
+							"type": "linked_control"
+						},
+						{
+							"label": "Chip size",
+							"linked_widgets": [
+								{
+									"node": "chip_sz",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "How large each chip is, without changing how many there are (1 = default, higher = larger chips)",
+							"name": "chip_size",
+							"shortdesc": "Chip size",
 							"type": "linked_control"
 						},
 						{
@@ -1723,6 +1743,20 @@
 						"op": 2
 					},
 					"type": "math"
+				},
+				{
+					"name": "chip_sz",
+					"node_position": {
+						"x": 0,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 1.0,
+						"op": 2
+					},
+					"type": "math"
 				}
 			],
 			"parameters": {
@@ -1731,6 +1765,7 @@
 				"chip_organic": 0.01,
 				"chip_rough": 0.15,
 				"chip_scale": 21.0,
+				"chip_size": 1.0,
 				"chip_soft": 0.15,
 				"chips_on": 1,
 				"chisel_amount": 0.04,
