@@ -1,0 +1,1902 @@
+{
+	"connections": [
+		{
+			"from": "rb",
+			"from_port": 0,
+			"to": "rb_ramp",
+			"to_port": 0
+		},
+		{
+			"from": "rb_ramp",
+			"from_port": 0,
+			"to": "rb_mix",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "rb_mix",
+			"to_port": 1
+		},
+		{
+			"from": "disc",
+			"from_port": 0,
+			"to": "fl1",
+			"to_port": 0
+		},
+		{
+			"from": "fl1",
+			"from_port": 1,
+			"to": "fl1_d",
+			"to_port": 0
+		},
+		{
+			"from": "fl1_d",
+			"from_port": 0,
+			"to": "fl1_c",
+			"to_port": 0
+		},
+		{
+			"from": "fl1_c",
+			"from_port": 0,
+			"to": "fl1_b",
+			"to_port": 0
+		},
+		{
+			"from": "rb_mix",
+			"from_port": 0,
+			"to": "fl1_b",
+			"to_port": 1
+		},
+		{
+			"from": "fl1",
+			"from_port": 0,
+			"to": "fl1_b",
+			"to_port": 2
+		},
+		{
+			"from": "disc",
+			"from_port": 0,
+			"to": "fl2",
+			"to_port": 0
+		},
+		{
+			"from": "fl2",
+			"from_port": 1,
+			"to": "fl2_d",
+			"to_port": 0
+		},
+		{
+			"from": "fl2_d",
+			"from_port": 0,
+			"to": "fl2_c",
+			"to_port": 0
+		},
+		{
+			"from": "fl2_c",
+			"from_port": 0,
+			"to": "fl2_b",
+			"to_port": 0
+		},
+		{
+			"from": "fl1_b",
+			"from_port": 0,
+			"to": "fl2_b",
+			"to_port": 1
+		},
+		{
+			"from": "fl2",
+			"from_port": 0,
+			"to": "fl2_b",
+			"to_port": 2
+		},
+		{
+			"from": "disc_soft",
+			"from_port": 0,
+			"to": "lf0",
+			"to_port": 0
+		},
+		{
+			"from": "disc_soft",
+			"from_port": 0,
+			"to": "lf1",
+			"to_port": 0
+		},
+		{
+			"from": "disc_soft",
+			"from_port": 0,
+			"to": "lf2",
+			"to_port": 0
+		},
+		{
+			"from": "lf0",
+			"from_port": 0,
+			"to": "cl_a",
+			"to_port": 0
+		},
+		{
+			"from": "lf1",
+			"from_port": 0,
+			"to": "cl_a",
+			"to_port": 1
+		},
+		{
+			"from": "cl_a",
+			"from_port": 0,
+			"to": "cl_m",
+			"to_port": 0
+		},
+		{
+			"from": "lf2",
+			"from_port": 0,
+			"to": "cl_m",
+			"to_port": 1
+		},
+		{
+			"from": "cl_m",
+			"from_port": 0,
+			"to": "clover",
+			"to_port": 0
+		},
+		{
+			"from": "clover",
+			"from_port": 1,
+			"to": "clover_d",
+			"to_port": 0
+		},
+		{
+			"from": "clover",
+			"from_port": 0,
+			"to": "cl_t0",
+			"to_port": 0
+		},
+		{
+			"from": "clover_d",
+			"from_port": 0,
+			"to": "cl_t1",
+			"to_port": 0
+		},
+		{
+			"from": "cl_t0",
+			"from_port": 0,
+			"to": "cl_t",
+			"to_port": 0
+		},
+		{
+			"from": "cl_t1",
+			"from_port": 0,
+			"to": "cl_t",
+			"to_port": 1
+		},
+		{
+			"from": "cl_t",
+			"from_port": 0,
+			"to": "cl_c",
+			"to_port": 0
+		},
+		{
+			"from": "disc",
+			"from_port": 0,
+			"to": "flower",
+			"to_port": 0
+		},
+		{
+			"from": "flower",
+			"from_port": 1,
+			"to": "flower_d",
+			"to_port": 0
+		},
+		{
+			"from": "flower_d",
+			"from_port": 0,
+			"to": "fw_c",
+			"to_port": 0
+		},
+		{
+			"from": "clover",
+			"from_port": 0,
+			"to": "st_m",
+			"to_port": 0
+		},
+		{
+			"from": "flower",
+			"from_port": 0,
+			"to": "st_m",
+			"to_port": 1
+		},
+		{
+			"from": "sh_blur",
+			"from_port": 0,
+			"to": "sh_k",
+			"to_port": 0
+		},
+		{
+			"from": "st_m",
+			"from_port": 0,
+			"to": "sh_shift",
+			"to_port": 0
+		},
+		{
+			"from": "sh_shift",
+			"from_port": 0,
+			"to": "sh_blur",
+			"to_port": 0
+		},
+		{
+			"from": "sh_col",
+			"from_port": 0,
+			"to": "sh_b",
+			"to_port": 0
+		},
+		{
+			"from": "fl2_b",
+			"from_port": 0,
+			"to": "sh_b",
+			"to_port": 1
+		},
+		{
+			"from": "sh_k",
+			"from_port": 0,
+			"to": "sh_b",
+			"to_port": 2
+		},
+		{
+			"from": "cl_c",
+			"from_port": 0,
+			"to": "cl_b",
+			"to_port": 0
+		},
+		{
+			"from": "sh_b",
+			"from_port": 0,
+			"to": "cl_b",
+			"to_port": 1
+		},
+		{
+			"from": "clover",
+			"from_port": 0,
+			"to": "cl_b",
+			"to_port": 2
+		},
+		{
+			"from": "fw_c",
+			"from_port": 0,
+			"to": "fw_b",
+			"to_port": 0
+		},
+		{
+			"from": "cl_b",
+			"from_port": 0,
+			"to": "fw_b",
+			"to_port": 1
+		},
+		{
+			"from": "flower",
+			"from_port": 0,
+			"to": "fw_b",
+			"to_port": 2
+		},
+		{
+			"from": "fw_b",
+			"from_port": 0,
+			"to": "grade_hsv",
+			"to_port": 0
+		},
+		{
+			"from": "grade_hsv",
+			"from_port": 0,
+			"to": "grade_bc",
+			"to_port": 0
+		},
+		{
+			"from": "grade_bc",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "fl1",
+			"from_port": 0,
+			"to": "hf",
+			"to_port": 0
+		},
+		{
+			"from": "clover",
+			"from_port": 0,
+			"to": "hc",
+			"to_port": 0
+		},
+		{
+			"from": "flower",
+			"from_port": 0,
+			"to": "hw",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "h1",
+			"to_port": 0
+		},
+		{
+			"from": "hf",
+			"from_port": 0,
+			"to": "h1",
+			"to_port": 1
+		},
+		{
+			"from": "h1",
+			"from_port": 0,
+			"to": "h2",
+			"to_port": 0
+		},
+		{
+			"from": "hc",
+			"from_port": 0,
+			"to": "h2",
+			"to_port": 1
+		},
+		{
+			"from": "h2",
+			"from_port": 0,
+			"to": "h3",
+			"to_port": 0
+		},
+		{
+			"from": "hw",
+			"from_port": 0,
+			"to": "h3",
+			"to_port": 1
+		},
+		{
+			"from": "h3",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		}
+	],
+	"label": "Ground Grass Detail v1",
+	"longdesc": "Hand-painted detail laid over a grass colour: light and dark flecks (small leaf dabs), clover patches and tiny flowers with a soft drop shadow, a very soft light/dark drift that breaks up repeats, and a final grade (hue, saturation, brightness, contrast). Every stamp layer has its own amount (0 = off) and count. Outputs the finished colour and the height with the raised stamps added.",
+	"name": "ground_grassdetail_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Grass colour",
+					"name": "port0",
+					"shortdesc": "Colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Height for the normal map",
+					"name": "port1",
+					"shortdesc": "Height",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 2000,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Colour with the detail",
+					"name": "out0",
+					"shortdesc": "Colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Height with the detail relief",
+					"name": "out1",
+					"shortdesc": "Height",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"bright": 0,
+				"cl_amt": 0.8,
+				"cl_col": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.14,
+							"g": 0.28,
+							"pos": 0.0,
+							"r": 0.06
+						},
+						{
+							"a": 1,
+							"b": 0.2,
+							"g": 0.5,
+							"pos": 0.3333333333333333,
+							"r": 0.16
+						},
+						{
+							"a": 1,
+							"b": 0.3,
+							"g": 0.72,
+							"pos": 0.6666666666666666,
+							"r": 0.4
+						},
+						{
+							"a": 1,
+							"b": 0.42,
+							"g": 0.86,
+							"pos": 1.0,
+							"r": 0.62
+						}
+					],
+					"type": "Gradient"
+				},
+				"cl_h": 0.12,
+				"cl_n": 6,
+				"cl_s": 0.075,
+				"contrast": 1,
+				"fl1_amt": 0.45,
+				"fl1_col": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.26,
+							"g": 0.8,
+							"pos": 0.0,
+							"r": 0.62
+						},
+						{
+							"a": 1,
+							"b": 0.42,
+							"g": 0.93,
+							"pos": 0.5,
+							"r": 0.85
+						},
+						{
+							"a": 1,
+							"b": 0.6,
+							"g": 0.98,
+							"pos": 1.0,
+							"r": 0.96
+						}
+					],
+					"type": "Gradient"
+				},
+				"fl1_n": 26,
+				"fl1_s": 0.05,
+				"fl2_amt": 0.35,
+				"fl2_col": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.1,
+							"g": 0.2,
+							"pos": 0.0,
+							"r": 0.04
+						},
+						{
+							"a": 1,
+							"b": 0.12,
+							"g": 0.32,
+							"pos": 0.5,
+							"r": 0.1
+						},
+						{
+							"a": 1,
+							"b": 0.14,
+							"g": 0.4,
+							"pos": 1.0,
+							"r": 0.18
+						}
+					],
+					"type": "Gradient"
+				},
+				"fl2_n": 20,
+				"fl2_s": 0.06,
+				"fw_amt": 0.95,
+				"fw_col": {
+					"interpolation": 0,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.92,
+							"g": 0.97,
+							"pos": 0.0,
+							"r": 0.98
+						},
+						{
+							"a": 1,
+							"b": 0.25,
+							"g": 0.86,
+							"pos": 0.5,
+							"r": 0.98
+						},
+						{
+							"a": 1,
+							"b": 0.84,
+							"g": 0.72,
+							"pos": 1.0,
+							"r": 0.96
+						}
+					],
+					"type": "Gradient"
+				},
+				"fw_n": 6,
+				"fw_s": 0.04,
+				"hue": 0,
+				"rb_amt": 0.5,
+				"rb_col": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.9,
+							"g": 0.84,
+							"pos": 0.0,
+							"r": 0.8
+						},
+						{
+							"a": 1,
+							"b": 1.0,
+							"g": 1.0,
+							"pos": 0.5,
+							"r": 1.0
+						},
+						{
+							"a": 1,
+							"b": 0.86,
+							"g": 1.0,
+							"pos": 1.0,
+							"r": 1.0
+						}
+					],
+					"type": "Gradient"
+				},
+				"rb_scale": 2,
+				"sat": 1,
+				"sec_cl": 0,
+				"sec_fl": 0,
+				"sec_fw": 0,
+				"sec_gr": 0,
+				"sec_rb": 0,
+				"shadow": 0.5,
+				"val": 1
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Repeat breaker",
+					"name": "sec_rb",
+					"shortdesc": "Repeat breaker",
+					"type": "section"
+				},
+				{
+					"label": "Repeat breaker",
+					"linked_widgets": [
+						{
+							"node": "rb_mix",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "Strength of the very soft large light/dark drift (hides obvious repeats; 0 = off)",
+					"name": "rb_amt",
+					"shortdesc": "Repeat breaker",
+					"type": "linked_control"
+				},
+				{
+					"label": "Drift scale",
+					"linked_widgets": [
+						{
+							"node": "rb",
+							"widget": "scale_x"
+						},
+						{
+							"node": "rb",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Size of the drift (higher = smaller)",
+					"name": "rb_scale",
+					"shortdesc": "Drift scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Drift colours",
+					"linked_widgets": [
+						{
+							"node": "rb_ramp",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "Dark end, neutral middle, light end of the drift",
+					"name": "rb_col",
+					"shortdesc": "Drift colours",
+					"type": "linked_control"
+				},
+				{
+					"label": "Flecks",
+					"name": "sec_fl",
+					"shortdesc": "Flecks",
+					"type": "section"
+				},
+				{
+					"label": "Light flecks",
+					"linked_widgets": [
+						{
+							"node": "fl1_b",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "Opacity of the light flecks (0 = off)",
+					"name": "fl1_amt",
+					"shortdesc": "Light flecks",
+					"type": "linked_control"
+				},
+				{
+					"label": "Light count",
+					"linked_widgets": [
+						{
+							"node": "fl1",
+							"widget": "tx"
+						},
+						{
+							"node": "fl1",
+							"widget": "ty"
+						}
+					],
+					"longdesc": "Light flecks across and down the texture",
+					"name": "fl1_n",
+					"shortdesc": "Light count",
+					"type": "linked_control"
+				},
+				{
+					"label": "Light size",
+					"linked_widgets": [
+						{
+							"node": "fl1",
+							"widget": "scale_x"
+						}
+					],
+					"longdesc": "Light fleck length (fraction of the texture)",
+					"name": "fl1_s",
+					"shortdesc": "Light size",
+					"type": "linked_control"
+				},
+				{
+					"label": "Light colours",
+					"linked_widgets": [
+						{
+							"node": "fl1_c",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "Colours the light flecks pick from",
+					"name": "fl1_col",
+					"shortdesc": "Light colours",
+					"type": "linked_control"
+				},
+				{
+					"label": "Dark flecks",
+					"linked_widgets": [
+						{
+							"node": "fl2_b",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "Opacity of the dark flecks (0 = off)",
+					"name": "fl2_amt",
+					"shortdesc": "Dark flecks",
+					"type": "linked_control"
+				},
+				{
+					"label": "Dark count",
+					"linked_widgets": [
+						{
+							"node": "fl2",
+							"widget": "tx"
+						},
+						{
+							"node": "fl2",
+							"widget": "ty"
+						}
+					],
+					"longdesc": "Dark flecks across and down the texture",
+					"name": "fl2_n",
+					"shortdesc": "Dark count",
+					"type": "linked_control"
+				},
+				{
+					"label": "Dark size",
+					"linked_widgets": [
+						{
+							"node": "fl2",
+							"widget": "scale_x"
+						}
+					],
+					"longdesc": "Dark fleck length",
+					"name": "fl2_s",
+					"shortdesc": "Dark size",
+					"type": "linked_control"
+				},
+				{
+					"label": "Dark colours",
+					"linked_widgets": [
+						{
+							"node": "fl2_c",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "Colours the dark flecks pick from",
+					"name": "fl2_col",
+					"shortdesc": "Dark colours",
+					"type": "linked_control"
+				},
+				{
+					"label": "Clover",
+					"name": "sec_cl",
+					"shortdesc": "Clover",
+					"type": "section"
+				},
+				{
+					"label": "Clover",
+					"linked_widgets": [
+						{
+							"node": "cl_b",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "Opacity of the clover patches (0 = off)",
+					"name": "cl_amt",
+					"shortdesc": "Clover",
+					"type": "linked_control"
+				},
+				{
+					"label": "Clover count",
+					"linked_widgets": [
+						{
+							"node": "clover",
+							"widget": "tx"
+						},
+						{
+							"node": "clover",
+							"widget": "ty"
+						}
+					],
+					"longdesc": "Clover patches across and down the texture",
+					"name": "cl_n",
+					"shortdesc": "Clover count",
+					"type": "linked_control"
+				},
+				{
+					"label": "Clover size",
+					"linked_widgets": [
+						{
+							"node": "clover",
+							"widget": "scale_x"
+						},
+						{
+							"node": "clover",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Clover patch size",
+					"name": "cl_s",
+					"shortdesc": "Clover size",
+					"type": "linked_control"
+				},
+				{
+					"label": "Clover height",
+					"linked_widgets": [
+						{
+							"node": "hc",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How much the clover stands out in the normal map",
+					"name": "cl_h",
+					"shortdesc": "Clover height",
+					"type": "linked_control"
+				},
+				{
+					"label": "Clover colours",
+					"linked_widgets": [
+						{
+							"node": "cl_c",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "Colours of the clover leaves (dark edge to light centre)",
+					"name": "cl_col",
+					"shortdesc": "Clover colours",
+					"type": "linked_control"
+				},
+				{
+					"label": "Stamp shadow",
+					"linked_widgets": [
+						{
+							"node": "sh_k",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Strength of the soft drop shadow under clover and flowers",
+					"name": "shadow",
+					"shortdesc": "Stamp shadow",
+					"type": "linked_control"
+				},
+				{
+					"label": "Flowers",
+					"name": "sec_fw",
+					"shortdesc": "Flowers",
+					"type": "section"
+				},
+				{
+					"label": "Flowers",
+					"linked_widgets": [
+						{
+							"node": "fw_b",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "Opacity of the flowers (0 = off)",
+					"name": "fw_amt",
+					"shortdesc": "Flowers",
+					"type": "linked_control"
+				},
+				{
+					"label": "Flower count",
+					"linked_widgets": [
+						{
+							"node": "flower",
+							"widget": "tx"
+						},
+						{
+							"node": "flower",
+							"widget": "ty"
+						}
+					],
+					"longdesc": "Flowers across and down the texture",
+					"name": "fw_n",
+					"shortdesc": "Flower count",
+					"type": "linked_control"
+				},
+				{
+					"label": "Flower size",
+					"linked_widgets": [
+						{
+							"node": "flower",
+							"widget": "scale_x"
+						},
+						{
+							"node": "flower",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Flower size",
+					"name": "fw_s",
+					"shortdesc": "Flower size",
+					"type": "linked_control"
+				},
+				{
+					"label": "Flower colours",
+					"linked_widgets": [
+						{
+							"node": "fw_c",
+							"widget": "gradient"
+						}
+					],
+					"longdesc": "Colours flowers pick from, stepped by chance",
+					"name": "fw_col",
+					"shortdesc": "Flower colours",
+					"type": "linked_control"
+				},
+				{
+					"label": "Grade",
+					"name": "sec_gr",
+					"shortdesc": "Grade",
+					"type": "section"
+				},
+				{
+					"label": "Hue shift",
+					"linked_widgets": [
+						{
+							"node": "grade_hsv",
+							"widget": "hue"
+						}
+					],
+					"longdesc": "Shifts all colours around the colour wheel (0.1 = about 36 degrees)",
+					"name": "hue",
+					"shortdesc": "Hue shift",
+					"type": "linked_control"
+				},
+				{
+					"label": "Saturation",
+					"linked_widgets": [
+						{
+							"node": "grade_hsv",
+							"widget": "saturation"
+						}
+					],
+					"longdesc": "Colour intensity (1 = unchanged)",
+					"name": "sat",
+					"shortdesc": "Saturation",
+					"type": "linked_control"
+				},
+				{
+					"label": "Value",
+					"linked_widgets": [
+						{
+							"node": "grade_hsv",
+							"widget": "value"
+						}
+					],
+					"longdesc": "Brightness multiplier (1 = unchanged)",
+					"name": "val",
+					"shortdesc": "Value",
+					"type": "linked_control"
+				},
+				{
+					"label": "Contrast",
+					"linked_widgets": [
+						{
+							"node": "grade_bc",
+							"widget": "contrast"
+						}
+					],
+					"longdesc": "Contrast (1 = unchanged, lower = calmer)",
+					"name": "contrast",
+					"shortdesc": "Contrast",
+					"type": "linked_control"
+				},
+				{
+					"label": "Brightness",
+					"linked_widgets": [
+						{
+							"node": "grade_bc",
+							"widget": "brightness"
+						}
+					],
+					"longdesc": "Adds or removes light (0 = unchanged)",
+					"name": "bright",
+					"shortdesc": "Brightness",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "rb",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"iterations": 3,
+				"noise": 1,
+				"persistence": 0.5,
+				"scale_x": 2,
+				"scale_y": 2
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "rb_ramp",
+			"node_position": {
+				"x": 260,
+				"y": 0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.9,
+							"g": 0.84,
+							"pos": 0.0,
+							"r": 0.8
+						},
+						{
+							"a": 1,
+							"b": 1.0,
+							"g": 1.0,
+							"pos": 0.5,
+							"r": 1.0
+						},
+						{
+							"a": 1,
+							"b": 0.86,
+							"g": 1.0,
+							"pos": 1.0,
+							"r": 1.0
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"type": "colorize"
+		},
+		{
+			"name": "rb_mix",
+			"node_position": {
+				"x": 520,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 0.5,
+				"blend_type": 2
+			},
+			"type": "blend"
+		},
+		{
+			"name": "disc",
+			"node_position": {
+				"x": 780,
+				"y": 0
+			},
+			"parameters": {
+				"edge": 0.12,
+				"radius": 0.45,
+				"shape": 0,
+				"sides": 3
+			},
+			"type": "shape"
+		},
+		{
+			"name": "disc_soft",
+			"node_position": {
+				"x": 1040,
+				"y": 0
+			},
+			"parameters": {
+				"edge": 0.3,
+				"radius": 0.4,
+				"shape": 0,
+				"sides": 3
+			},
+			"type": "shape"
+		},
+		{
+			"name": "fl1",
+			"node_position": {
+				"x": 1300,
+				"y": 0
+			},
+			"parameters": {
+				"fixed_offset": 0.5,
+				"inputs": 0,
+				"offset": 0.7,
+				"overlap": 2,
+				"rotate": 180,
+				"scale": 0.4,
+				"scale_x": 0.05,
+				"scale_y": 0.022,
+				"tx": 26,
+				"ty": 26,
+				"value": 0.0,
+				"variations": false
+			},
+			"type": "tiler"
+		},
+		{
+			"name": "fl1_d",
+			"node_position": {
+				"x": 1560,
+				"y": 0
+			},
+			"parameters": {},
+			"type": "decompose"
+		},
+		{
+			"name": "fl1_c",
+			"node_position": {
+				"x": 1820,
+				"y": 0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.26,
+							"g": 0.8,
+							"pos": 0.0,
+							"r": 0.62
+						},
+						{
+							"a": 1,
+							"b": 0.42,
+							"g": 0.93,
+							"pos": 0.5,
+							"r": 0.85
+						},
+						{
+							"a": 1,
+							"b": 0.6,
+							"g": 0.98,
+							"pos": 1.0,
+							"r": 0.96
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"type": "colorize"
+		},
+		{
+			"name": "fl1_b",
+			"node_position": {
+				"x": 2080,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 0.45,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "fl2",
+			"node_position": {
+				"x": 2340,
+				"y": 0
+			},
+			"parameters": {
+				"fixed_offset": 0.5,
+				"inputs": 0,
+				"offset": 0.7,
+				"overlap": 2,
+				"rotate": 180,
+				"scale": 0.4,
+				"scale_x": 0.06,
+				"scale_y": 0.025,
+				"tx": 20,
+				"ty": 20,
+				"value": 0.0,
+				"variations": false
+			},
+			"type": "tiler"
+		},
+		{
+			"name": "fl2_d",
+			"node_position": {
+				"x": 2600,
+				"y": 0
+			},
+			"parameters": {},
+			"type": "decompose"
+		},
+		{
+			"name": "fl2_c",
+			"node_position": {
+				"x": 2860,
+				"y": 0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.1,
+							"g": 0.2,
+							"pos": 0.0,
+							"r": 0.04
+						},
+						{
+							"a": 1,
+							"b": 0.12,
+							"g": 0.32,
+							"pos": 0.5,
+							"r": 0.1
+						},
+						{
+							"a": 1,
+							"b": 0.14,
+							"g": 0.4,
+							"pos": 1.0,
+							"r": 0.18
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"type": "colorize"
+		},
+		{
+			"name": "fl2_b",
+			"node_position": {
+				"x": 3120,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 0.35,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "lf0",
+			"node_position": {
+				"x": 3380,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 0,
+				"scale_x": 1,
+				"scale_y": 1,
+				"translate_x": 0.0,
+				"translate_y": 0.11
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "lf1",
+			"node_position": {
+				"x": 3640,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 0,
+				"scale_x": 1,
+				"scale_y": 1,
+				"translate_x": 0.095,
+				"translate_y": -0.055
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "lf2",
+			"node_position": {
+				"x": 3900,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 0,
+				"scale_x": 1,
+				"scale_y": 1,
+				"translate_x": -0.095,
+				"translate_y": -0.055
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "cl_a",
+			"node_position": {
+				"x": 4160,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "cl_m",
+			"node_position": {
+				"x": 4420,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "clover",
+			"node_position": {
+				"x": 4680,
+				"y": 0
+			},
+			"parameters": {
+				"fixed_offset": 0.5,
+				"inputs": 0,
+				"offset": 0.8,
+				"overlap": 2,
+				"rotate": 180,
+				"scale": 0.45,
+				"scale_x": 0.075,
+				"scale_y": 0.075,
+				"tx": 6,
+				"ty": 6,
+				"value": 0.0,
+				"variations": false
+			},
+			"type": "tiler"
+		},
+		{
+			"name": "clover_d",
+			"node_position": {
+				"x": 4940,
+				"y": 0
+			},
+			"parameters": {},
+			"type": "decompose"
+		},
+		{
+			"name": "cl_t0",
+			"node_position": {
+				"x": 5200,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.55,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "cl_t1",
+			"node_position": {
+				"x": 5460,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.45,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "cl_t",
+			"node_position": {
+				"x": 5720,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "cl_c",
+			"node_position": {
+				"x": 5980,
+				"y": 0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.14,
+							"g": 0.28,
+							"pos": 0.0,
+							"r": 0.06
+						},
+						{
+							"a": 1,
+							"b": 0.2,
+							"g": 0.5,
+							"pos": 0.3333333333333333,
+							"r": 0.16
+						},
+						{
+							"a": 1,
+							"b": 0.3,
+							"g": 0.72,
+							"pos": 0.6666666666666666,
+							"r": 0.4
+						},
+						{
+							"a": 1,
+							"b": 0.42,
+							"g": 0.86,
+							"pos": 1.0,
+							"r": 0.62
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"type": "colorize"
+		},
+		{
+			"name": "flower",
+			"node_position": {
+				"x": 6240,
+				"y": 0
+			},
+			"parameters": {
+				"fixed_offset": 0.5,
+				"inputs": 0,
+				"offset": 0.8,
+				"overlap": 2,
+				"rotate": 0,
+				"scale": 0.4,
+				"scale_x": 0.04,
+				"scale_y": 0.04,
+				"tx": 6,
+				"ty": 6,
+				"value": 0.0,
+				"variations": false
+			},
+			"type": "tiler"
+		},
+		{
+			"name": "flower_d",
+			"node_position": {
+				"x": 6500,
+				"y": 0
+			},
+			"parameters": {},
+			"type": "decompose"
+		},
+		{
+			"name": "fw_c",
+			"node_position": {
+				"x": 6760,
+				"y": 0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 0,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.92,
+							"g": 0.97,
+							"pos": 0.0,
+							"r": 0.98
+						},
+						{
+							"a": 1,
+							"b": 0.25,
+							"g": 0.86,
+							"pos": 0.5,
+							"r": 0.98
+						},
+						{
+							"a": 1,
+							"b": 0.84,
+							"g": 0.72,
+							"pos": 1.0,
+							"r": 0.96
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"type": "colorize"
+		},
+		{
+			"name": "st_m",
+			"node_position": {
+				"x": 7020,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 14
+			},
+			"type": "math"
+		},
+		{
+			"name": "sh_shift",
+			"node_position": {
+				"x": 7280,
+				"y": 0
+			},
+			"parameters": {
+				"mode": 1,
+				"rotate": 0,
+				"scale_x": 1,
+				"scale_y": 1,
+				"translate_x": 0.006,
+				"translate_y": 0.012
+			},
+			"type": "transform2"
+		},
+		{
+			"name": "sh_blur",
+			"node_position": {
+				"x": 7540,
+				"y": 0
+			},
+			"parameters": {
+				"param0": 9,
+				"param1": 3,
+				"param2": 0,
+				"param3": true
+			},
+			"type": "gaussian_blur"
+		},
+		{
+			"name": "sh_k",
+			"node_position": {
+				"x": 7800,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "sh_col",
+			"node_position": {
+				"x": 8060,
+				"y": 0
+			},
+			"parameters": {
+				"color": {
+					"a": 1,
+					"b": 0.06,
+					"g": 0.12,
+					"r": 0.04,
+					"type": "Color"
+				}
+			},
+			"type": "uniform"
+		},
+		{
+			"name": "sh_b",
+			"node_position": {
+				"x": 8320,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 1,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "cl_b",
+			"node_position": {
+				"x": 8580,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 0.8,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "fw_b",
+			"node_position": {
+				"x": 8840,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 0.95,
+				"blend_type": 0
+			},
+			"type": "blend"
+		},
+		{
+			"name": "grade_hsv",
+			"node_position": {
+				"x": 9100,
+				"y": 0
+			},
+			"parameters": {
+				"hue": 0,
+				"saturation": 1,
+				"value": 1
+			},
+			"type": "adjust_hsv"
+		},
+		{
+			"name": "grade_bc",
+			"node_position": {
+				"x": 9360,
+				"y": 0
+			},
+			"parameters": {
+				"brightness": 0,
+				"contrast": 1
+			},
+			"type": "brightness_contrast"
+		},
+		{
+			"name": "hf",
+			"node_position": {
+				"x": 9620,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.03,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "hc",
+			"node_position": {
+				"x": 9880,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.12,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "hw",
+			"node_position": {
+				"x": 10140,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.15,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "h1",
+			"node_position": {
+				"x": 10400,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "h2",
+			"node_position": {
+				"x": 10660,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "h3",
+			"node_position": {
+				"x": 10920,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		}
+	],
+	"parameters": {
+		"bright": 0,
+		"cl_amt": 0.8,
+		"cl_col": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.14,
+					"g": 0.28,
+					"pos": 0.0,
+					"r": 0.06
+				},
+				{
+					"a": 1,
+					"b": 0.2,
+					"g": 0.5,
+					"pos": 0.3333333333333333,
+					"r": 0.16
+				},
+				{
+					"a": 1,
+					"b": 0.3,
+					"g": 0.72,
+					"pos": 0.6666666666666666,
+					"r": 0.4
+				},
+				{
+					"a": 1,
+					"b": 0.42,
+					"g": 0.86,
+					"pos": 1.0,
+					"r": 0.62
+				}
+			],
+			"type": "Gradient"
+		},
+		"cl_h": 0.12,
+		"cl_n": 6,
+		"cl_s": 0.075,
+		"contrast": 1,
+		"fl1_amt": 0.45,
+		"fl1_col": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.26,
+					"g": 0.8,
+					"pos": 0.0,
+					"r": 0.62
+				},
+				{
+					"a": 1,
+					"b": 0.42,
+					"g": 0.93,
+					"pos": 0.5,
+					"r": 0.85
+				},
+				{
+					"a": 1,
+					"b": 0.6,
+					"g": 0.98,
+					"pos": 1.0,
+					"r": 0.96
+				}
+			],
+			"type": "Gradient"
+		},
+		"fl1_n": 26,
+		"fl1_s": 0.05,
+		"fl2_amt": 0.35,
+		"fl2_col": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.1,
+					"g": 0.2,
+					"pos": 0.0,
+					"r": 0.04
+				},
+				{
+					"a": 1,
+					"b": 0.12,
+					"g": 0.32,
+					"pos": 0.5,
+					"r": 0.1
+				},
+				{
+					"a": 1,
+					"b": 0.14,
+					"g": 0.4,
+					"pos": 1.0,
+					"r": 0.18
+				}
+			],
+			"type": "Gradient"
+		},
+		"fl2_n": 20,
+		"fl2_s": 0.06,
+		"fw_amt": 0.95,
+		"fw_col": {
+			"interpolation": 0,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.92,
+					"g": 0.97,
+					"pos": 0.0,
+					"r": 0.98
+				},
+				{
+					"a": 1,
+					"b": 0.25,
+					"g": 0.86,
+					"pos": 0.5,
+					"r": 0.98
+				},
+				{
+					"a": 1,
+					"b": 0.84,
+					"g": 0.72,
+					"pos": 1.0,
+					"r": 0.96
+				}
+			],
+			"type": "Gradient"
+		},
+		"fw_n": 6,
+		"fw_s": 0.04,
+		"hue": 0,
+		"rb_amt": 0.5,
+		"rb_col": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1,
+					"b": 0.9,
+					"g": 0.84,
+					"pos": 0.0,
+					"r": 0.8
+				},
+				{
+					"a": 1,
+					"b": 1.0,
+					"g": 1.0,
+					"pos": 0.5,
+					"r": 1.0
+				},
+				{
+					"a": 1,
+					"b": 0.86,
+					"g": 1.0,
+					"pos": 1.0,
+					"r": 1.0
+				}
+			],
+			"type": "Gradient"
+		},
+		"rb_scale": 2,
+		"sat": 1,
+		"sec_cl": 0,
+		"sec_fl": 0,
+		"sec_fw": 0,
+		"sec_gr": 0,
+		"sec_rb": 0,
+		"shadow": 0.5,
+		"val": 1
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Ground Grass Detail v1",
+	"type": "graph"
+}
