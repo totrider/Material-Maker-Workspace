@@ -1951,12 +1951,6 @@
 			"to_port": 2
 		},
 		{
-			"from": "st_noise",
-			"from_port": 0,
-			"to": "st_cu",
-			"to_port": 0
-		},
-		{
 			"from": "uv2",
 			"from_port": 0,
 			"to": "st_cu",
@@ -1967,6 +1961,234 @@
 			"from_port": 0,
 			"to": "gen_outputs",
 			"to_port": 4
+		},
+		{
+			"from": "aud",
+			"from_port": 0,
+			"to": "ask_a",
+			"to_port": 0
+		},
+		{
+			"from": "aws",
+			"from_port": 0,
+			"to": "ask_a",
+			"to_port": 1
+		},
+		{
+			"from": "ask_a",
+			"from_port": 0,
+			"to": "ask_b",
+			"to_port": 0
+		},
+		{
+			"from": "ask_b",
+			"from_port": 0,
+			"to": "ask_c",
+			"to_port": 0
+		},
+		{
+			"from": "ask_c",
+			"from_port": 0,
+			"to": "ask_uv",
+			"to_port": 0
+		},
+		{
+			"from": "atc",
+			"from_port": 0,
+			"to": "ask_uv",
+			"to_port": 1
+		},
+		{
+			"from": "st_noise",
+			"from_port": 0,
+			"to": "ask_cu",
+			"to_port": 0
+		},
+		{
+			"from": "ask_uv",
+			"from_port": 0,
+			"to": "ask_cu",
+			"to_port": 1
+		},
+		{
+			"from": "bud",
+			"from_port": 0,
+			"to": "bsk_a",
+			"to_port": 0
+		},
+		{
+			"from": "bws",
+			"from_port": 0,
+			"to": "bsk_a",
+			"to_port": 1
+		},
+		{
+			"from": "bsk_a",
+			"from_port": 0,
+			"to": "bsk_b",
+			"to_port": 0
+		},
+		{
+			"from": "bsk_b",
+			"from_port": 0,
+			"to": "bsk_c",
+			"to_port": 0
+		},
+		{
+			"from": "bsk_c",
+			"from_port": 0,
+			"to": "bsk_uv",
+			"to_port": 0
+		},
+		{
+			"from": "btc",
+			"from_port": 0,
+			"to": "bsk_uv",
+			"to_port": 1
+		},
+		{
+			"from": "st_noise",
+			"from_port": 0,
+			"to": "bsk_cu",
+			"to_port": 0
+		},
+		{
+			"from": "bsk_uv",
+			"from_port": 0,
+			"to": "bsk_cu",
+			"to_port": 1
+		},
+		{
+			"from": "cud",
+			"from_port": 0,
+			"to": "csk_a",
+			"to_port": 0
+		},
+		{
+			"from": "cws",
+			"from_port": 0,
+			"to": "csk_a",
+			"to_port": 1
+		},
+		{
+			"from": "csk_a",
+			"from_port": 0,
+			"to": "csk_b",
+			"to_port": 0
+		},
+		{
+			"from": "csk_b",
+			"from_port": 0,
+			"to": "csk_c",
+			"to_port": 0
+		},
+		{
+			"from": "csk_c",
+			"from_port": 0,
+			"to": "csk_uv",
+			"to_port": 0
+		},
+		{
+			"from": "ctc",
+			"from_port": 0,
+			"to": "csk_uv",
+			"to_port": 1
+		},
+		{
+			"from": "st_noise",
+			"from_port": 0,
+			"to": "csk_cu",
+			"to_port": 0
+		},
+		{
+			"from": "csk_uv",
+			"from_port": 0,
+			"to": "csk_cu",
+			"to_port": 1
+		},
+		{
+			"from": "dud",
+			"from_port": 0,
+			"to": "dsk_a",
+			"to_port": 0
+		},
+		{
+			"from": "dws",
+			"from_port": 0,
+			"to": "dsk_a",
+			"to_port": 1
+		},
+		{
+			"from": "dsk_a",
+			"from_port": 0,
+			"to": "dsk_b",
+			"to_port": 0
+		},
+		{
+			"from": "dsk_b",
+			"from_port": 0,
+			"to": "dsk_c",
+			"to_port": 0
+		},
+		{
+			"from": "dsk_c",
+			"from_port": 0,
+			"to": "dsk_uv",
+			"to_port": 0
+		},
+		{
+			"from": "dtc",
+			"from_port": 0,
+			"to": "dsk_uv",
+			"to_port": 1
+		},
+		{
+			"from": "st_noise",
+			"from_port": 0,
+			"to": "dsk_cu",
+			"to_port": 0
+		},
+		{
+			"from": "dsk_uv",
+			"from_port": 0,
+			"to": "dsk_cu",
+			"to_port": 1
+		},
+		{
+			"from": "ask_cu",
+			"from_port": 0,
+			"to": "st_atlas",
+			"to_port": 0
+		},
+		{
+			"from": "bsk_cu",
+			"from_port": 0,
+			"to": "st_atlas",
+			"to_port": 1
+		},
+		{
+			"from": "csk_cu",
+			"from_port": 0,
+			"to": "st_atlas",
+			"to_port": 2
+		},
+		{
+			"from": "dsk_cu",
+			"from_port": 0,
+			"to": "st_atlas",
+			"to_port": 3
+		},
+		{
+			"from": "st_atlas",
+			"from_port": 0,
+			"to": "st_atlas_buf",
+			"to_port": 0
+		},
+		{
+			"from": "st_atlas_buf",
+			"from_port": 0,
+			"to": "st_cu",
+			"to_port": 0
 		}
 	],
 	"label": "Ground Grass Upright v1",
@@ -5601,6 +5823,73 @@
 				"y": 0
 			},
 			"parameters": {
+				"inputs": 1,
+				"rotate": 0,
+				"scale": 0,
+				"sx": 1,
+				"sy": 1,
+				"variations": false
+			},
+			"type": "custom_uv"
+		},
+		{
+			"name": "ask_a",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "ask_b",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "ask_c",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "ask_uv",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {},
+			"type": "combine"
+		},
+		{
+			"name": "ask_cu",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
 				"inputs": 0,
 				"rotate": 0,
 				"scale": 0,
@@ -5609,6 +5898,229 @@
 				"variations": false
 			},
 			"type": "custom_uv"
+		},
+		{
+			"name": "bsk_a",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "bsk_b",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "bsk_c",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "bsk_uv",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {},
+			"type": "combine"
+		},
+		{
+			"name": "bsk_cu",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"inputs": 0,
+				"rotate": 0,
+				"scale": 0,
+				"sx": 1,
+				"sy": 1,
+				"variations": false
+			},
+			"type": "custom_uv"
+		},
+		{
+			"name": "csk_a",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "csk_b",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "csk_c",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "csk_uv",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {},
+			"type": "combine"
+		},
+		{
+			"name": "csk_cu",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"inputs": 0,
+				"rotate": 0,
+				"scale": 0,
+				"sx": 1,
+				"sy": 1,
+				"variations": false
+			},
+			"type": "custom_uv"
+		},
+		{
+			"name": "dsk_a",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 3
+			},
+			"type": "math"
+		},
+		{
+			"name": "dsk_b",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "dsk_c",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "dsk_uv",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {},
+			"type": "combine"
+		},
+		{
+			"name": "dsk_cu",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"inputs": 0,
+				"rotate": 0,
+				"scale": 0,
+				"sx": 1,
+				"sy": 1,
+				"variations": false
+			},
+			"type": "custom_uv"
+		},
+		{
+			"name": "st_atlas",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {},
+			"type": "tile2x2"
+		},
+		{
+			"name": "st_atlas_buf",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"f32": true,
+				"lod": 0,
+				"size": 9
+			},
+			"type": "buffer"
 		}
 	],
 	"parameters": {
