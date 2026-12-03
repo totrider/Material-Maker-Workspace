@@ -1,0 +1,296 @@
+{
+	"connections": [
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "mask_blur",
+			"to_port": 0
+		},
+		{
+			"from": "mask_blur",
+			"from_port": 0,
+			"to": "mask_reach",
+			"to_port": 0
+		},
+		{
+			"from": "mask_reach",
+			"from_port": 0,
+			"to": "mask_gain",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "h_blur",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "h_mix",
+			"to_port": 0
+		},
+		{
+			"from": "h_blur",
+			"from_port": 0,
+			"to": "h_mix",
+			"to_port": 1
+		},
+		{
+			"from": "mask_gain",
+			"from_port": 0,
+			"to": "h_mix",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "smooth_sw",
+			"to_port": 0
+		},
+		{
+			"from": "h_mix",
+			"from_port": 0,
+			"to": "smooth_sw",
+			"to_port": 1
+		},
+		{
+			"from": "smooth_sw",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		}
+	],
+	"label": "Normal Smooth Masked v1",
+	"longdesc": "Smooths a height only where a mask is (outlines, creases, furrows), so the normal map, and any outline or colour picked from it, has no hard highlights or pixel stair-steps there while everything else stays crisp. Inputs: height, mask (white = smooth here). Output: the smoothed height; feed it to the normal map and to whatever thresholds the height for outlines or colour. Smoothing mixes in a blur of the height, Blur size is how wide that blur is (about 1.5 to 2 keeps edges crisp, higher softens them), Reach widens the mask.",
+	"name": "normal_smooth_masked_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "",
+					"name": "port0",
+					"shortdesc": "Height",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "",
+					"name": "port1",
+					"shortdesc": "Mask",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 1040,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "",
+					"name": "out0",
+					"shortdesc": "Smoothed height",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"amount": 1,
+				"blur": 2,
+				"reach": 1,
+				"smooth_on": true
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"configurations": {
+						"False": [
+							{
+								"node": "smooth_sw",
+								"value": 0,
+								"widget": "source"
+							}
+						],
+						"True": [
+							{
+								"node": "smooth_sw",
+								"value": 1,
+								"widget": "source"
+							}
+						]
+					},
+					"label": "Enabled",
+					"linked_widgets": [
+						{
+							"node": "smooth_sw",
+							"widget": "source"
+						}
+					],
+					"longdesc": "Turns the masked smoothing on or off; its settings keep their values. Off also skips computing the blur.",
+					"name": "smooth_on",
+					"shortdesc": "Enabled",
+					"type": "config_control"
+				},
+				{
+					"label": "Smoothing",
+					"linked_widgets": [
+						{
+							"node": "h_mix",
+							"widget": "amount1"
+						}
+					],
+					"longdesc": "How much the height is blurred inside the mask (0 = none, 1 = fully blurred)",
+					"name": "amount",
+					"shortdesc": "Smoothing",
+					"type": "linked_control"
+				},
+				{
+					"label": "Blur size",
+					"linked_widgets": [
+						{
+							"node": "h_blur",
+							"widget": "param1"
+						}
+					],
+					"longdesc": "Width of the blur: about 1.5 to 2 only removes pixel steps, larger softens edges",
+					"name": "blur",
+					"shortdesc": "Blur size",
+					"type": "linked_control"
+				},
+				{
+					"label": "Reach",
+					"linked_widgets": [
+						{
+							"node": "mask_reach",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How far from the mask the smoothing spreads (0 = off, higher = wider)",
+					"name": "reach",
+					"shortdesc": "Reach",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "mask_blur",
+			"node_position": {
+				"x": 0,
+				"y": -75.0
+			},
+			"parameters": {
+				"param0": 9,
+				"param1": 6,
+				"param2": 0,
+				"param3": true
+			},
+			"type": "gaussian_blur"
+		},
+		{
+			"name": "mask_reach",
+			"node_position": {
+				"x": 260,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 1,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "mask_gain",
+			"node_position": {
+				"x": 520,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 8,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "h_blur",
+			"node_position": {
+				"x": 0,
+				"y": 75.0
+			},
+			"parameters": {
+				"param0": 9,
+				"param1": 2,
+				"param2": 0,
+				"param3": true
+			},
+			"type": "gaussian_blur"
+		},
+		{
+			"generic_size": 1,
+			"name": "h_mix",
+			"node_position": {
+				"x": 780,
+				"y": 0.0
+			},
+			"parameters": {
+				"amount1": 1,
+				"blend_type1": 0
+			},
+			"type": "blend2"
+		},
+		{
+			"name": "smooth_sw",
+			"node_position": {
+				"x": 900,
+				"y": 0
+			},
+			"parameters": {
+				"choices": 2,
+				"outputs": 1,
+				"source": 1
+			},
+			"seed_int": 0,
+			"type": "switch"
+		}
+	],
+	"parameters": {
+		"amount": 1,
+		"blur": 2,
+		"reach": 1,
+		"smooth_on": true
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Normal Smooth Masked v1",
+	"type": "graph"
+}
