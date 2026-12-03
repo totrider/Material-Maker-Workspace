@@ -1,0 +1,2877 @@
+{
+	"connections": [
+		{
+			"from": "meadow",
+			"from_port": 0,
+			"to": "dabs",
+			"to_port": 0
+		},
+		{
+			"from": "meadow",
+			"from_port": 1,
+			"to": "dabs",
+			"to_port": 1
+		},
+		{
+			"from": "dabs",
+			"from_port": 1,
+			"to": "surface_maps",
+			"to_port": 0
+		},
+		{
+			"from": "dabs",
+			"from_port": 0,
+			"to": "export_standard",
+			"to_port": 0
+		},
+		{
+			"from": "surface_maps",
+			"from_port": 0,
+			"to": "export_standard",
+			"to_port": 2
+		},
+		{
+			"from": "surface_maps",
+			"from_port": 1,
+			"to": "export_standard",
+			"to_port": 3
+		},
+		{
+			"from": "dabs",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 0
+		},
+		{
+			"from": "surface_maps",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 4
+		},
+		{
+			"from": "surface_maps",
+			"from_port": 1,
+			"to": "Material",
+			"to_port": 2
+		}
+	],
+	"label": "Graph",
+	"longdesc": "",
+	"name": "Grass_Painted_Stylized_01",
+	"node_position": {
+		"x": 0.0,
+		"y": 0.0
+	},
+	"nodes": [
+		{
+			"export_paths": {},
+			"name": "Material",
+			"node_position": {
+				"x": 2000,
+				"y": 0
+			},
+			"parameters": {
+				"albedo_color": {
+					"a": 1.0,
+					"b": 1.0,
+					"g": 1.0,
+					"r": 1.0,
+					"type": "Color"
+				},
+				"ao": 1.0,
+				"depth_scale": 0,
+				"emission_energy": 0,
+				"flags_transparent": false,
+				"metallic": 0,
+				"normal": 1.0,
+				"roughness": 1.0,
+				"size": 9,
+				"sss": 0.0
+			},
+			"seed": 53752.0,
+			"type": "material"
+		},
+		{
+			"connections": [
+				{
+					"from": "blob1",
+					"from_port": 0,
+					"to": "b1",
+					"to_port": 0
+				},
+				{
+					"from": "blob2",
+					"from_port": 0,
+					"to": "b2",
+					"to_port": 0
+				},
+				{
+					"from": "b1",
+					"from_port": 0,
+					"to": "bs",
+					"to_port": 0
+				},
+				{
+					"from": "b2",
+					"from_port": 0,
+					"to": "bs",
+					"to_port": 1
+				},
+				{
+					"from": "bs",
+					"from_port": 0,
+					"to": "bc0",
+					"to_port": 0
+				},
+				{
+					"from": "bc0",
+					"from_port": 0,
+					"to": "bc1",
+					"to_port": 0
+				},
+				{
+					"from": "bc1",
+					"from_port": 0,
+					"to": "bc",
+					"to_port": 0
+				},
+				{
+					"from": "stroke",
+					"from_port": 0,
+					"to": "stroke_rot",
+					"to_port": 0
+				},
+				{
+					"from": "stroke_rot",
+					"from_port": 0,
+					"to": "sg1",
+					"to_port": 0
+				},
+				{
+					"from": "sg1",
+					"from_port": 0,
+					"to": "sg2",
+					"to_port": 0
+				},
+				{
+					"from": "sg2",
+					"from_port": 0,
+					"to": "stroke_g",
+					"to_port": 0
+				},
+				{
+					"from": "bc",
+					"from_port": 0,
+					"to": "palette",
+					"to_port": 0
+				},
+				{
+					"from": "stroke_g",
+					"from_port": 0,
+					"to": "paint",
+					"to_port": 0
+				},
+				{
+					"from": "palette",
+					"from_port": 0,
+					"to": "paint",
+					"to_port": 1
+				},
+				{
+					"from": "stroke_g",
+					"from_port": 0,
+					"to": "hs",
+					"to_port": 0
+				},
+				{
+					"from": "bc",
+					"from_port": 0,
+					"to": "hb",
+					"to_port": 0
+				},
+				{
+					"from": "hb",
+					"from_port": 0,
+					"to": "h",
+					"to_port": 0
+				},
+				{
+					"from": "hs",
+					"from_port": 0,
+					"to": "h",
+					"to_port": 1
+				},
+				{
+					"from": "paint",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "h",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				}
+			],
+			"label": "Ground Painted Meadow v1",
+			"longdesc": "A painterly flat ground cover, as an undercoat for placed grass meshes or a distant meadow: blobby noise blends a limited palette of three dark and three light greens, brush-stroke streaks add paint detail, and the same noise gives a gentle height for the normal map. Outputs Colour and Height.",
+			"name": "meadow",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 2000,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Painted colour",
+							"name": "out0",
+							"shortdesc": "Colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Soft height from the blobs and strokes",
+							"name": "out1",
+							"shortdesc": "Height",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"blob_scale": 5,
+						"contrast": 2.2,
+						"detail_scale": 13,
+						"palette": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 0.15,
+									"g": 0.43,
+									"pos": 0.0,
+									"r": 0.33
+								},
+								{
+									"a": 1,
+									"b": 0.16,
+									"g": 0.49,
+									"pos": 0.2,
+									"r": 0.39
+								},
+								{
+									"a": 1,
+									"b": 0.17,
+									"g": 0.55,
+									"pos": 0.4,
+									"r": 0.46
+								},
+								{
+									"a": 1,
+									"b": 0.19,
+									"g": 0.61,
+									"pos": 0.6,
+									"r": 0.53
+								},
+								{
+									"a": 1,
+									"b": 0.22,
+									"g": 0.66,
+									"pos": 0.8,
+									"r": 0.6
+								},
+								{
+									"a": 1,
+									"b": 0.27,
+									"g": 0.71,
+									"pos": 1.0,
+									"r": 0.67
+								}
+							],
+							"type": "Gradient"
+						},
+						"sec_blobs": 0,
+						"sec_strokes": 0,
+						"stroke_amount": 0.12,
+						"stroke_angle": 35,
+						"stroke_len": 40,
+						"stroke_relief": 0.18,
+						"stroke_width": 40
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Colour blobs",
+							"name": "sec_blobs",
+							"shortdesc": "Colour blobs",
+							"type": "section"
+						},
+						{
+							"label": "Blob scale",
+							"linked_widgets": [
+								{
+									"node": "blob1",
+									"widget": "scale_x"
+								},
+								{
+									"node": "blob1",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Size of the large colour blobs (higher = smaller)",
+							"name": "blob_scale",
+							"shortdesc": "Blob scale",
+							"type": "linked_control"
+						},
+						{
+							"label": "Detail scale",
+							"linked_widgets": [
+								{
+									"node": "blob2",
+									"widget": "scale_x"
+								},
+								{
+									"node": "blob2",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Size of the finer blobs (higher = smaller)",
+							"name": "detail_scale",
+							"shortdesc": "Detail scale",
+							"type": "linked_control"
+						},
+						{
+							"label": "Contrast",
+							"linked_widgets": [
+								{
+									"node": "bc1",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "How strongly the blobs separate into dark and light patches",
+							"name": "contrast",
+							"shortdesc": "Contrast",
+							"type": "linked_control"
+						},
+						{
+							"label": "Palette",
+							"linked_widgets": [
+								{
+									"node": "palette",
+									"widget": "gradient"
+								}
+							],
+							"longdesc": "Three dark to three light colours, mapped to the blob noise",
+							"name": "palette",
+							"shortdesc": "Palette",
+							"type": "linked_control"
+						},
+						{
+							"label": "Brush strokes",
+							"name": "sec_strokes",
+							"shortdesc": "Brush strokes",
+							"type": "section"
+						},
+						{
+							"label": "Strength",
+							"linked_widgets": [
+								{
+									"node": "paint",
+									"widget": "amount"
+								}
+							],
+							"longdesc": "How strongly the brush strokes show in the colour",
+							"name": "stroke_amount",
+							"shortdesc": "Strength",
+							"type": "linked_control"
+						},
+						{
+							"label": "Length",
+							"linked_widgets": [
+								{
+									"node": "stroke_rot",
+									"widget": "param1"
+								}
+							],
+							"longdesc": "Stroke length (blur length in pixels at 512)",
+							"name": "stroke_len",
+							"shortdesc": "Length",
+							"type": "linked_control"
+						},
+						{
+							"label": "Width",
+							"linked_widgets": [
+								{
+									"node": "stroke",
+									"widget": "scale_x"
+								},
+								{
+									"node": "stroke",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Stroke width (higher = thinner strokes)",
+							"name": "stroke_width",
+							"shortdesc": "Width",
+							"type": "linked_control"
+						},
+						{
+							"label": "Angle",
+							"linked_widgets": [
+								{
+									"node": "stroke_rot",
+									"widget": "param2"
+								}
+							],
+							"longdesc": "Direction of the strokes in degrees",
+							"name": "stroke_angle",
+							"shortdesc": "Angle",
+							"type": "linked_control"
+						},
+						{
+							"label": "Relief",
+							"linked_widgets": [
+								{
+									"node": "hs",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "How much the strokes show in the height and normal map",
+							"name": "stroke_relief",
+							"shortdesc": "Relief",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "blob1",
+					"node_position": {
+						"x": 0,
+						"y": 0
+					},
+					"parameters": {
+						"iterations": 5,
+						"noise": 1,
+						"persistence": 0.6,
+						"scale_x": 5,
+						"scale_y": 5
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "blob2",
+					"node_position": {
+						"x": 260,
+						"y": 0
+					},
+					"parameters": {
+						"iterations": 3,
+						"noise": 1,
+						"persistence": 0.5,
+						"scale_x": 13,
+						"scale_y": 13
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "b1",
+					"node_position": {
+						"x": 520,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.65,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "b2",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.35,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "bs",
+					"node_position": {
+						"x": 1040,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "bc0",
+					"node_position": {
+						"x": 1300,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.5,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "bc1",
+					"node_position": {
+						"x": 1560,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 2.2,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "bc",
+					"node_position": {
+						"x": 1820,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0.5,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "stroke",
+					"node_position": {
+						"x": 2080,
+						"y": 0
+					},
+					"parameters": {
+						"iterations": 2,
+						"noise": 1,
+						"persistence": 0.5,
+						"scale_x": 40,
+						"scale_y": 40
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "stroke_rot",
+					"node_position": {
+						"x": 2340,
+						"y": 0
+					},
+					"parameters": {
+						"param0": 9,
+						"param1": 40,
+						"param2": 35,
+						"param3": 0
+					},
+					"type": "directional_blur"
+				},
+				{
+					"name": "sg1",
+					"node_position": {
+						"x": 2600,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.5,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "sg2",
+					"node_position": {
+						"x": 2860,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 3.0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "stroke_g",
+					"node_position": {
+						"x": 3120,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0.5,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "palette",
+					"node_position": {
+						"x": 3380,
+						"y": 0
+					},
+					"parameters": {
+						"gradient": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 0.15,
+									"g": 0.43,
+									"pos": 0.0,
+									"r": 0.33
+								},
+								{
+									"a": 1,
+									"b": 0.16,
+									"g": 0.49,
+									"pos": 0.2,
+									"r": 0.39
+								},
+								{
+									"a": 1,
+									"b": 0.17,
+									"g": 0.55,
+									"pos": 0.4,
+									"r": 0.46
+								},
+								{
+									"a": 1,
+									"b": 0.19,
+									"g": 0.61,
+									"pos": 0.6,
+									"r": 0.53
+								},
+								{
+									"a": 1,
+									"b": 0.22,
+									"g": 0.66,
+									"pos": 0.8,
+									"r": 0.6
+								},
+								{
+									"a": 1,
+									"b": 0.27,
+									"g": 0.71,
+									"pos": 1.0,
+									"r": 0.67
+								}
+							],
+							"type": "Gradient"
+						}
+					},
+					"type": "colorize"
+				},
+				{
+					"name": "paint",
+					"node_position": {
+						"x": 3640,
+						"y": 0
+					},
+					"parameters": {
+						"amount": 0.12,
+						"blend_type": 4
+					},
+					"type": "blend"
+				},
+				{
+					"name": "hs",
+					"node_position": {
+						"x": 3900,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.18,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "hb",
+					"node_position": {
+						"x": 4160,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.7,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "h",
+					"node_position": {
+						"x": 4420,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				}
+			],
+			"parameters": {
+				"blob_scale": 5,
+				"contrast": 2.2,
+				"detail_scale": 13,
+				"palette": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.15,
+							"g": 0.43,
+							"pos": 0.0,
+							"r": 0.33
+						},
+						{
+							"a": 1,
+							"b": 0.16,
+							"g": 0.49,
+							"pos": 0.2,
+							"r": 0.39
+						},
+						{
+							"a": 1,
+							"b": 0.17,
+							"g": 0.55,
+							"pos": 0.4,
+							"r": 0.46
+						},
+						{
+							"a": 1,
+							"b": 0.19,
+							"g": 0.61,
+							"pos": 0.6,
+							"r": 0.53
+						},
+						{
+							"a": 1,
+							"b": 0.22,
+							"g": 0.66,
+							"pos": 0.8,
+							"r": 0.6
+						},
+						{
+							"a": 1,
+							"b": 0.27,
+							"g": 0.71,
+							"pos": 1.0,
+							"r": 0.67
+						}
+					],
+					"type": "Gradient"
+				},
+				"sec_blobs": 0,
+				"sec_strokes": 0,
+				"stroke_amount": 0.12,
+				"stroke_angle": 35,
+				"stroke_len": 40,
+				"stroke_relief": 0.18,
+				"stroke_width": 40
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Ground Painted Meadow v1",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "p1_noise",
+					"from_port": 0,
+					"to": "p1_cut",
+					"to_port": 0
+				},
+				{
+					"from": "p1_cut",
+					"from_port": 0,
+					"to": "p1_brush",
+					"to_port": 0
+				},
+				{
+					"from": "brush_disc",
+					"from_port": 0,
+					"to": "p1_brush",
+					"to_port": 1
+				},
+				{
+					"from": "p1_brush",
+					"from_port": 0,
+					"to": "p1_t",
+					"to_port": 0
+				},
+				{
+					"from": "p1_t",
+					"from_port": 1,
+					"to": "p1_d",
+					"to_port": 0
+				},
+				{
+					"from": "p1_d",
+					"from_port": 0,
+					"to": "p1_ramp",
+					"to_port": 0
+				},
+				{
+					"from": "p1_sh_blur",
+					"from_port": 0,
+					"to": "p1_sh_k",
+					"to_port": 0
+				},
+				{
+					"from": "p1_t",
+					"from_port": 0,
+					"to": "p1_sh_shift",
+					"to_port": 0
+				},
+				{
+					"from": "p1_sh_shift",
+					"from_port": 0,
+					"to": "p1_sh_blur",
+					"to_port": 0
+				},
+				{
+					"from": "p1_sh_col",
+					"from_port": 0,
+					"to": "p1_sh_b",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "p1_sh_b",
+					"to_port": 1
+				},
+				{
+					"from": "p1_sh_k",
+					"from_port": 0,
+					"to": "p1_sh_b",
+					"to_port": 2
+				},
+				{
+					"from": "p1_ramp",
+					"from_port": 0,
+					"to": "p1_b",
+					"to_port": 0
+				},
+				{
+					"from": "p1_sh_b",
+					"from_port": 0,
+					"to": "p1_b",
+					"to_port": 1
+				},
+				{
+					"from": "p1_t",
+					"from_port": 0,
+					"to": "p1_b",
+					"to_port": 2
+				},
+				{
+					"from": "p1_t",
+					"from_port": 0,
+					"to": "p1_h",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "p1_hs",
+					"to_port": 0
+				},
+				{
+					"from": "p1_h",
+					"from_port": 0,
+					"to": "p1_hs",
+					"to_port": 1
+				},
+				{
+					"from": "p2_noise",
+					"from_port": 0,
+					"to": "p2_cut",
+					"to_port": 0
+				},
+				{
+					"from": "p2_cut",
+					"from_port": 0,
+					"to": "p2_brush",
+					"to_port": 0
+				},
+				{
+					"from": "brush_disc",
+					"from_port": 0,
+					"to": "p2_brush",
+					"to_port": 1
+				},
+				{
+					"from": "p2_brush",
+					"from_port": 0,
+					"to": "p2_t",
+					"to_port": 0
+				},
+				{
+					"from": "p2_t",
+					"from_port": 1,
+					"to": "p2_d",
+					"to_port": 0
+				},
+				{
+					"from": "p2_d",
+					"from_port": 0,
+					"to": "p2_ramp",
+					"to_port": 0
+				},
+				{
+					"from": "p2_sh_blur",
+					"from_port": 0,
+					"to": "p2_sh_k",
+					"to_port": 0
+				},
+				{
+					"from": "p2_t",
+					"from_port": 0,
+					"to": "p2_sh_shift",
+					"to_port": 0
+				},
+				{
+					"from": "p2_sh_shift",
+					"from_port": 0,
+					"to": "p2_sh_blur",
+					"to_port": 0
+				},
+				{
+					"from": "p2_sh_col",
+					"from_port": 0,
+					"to": "p2_sh_b",
+					"to_port": 0
+				},
+				{
+					"from": "p1_b",
+					"from_port": 0,
+					"to": "p2_sh_b",
+					"to_port": 1
+				},
+				{
+					"from": "p2_sh_k",
+					"from_port": 0,
+					"to": "p2_sh_b",
+					"to_port": 2
+				},
+				{
+					"from": "p2_ramp",
+					"from_port": 0,
+					"to": "p2_b",
+					"to_port": 0
+				},
+				{
+					"from": "p2_sh_b",
+					"from_port": 0,
+					"to": "p2_b",
+					"to_port": 1
+				},
+				{
+					"from": "p2_t",
+					"from_port": 0,
+					"to": "p2_b",
+					"to_port": 2
+				},
+				{
+					"from": "p2_t",
+					"from_port": 0,
+					"to": "p2_h",
+					"to_port": 0
+				},
+				{
+					"from": "p1_hs",
+					"from_port": 0,
+					"to": "p2_hs",
+					"to_port": 0
+				},
+				{
+					"from": "p2_h",
+					"from_port": 0,
+					"to": "p2_hs",
+					"to_port": 1
+				},
+				{
+					"from": "p3_noise",
+					"from_port": 0,
+					"to": "p3_cut",
+					"to_port": 0
+				},
+				{
+					"from": "p3_cut",
+					"from_port": 0,
+					"to": "p3_brush",
+					"to_port": 0
+				},
+				{
+					"from": "brush_disc",
+					"from_port": 0,
+					"to": "p3_brush",
+					"to_port": 1
+				},
+				{
+					"from": "p3_brush",
+					"from_port": 0,
+					"to": "p3_t",
+					"to_port": 0
+				},
+				{
+					"from": "p3_t",
+					"from_port": 1,
+					"to": "p3_d",
+					"to_port": 0
+				},
+				{
+					"from": "p3_d",
+					"from_port": 0,
+					"to": "p3_ramp",
+					"to_port": 0
+				},
+				{
+					"from": "p3_sh_blur",
+					"from_port": 0,
+					"to": "p3_sh_k",
+					"to_port": 0
+				},
+				{
+					"from": "p3_t",
+					"from_port": 0,
+					"to": "p3_sh_shift",
+					"to_port": 0
+				},
+				{
+					"from": "p3_sh_shift",
+					"from_port": 0,
+					"to": "p3_sh_blur",
+					"to_port": 0
+				},
+				{
+					"from": "p3_sh_col",
+					"from_port": 0,
+					"to": "p3_sh_b",
+					"to_port": 0
+				},
+				{
+					"from": "p2_b",
+					"from_port": 0,
+					"to": "p3_sh_b",
+					"to_port": 1
+				},
+				{
+					"from": "p3_sh_k",
+					"from_port": 0,
+					"to": "p3_sh_b",
+					"to_port": 2
+				},
+				{
+					"from": "p3_ramp",
+					"from_port": 0,
+					"to": "p3_b",
+					"to_port": 0
+				},
+				{
+					"from": "p3_sh_b",
+					"from_port": 0,
+					"to": "p3_b",
+					"to_port": 1
+				},
+				{
+					"from": "p3_t",
+					"from_port": 0,
+					"to": "p3_b",
+					"to_port": 2
+				},
+				{
+					"from": "p3_t",
+					"from_port": 0,
+					"to": "p3_h",
+					"to_port": 0
+				},
+				{
+					"from": "p2_hs",
+					"from_port": 0,
+					"to": "p3_hs",
+					"to_port": 0
+				},
+				{
+					"from": "p3_h",
+					"from_port": 0,
+					"to": "p3_hs",
+					"to_port": 1
+				},
+				{
+					"from": "p3_b",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "p3_hs",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				}
+			],
+			"label": "Ground Painted Dabs v1",
+			"longdesc": "Hand-painted grass detail the way it is painted in a graphics program: starting from a base coat, passes of textured-brush dabs are stamped on top, each pass smaller and lighter than the last (dark patches, mid dabs, light dabs), each with a soft drop shadow. Every pass has its own amount, count, size, ragged edge, shadow and colours. Outputs the colour with the dabs and the height with small raised dabs.",
+			"name": "dabs",
+			"node_position": {
+				"x": 500,
+				"y": 0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Base coat colour",
+							"name": "port0",
+							"shortdesc": "Colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Height of the base coat",
+							"name": "port1",
+							"shortdesc": "Height",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 2000,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Colour with the dabs",
+							"name": "out0",
+							"shortdesc": "Colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Height with the dabs",
+							"name": "out1",
+							"shortdesc": "Height",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"p1_amt": 0.5,
+						"p1_col": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 0.11,
+									"g": 0.24,
+									"pos": 0.0,
+									"r": 0.07
+								},
+								{
+									"a": 1,
+									"b": 0.13,
+									"g": 0.34,
+									"pos": 0.5,
+									"r": 0.12
+								},
+								{
+									"a": 1,
+									"b": 0.15,
+									"g": 0.42,
+									"pos": 1.0,
+									"r": 0.2
+								}
+							],
+							"type": "Gradient"
+						},
+						"p1_n": 5,
+						"p1_rough": 5,
+						"p1_s": 0.5,
+						"p1_shadow": 0.0,
+						"p1_v": 0.35,
+						"p2_amt": 0.55,
+						"p2_col": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 0.17,
+									"g": 0.5,
+									"pos": 0.0,
+									"r": 0.22
+								},
+								{
+									"a": 1,
+									"b": 0.2,
+									"g": 0.6,
+									"pos": 0.5,
+									"r": 0.34
+								},
+								{
+									"a": 1,
+									"b": 0.24,
+									"g": 0.7,
+									"pos": 1.0,
+									"r": 0.48
+								}
+							],
+							"type": "Gradient"
+						},
+						"p2_n": 9,
+						"p2_rough": 7,
+						"p2_s": 0.3,
+						"p2_shadow": 0.25,
+						"p2_v": 0.35,
+						"p3_amt": 0.6,
+						"p3_col": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 0.26,
+									"g": 0.78,
+									"pos": 0.0,
+									"r": 0.62
+								},
+								{
+									"a": 1,
+									"b": 0.34,
+									"g": 0.88,
+									"pos": 0.5,
+									"r": 0.78
+								},
+								{
+									"a": 1,
+									"b": 0.48,
+									"g": 0.95,
+									"pos": 1.0,
+									"r": 0.9
+								}
+							],
+							"type": "Gradient"
+						},
+						"p3_n": 14,
+						"p3_rough": 9,
+						"p3_s": 0.17,
+						"p3_shadow": 0.3,
+						"p3_v": 0.35,
+						"sec_p1": 0,
+						"sec_p2": 0,
+						"sec_p3": 0
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Dark patches",
+							"name": "sec_p1",
+							"shortdesc": "Dark patches",
+							"type": "section"
+						},
+						{
+							"label": "Dark patches",
+							"linked_widgets": [
+								{
+									"node": "p1_b",
+									"widget": "amount"
+								}
+							],
+							"longdesc": "Opacity of the dark patches (0 = off)",
+							"name": "p1_amt",
+							"shortdesc": "Dark patches",
+							"type": "linked_control"
+						},
+						{
+							"label": "Dark patches count",
+							"linked_widgets": [
+								{
+									"node": "p1_t",
+									"widget": "tx"
+								},
+								{
+									"node": "p1_t",
+									"widget": "ty"
+								}
+							],
+							"longdesc": "Dabs across and down the texture",
+							"name": "p1_n",
+							"shortdesc": "Dark patches count",
+							"type": "linked_control"
+						},
+						{
+							"label": "Dark patches size",
+							"linked_widgets": [
+								{
+									"node": "p1_t",
+									"widget": "scale_x"
+								}
+							],
+							"longdesc": "Dab size (fraction of the texture)",
+							"name": "p1_s",
+							"shortdesc": "Dark patches size",
+							"type": "linked_control"
+						},
+						{
+							"label": "Dark patches size variation",
+							"linked_widgets": [
+								{
+									"node": "p1_t",
+									"widget": "scale"
+								}
+							],
+							"longdesc": "Random size differences between dabs",
+							"name": "p1_v",
+							"shortdesc": "Dark patches size variation",
+							"type": "linked_control"
+						},
+						{
+							"label": "Dark patches ragged edge",
+							"linked_widgets": [
+								{
+									"node": "p1_noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "p1_noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Scale of the ragged brush texture (higher = finer)",
+							"name": "p1_rough",
+							"shortdesc": "Dark patches ragged edge",
+							"type": "linked_control"
+						},
+						{
+							"label": "Dark patches shadow",
+							"linked_widgets": [
+								{
+									"node": "p1_sh_k",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "Strength of the soft drop shadow under the dabs",
+							"name": "p1_shadow",
+							"shortdesc": "Dark patches shadow",
+							"type": "linked_control"
+						},
+						{
+							"label": "Dark patches colours",
+							"linked_widgets": [
+								{
+									"node": "p1_ramp",
+									"widget": "gradient"
+								}
+							],
+							"longdesc": "Colours the dabs pick from, dark to light",
+							"name": "p1_col",
+							"shortdesc": "Dark patches colours",
+							"type": "linked_control"
+						},
+						{
+							"label": "Mid dabs",
+							"name": "sec_p2",
+							"shortdesc": "Mid dabs",
+							"type": "section"
+						},
+						{
+							"label": "Mid dabs",
+							"linked_widgets": [
+								{
+									"node": "p2_b",
+									"widget": "amount"
+								}
+							],
+							"longdesc": "Opacity of the mid dabs (0 = off)",
+							"name": "p2_amt",
+							"shortdesc": "Mid dabs",
+							"type": "linked_control"
+						},
+						{
+							"label": "Mid dabs count",
+							"linked_widgets": [
+								{
+									"node": "p2_t",
+									"widget": "tx"
+								},
+								{
+									"node": "p2_t",
+									"widget": "ty"
+								}
+							],
+							"longdesc": "Dabs across and down the texture",
+							"name": "p2_n",
+							"shortdesc": "Mid dabs count",
+							"type": "linked_control"
+						},
+						{
+							"label": "Mid dabs size",
+							"linked_widgets": [
+								{
+									"node": "p2_t",
+									"widget": "scale_x"
+								}
+							],
+							"longdesc": "Dab size (fraction of the texture)",
+							"name": "p2_s",
+							"shortdesc": "Mid dabs size",
+							"type": "linked_control"
+						},
+						{
+							"label": "Mid dabs size variation",
+							"linked_widgets": [
+								{
+									"node": "p2_t",
+									"widget": "scale"
+								}
+							],
+							"longdesc": "Random size differences between dabs",
+							"name": "p2_v",
+							"shortdesc": "Mid dabs size variation",
+							"type": "linked_control"
+						},
+						{
+							"label": "Mid dabs ragged edge",
+							"linked_widgets": [
+								{
+									"node": "p2_noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "p2_noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Scale of the ragged brush texture (higher = finer)",
+							"name": "p2_rough",
+							"shortdesc": "Mid dabs ragged edge",
+							"type": "linked_control"
+						},
+						{
+							"label": "Mid dabs shadow",
+							"linked_widgets": [
+								{
+									"node": "p2_sh_k",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "Strength of the soft drop shadow under the dabs",
+							"name": "p2_shadow",
+							"shortdesc": "Mid dabs shadow",
+							"type": "linked_control"
+						},
+						{
+							"label": "Mid dabs colours",
+							"linked_widgets": [
+								{
+									"node": "p2_ramp",
+									"widget": "gradient"
+								}
+							],
+							"longdesc": "Colours the dabs pick from, dark to light",
+							"name": "p2_col",
+							"shortdesc": "Mid dabs colours",
+							"type": "linked_control"
+						},
+						{
+							"label": "Light dabs",
+							"name": "sec_p3",
+							"shortdesc": "Light dabs",
+							"type": "section"
+						},
+						{
+							"label": "Light dabs",
+							"linked_widgets": [
+								{
+									"node": "p3_b",
+									"widget": "amount"
+								}
+							],
+							"longdesc": "Opacity of the light dabs (0 = off)",
+							"name": "p3_amt",
+							"shortdesc": "Light dabs",
+							"type": "linked_control"
+						},
+						{
+							"label": "Light dabs count",
+							"linked_widgets": [
+								{
+									"node": "p3_t",
+									"widget": "tx"
+								},
+								{
+									"node": "p3_t",
+									"widget": "ty"
+								}
+							],
+							"longdesc": "Dabs across and down the texture",
+							"name": "p3_n",
+							"shortdesc": "Light dabs count",
+							"type": "linked_control"
+						},
+						{
+							"label": "Light dabs size",
+							"linked_widgets": [
+								{
+									"node": "p3_t",
+									"widget": "scale_x"
+								}
+							],
+							"longdesc": "Dab size (fraction of the texture)",
+							"name": "p3_s",
+							"shortdesc": "Light dabs size",
+							"type": "linked_control"
+						},
+						{
+							"label": "Light dabs size variation",
+							"linked_widgets": [
+								{
+									"node": "p3_t",
+									"widget": "scale"
+								}
+							],
+							"longdesc": "Random size differences between dabs",
+							"name": "p3_v",
+							"shortdesc": "Light dabs size variation",
+							"type": "linked_control"
+						},
+						{
+							"label": "Light dabs ragged edge",
+							"linked_widgets": [
+								{
+									"node": "p3_noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "p3_noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Scale of the ragged brush texture (higher = finer)",
+							"name": "p3_rough",
+							"shortdesc": "Light dabs ragged edge",
+							"type": "linked_control"
+						},
+						{
+							"label": "Light dabs shadow",
+							"linked_widgets": [
+								{
+									"node": "p3_sh_k",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "Strength of the soft drop shadow under the dabs",
+							"name": "p3_shadow",
+							"shortdesc": "Light dabs shadow",
+							"type": "linked_control"
+						},
+						{
+							"label": "Light dabs colours",
+							"linked_widgets": [
+								{
+									"node": "p3_ramp",
+									"widget": "gradient"
+								}
+							],
+							"longdesc": "Colours the dabs pick from, dark to light",
+							"name": "p3_col",
+							"shortdesc": "Light dabs colours",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "brush_disc",
+					"node_position": {
+						"x": 0,
+						"y": 0
+					},
+					"parameters": {
+						"edge": 0.5,
+						"radius": 0.5,
+						"shape": 0,
+						"sides": 3
+					},
+					"type": "shape"
+				},
+				{
+					"name": "p1_noise",
+					"node_position": {
+						"x": 260,
+						"y": 0
+					},
+					"parameters": {
+						"iterations": 4,
+						"noise": 1,
+						"persistence": 0.55,
+						"scale_x": 5,
+						"scale_y": 5
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "p1_cut",
+					"node_position": {
+						"x": 520,
+						"y": 0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.52,
+						"width": 0.14
+					},
+					"type": "tones_step"
+				},
+				{
+					"name": "p1_brush",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "p1_t",
+					"node_position": {
+						"x": 1040,
+						"y": 0
+					},
+					"parameters": {
+						"fixed_offset": 0.5,
+						"inputs": 0,
+						"offset": 0.7,
+						"overlap": 2,
+						"rotate": 180,
+						"scale": 0.35,
+						"scale_x": 0.5,
+						"scale_y": 0.35,
+						"tx": 5,
+						"ty": 5,
+						"value": 0.0,
+						"variations": false
+					},
+					"type": "tiler"
+				},
+				{
+					"name": "p1_d",
+					"node_position": {
+						"x": 1300,
+						"y": 0
+					},
+					"parameters": {},
+					"type": "decompose"
+				},
+				{
+					"name": "p1_ramp",
+					"node_position": {
+						"x": 1560,
+						"y": 0
+					},
+					"parameters": {
+						"gradient": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 0.11,
+									"g": 0.24,
+									"pos": 0.0,
+									"r": 0.07
+								},
+								{
+									"a": 1,
+									"b": 0.13,
+									"g": 0.34,
+									"pos": 0.5,
+									"r": 0.12
+								},
+								{
+									"a": 1,
+									"b": 0.15,
+									"g": 0.42,
+									"pos": 1.0,
+									"r": 0.2
+								}
+							],
+							"type": "Gradient"
+						}
+					},
+					"type": "colorize"
+				},
+				{
+					"name": "p1_sh_shift",
+					"node_position": {
+						"x": 1820,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 1,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 1,
+						"translate_x": 0.006,
+						"translate_y": 0.012
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p1_sh_blur",
+					"node_position": {
+						"x": 2080,
+						"y": 0
+					},
+					"parameters": {
+						"param0": 9,
+						"param1": 4,
+						"param2": 0,
+						"param3": true
+					},
+					"type": "gaussian_blur"
+				},
+				{
+					"name": "p1_sh_k",
+					"node_position": {
+						"x": 2340,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0.0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "p1_sh_col",
+					"node_position": {
+						"x": 2600,
+						"y": 0
+					},
+					"parameters": {
+						"color": {
+							"a": 1,
+							"b": 0.05,
+							"g": 0.1,
+							"r": 0.03,
+							"type": "Color"
+						}
+					},
+					"type": "uniform"
+				},
+				{
+					"name": "p1_sh_b",
+					"node_position": {
+						"x": 2860,
+						"y": 0
+					},
+					"parameters": {
+						"amount": 1,
+						"blend_type": 0
+					},
+					"type": "blend"
+				},
+				{
+					"name": "p1_b",
+					"node_position": {
+						"x": 3120,
+						"y": 0
+					},
+					"parameters": {
+						"amount": 0.5,
+						"blend_type": 0
+					},
+					"type": "blend"
+				},
+				{
+					"name": "p1_h",
+					"node_position": {
+						"x": 3380,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "p1_hs",
+					"node_position": {
+						"x": 3640,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "p2_noise",
+					"node_position": {
+						"x": 3900,
+						"y": 0
+					},
+					"parameters": {
+						"iterations": 4,
+						"noise": 1,
+						"persistence": 0.55,
+						"scale_x": 7,
+						"scale_y": 7
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "p2_cut",
+					"node_position": {
+						"x": 4160,
+						"y": 0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.52,
+						"width": 0.14
+					},
+					"type": "tones_step"
+				},
+				{
+					"name": "p2_brush",
+					"node_position": {
+						"x": 4420,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "p2_t",
+					"node_position": {
+						"x": 4680,
+						"y": 0
+					},
+					"parameters": {
+						"fixed_offset": 0.5,
+						"inputs": 0,
+						"offset": 0.7,
+						"overlap": 2,
+						"rotate": 180,
+						"scale": 0.35,
+						"scale_x": 0.3,
+						"scale_y": 0.21,
+						"tx": 9,
+						"ty": 9,
+						"value": 0.0,
+						"variations": false
+					},
+					"type": "tiler"
+				},
+				{
+					"name": "p2_d",
+					"node_position": {
+						"x": 4940,
+						"y": 0
+					},
+					"parameters": {},
+					"type": "decompose"
+				},
+				{
+					"name": "p2_ramp",
+					"node_position": {
+						"x": 5200,
+						"y": 0
+					},
+					"parameters": {
+						"gradient": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 0.17,
+									"g": 0.5,
+									"pos": 0.0,
+									"r": 0.22
+								},
+								{
+									"a": 1,
+									"b": 0.2,
+									"g": 0.6,
+									"pos": 0.5,
+									"r": 0.34
+								},
+								{
+									"a": 1,
+									"b": 0.24,
+									"g": 0.7,
+									"pos": 1.0,
+									"r": 0.48
+								}
+							],
+							"type": "Gradient"
+						}
+					},
+					"type": "colorize"
+				},
+				{
+					"name": "p2_sh_shift",
+					"node_position": {
+						"x": 5460,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 1,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 1,
+						"translate_x": 0.006,
+						"translate_y": 0.012
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p2_sh_blur",
+					"node_position": {
+						"x": 5720,
+						"y": 0
+					},
+					"parameters": {
+						"param0": 9,
+						"param1": 4,
+						"param2": 0,
+						"param3": true
+					},
+					"type": "gaussian_blur"
+				},
+				{
+					"name": "p2_sh_k",
+					"node_position": {
+						"x": 5980,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0.25,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "p2_sh_col",
+					"node_position": {
+						"x": 6240,
+						"y": 0
+					},
+					"parameters": {
+						"color": {
+							"a": 1,
+							"b": 0.05,
+							"g": 0.1,
+							"r": 0.03,
+							"type": "Color"
+						}
+					},
+					"type": "uniform"
+				},
+				{
+					"name": "p2_sh_b",
+					"node_position": {
+						"x": 6500,
+						"y": 0
+					},
+					"parameters": {
+						"amount": 1,
+						"blend_type": 0
+					},
+					"type": "blend"
+				},
+				{
+					"name": "p2_b",
+					"node_position": {
+						"x": 6760,
+						"y": 0
+					},
+					"parameters": {
+						"amount": 0.55,
+						"blend_type": 0
+					},
+					"type": "blend"
+				},
+				{
+					"name": "p2_h",
+					"node_position": {
+						"x": 7020,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.05,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "p2_hs",
+					"node_position": {
+						"x": 7280,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "p3_noise",
+					"node_position": {
+						"x": 7540,
+						"y": 0
+					},
+					"parameters": {
+						"iterations": 4,
+						"noise": 1,
+						"persistence": 0.55,
+						"scale_x": 9,
+						"scale_y": 9
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "p3_cut",
+					"node_position": {
+						"x": 7800,
+						"y": 0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.52,
+						"width": 0.14
+					},
+					"type": "tones_step"
+				},
+				{
+					"name": "p3_brush",
+					"node_position": {
+						"x": 8060,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "p3_t",
+					"node_position": {
+						"x": 8320,
+						"y": 0
+					},
+					"parameters": {
+						"fixed_offset": 0.5,
+						"inputs": 0,
+						"offset": 0.7,
+						"overlap": 2,
+						"rotate": 180,
+						"scale": 0.35,
+						"scale_x": 0.17,
+						"scale_y": 0.119,
+						"tx": 14,
+						"ty": 14,
+						"value": 0.0,
+						"variations": false
+					},
+					"type": "tiler"
+				},
+				{
+					"name": "p3_d",
+					"node_position": {
+						"x": 8580,
+						"y": 0
+					},
+					"parameters": {},
+					"type": "decompose"
+				},
+				{
+					"name": "p3_ramp",
+					"node_position": {
+						"x": 8840,
+						"y": 0
+					},
+					"parameters": {
+						"gradient": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1,
+									"b": 0.26,
+									"g": 0.78,
+									"pos": 0.0,
+									"r": 0.62
+								},
+								{
+									"a": 1,
+									"b": 0.34,
+									"g": 0.88,
+									"pos": 0.5,
+									"r": 0.78
+								},
+								{
+									"a": 1,
+									"b": 0.48,
+									"g": 0.95,
+									"pos": 1.0,
+									"r": 0.9
+								}
+							],
+							"type": "Gradient"
+						}
+					},
+					"type": "colorize"
+				},
+				{
+					"name": "p3_sh_shift",
+					"node_position": {
+						"x": 9100,
+						"y": 0
+					},
+					"parameters": {
+						"mode": 1,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 1,
+						"translate_x": 0.006,
+						"translate_y": 0.012
+					},
+					"type": "transform2"
+				},
+				{
+					"name": "p3_sh_blur",
+					"node_position": {
+						"x": 9360,
+						"y": 0
+					},
+					"parameters": {
+						"param0": 9,
+						"param1": 4,
+						"param2": 0,
+						"param3": true
+					},
+					"type": "gaussian_blur"
+				},
+				{
+					"name": "p3_sh_k",
+					"node_position": {
+						"x": 9620,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0.3,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "p3_sh_col",
+					"node_position": {
+						"x": 9880,
+						"y": 0
+					},
+					"parameters": {
+						"color": {
+							"a": 1,
+							"b": 0.05,
+							"g": 0.1,
+							"r": 0.03,
+							"type": "Color"
+						}
+					},
+					"type": "uniform"
+				},
+				{
+					"name": "p3_sh_b",
+					"node_position": {
+						"x": 10140,
+						"y": 0
+					},
+					"parameters": {
+						"amount": 1,
+						"blend_type": 0
+					},
+					"type": "blend"
+				},
+				{
+					"name": "p3_b",
+					"node_position": {
+						"x": 10400,
+						"y": 0
+					},
+					"parameters": {
+						"amount": 0.6,
+						"blend_type": 0
+					},
+					"type": "blend"
+				},
+				{
+					"name": "p3_h",
+					"node_position": {
+						"x": 10660,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.05,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "p3_hs",
+					"node_position": {
+						"x": 10920,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				}
+			],
+			"parameters": {
+				"p1_amt": 0.5,
+				"p1_col": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.11,
+							"g": 0.24,
+							"pos": 0.0,
+							"r": 0.07
+						},
+						{
+							"a": 1,
+							"b": 0.13,
+							"g": 0.34,
+							"pos": 0.5,
+							"r": 0.12
+						},
+						{
+							"a": 1,
+							"b": 0.15,
+							"g": 0.42,
+							"pos": 1.0,
+							"r": 0.2
+						}
+					],
+					"type": "Gradient"
+				},
+				"p1_n": 5,
+				"p1_rough": 5,
+				"p1_s": 0.5,
+				"p1_shadow": 0.0,
+				"p1_v": 0.35,
+				"p2_amt": 0.55,
+				"p2_col": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.17,
+							"g": 0.5,
+							"pos": 0.0,
+							"r": 0.22
+						},
+						{
+							"a": 1,
+							"b": 0.2,
+							"g": 0.6,
+							"pos": 0.5,
+							"r": 0.34
+						},
+						{
+							"a": 1,
+							"b": 0.24,
+							"g": 0.7,
+							"pos": 1.0,
+							"r": 0.48
+						}
+					],
+					"type": "Gradient"
+				},
+				"p2_n": 9,
+				"p2_rough": 7,
+				"p2_s": 0.3,
+				"p2_shadow": 0.25,
+				"p2_v": 0.35,
+				"p3_amt": 0.6,
+				"p3_col": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.26,
+							"g": 0.78,
+							"pos": 0.0,
+							"r": 0.62
+						},
+						{
+							"a": 1,
+							"b": 0.34,
+							"g": 0.88,
+							"pos": 0.5,
+							"r": 0.78
+						},
+						{
+							"a": 1,
+							"b": 0.48,
+							"g": 0.95,
+							"pos": 1.0,
+							"r": 0.9
+						}
+					],
+					"type": "Gradient"
+				},
+				"p3_n": 14,
+				"p3_rough": 9,
+				"p3_s": 0.17,
+				"p3_shadow": 0.3,
+				"p3_v": 0.35,
+				"sec_p1": 0,
+				"sec_p2": 0,
+				"sec_p3": 0
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Ground Painted Dabs v1",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "normals",
+					"to_port": 0
+				},
+				{
+					"from": "normals",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "rough",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				}
+			],
+			"label": "Surface Maps",
+			"longdesc": "The normal map from the final height and a flat roughness.",
+			"name": "surface_maps",
+			"node_position": {
+				"x": 1500,
+				"y": 300
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -300,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "",
+							"name": "port0",
+							"shortdesc": "Final height",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 2480.0,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "",
+							"name": "out0",
+							"shortdesc": "Normal map",
+							"type": "rgb"
+						},
+						{
+							"longdesc": "",
+							"name": "out1",
+							"shortdesc": "Roughness",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"normal": 1.0,
+						"rough": 0.9
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Normal str.",
+							"linked_widgets": [
+								{
+									"node": "normals",
+									"widget": "strength"
+								}
+							],
+							"longdesc": "Strength of the normal map",
+							"name": "normal",
+							"shortdesc": "Normal str.",
+							"type": "linked_control"
+						},
+						{
+							"label": "Roughness",
+							"linked_widgets": [
+								{
+									"node": "rough",
+									"widget": "color"
+								}
+							],
+							"longdesc": "Roughness value (0 = glossy, 1 = matte)",
+							"name": "rough",
+							"shortdesc": "Roughness",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "normals",
+					"node_position": {
+						"x": 2080.0,
+						"y": 0.0
+					},
+					"parameters": {
+						"buffer": 1.0,
+						"param2": 0.0,
+						"size": 9.0,
+						"strength": 1.0
+					},
+					"seed": 56182.0,
+					"type": "normal_map2"
+				},
+				{
+					"name": "rough",
+					"node_position": {
+						"x": 0.0,
+						"y": 150.0
+					},
+					"parameters": {
+						"color": 0.9
+					},
+					"seed": 300.0,
+					"type": "uniform_greyscale"
+				}
+			],
+			"parameters": {
+				"normal": 1.0,
+				"rough": 0.9
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Surface Maps",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "export_color",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "export_opacity",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 2,
+					"to": "normal_to_opengl",
+					"to_port": 0
+				},
+				{
+					"from": "normal_to_opengl",
+					"from_port": 0,
+					"to": "export_normal",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 3,
+					"to": "export_roughness",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 4,
+					"to": "export_metallic",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 5,
+					"to": "export_emission",
+					"to_port": 0
+				}
+			],
+			"label": "Export Standard",
+			"longdesc": "Export_Standard_v1. One PNG per connected input, unconnected write nothing: _Color (opaque), _Opacity (its own map, only when connected; mm_bake_opacity can optionally fold it into Color's alpha), _NormalGL (OpenGL Y+), _Roughness, _Metallic, _Emission. Named after the saved project. File > Export with any target.",
+			"name": "export_standard",
+			"node_position": {
+				"x": 2000,
+				"y": 300
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Colour (albedo)",
+							"name": "port0",
+							"shortdesc": "colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Optional opacity, exported as its own _Opacity map",
+							"name": "port1",
+							"shortdesc": "opacity",
+							"type": "f"
+						},
+						{
+							"longdesc": "Normal map straight from the Normal map node",
+							"name": "port2",
+							"shortdesc": "normal",
+							"type": "rgb"
+						},
+						{
+							"longdesc": "Roughness",
+							"name": "port3",
+							"shortdesc": "roughness",
+							"type": "f"
+						},
+						{
+							"longdesc": "Optional metallic",
+							"name": "port4",
+							"shortdesc": "metallic",
+							"type": "f"
+						},
+						{
+							"longdesc": "Optional emission",
+							"name": "port5",
+							"shortdesc": "emission",
+							"type": "rgb"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 520,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"size": 9
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Size",
+							"linked_widgets": [
+								{
+									"node": "export_color",
+									"widget": "size"
+								},
+								{
+									"node": "export_opacity",
+									"widget": "size"
+								},
+								{
+									"node": "export_normal",
+									"widget": "size"
+								},
+								{
+									"node": "export_roughness",
+									"widget": "size"
+								},
+								{
+									"node": "export_metallic",
+									"widget": "size"
+								},
+								{
+									"node": "export_emission",
+									"widget": "size"
+								}
+							],
+							"longdesc": "Size of every exported map (512x512 by default)",
+							"name": "size",
+							"shortdesc": "Size",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "export_color",
+					"node_position": {
+						"x": 0,
+						"y": -375.0
+					},
+					"parameters": {
+						"format": 0,
+						"size": 9,
+						"suffix": "$project_Color"
+					},
+					"type": "export"
+				},
+				{
+					"name": "export_opacity",
+					"node_position": {
+						"x": 0,
+						"y": -225.0
+					},
+					"parameters": {
+						"format": 0,
+						"size": 9,
+						"suffix": "$project_Opacity"
+					},
+					"type": "export"
+				},
+				{
+					"name": "normal_to_opengl",
+					"node_position": {
+						"x": 0,
+						"y": -75.0
+					},
+					"parameters": {
+						"op": 0
+					},
+					"type": "normal_map_convert"
+				},
+				{
+					"name": "export_normal",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"format": 0,
+						"size": 9,
+						"suffix": "$project_NormalGL"
+					},
+					"type": "export"
+				},
+				{
+					"name": "export_roughness",
+					"node_position": {
+						"x": 0,
+						"y": 75.0
+					},
+					"parameters": {
+						"format": 0,
+						"size": 9,
+						"suffix": "$project_Roughness"
+					},
+					"type": "export"
+				},
+				{
+					"name": "export_metallic",
+					"node_position": {
+						"x": 0,
+						"y": 225.0
+					},
+					"parameters": {
+						"format": 0,
+						"size": 9,
+						"suffix": "$project_Metallic"
+					},
+					"type": "export"
+				},
+				{
+					"name": "export_emission",
+					"node_position": {
+						"x": 0,
+						"y": 375.0
+					},
+					"parameters": {
+						"format": 0,
+						"size": 9,
+						"suffix": "$project_Emission"
+					},
+					"type": "export"
+				}
+			],
+			"parameters": {
+				"size": 9
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Export Standard",
+			"type": "graph"
+		}
+	],
+	"parameters": {},
+	"project_thumbnail": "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",
+	"seed_int": 0,
+	"shortdesc": "",
+	"type": "graph"
+}
