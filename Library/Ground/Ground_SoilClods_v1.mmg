@@ -55,6 +55,24 @@
 			"to_port": 1
 		},
 		{
+			"from": "grain",
+			"from_port": 0,
+			"to": "grain_s",
+			"to_port": 0
+		},
+		{
+			"from": "dome",
+			"from_port": 0,
+			"to": "domeg",
+			"to_port": 0
+		},
+		{
+			"from": "grain_s",
+			"from_port": 0,
+			"to": "domeg",
+			"to_port": 1
+		},
+		{
 			"from": "wob_r",
 			"from_port": 0,
 			"to": "lv",
@@ -69,23 +87,35 @@
 		{
 			"from": "ht0",
 			"from_port": 0,
-			"to": "ht",
+			"to": "ht1",
 			"to_port": 0
 		},
 		{
 			"from": "lv",
 			"from_port": 0,
-			"to": "ht",
+			"to": "ht1",
 			"to_port": 1
 		},
 		{
-			"from": "dome",
+			"from": "ht1",
+			"from_port": 0,
+			"to": "ht2",
+			"to_port": 0
+		},
+		{
+			"from": "grain_s",
+			"from_port": 0,
+			"to": "ht2",
+			"to_port": 1
+		},
+		{
+			"from": "domeg",
 			"from_port": 0,
 			"to": "nudge",
 			"to_port": 0
 		},
 		{
-			"from": "dome",
+			"from": "domeg",
 			"from_port": 0,
 			"to": "slope",
 			"to_port": 0
@@ -97,13 +127,25 @@
 			"to_port": 1
 		},
 		{
+			"from": "nudge",
+			"from_port": 0,
+			"to": "slope2",
+			"to_port": 0
+		},
+		{
+			"from": "domeg",
+			"from_port": 0,
+			"to": "slope2",
+			"to_port": 1
+		},
+		{
 			"from": "slope",
 			"from_port": 0,
 			"to": "hi0",
 			"to_port": 0
 		},
 		{
-			"from": "slope",
+			"from": "slope2",
 			"from_port": 0,
 			"to": "sh0",
 			"to_port": 0
@@ -123,11 +165,29 @@
 		{
 			"from": "tone0",
 			"from_port": 0,
-			"to": "tone",
+			"to": "tone2",
 			"to_port": 0
 		},
 		{
 			"from": "tone1",
+			"from_port": 0,
+			"to": "tone2",
+			"to_port": 1
+		},
+		{
+			"from": "grain",
+			"from_port": 0,
+			"to": "tone3",
+			"to_port": 0
+		},
+		{
+			"from": "tone2",
+			"from_port": 0,
+			"to": "tone",
+			"to_port": 0
+		},
+		{
+			"from": "tone3",
 			"from_port": 0,
 			"to": "tone",
 			"to_port": 1
@@ -187,6 +247,12 @@
 			"to_port": 1
 		},
 		{
+			"from": "crack",
+			"from_port": 0,
+			"to": "crack_bl",
+			"to_port": 0
+		},
+		{
 			"from": "crack_col",
 			"from_port": 0,
 			"to": "b_cr",
@@ -199,10 +265,28 @@
 			"to_port": 1
 		},
 		{
-			"from": "crack",
+			"from": "crack_bl",
 			"from_port": 0,
 			"to": "b_cr",
 			"to_port": 2
+		},
+		{
+			"from": "crack_bl",
+			"from_port": 0,
+			"to": "crack_h",
+			"to_port": 0
+		},
+		{
+			"from": "ht2",
+			"from_port": 0,
+			"to": "ht",
+			"to_port": 0
+		},
+		{
+			"from": "crack_h",
+			"from_port": 0,
+			"to": "ht",
+			"to_port": 1
 		},
 		{
 			"from": "b_cr",
@@ -218,7 +302,7 @@
 		}
 	],
 	"label": "Ground Soil Clods v1",
-	"longdesc": "Hand-painted soil: irregular rounded clods of earth with wobbly outlines, each lit from the upper left, separated by dark cracks, with a random tone and height per clod. Outputs Colour and Height.",
+	"longdesc": "Hand-painted soil: eroded, softly blended clods of earth with wobbly outlines, a fine grainy surface, light from the upper left and soft cracks between them, with a random tone and height per clod. Outputs Colour and Height.",
 	"name": "ground_soilclods_v1",
 	"node_position": {
 		"x": 0,
@@ -267,56 +351,65 @@
 				"y": -300
 			},
 			"parameters": {
-				"crack_s": 0.75,
-				"crack_w": 8.0,
+				"crack_s": 0.35,
+				"crack_soft": 4,
+				"crack_w": 0.1,
+				"grain": 0.1,
+				"grain_c": 0.25,
 				"hi_c": {
 					"a": 1,
-					"b": 0.3,
-					"g": 0.42,
-					"r": 0.62,
+					"b": 0.26,
+					"g": 0.35,
+					"r": 0.5,
 					"type": "Color"
 				},
-				"light": 0.55,
+				"light": 0.4,
+				"lump": 0.3,
+				"mott": 0.2,
 				"ramp": {
 					"interpolation": 1,
 					"points": [
 						{
 							"a": 1,
-							"b": 0.075,
-							"g": 0.11,
+							"b": 0.07,
+							"g": 0.1,
 							"pos": 0.0,
-							"r": 0.2
+							"r": 0.17
 						},
 						{
 							"a": 1,
-							"b": 0.11,
-							"g": 0.17,
+							"b": 0.1,
+							"g": 0.14,
 							"pos": 0.3333333333333333,
-							"r": 0.3
+							"r": 0.24
 						},
 						{
 							"a": 1,
-							"b": 0.15,
-							"g": 0.23,
+							"b": 0.13,
+							"g": 0.19,
 							"pos": 0.6666666666666666,
-							"r": 0.4
+							"r": 0.31
 						},
 						{
 							"a": 1,
-							"b": 0.19,
-							"g": 0.29,
+							"b": 0.16,
+							"g": 0.23,
 							"pos": 1.0,
-							"r": 0.48
+							"r": 0.38
 						}
 					],
 					"type": "Gradient"
 				},
 				"rand": 0.9,
-				"round": 0.6,
+				"reach": 2.5,
+				"relief": 5.0,
+				"round": 0.8,
 				"scale": 7,
 				"sec_clods": 0,
 				"sec_light": 0,
-				"shade": 0.5,
+				"sec_surf": 0,
+				"shade": 0.4,
+				"smooth": 13,
 				"wob": 0.45
 			},
 			"seed_int": 0,
@@ -376,16 +469,100 @@
 					"type": "linked_control"
 				},
 				{
-					"label": "Roundness",
+					"label": "Dome reach",
 					"linked_widgets": [
 						{
-							"node": "dome",
+							"node": "d0",
 							"widget": "default_in2"
 						}
 					],
-					"longdesc": "Shape of the clod dome (lower = flatter top, steeper sides)",
+					"longdesc": "How far from a crack a clod takes to reach full height (lower = rounder, more gradual; higher = flatter top)",
+					"name": "reach",
+					"shortdesc": "Dome reach",
+					"type": "linked_control"
+				},
+				{
+					"label": "Roundness",
+					"linked_widgets": [
+						{
+							"node": "dome0",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Profile of the clod (lower = steeper sides and a flatter top, 1 = even slope)",
 					"name": "round",
 					"shortdesc": "Roundness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Smoothing",
+					"linked_widgets": [
+						{
+							"node": "dome_bl",
+							"widget": "param1"
+						}
+					],
+					"longdesc": "Blends the clods into each other (higher = softer transitions)",
+					"name": "smooth",
+					"shortdesc": "Smoothing",
+					"type": "linked_control"
+				},
+				{
+					"label": "Clod height",
+					"linked_widgets": [
+						{
+							"node": "ht0",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How high the clods stand (low = flattened by erosion)",
+					"name": "lump",
+					"shortdesc": "Clod height",
+					"type": "linked_control"
+				},
+				{
+					"label": "Surface",
+					"name": "sec_surf",
+					"shortdesc": "Surface",
+					"type": "section"
+				},
+				{
+					"label": "Mottling",
+					"linked_widgets": [
+						{
+							"node": "mott_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Uneven large-scale bumps on the clods",
+					"name": "mott",
+					"shortdesc": "Mottling",
+					"type": "linked_control"
+				},
+				{
+					"label": "Surface grain",
+					"linked_widgets": [
+						{
+							"node": "grain_s",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Fine uneven grain in the colour, light and height",
+					"name": "grain",
+					"shortdesc": "Surface grain",
+					"type": "linked_control"
+				},
+				{
+					"label": "Grain in colour",
+					"linked_widgets": [
+						{
+							"node": "tone3",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How much the grain shows in the colour",
+					"name": "grain_c",
+					"shortdesc": "Grain in colour",
 					"type": "linked_control"
 				},
 				{
@@ -408,6 +585,23 @@
 					"type": "section"
 				},
 				{
+					"label": "Relief",
+					"linked_widgets": [
+						{
+							"node": "hi0",
+							"widget": "default_in2"
+						},
+						{
+							"node": "sh0",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How strongly the light and shade follow the clod shapes",
+					"name": "relief",
+					"shortdesc": "Relief",
+					"type": "linked_control"
+				},
+				{
 					"label": "Light strength",
 					"linked_widgets": [
 						{
@@ -415,7 +609,7 @@
 							"widget": "amount"
 						}
 					],
-					"longdesc": "Strength of the light and shade on each clod",
+					"longdesc": "Strength of the light on the lit side",
 					"name": "light",
 					"shortdesc": "Light strength",
 					"type": "linked_control"
@@ -428,7 +622,7 @@
 							"widget": "amount"
 						}
 					],
-					"longdesc": "Strength of the shaded side of each clod",
+					"longdesc": "Strength of the shaded side",
 					"name": "shade",
 					"shortdesc": "Shade strength",
 					"type": "linked_control"
@@ -454,9 +648,22 @@
 							"widget": "default_in2"
 						}
 					],
-					"longdesc": "Width of the dark cracks between clods (higher = thinner)",
+					"longdesc": "Width of the cracks between clods (fraction of the texture)",
 					"name": "crack_w",
 					"shortdesc": "Crack width",
+					"type": "linked_control"
+				},
+				{
+					"label": "Crack softness",
+					"linked_widgets": [
+						{
+							"node": "crack_bl",
+							"widget": "param1"
+						}
+					],
+					"longdesc": "How soft the edges of the cracks are",
+					"name": "crack_soft",
+					"shortdesc": "Crack softness",
 					"type": "linked_control"
 				},
 				{
@@ -854,7 +1061,7 @@
 			"parameters": {
 				"clamp": true,
 				"default_in1": 0,
-				"default_in2": 4.0,
+				"default_in2": 2.5,
 				"op": 2
 			},
 			"type": "math"
@@ -868,7 +1075,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.6,
+				"default_in2": 0.8,
 				"op": 6
 			},
 			"type": "math"
@@ -881,7 +1088,7 @@
 			},
 			"parameters": {
 				"param0": 9,
-				"param1": 9,
+				"param1": 13,
 				"param2": 0,
 				"param3": true
 			},
@@ -897,8 +1104,8 @@
 				"iterations": 3,
 				"noise": 1,
 				"persistence": 0.55,
-				"scale_x": 14,
-				"scale_y": 14
+				"scale_x": 11,
+				"scale_y": 11
 			},
 			"type": "fbm"
 		},
@@ -911,7 +1118,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.16,
+				"default_in2": 0.2,
 				"op": 2
 			},
 			"type": "math"
@@ -931,9 +1138,66 @@
 			"type": "math"
 		},
 		{
-			"name": "lv",
+			"name": "grain",
 			"node_position": {
 				"x": 2600,
+				"y": 0
+			},
+			"parameters": {
+				"iterations": 4,
+				"noise": 1,
+				"persistence": 0.6,
+				"scale_x": 48,
+				"scale_y": 48
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "grain_s",
+			"node_position": {
+				"x": 2860,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.1,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "domeg",
+			"node_position": {
+				"x": 3120,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "lv",
+			"node_position": {
+				"x": 3380,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.15,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "ht0",
+			"node_position": {
+				"x": 3640,
 				"y": 0
 			},
 			"parameters": {
@@ -945,27 +1209,27 @@
 			"type": "math"
 		},
 		{
-			"name": "ht0",
+			"name": "ht1",
 			"node_position": {
-				"x": 2860,
+				"x": 3900,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.7,
-				"op": 2
+				"default_in2": 0,
+				"op": 0
 			},
 			"type": "math"
 		},
 		{
-			"name": "ht",
+			"name": "ht2",
 			"node_position": {
-				"x": 3120,
+				"x": 4160,
 				"y": 0
 			},
 			"parameters": {
-				"clamp": true,
+				"clamp": false,
 				"default_in1": 0,
 				"default_in2": 0,
 				"op": 0
@@ -975,7 +1239,7 @@
 		{
 			"name": "nudge",
 			"node_position": {
-				"x": 3380,
+				"x": 4420,
 				"y": 0
 			},
 			"parameters": {
@@ -991,7 +1255,21 @@
 		{
 			"name": "slope",
 			"node_position": {
-				"x": 3640,
+				"x": 4680,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "slope2",
+			"node_position": {
+				"x": 4940,
 				"y": 0
 			},
 			"parameters": {
@@ -1005,13 +1283,13 @@
 		{
 			"name": "hi0",
 			"node_position": {
-				"x": 3900,
+				"x": 5200,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": true,
 				"default_in1": 0,
-				"default_in2": 14.0,
+				"default_in2": 5.0,
 				"op": 2
 			},
 			"type": "math"
@@ -1019,13 +1297,13 @@
 		{
 			"name": "sh0",
 			"node_position": {
-				"x": 4160,
+				"x": 5460,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": true,
 				"default_in1": 0,
-				"default_in2": -14.0,
+				"default_in2": 5.0,
 				"op": 2
 			},
 			"type": "math"
@@ -1033,13 +1311,13 @@
 		{
 			"name": "tone0",
 			"node_position": {
-				"x": 4420,
+				"x": 5720,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.7,
+				"default_in2": 0.6,
 				"op": 2
 			},
 			"type": "math"
@@ -1047,7 +1325,7 @@
 		{
 			"name": "tone1",
 			"node_position": {
-				"x": 4680,
+				"x": 5980,
 				"y": 0
 			},
 			"parameters": {
@@ -1059,9 +1337,37 @@
 			"type": "math"
 		},
 		{
+			"name": "tone2",
+			"node_position": {
+				"x": 6240,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "tone3",
+			"node_position": {
+				"x": 6500,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.25,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
 			"name": "tone",
 			"node_position": {
-				"x": 4940,
+				"x": 6760,
 				"y": 0
 			},
 			"parameters": {
@@ -1075,7 +1381,7 @@
 		{
 			"name": "ramp",
 			"node_position": {
-				"x": 5200,
+				"x": 7020,
 				"y": 0
 			},
 			"parameters": {
@@ -1084,31 +1390,31 @@
 					"points": [
 						{
 							"a": 1,
-							"b": 0.075,
-							"g": 0.11,
+							"b": 0.07,
+							"g": 0.1,
 							"pos": 0.0,
-							"r": 0.2
+							"r": 0.17
 						},
 						{
 							"a": 1,
-							"b": 0.11,
-							"g": 0.17,
+							"b": 0.1,
+							"g": 0.14,
 							"pos": 0.3333333333333333,
-							"r": 0.3
+							"r": 0.24
 						},
 						{
 							"a": 1,
-							"b": 0.15,
-							"g": 0.23,
+							"b": 0.13,
+							"g": 0.19,
 							"pos": 0.6666666666666666,
-							"r": 0.4
+							"r": 0.31
 						},
 						{
 							"a": 1,
-							"b": 0.19,
-							"g": 0.29,
+							"b": 0.16,
+							"g": 0.23,
 							"pos": 1.0,
-							"r": 0.48
+							"r": 0.38
 						}
 					],
 					"type": "Gradient"
@@ -1119,15 +1425,15 @@
 		{
 			"name": "hi_col",
 			"node_position": {
-				"x": 5460,
+				"x": 7280,
 				"y": 0
 			},
 			"parameters": {
 				"color": {
 					"a": 1,
-					"b": 0.3,
-					"g": 0.42,
-					"r": 0.62,
+					"b": 0.26,
+					"g": 0.35,
+					"r": 0.5,
 					"type": "Color"
 				}
 			},
@@ -1136,7 +1442,7 @@
 		{
 			"name": "sh_col",
 			"node_position": {
-				"x": 5720,
+				"x": 7540,
 				"y": 0
 			},
 			"parameters": {
@@ -1153,7 +1459,7 @@
 		{
 			"name": "crack_col",
 			"node_position": {
-				"x": 5980,
+				"x": 7800,
 				"y": 0
 			},
 			"parameters": {
@@ -1170,11 +1476,11 @@
 		{
 			"name": "b_hi",
 			"node_position": {
-				"x": 6240,
+				"x": 8060,
 				"y": 0
 			},
 			"parameters": {
-				"amount": 0.55,
+				"amount": 0.4,
 				"blend_type": 0
 			},
 			"type": "blend"
@@ -1182,11 +1488,11 @@
 		{
 			"name": "b_sh",
 			"node_position": {
-				"x": 6500,
+				"x": 8320,
 				"y": 0
 			},
 			"parameters": {
-				"amount": 0.5,
+				"amount": 0.4,
 				"blend_type": 0
 			},
 			"type": "blend"
@@ -1194,21 +1500,21 @@
 		{
 			"name": "cr0",
 			"node_position": {
-				"x": 6760,
+				"x": 8580,
 				"y": 0
 			},
 			"parameters": {
 				"clamp": true,
 				"default_in1": 0,
-				"default_in2": 8.0,
-				"op": 2
+				"default_in2": 0.1,
+				"op": 3
 			},
 			"type": "math"
 		},
 		{
 			"name": "crack",
 			"node_position": {
-				"x": 7020,
+				"x": 8840,
 				"y": 0
 			},
 			"parameters": {
@@ -1220,69 +1526,120 @@
 			"type": "math"
 		},
 		{
-			"name": "b_cr",
+			"name": "crack_bl",
 			"node_position": {
-				"x": 7280,
+				"x": 9100,
 				"y": 0
 			},
 			"parameters": {
-				"amount": 0.9,
+				"param0": 9,
+				"param1": 4,
+				"param2": 0,
+				"param3": true
+			},
+			"type": "gaussian_blur"
+		},
+		{
+			"name": "b_cr",
+			"node_position": {
+				"x": 9360,
+				"y": 0
+			},
+			"parameters": {
+				"amount": 0.35,
 				"blend_type": 0
 			},
 			"type": "blend"
+		},
+		{
+			"name": "crack_h",
+			"node_position": {
+				"x": 9620,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.1,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "ht",
+			"node_position": {
+				"x": 9880,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
 		}
 	],
 	"parameters": {
-		"crack_s": 0.75,
-		"crack_w": 8.0,
+		"crack_s": 0.35,
+		"crack_soft": 4,
+		"crack_w": 0.1,
+		"grain": 0.1,
+		"grain_c": 0.25,
 		"hi_c": {
 			"a": 1,
-			"b": 0.3,
-			"g": 0.42,
-			"r": 0.62,
+			"b": 0.26,
+			"g": 0.35,
+			"r": 0.5,
 			"type": "Color"
 		},
-		"light": 0.55,
+		"light": 0.4,
+		"lump": 0.3,
+		"mott": 0.2,
 		"ramp": {
 			"interpolation": 1,
 			"points": [
 				{
 					"a": 1,
-					"b": 0.075,
-					"g": 0.11,
+					"b": 0.07,
+					"g": 0.1,
 					"pos": 0.0,
-					"r": 0.2
+					"r": 0.17
 				},
 				{
 					"a": 1,
-					"b": 0.11,
-					"g": 0.17,
+					"b": 0.1,
+					"g": 0.14,
 					"pos": 0.3333333333333333,
-					"r": 0.3
+					"r": 0.24
 				},
 				{
 					"a": 1,
-					"b": 0.15,
-					"g": 0.23,
+					"b": 0.13,
+					"g": 0.19,
 					"pos": 0.6666666666666666,
-					"r": 0.4
+					"r": 0.31
 				},
 				{
 					"a": 1,
-					"b": 0.19,
-					"g": 0.29,
+					"b": 0.16,
+					"g": 0.23,
 					"pos": 1.0,
-					"r": 0.48
+					"r": 0.38
 				}
 			],
 			"type": "Gradient"
 		},
 		"rand": 0.9,
-		"round": 0.6,
+		"reach": 2.5,
+		"relief": 5.0,
+		"round": 0.8,
 		"scale": 7,
 		"sec_clods": 0,
 		"sec_light": 0,
-		"shade": 0.5,
+		"sec_surf": 0,
+		"shade": 0.4,
+		"smooth": 13,
 		"wob": 0.45
 	},
 	"scroll_offset": {
