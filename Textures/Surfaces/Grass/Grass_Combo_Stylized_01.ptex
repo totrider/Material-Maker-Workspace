@@ -2594,6 +2594,72 @@
 					"from_port": 0,
 					"to": "lw_s",
 					"to_port": 1
+				},
+				{
+					"from": "tp_s",
+					"from_port": 0,
+					"to": "tp_d",
+					"to_port": 0
+				},
+				{
+					"from": "tp_d",
+					"from_port": 0,
+					"to": "tp_n",
+					"to_port": 1
+				},
+				{
+					"from": "tp_n",
+					"from_port": 0,
+					"to": "tp_k",
+					"to_port": 0
+				},
+				{
+					"from": "tp_s",
+					"from_port": 0,
+					"to": "apb",
+					"to_port": 1
+				},
+				{
+					"from": "tp_k",
+					"from_port": 0,
+					"to": "awp3",
+					"to_port": 1
+				},
+				{
+					"from": "tp_s",
+					"from_port": 0,
+					"to": "bpb",
+					"to_port": 1
+				},
+				{
+					"from": "tp_k",
+					"from_port": 0,
+					"to": "bwp3",
+					"to_port": 1
+				},
+				{
+					"from": "tp_s",
+					"from_port": 0,
+					"to": "cpb",
+					"to_port": 1
+				},
+				{
+					"from": "tp_k",
+					"from_port": 0,
+					"to": "cwp3",
+					"to_port": 1
+				},
+				{
+					"from": "tp_s",
+					"from_port": 0,
+					"to": "dpb",
+					"to_port": 1
+				},
+				{
+					"from": "tp_k",
+					"from_port": 0,
+					"to": "dwp3",
+					"to_port": 1
 				}
 			],
 			"label": "Ground Grass Upright v1",
@@ -2689,6 +2755,7 @@
 						"streak_x": 9.0,
 						"streak_y": 4.0,
 						"tip_relief": 1.0,
+						"tip_sharp": 1.1,
 						"width": 1.23
 					},
 					"seed_int": 0,
@@ -2962,6 +3029,23 @@
 							"longdesc": "How quickly the blade narrows at its foot (lower = fatter foot, higher = the blade narrows to a point at the foot like an oval)",
 							"name": "base_taper",
 							"shortdesc": "Base taper",
+							"type": "linked_control"
+						},
+						{
+							"label": "Tip sharpness",
+							"linked_widgets": [
+								{
+									"node": "rg_tip",
+									"widget": "sx"
+								},
+								{
+									"node": "tp_s",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "How the blade narrows toward the tip (low = blunt, rounded tip; 1.1 = normal; high = a long needle-sharp tip). The blade keeps the same width in the middle.",
+							"name": "tip_sharp",
+							"shortdesc": "Tip sharpness",
 							"type": "linked_control"
 						},
 						{
@@ -7157,6 +7241,78 @@
 					},
 					"seed_int": 0,
 					"type": "math"
+				},
+				{
+					"name": "tp_s",
+					"node_position": {
+						"x": 260,
+						"y": -320
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1.1,
+						"default_in2": 0,
+						"op": 0
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "tp_d",
+					"node_position": {
+						"x": 520,
+						"y": -320
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 1.1,
+						"op": 1
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "tp_n",
+					"node_position": {
+						"x": 780,
+						"y": -320
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 2.0,
+						"default_in2": 0,
+						"op": 6
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "tp_k",
+					"node_position": {
+						"x": 1040,
+						"y": -320
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 1.7,
+						"op": 2
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "rg_tip",
+					"node_position": {
+						"x": 0,
+						"y": -320
+					},
+					"parameters": {
+						"sx": 1.1
+					},
+					"seed_int": 0,
+					"type": "custom_uv"
 				}
 			],
 			"parameters": {
@@ -7185,6 +7341,7 @@
 				"streak_x": 9.0,
 				"streak_y": 4.0,
 				"tip_relief": 1.0,
+				"tip_sharp": 1.1,
 				"width": 1.23
 			},
 			"scroll_offset": {

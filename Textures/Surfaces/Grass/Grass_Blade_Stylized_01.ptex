@@ -2582,6 +2582,72 @@
 					"from_port": 0,
 					"to": "lw_s",
 					"to_port": 1
+				},
+				{
+					"from": "tp_s",
+					"from_port": 0,
+					"to": "tp_d",
+					"to_port": 0
+				},
+				{
+					"from": "tp_d",
+					"from_port": 0,
+					"to": "tp_n",
+					"to_port": 1
+				},
+				{
+					"from": "tp_n",
+					"from_port": 0,
+					"to": "tp_k",
+					"to_port": 0
+				},
+				{
+					"from": "tp_s",
+					"from_port": 0,
+					"to": "apb",
+					"to_port": 1
+				},
+				{
+					"from": "tp_k",
+					"from_port": 0,
+					"to": "awp3",
+					"to_port": 1
+				},
+				{
+					"from": "tp_s",
+					"from_port": 0,
+					"to": "bpb",
+					"to_port": 1
+				},
+				{
+					"from": "tp_k",
+					"from_port": 0,
+					"to": "bwp3",
+					"to_port": 1
+				},
+				{
+					"from": "tp_s",
+					"from_port": 0,
+					"to": "cpb",
+					"to_port": 1
+				},
+				{
+					"from": "tp_k",
+					"from_port": 0,
+					"to": "cwp3",
+					"to_port": 1
+				},
+				{
+					"from": "tp_s",
+					"from_port": 0,
+					"to": "dpb",
+					"to_port": 1
+				},
+				{
+					"from": "tp_k",
+					"from_port": 0,
+					"to": "dwp3",
+					"to_port": 1
 				}
 			],
 			"label": "Ground Grass Upright v1",
@@ -2660,10 +2726,10 @@
 						"base_taper": 0.31,
 						"bend": 1.0,
 						"edge_grow": 1.0,
-						"edge_h": 0.67,
+						"edge_h": 0.72,
 						"front_n": 17.0,
 						"front_s": 0.18,
-						"len": 4.7,
+						"len": 1.48,
 						"mid_h": 0.72,
 						"mid_n": 11.0,
 						"mid_s": 0.09,
@@ -2677,7 +2743,8 @@
 						"streak_x": 9.0,
 						"streak_y": 2.0,
 						"tip_relief": 1.0,
-						"width": 1.23
+						"tip_sharp": 1.1,
+						"width": 1.75
 					},
 					"seed_int": 0,
 					"type": "remote",
@@ -2953,6 +3020,23 @@
 							"type": "linked_control"
 						},
 						{
+							"label": "Tip sharpness",
+							"linked_widgets": [
+								{
+									"node": "rg_tip",
+									"widget": "sx"
+								},
+								{
+									"node": "tp_s",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "How the blade narrows toward the tip (low = blunt, rounded tip; 1.1 = normal; high = a long needle-sharp tip). The blade keeps the same width in the middle.",
+							"name": "tip_sharp",
+							"shortdesc": "Tip sharpness",
+							"type": "linked_control"
+						},
+						{
 							"label": "Relief",
 							"name": "sec_relief",
 							"shortdesc": "Relief",
@@ -3170,7 +3254,7 @@
 					},
 					"parameters": {
 						"clamp": false,
-						"default_in1": 0.67,
+						"default_in1": 0.72,
 						"default_in2": 0,
 						"op": 0
 					},
@@ -7033,7 +7117,7 @@
 						"y": 11360
 					},
 					"parameters": {
-						"sx": 4.7
+						"sx": 1.48
 					},
 					"seed_int": 0,
 					"type": "custom_uv"
@@ -7045,7 +7129,7 @@
 						"y": 11400
 					},
 					"parameters": {
-						"s": 1.23
+						"s": 1.75
 					},
 					"seed_int": 0,
 					"type": "tex3d_scale"
@@ -7094,7 +7178,7 @@
 					},
 					"parameters": {
 						"clamp": false,
-						"default_in1": 4.7,
+						"default_in1": 1.48,
 						"default_in2": 0,
 						"op": 0
 					},
@@ -7109,7 +7193,7 @@
 					},
 					"parameters": {
 						"clamp": false,
-						"default_in1": 1.23,
+						"default_in1": 1.75,
 						"default_in2": 1.0,
 						"op": 2
 					},
@@ -7145,6 +7229,78 @@
 					},
 					"seed_int": 0,
 					"type": "math"
+				},
+				{
+					"name": "tp_s",
+					"node_position": {
+						"x": 260,
+						"y": -320
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1.1,
+						"default_in2": 0,
+						"op": 0
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "tp_d",
+					"node_position": {
+						"x": 520,
+						"y": -320
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 1.1,
+						"op": 1
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "tp_n",
+					"node_position": {
+						"x": 780,
+						"y": -320
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 2.0,
+						"default_in2": 0,
+						"op": 6
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "tp_k",
+					"node_position": {
+						"x": 1040,
+						"y": -320
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 1.7,
+						"op": 2
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "rg_tip",
+					"node_position": {
+						"x": 0,
+						"y": -320
+					},
+					"parameters": {
+						"sx": 1.1
+					},
+					"seed_int": 0,
+					"type": "custom_uv"
 				}
 			],
 			"parameters": {
@@ -7156,10 +7312,10 @@
 				"base_taper": 0.31,
 				"bend": 1.0,
 				"edge_grow": 1.0,
-				"edge_h": 0.67,
+				"edge_h": 0.72,
 				"front_n": 17.0,
 				"front_s": 0.18,
-				"len": 4.7,
+				"len": 1.48,
 				"mid_h": 0.72,
 				"mid_n": 11.0,
 				"mid_s": 0.09,
@@ -7173,7 +7329,8 @@
 				"streak_x": 9.0,
 				"streak_y": 2.0,
 				"tip_relief": 1.0,
-				"width": 1.23
+				"tip_sharp": 1.1,
+				"width": 1.75
 			},
 			"scroll_offset": {
 				"x": 0,
@@ -8686,8 +8843,8 @@
 			"longdesc": "Colours grass blades and grows them out of the ground colour. The blade colour comes from the blade height through ONE palette (dark at the foot, bright at the tip). Each blade then gets its own random shift in hue, saturation and lightness (like brick variation: the amount sliders set how far, each blade picks its own random value), with a multiplier per layer; some blades get dry bleached tips and a soft colour drift runs across the whole surface. The foot of each blade fades into the ground colour and the blades cast a soft contact shadow on it. Outputs Colour and Fade (how solid each blade is, for the normal map).",
 			"name": "colour",
 			"node_position": {
-				"x": 600.0,
-				"y": -200.0
+				"x": 606.010559082031,
+				"y": -380.315582275391
 			},
 			"nodes": [
 				{
@@ -10891,7 +11048,7 @@
 						"y": -300
 					},
 					"parameters": {
-						"normal": 0.5,
+						"normal": 0.14,
 						"rough": 0.9
 					},
 					"seed_int": 0,
@@ -10935,7 +11092,7 @@
 						"buffer": 1.0,
 						"param2": 0.0,
 						"size": 9.0,
-						"strength": 0.5
+						"strength": 0.14
 					},
 					"seed": 56182.0,
 					"type": "normal_map2"
@@ -10954,7 +11111,7 @@
 				}
 			],
 			"parameters": {
-				"normal": 0.5,
+				"normal": 0.14,
 				"rough": 0.9
 			},
 			"scroll_offset": {
@@ -11375,7 +11532,7 @@
 		}
 	],
 	"parameters": {},
-	"project_thumbnail": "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",
+	"project_thumbnail": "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",
 	"seed_int": 0,
 	"shortdesc": "",
 	"type": "graph"
