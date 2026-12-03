@@ -502,7 +502,7 @@
 					"type": "linked_control"
 				},
 				{
-					"label": "Chip scale",
+					"label": "Chip count",
 					"linked_widgets": [
 						{
 							"node": "vor2",
@@ -511,11 +511,15 @@
 						{
 							"node": "vor2",
 							"widget": "scale_y"
+						},
+						{
+							"node": "chip_wob",
+							"widget": "scale"
 						}
 					],
-					"longdesc": "Chips across the tile",
+					"longdesc": "Number of chip spots across the texture (higher = more, smaller chips; lower = fewer, larger ones). The outline wobble follows it.",
 					"name": "chip_scale",
-					"shortdesc": "Chip scale",
+					"shortdesc": "Chip count",
 					"type": "linked_control"
 				},
 				{
@@ -526,7 +530,7 @@
 							"widget": "amount"
 						}
 					],
-					"longdesc": "How ragged and uneven the outlines of the chips are",
+					"longdesc": "How much the outline of each chip wobbles. Keep it low (0.01 or less): higher values break chips into scattered pits.",
 					"name": "chip_organic",
 					"shortdesc": "Chip irregularity",
 					"type": "linked_control"

@@ -436,11 +436,11 @@
 						"chip_dvar": 1.0,
 						"chip_organic": 0.01,
 						"chip_rough": 0.15,
-						"chip_scale": 21.0,
-						"chip_soft": 0.15,
+						"chip_scale": 13.0,
+						"chip_soft": 0.36,
 						"chips_on": 1,
 						"chisel_amount": 0.07,
-						"chisel_on": 1,
+						"chisel_on": 1.0,
 						"crease_depth": 0.0,
 						"facet_height": 0.0,
 						"facet_scale": 4.0,
@@ -625,7 +625,7 @@
 							"type": "linked_control"
 						},
 						{
-							"label": "Chip scale",
+							"label": "Chip count",
 							"linked_widgets": [
 								{
 									"node": "vor2",
@@ -634,11 +634,15 @@
 								{
 									"node": "vor2",
 									"widget": "scale_y"
+								},
+								{
+									"node": "chip_wob",
+									"widget": "scale"
 								}
 							],
-							"longdesc": "Chips across the tile",
+							"longdesc": "Number of chip spots across the texture (higher = more, smaller chips; lower = fewer, larger ones). The outline wobble follows it.",
 							"name": "chip_scale",
-							"shortdesc": "Chip scale",
+							"shortdesc": "Chip count",
 							"type": "linked_control"
 						},
 						{
@@ -649,7 +653,7 @@
 									"widget": "amount"
 								}
 							],
-							"longdesc": "How ragged and uneven the outlines of the chips are",
+							"longdesc": "How much the outline of each chip wobbles. Keep it low (0.01 or less): higher values break chips into scattered pits.",
 							"name": "chip_organic",
 							"shortdesc": "Chip irregularity",
 							"type": "linked_control"
@@ -709,6 +713,7 @@
 						"stretch_x": 1,
 						"stretch_y": 1
 					},
+					"seed": -300.0,
 					"type": "voronoi"
 				},
 				{
@@ -720,6 +725,7 @@
 					"parameters": {
 						"edgecolor": 0.5
 					},
+					"seed": -39435.0,
 					"type": "fill_to_random_grey"
 				},
 				{
@@ -734,6 +740,7 @@
 						"default_in2": 0.0,
 						"op": 2
 					},
+					"seed": -13934.0,
 					"type": "math"
 				},
 				{
@@ -747,6 +754,7 @@
 						"value": 0.03,
 						"width": 0.03
 					},
+					"seed": -39837.0,
 					"type": "tones_step"
 				},
 				{
@@ -880,6 +888,7 @@
 								"scale_x": 4,
 								"scale_y": 4
 							},
+							"seed_int": 0,
 							"type": "fbm2"
 						},
 						{
@@ -894,6 +903,7 @@
 								"default_in2": 0.12,
 								"op": 2
 							},
+							"seed": 39804.0,
 							"type": "math"
 						},
 						{
@@ -906,6 +916,7 @@
 								"amount": 0.02,
 								"mode": 0
 							},
+							"seed": 14072.0,
 							"type": "warp2"
 						}
 					],
@@ -933,6 +944,7 @@
 						"default_in2": 0.0,
 						"op": 2
 					},
+					"seed": -53823.0,
 					"type": "math"
 				},
 				{
@@ -949,6 +961,7 @@
 						"scale_x": 3,
 						"scale_y": 3
 					},
+					"seed": -150.0,
 					"type": "fbm"
 				},
 				{
@@ -963,6 +976,7 @@
 						"default_in2": 0.2,
 						"op": 2
 					},
+					"seed": -39735.0,
 					"type": "math"
 				},
 				{
@@ -979,6 +993,7 @@
 						"scale_x": 3,
 						"scale_y": 32
 					},
+					"seed_int": 0,
 					"type": "fbm"
 				},
 				{
@@ -993,6 +1008,7 @@
 						"default_in2": 0.07,
 						"op": 2
 					},
+					"seed": 39735.0,
 					"type": "math"
 				},
 				{
@@ -1152,6 +1168,7 @@
 								"scale_x": 6,
 								"scale_y": 6
 							},
+							"seed_int": 0,
 							"type": "fbm3"
 						},
 						{
@@ -1165,6 +1182,7 @@
 								"resolution": 10,
 								"size": 20
 							},
+							"seed": 39804.0,
 							"type": "classic_kuwahara"
 						},
 						{
@@ -1179,6 +1197,7 @@
 								"param2": 0,
 								"param3": true
 							},
+							"seed": 14072.0,
 							"type": "gaussian_blur"
 						},
 						{
@@ -1196,6 +1215,7 @@
 								"translate_x": 0.64,
 								"translate_y": 0.22
 							},
+							"seed": 53876.0,
 							"type": "transform2"
 						}
 					],
@@ -1224,6 +1244,7 @@
 						"default_in2": 0.6,
 						"op": 2
 					},
+					"seed": 39837.0,
 					"type": "math"
 				},
 				{
@@ -1236,9 +1257,10 @@
 						"iterations": 1,
 						"noise": 2,
 						"persistence": 0.5,
-						"scale_x": 21.0,
-						"scale_y": 21.0
+						"scale_x": 13.0,
+						"scale_y": 13.0
 					},
+					"seed": 300.0,
 					"type": "fbm"
 				},
 				{
@@ -1250,8 +1272,9 @@
 					"parameters": {
 						"invert": false,
 						"value": 0.85,
-						"width": 0.15
+						"width": 0.36
 					},
+					"seed": 39435.0,
 					"type": "tones_step"
 				},
 				{
@@ -1266,6 +1289,7 @@
 						"default_in2": 0.12,
 						"op": 2
 					},
+					"seed": 13934.0,
 					"type": "math"
 				},
 				{
@@ -1280,6 +1304,7 @@
 						"default_in2": 0,
 						"op": 0
 					},
+					"seed": 53823.0,
 					"type": "math"
 				},
 				{
@@ -1294,6 +1319,7 @@
 						"default_in2": 0,
 						"op": 0
 					},
+					"seed": -28091.0,
 					"type": "math"
 				},
 				{
@@ -1308,6 +1334,7 @@
 						"default_in2": 0,
 						"op": 0
 					},
+					"seed": -2343.0,
 					"type": "math"
 				},
 				{
@@ -1322,6 +1349,7 @@
 						"default_in2": 0.3,
 						"op": 0
 					},
+					"seed": 42216.0,
 					"type": "math"
 				},
 				{
@@ -1336,6 +1364,7 @@
 						"default_in2": 0,
 						"op": 1
 					},
+					"seed": 16484.0,
 					"type": "math"
 				},
 				{
@@ -1350,6 +1379,7 @@
 						"default_in2": 0,
 						"op": 1
 					},
+					"seed": 56288.0,
 					"type": "math"
 				},
 				{
@@ -1364,6 +1394,7 @@
 						"default_in2": 0.3,
 						"op": 0
 					},
+					"seed": 28091.0,
 					"type": "math"
 				},
 				{
@@ -1378,6 +1409,7 @@
 						"default_in2": 0,
 						"op": 1
 					},
+					"seed": 2343.0,
 					"type": "math"
 				},
 				{
@@ -1392,6 +1424,7 @@
 						"default_in2": 0,
 						"op": 0
 					},
+					"seed": 39871.0,
 					"type": "math"
 				},
 				{
@@ -1403,8 +1436,9 @@
 					"parameters": {
 						"choices": 2,
 						"outputs": 1,
-						"source": 1
+						"source": 1.0
 					},
+					"seed": 60211.0,
 					"type": "switch"
 				},
 				{
@@ -1419,6 +1453,7 @@
 						"default_in2": 0,
 						"op": 0
 					},
+					"seed": 14326.0,
 					"type": "math"
 				},
 				{
@@ -1432,6 +1467,7 @@
 						"outputs": 1,
 						"source": 1
 					},
+					"seed": 34786.0,
 					"type": "switch"
 				},
 				{
@@ -1513,7 +1549,7 @@
 							},
 							"parameters": {
 								"amount": 0.01,
-								"scale": 40
+								"scale": 13.0
 							},
 							"seed_int": 0,
 							"type": "remote",
@@ -1562,9 +1598,10 @@
 								"noise": 1,
 								"offset": 0,
 								"persistence": 0.35,
-								"scale_x": 40,
-								"scale_y": 40
+								"scale_x": 13.0,
+								"scale_y": 13.0
 							},
+							"seed_int": 0,
 							"type": "fbm2"
 						},
 						{
@@ -1579,6 +1616,7 @@
 								"default_in2": 0.01,
 								"op": 2
 							},
+							"seed": 39804.0,
 							"type": "math"
 						},
 						{
@@ -1591,12 +1629,13 @@
 								"amount": 0.02,
 								"mode": 0
 							},
+							"seed": 14072.0,
 							"type": "warp2"
 						}
 					],
 					"parameters": {
 						"amount": 0.01,
-						"scale": 40
+						"scale": 13.0
 					},
 					"scroll_offset": {
 						"x": 0,
@@ -1619,6 +1658,7 @@
 						"scale_x": 7,
 						"scale_y": 7
 					},
+					"seed_int": 0,
 					"type": "fbm"
 				},
 				{
@@ -1633,6 +1673,7 @@
 						"default_in2": 1.0,
 						"op": 2
 					},
+					"seed_int": 0,
 					"type": "math"
 				},
 				{
@@ -1647,6 +1688,7 @@
 						"default_in2": 0.3,
 						"op": 0
 					},
+					"seed_int": 0,
 					"type": "math"
 				},
 				{
@@ -1661,6 +1703,7 @@
 						"default_in2": 0,
 						"op": 2
 					},
+					"seed_int": 0,
 					"type": "math"
 				},
 				{
@@ -1676,6 +1719,7 @@
 						"scale_x": 50,
 						"scale_y": 50
 					},
+					"seed_int": 0,
 					"type": "fbm"
 				},
 				{
@@ -1690,6 +1734,7 @@
 						"default_in2": 0.15,
 						"op": 2
 					},
+					"seed_int": 0,
 					"type": "math"
 				},
 				{
@@ -1704,6 +1749,7 @@
 						"default_in2": 0,
 						"op": 1
 					},
+					"seed_int": 0,
 					"type": "math"
 				},
 				{
@@ -1718,6 +1764,7 @@
 						"default_in2": 0,
 						"op": 2
 					},
+					"seed_int": 0,
 					"type": "math"
 				}
 			],
@@ -1726,11 +1773,11 @@
 				"chip_dvar": 1.0,
 				"chip_organic": 0.01,
 				"chip_rough": 0.15,
-				"chip_scale": 21.0,
-				"chip_soft": 0.15,
+				"chip_scale": 13.0,
+				"chip_soft": 0.36,
 				"chips_on": 1,
 				"chisel_amount": 0.07,
-				"chisel_on": 1,
+				"chisel_on": 1.0,
 				"crease_depth": 0.0,
 				"facet_height": 0.0,
 				"facet_scale": 4.0,
@@ -2235,7 +2282,7 @@
 							"type": "Color"
 						},
 						"outline_str": 0.23,
-						"usage": 1
+						"usage": 1.0
 					},
 					"seed_int": 0,
 					"type": "remote",
@@ -2830,7 +2877,7 @@
 									"type": "Color"
 								},
 								"crev_g": 0.25,
-								"crev_str": 1,
+								"crev_str": 1.0,
 								"crev_w": 2.0,
 								"edge_ramp": {
 									"interpolation": 1,
@@ -2853,7 +2900,7 @@
 									"type": "Gradient"
 								},
 								"edge_soft": 0.31,
-								"edge_str": 1,
+								"edge_str": 1.0,
 								"edge_thr": 0.93,
 								"gap_col": {
 									"a": 1.0,
@@ -2862,7 +2909,7 @@
 									"r": 0.0,
 									"type": "Color"
 								},
-								"gap_str": 1,
+								"gap_str": 1.0,
 								"gap_thr": 0.18,
 								"outline_col": {
 									"a": 1.0,
@@ -2871,7 +2918,7 @@
 									"r": 0.200000002980232,
 									"type": "Color"
 								},
-								"outline_str": 1
+								"outline_str": 1.0
 							},
 							"seed_int": 0,
 							"type": "remote",
@@ -3542,7 +3589,7 @@
 								"y": 0.0
 							},
 							"parameters": {
-								"amount": 1,
+								"amount": 1.0,
 								"blend_type": 0
 							},
 							"seed": 14072.0,
@@ -3573,7 +3620,7 @@
 								"y": 0.0
 							},
 							"parameters": {
-								"amount": 1,
+								"amount": 1.0,
 								"blend_type": 0
 							},
 							"seed": 53876.0,
@@ -3604,7 +3651,7 @@
 								"y": 0.0
 							},
 							"parameters": {
-								"amount": 1,
+								"amount": 1.0,
 								"blend_type": 0
 							},
 							"seed": 28144.0,
@@ -3635,7 +3682,7 @@
 								"y": 0.0
 							},
 							"parameters": {
-								"amount": 1,
+								"amount": 1.0,
 								"blend_type": 0
 							},
 							"seed": 2412.0,
@@ -3652,7 +3699,7 @@
 							"type": "Color"
 						},
 						"crev_g": 0.25,
-						"crev_str": 1,
+						"crev_str": 1.0,
 						"crev_w": 2.0,
 						"edge_ramp": {
 							"interpolation": 1,
@@ -3675,7 +3722,7 @@
 							"type": "Gradient"
 						},
 						"edge_soft": 0.31,
-						"edge_str": 1,
+						"edge_str": 1.0,
 						"edge_thr": 0.93,
 						"gap_col": {
 							"a": 1.0,
@@ -3684,7 +3731,7 @@
 							"r": 0.0,
 							"type": "Color"
 						},
-						"gap_str": 1,
+						"gap_str": 1.0,
 						"gap_thr": 0.18,
 						"outline_col": {
 							"a": 1.0,
@@ -3693,7 +3740,7 @@
 							"r": 0.200000002980232,
 							"type": "Color"
 						},
-						"outline_str": 1
+						"outline_str": 1.0
 					},
 					"scroll_offset": {
 						"x": 0,
@@ -3727,7 +3774,7 @@
 						"y": 0.0
 					},
 					"parameters": {
-						"amount": 1,
+						"amount": 1.0,
 						"blend_type": 4
 					},
 					"seed": 39804.0,
@@ -3758,7 +3805,7 @@
 						"y": 0.0
 					},
 					"parameters": {
-						"amount": 1,
+						"amount": 1.0,
 						"blend_type": 0
 					},
 					"seed": 14072.0,
@@ -3827,7 +3874,7 @@
 					"type": "Color"
 				},
 				"outline_str": 0.23,
-				"usage": 1
+				"usage": 1.0
 			},
 			"scroll_offset": {
 				"x": 0,
@@ -4371,8 +4418,8 @@
 			"longdesc": "Everything that varies a brick wall's HEIGHT in one block, to go between Height Build and the painted finish: blocks sitting proud or recessed, crumbled mortar in patches, and cracks in some blocks (Brick Cracks v2 inside, with all its shape controls). Mortar wear and Cracks have an Enabled switch. The result is buffered inside (long height chains do not compile otherwise).",
 			"name": "height_variation",
 			"node_position": {
-				"x": 350,
-				"y": -250
+				"x": 350.0,
+				"y": -250.0
 			},
 			"nodes": [
 				{
@@ -4436,29 +4483,29 @@
 						"y": -300
 					},
 					"parameters": {
-						"c_depth": 0.22,
-						"c_dvar": 0.4,
+						"c_depth": 0.08,
+						"c_dvar": 0.94,
 						"c_floor_rough": 0.4,
 						"c_floor_v": 0.6,
 						"c_follow": 0.8,
-						"c_gate": 0.75,
+						"c_gate": 0.0,
 						"c_lop": 0.7,
 						"c_organic": 0.12,
-						"c_organic_scale": 4,
-						"c_scale": 5,
-						"c_soft": 0.3,
+						"c_organic_scale": 4.0,
+						"c_scale": 5.0,
+						"c_soft": 0.65,
 						"c_var": 0.8,
-						"c_var_scale": 7,
+						"c_var_scale": 7.0,
 						"c_width": 0.5,
-						"cracks_on": false,
+						"cracks_on": 1,
 						"mortar_depth": 0.2,
-						"mortar_on": false,
-						"mortar_scale": 10,
+						"mortar_on": 0,
+						"mortar_scale": 10.0,
 						"mortar_share": 0.55,
 						"offset": 0.0,
-						"sec_blocks": 0,
-						"sec_cracks": 0,
-						"sec_mortar": 0
+						"sec_blocks": 0.0,
+						"sec_cracks": 0.0,
+						"sec_mortar": 0.0
 					},
 					"seed_int": 0,
 					"type": "remote",
@@ -5334,7 +5381,7 @@
 							},
 							"parameters": {
 								"depth": 0.2,
-								"patch_scale": 10,
+								"patch_scale": 10.0,
 								"patch_value": 0.55
 							},
 							"seed_int": 0,
@@ -5396,9 +5443,10 @@
 								"iterations": 4,
 								"noise": 1,
 								"persistence": 0.55,
-								"scale_x": 10,
-								"scale_y": 10
+								"scale_x": 10.0,
+								"scale_y": 10.0
 							},
+							"seed_int": 0,
 							"type": "fbm"
 						},
 						{
@@ -5412,6 +5460,7 @@
 								"value": 0.55,
 								"width": 0.3
 							},
+							"seed": 39804.0,
 							"type": "tones_step"
 						},
 						{
@@ -5426,6 +5475,7 @@
 								"default_in2": 0,
 								"op": 2
 							},
+							"seed": 14072.0,
 							"type": "math"
 						},
 						{
@@ -5440,6 +5490,7 @@
 								"default_in2": 0.2,
 								"op": 2
 							},
+							"seed": 53876.0,
 							"type": "math"
 						},
 						{
@@ -5454,12 +5505,13 @@
 								"default_in2": 0,
 								"op": 1
 							},
+							"seed": 28144.0,
 							"type": "math"
 						}
 					],
 					"parameters": {
 						"depth": 0.2,
-						"patch_scale": 10,
+						"patch_scale": 10.0,
 						"patch_value": 0.55
 					},
 					"scroll_offset": {
@@ -5479,8 +5531,9 @@
 					"parameters": {
 						"choices": 2,
 						"outputs": 1,
-						"source": false
+						"source": 0
 					},
+					"seed": 14072.0,
 					"type": "switch"
 				},
 				{
@@ -5495,6 +5548,7 @@
 						"default_in2": 0.5,
 						"op": 1
 					},
+					"seed": 53876.0,
 					"type": "math"
 				},
 				{
@@ -5509,6 +5563,7 @@
 						"default_in2": 0.0,
 						"op": 2
 					},
+					"seed": 28144.0,
 					"type": "math"
 				},
 				{
@@ -5523,6 +5578,7 @@
 						"default_in2": 0,
 						"op": 0
 					},
+					"seed": 2412.0,
 					"type": "math"
 				},
 				{
@@ -5969,24 +6025,24 @@
 								"y": -300
 							},
 							"parameters": {
-								"depth": 0.22,
+								"depth": 0.08,
 								"depth_follow": 0.8,
-								"depth_var": 0.4,
+								"depth_var": 0.94,
 								"depth_var_scale": 9,
 								"floor_rough": 0.4,
 								"floor_scale": 32,
 								"floor_v": 0.6,
-								"gate_value": 0.75,
+								"gate_value": 0.0,
 								"lopsided": 0.7,
 								"organic": 0.12,
-								"organic_scale": 4,
+								"organic_scale": 4.0,
 								"randomness": 1,
-								"scale": 5,
+								"scale": 5.0,
 								"sec_profile": 0,
 								"sec_shape": 0,
 								"sec_where": 0,
-								"softness": 0.3,
-								"var_scale": 7,
+								"softness": 0.65,
+								"var_scale": 7.0,
 								"variation": 0.8,
 								"width": 0.5
 							},
@@ -6267,11 +6323,12 @@
 							"parameters": {
 								"intensity": 1,
 								"randomness": 1,
-								"scale_x": 5,
-								"scale_y": 5,
+								"scale_x": 5.0,
+								"scale_y": 5.0,
 								"stretch_x": 1,
 								"stretch_y": 1
 							},
+							"seed_int": 0,
 							"type": "voronoi2"
 						},
 						{
@@ -6353,7 +6410,7 @@
 									},
 									"parameters": {
 										"amount": 0.12,
-										"scale": 4
+										"scale": 4.0
 									},
 									"seed_int": 0,
 									"type": "remote",
@@ -6402,9 +6459,10 @@
 										"noise": 1,
 										"offset": 0,
 										"persistence": 0.35,
-										"scale_x": 4,
-										"scale_y": 4
+										"scale_x": 4.0,
+										"scale_y": 4.0
 									},
+									"seed_int": 0,
 									"type": "fbm2"
 								},
 								{
@@ -6419,6 +6477,7 @@
 										"default_in2": 0.12,
 										"op": 2
 									},
+									"seed": 39804.0,
 									"type": "math"
 								},
 								{
@@ -6431,12 +6490,13 @@
 										"amount": 0.02,
 										"mode": 0
 									},
+									"seed": 14072.0,
 									"type": "warp2"
 								}
 							],
 							"parameters": {
 								"amount": 0.12,
-								"scale": 4
+								"scale": 4.0
 							},
 							"scroll_offset": {
 								"x": 0,
@@ -6456,9 +6516,10 @@
 								"iterations": 3,
 								"noise": 1,
 								"persistence": 0.5,
-								"scale_x": 7,
-								"scale_y": 7
+								"scale_x": 7.0,
+								"scale_y": 7.0
 							},
+							"seed": 14072.0,
 							"type": "fbm"
 						},
 						{
@@ -6473,6 +6534,7 @@
 								"default_in2": 0.5,
 								"op": 1
 							},
+							"seed": 53876.0,
 							"type": "math"
 						},
 						{
@@ -6487,6 +6549,7 @@
 								"default_in2": 5.0,
 								"op": 2
 							},
+							"seed": 28144.0,
 							"type": "math"
 						},
 						{
@@ -6501,6 +6564,7 @@
 								"default_in2": 0.8,
 								"op": 2
 							},
+							"seed": 2412.0,
 							"type": "math"
 						},
 						{
@@ -6515,6 +6579,7 @@
 								"default_in2": 1.0,
 								"op": 0
 							},
+							"seed": 42216.0,
 							"type": "math"
 						},
 						{
@@ -6529,6 +6594,7 @@
 								"default_in2": 0,
 								"op": 0
 							},
+							"seed": 16484.0,
 							"type": "math"
 						},
 						{
@@ -6543,6 +6609,7 @@
 								"default_in2": 0.04,
 								"op": 2
 							},
+							"seed": 56288.0,
 							"type": "math"
 						},
 						{
@@ -6557,6 +6624,7 @@
 								"default_in2": 0,
 								"op": 2
 							},
+							"seed": 30556.0,
 							"type": "math"
 						},
 						{
@@ -6567,10 +6635,11 @@
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0.3,
+								"default_in1": 0.65,
 								"default_in2": 0,
 								"op": 0
 							},
+							"seed": 4824.0,
 							"type": "math"
 						},
 						{
@@ -6585,6 +6654,7 @@
 								"default_in2": 0.05,
 								"op": 2
 							},
+							"seed": 44628.0,
 							"type": "math"
 						},
 						{
@@ -6599,6 +6669,7 @@
 								"default_in2": 0.0005,
 								"op": 14
 							},
+							"seed": 18896.0,
 							"type": "math"
 						},
 						{
@@ -6610,6 +6681,7 @@
 							"parameters": {
 								"edgecolor": 0.5
 							},
+							"seed": 58700.0,
 							"type": "fill_to_random_grey2"
 						},
 						{
@@ -6691,7 +6763,7 @@
 									},
 									"parameters": {
 										"amount": 0.12,
-										"scale": 4
+										"scale": 4.0
 									},
 									"seed_int": 0,
 									"type": "remote",
@@ -6740,9 +6812,10 @@
 										"noise": 1,
 										"offset": 0,
 										"persistence": 0.35,
-										"scale_x": 4,
-										"scale_y": 4
+										"scale_x": 4.0,
+										"scale_y": 4.0
 									},
+									"seed_int": 0,
 									"type": "fbm2"
 								},
 								{
@@ -6757,6 +6830,7 @@
 										"default_in2": 0.12,
 										"op": 2
 									},
+									"seed": 39804.0,
 									"type": "math"
 								},
 								{
@@ -6769,12 +6843,13 @@
 										"amount": 0.02,
 										"mode": 0
 									},
+									"seed": 14072.0,
 									"type": "warp2"
 								}
 							],
 							"parameters": {
 								"amount": 0.12,
-								"scale": 4
+								"scale": 4.0
 							},
 							"scroll_offset": {
 								"x": 0,
@@ -6796,6 +6871,7 @@
 								"default_in2": 0.5,
 								"op": 1
 							},
+							"seed": 7236.0,
 							"type": "math"
 						},
 						{
@@ -6810,6 +6886,7 @@
 								"default_in2": 2.0,
 								"op": 2
 							},
+							"seed": 47040.0,
 							"type": "math"
 						},
 						{
@@ -6824,6 +6901,7 @@
 								"default_in2": 0.7,
 								"op": 2
 							},
+							"seed": 21308.0,
 							"type": "math"
 						},
 						{
@@ -6838,6 +6916,7 @@
 								"default_in2": 1.0,
 								"op": 0
 							},
+							"seed": 61112.0,
 							"type": "math"
 						},
 						{
@@ -6852,6 +6931,7 @@
 								"default_in2": 0.08,
 								"op": 14
 							},
+							"seed": 35380.0,
 							"type": "math"
 						},
 						{
@@ -6866,6 +6946,7 @@
 								"default_in2": 0,
 								"op": 2
 							},
+							"seed": 9648.0,
 							"type": "math"
 						},
 						{
@@ -6880,6 +6961,7 @@
 								"default_in2": 0,
 								"op": 1
 							},
+							"seed": 49452.0,
 							"type": "math"
 						},
 						{
@@ -6894,6 +6976,7 @@
 								"default_in2": 0.0,
 								"op": 14
 							},
+							"seed": 23720.0,
 							"type": "math"
 						},
 						{
@@ -6908,6 +6991,7 @@
 								"default_in2": 0,
 								"op": 1
 							},
+							"seed": 63524.0,
 							"type": "math"
 						},
 						{
@@ -6922,6 +7006,7 @@
 								"default_in2": 0,
 								"op": 3
 							},
+							"seed": 37792.0,
 							"type": "math"
 						},
 						{
@@ -6936,6 +7021,7 @@
 								"default_in2": 0,
 								"op": 1
 							},
+							"seed": 12060.0,
 							"type": "math"
 						},
 						{
@@ -6950,6 +7036,7 @@
 								"default_in2": 3.0,
 								"op": 2
 							},
+							"seed": 51864.0,
 							"type": "math"
 						},
 						{
@@ -6964,6 +7051,7 @@
 								"default_in2": 0.001,
 								"op": 14
 							},
+							"seed": 26132.0,
 							"type": "math"
 						},
 						{
@@ -6978,6 +7066,7 @@
 								"default_in2": 0,
 								"op": 3
 							},
+							"seed": 400.0,
 							"type": "math"
 						},
 						{
@@ -6992,6 +7081,7 @@
 								"default_in2": 0.6,
 								"op": 2
 							},
+							"seed": 40204.0,
 							"type": "math"
 						},
 						{
@@ -7006,6 +7096,7 @@
 								"default_in2": 0,
 								"op": 1
 							},
+							"seed": 14472.0,
 							"type": "math"
 						},
 						{
@@ -7021,6 +7112,7 @@
 								"scale_x": 32,
 								"scale_y": 32
 							},
+							"seed": 54276.0,
 							"type": "fbm"
 						},
 						{
@@ -7035,6 +7127,7 @@
 								"default_in2": 0.4,
 								"op": 2
 							},
+							"seed": 28544.0,
 							"type": "math"
 						},
 						{
@@ -7049,6 +7142,7 @@
 								"default_in2": 0,
 								"op": 1
 							},
+							"seed": 2812.0,
 							"type": "math"
 						},
 						{
@@ -7063,6 +7157,7 @@
 								"default_in2": 0,
 								"op": 2
 							},
+							"seed": 42616.0,
 							"type": "math"
 						},
 						{
@@ -7077,6 +7172,7 @@
 								"default_in2": 0,
 								"op": 2
 							},
+							"seed": 16884.0,
 							"type": "math"
 						},
 						{
@@ -7091,6 +7187,7 @@
 								"default_in2": 0,
 								"op": 2
 							},
+							"seed": 56688.0,
 							"type": "math"
 						},
 						{
@@ -7105,6 +7202,7 @@
 								"default_in2": 0.137,
 								"op": 3
 							},
+							"seed": 30956.0,
 							"type": "math"
 						},
 						{
@@ -7119,6 +7217,7 @@
 								"default_in2": 0,
 								"op": 12
 							},
+							"seed": 5224.0,
 							"type": "math"
 						},
 						{
@@ -7129,9 +7228,10 @@
 							},
 							"parameters": {
 								"invert": false,
-								"value": 0.75,
+								"value": 0.0,
 								"width": 0.02
 							},
+							"seed": 45028.0,
 							"type": "tones_step"
 						},
 						{
@@ -7146,6 +7246,7 @@
 								"default_in2": 0,
 								"op": 2
 							},
+							"seed": 19296.0,
 							"type": "math"
 						},
 						{
@@ -7159,6 +7260,7 @@
 								"lod": 0,
 								"size": 9
 							},
+							"seed": 59100.0,
 							"type": "buffer"
 						},
 						{
@@ -7173,6 +7275,7 @@
 								"default_in2": 1.4,
 								"op": 3
 							},
+							"seed": 33368.0,
 							"type": "math"
 						},
 						{
@@ -7187,6 +7290,7 @@
 								"default_in2": 0,
 								"op": 2
 							},
+							"seed": 7636.0,
 							"type": "math"
 						},
 						{
@@ -7201,6 +7305,7 @@
 								"default_in2": 0,
 								"op": 1
 							},
+							"seed": 47440.0,
 							"type": "math"
 						},
 						{
@@ -7215,6 +7320,7 @@
 								"default_in2": 0.8,
 								"op": 2
 							},
+							"seed": 21708.0,
 							"type": "math"
 						},
 						{
@@ -7229,6 +7335,7 @@
 								"default_in2": 0,
 								"op": 1
 							},
+							"seed": 61512.0,
 							"type": "math"
 						},
 						{
@@ -7244,6 +7351,7 @@
 								"scale_x": 9,
 								"scale_y": 9
 							},
+							"seed": 35780.0,
 							"type": "fbm"
 						},
 						{
@@ -7258,6 +7366,7 @@
 								"default_in2": 0.3,
 								"op": 1
 							},
+							"seed": 10048.0,
 							"type": "math"
 						},
 						{
@@ -7272,6 +7381,7 @@
 								"default_in2": 0.4,
 								"op": 3
 							},
+							"seed": 49852.0,
 							"type": "math"
 						},
 						{
@@ -7283,9 +7393,10 @@
 							"parameters": {
 								"clamp": false,
 								"default_in1": 0,
-								"default_in2": 0.4,
+								"default_in2": 0.94,
 								"op": 2
 							},
+							"seed": 24120.0,
 							"type": "math"
 						},
 						{
@@ -7300,6 +7411,7 @@
 								"default_in2": 0,
 								"op": 1
 							},
+							"seed": 63924.0,
 							"type": "math"
 						},
 						{
@@ -7314,6 +7426,7 @@
 								"default_in2": 0,
 								"op": 2
 							},
+							"seed": 38192.0,
 							"type": "math"
 						},
 						{
@@ -7328,6 +7441,7 @@
 								"default_in2": 0,
 								"op": 2
 							},
+							"seed": 12460.0,
 							"type": "math"
 						},
 						{
@@ -7339,31 +7453,32 @@
 							"parameters": {
 								"clamp": false,
 								"default_in1": 0,
-								"default_in2": 0.22,
+								"default_in2": 0.08,
 								"op": 2
 							},
+							"seed": 52264.0,
 							"type": "math"
 						}
 					],
 					"parameters": {
-						"depth": 0.22,
+						"depth": 0.08,
 						"depth_follow": 0.8,
-						"depth_var": 0.4,
+						"depth_var": 0.94,
 						"depth_var_scale": 9,
 						"floor_rough": 0.4,
 						"floor_scale": 32,
 						"floor_v": 0.6,
-						"gate_value": 0.75,
+						"gate_value": 0.0,
 						"lopsided": 0.7,
 						"organic": 0.12,
-						"organic_scale": 4,
+						"organic_scale": 4.0,
 						"randomness": 1,
-						"scale": 5,
+						"scale": 5.0,
 						"sec_profile": 0,
 						"sec_shape": 0,
 						"sec_where": 0,
-						"softness": 0.3,
-						"var_scale": 7,
+						"softness": 0.65,
+						"var_scale": 7.0,
 						"variation": 0.8,
 						"width": 0.5
 					},
@@ -7387,6 +7502,7 @@
 						"default_in2": 0,
 						"op": 0
 					},
+					"seed": 16484.0,
 					"type": "math"
 				},
 				{
@@ -7398,8 +7514,9 @@
 					"parameters": {
 						"choices": 2,
 						"outputs": 1,
-						"source": false
+						"source": 1
 					},
+					"seed": 56288.0,
 					"type": "switch"
 				},
 				{
@@ -7414,6 +7531,7 @@
 						"default_in2": 0,
 						"op": 1
 					},
+					"seed": 30556.0,
 					"type": "math"
 				},
 				{
@@ -7427,33 +7545,34 @@
 						"lod": 0,
 						"size": 9
 					},
+					"seed": 4824.0,
 					"type": "buffer"
 				}
 			],
 			"parameters": {
-				"c_depth": 0.22,
-				"c_dvar": 0.4,
+				"c_depth": 0.08,
+				"c_dvar": 0.94,
 				"c_floor_rough": 0.4,
 				"c_floor_v": 0.6,
 				"c_follow": 0.8,
-				"c_gate": 0.75,
+				"c_gate": 0.0,
 				"c_lop": 0.7,
 				"c_organic": 0.12,
-				"c_organic_scale": 4,
-				"c_scale": 5,
-				"c_soft": 0.3,
+				"c_organic_scale": 4.0,
+				"c_scale": 5.0,
+				"c_soft": 0.65,
 				"c_var": 0.8,
-				"c_var_scale": 7,
+				"c_var_scale": 7.0,
 				"c_width": 0.5,
-				"cracks_on": false,
+				"cracks_on": 1,
 				"mortar_depth": 0.2,
-				"mortar_on": false,
-				"mortar_scale": 10,
+				"mortar_on": 0,
+				"mortar_scale": 10.0,
 				"mortar_share": 0.55,
 				"offset": 0.0,
-				"sec_blocks": 0,
-				"sec_cracks": 0,
-				"sec_mortar": 0
+				"sec_blocks": 0.0,
+				"sec_cracks": 0.0,
+				"sec_mortar": 0.0
 			},
 			"scroll_offset": {
 				"x": 0,
@@ -7465,7 +7584,7 @@
 		}
 	],
 	"parameters": {},
-	"project_thumbnail": "UklGRsoFAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSJQCAAANoCNteyJJevXrV9HAMpNX7Q9UrMd4gGEea5ksZmYGi3n3AG12ZIzVFT0X4BmrrOXdqqiUUlooyNIJImICmFOsBzh//bn89tcvAK6K1C9SVmbLdb1uM1Y0ZXysX6yVaIx1aRmvObyDqe3OZd3edRt/+PQkGmqR5K945gZIFWIwJFLELu3cv/LMWWPifFry8D0QxFomGoxAjK2Dj374ZtIwjxtd9BN4dcwrksL6lzZvGzg/mxtu+gavDeo0msLNn+xZdX4WN7z2PXyHuo36S5fvP+L8NB1teo/QZoEuNIv7VzVMkvKibwgtFqqhubxnIHFC4id8mwWrv/STbYn/q38Y32Hhzt+8+U0NIOUV96BkqLz04VmJSHwa38jB+PWPPCtRymtuQMlSObhyUmx1GN/Iw/jOvk+tNzuwZGrZ+UPJFlI2kpY2rnEdVTZU9rqCHln3+nSRfITusfObmHwMl43XR7LuyLkVJh9Du0n2vzXbyWSTzGj8l3TIeRh/GV+WTDbJDOBYN0o2UY5Bv0fOfSius/lYCljbuBQlk2iP/YErf9hZ2Uwq+z2u4tN9nWSySA3/FVXUkysHg2YR9HO0JPLsI+uTySA1xq8QIerZD18KmkHQx9ASCObNzTd7tzDfKY4az/9N2vbJpUEXFNo/34lJE6IO9iw3gy4ktKo70JLJwa3eXzS9W4BvV9fhRkz37sj9y5d6NTWl0Pn5DtyQWb1b3fPJzXg1NaTQ0OJO3JDZvQ62bX5pPUFkjhidjh87io6YN0h688NHD7ZIFWIwJFLEWgmfv4wxJfNH9OwzK/t3LlkmGozAse+/BPWJWoPIyU9/2Hhdr3tZp81oODjWL/4AjSV1xyi2XCv6x8bSZBz5v6tKZgdWUDggEAMAAHAQAJ0BKjAAMAA+iTaWR6UjIiEx2ZwAoBEJZwDDCf/s0as3GS2uyydKtNG/6Xmb90/cF/W3q1frx7Cf6UN+ijalUNo3RH26ix4MMRHovRjd/QHHMZaD3bByf3t/PN8iW2XlgY5Y83ErAoSKO8TZPujX3Nb84xVirFVvDq5SzViTUPM1Ol3iM534c0AAAP7/cIXdoSGaxzGGZ0Yp9hbiKbxPL/jsesmF8gnjG3iBBd5Pu0/4XCxAi7uSG3t0ZJJL/Yohzx8cQITiwWSdYUcchQ3mhp5Pps8WCv66KvRdjYkcwaAwoRhX2p6os6+txIQakSrfoUn6hsfRedT+lYadhwYzsrIoTMWxoqxX++tY/2AerY4UQ017/OjQBLNJIlKPBHwIpuIRwk/wVN6pKGg79ectOnHgvCgC3JmyNzHmPu/kSMPjGKp8rgIc585KjL/4YcA8+nErKXspf55H7DzdilKItYpkEKRYMMlWqc5sQvWO3nSOh8Gk9ObF8HWZJ+xbl2SuIkgNTYAohMF7RBPxhZjnYFzwhWREIc8L8w1DKCSf/M6uCct/XIzWppemqqYv6uRzZIAWJAKj58sVtD2MGgXbS4WtkD/B0/fZl8HlJCRUCZ757i2UC3Mx6PolPAxH6H1WmGzti7TxcBjW11du6FTdWWDVx3HpY9a5GGKWAJ8gkCmZIyFrUgcEmBf7WM9n0DMhJeP+V//s9DZO8+NjZjdhLq/V2Rf4stRj7l/FtX7miJcEMR688fSwY/EieSc7tnRrl//XPEiOuKaZ98fiubIQpwqhI2iHPAvA3HUuawagIuSLkeE00JKBcL+c32+S7ZFJqApOHxUvgGlGeLwkyifnUZfPe8mbSP+sOEovtNjQUvkb9q3Gq9a2qWtCcsza3yBmDO+X1nagZTjOBRpdtnE7mDIMaTxGF5vSeDTEMziw+AeEKc+Meql3FU2Z5TIiTss1IPeNVte2PyOJGuaGpAvo9nuZQXTE2ldDi9BzsyjflGQLUiKOfGCR0/9w/GoAjhFOrJE+KotAwANGiZrOSAA=",
+	"project_thumbnail": "UklGRr4FAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSJQCAAANoCNteyJJevXrV9HAMpNX7Q9UrMd4gGEea5ksZmYGi3n3AG12ZIzVFT0X4BmrrOXdqqiUUlooyNIJImICmFOsBzh//bn89tcvAK6K1C9SVmbLdb1uM1Y0ZXysX6yVaIx1aRmvObyDqe3OZd3edRt/+PQkGmqR5K945gZIFWIwJFLELu3cv/LMWWPifFry8D0QxFomGoxAjK2Dj374ZtIwjxtd9BN4dcwrksL6lzZvGzg/mxtu+gavDeo0msLNn+xZdX4WN7z2PXyHuo36S5fvP+L8NB1teo/QZoEuNIv7VzVMkvKibwgtFqqhubxnIHFC4id8mwWrv/STbYn/q38Y32Hhzt+8+U0NIOUV96BkqLz04VmJSHwa38jB+PWPPCtRymtuQMlSObhyUmx1GN/Iw/jOvk+tNzuwZGrZ+UPJFlI2kpY2rnEdVTZU9rqCHln3+nSRfITusfObmHwMl43XR7LuyLkVJh9Du0n2vzXbyWSTzGj8l3TIeRh/GV+WTDbJDOBYN0o2UY5Bv0fOfSius/lYCljbuBQlk2iP/YErf9hZ2Uwq+z2u4tN9nWSySA3/FVXUkysHg2YR9HO0JPLsI+uTySA1xq8QIerZD18KmkHQx9ASCObNzTd7tzDfKY4az/9N2vbJpUEXFNo/34lJE6IO9iw3gy4ktKo70JLJwa3eXzS9W4BvV9fhRkz37sj9y5d6NTWl0Pn5DtyQWb1b3fPJzXg1NaTQ0OJO3JDZvQ62bX5pPUFkjhidjh87io6YN0h688NHD7ZIFWIwJFLEWgmfv4wxJfNH9OwzK/t3LlkmGozAse+/BPWJWoPIyU9/2Hhdr3tZp81oODjWL/4AjSV1xyi2XCv6x8bSZBz5v6tKZgdWUDggBAMAAHAPAJ0BKjAAMAA+kT6YSKWjoiEnOA7YsBIJZwC/HZQYEupjAQX9cnLA0oM1DyK6g3SP/V32FP1VSRGei6WpA2jBWB+exI6KbL+xuGO07duwmSujf0B3UT+aPa9LCLTI/axxgV+LTE2Tc+kvA/KusSi5XIRxVRoyEAUib9UnL8Of2JMnAAD+/ohJoHvbkTJC8tjGVlan/pOqjYYHo31eeykXIBHNoVFnt9ZLsIuFAEYTsVKANKoaZZ9+Ogq76h6R7rN1JVhCC8SUN0yr3jcXtwMwGx695jb93+nSbWnTAwOQFE1XJuhv+u17p87iCim3nUfFpQOtthscvOY4dNpK93xF2mMua5zZwrEEGFKeDiqimjq4a3ufpdnIh/8NEc3AAgJJG7n8qeN7/4KgUjRhWwIQTbX/5R+tJ6jGrML8zfQT5ih80o4zXksF3/M18CoZmdQ2Z9sumJFvVgdDTzHdr3230aKPhU2P3IJ5kWHxAj01E9xr/Juhq921XiG3volChVpJFihUT27DMpOLIScDewIi2pIKTfh/D2viV4KLuTCmvcHeNbyHi2mVUh3RNDWm0jQXLqpLXiuKSxEm7W4pd5C82/wHbIJ9WE09pgHbh50hywKuU8+Rw9b19i8jihi8mdhDQ83DbaYDecr980dmi1DA76+ov/v8BxKwXHP8V1FG1yrf2bMxw14PzXXy0tzZIxdJr/MMPgLiaoY2wyR6BsnL2lY71+q8fMGns1+vt1Dzr/7RysOCQIal8GFY6aHxOSKfLlj6FhrEpiN/toCW94oepMTxOHb6HflXmvFmIPNbWtzYjZGb3/ZADoF2TFHtMCzqoDqSNFjWCXfBbEw0F/NxCOIJ7SAA2zFrWmG3fBgVRXpvKfINxcxCQWb2EwC8D11+jGSIMOIVYrIa9z7uxu+AZ0RxlfZUy12eGyKheBChOZ2E59i0fVexO9e/pe55/BYu/zVg5mGdBHv/u8/Y1aiLYuHpbRzLsZiBJ/Gz9tyRpDxfKexye/HwupwA2O6Oh7h4AAA=",
 	"seed_int": 0,
 	"shortdesc": "",
 	"type": "graph"
