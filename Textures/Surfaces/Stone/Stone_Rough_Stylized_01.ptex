@@ -172,18 +172,6 @@
 					"to_port": 0
 				},
 				{
-					"from": "vor2",
-					"from_port": 0,
-					"to": "chip_t",
-					"to_port": 0
-				},
-				{
-					"from": "chip_t",
-					"from_port": 0,
-					"to": "chip_s",
-					"to_port": 0
-				},
-				{
 					"from": "cell_s",
 					"from_port": 0,
 					"to": "s1",
@@ -314,6 +302,72 @@
 					"from_port": 0,
 					"to": "gen_outputs",
 					"to_port": 3
+				},
+				{
+					"from": "vor2",
+					"from_port": 0,
+					"to": "chip_wob",
+					"to_port": 0
+				},
+				{
+					"from": "chip_wob",
+					"from_port": 0,
+					"to": "chip_t",
+					"to_port": 0
+				},
+				{
+					"from": "chip_dn",
+					"from_port": 0,
+					"to": "chip_dm",
+					"to_port": 0
+				},
+				{
+					"from": "chip_dm",
+					"from_port": 0,
+					"to": "chip_da",
+					"to_port": 0
+				},
+				{
+					"from": "chip_t",
+					"from_port": 0,
+					"to": "chip_x1",
+					"to_port": 0
+				},
+				{
+					"from": "chip_da",
+					"from_port": 0,
+					"to": "chip_x1",
+					"to_port": 1
+				},
+				{
+					"from": "chip_rn",
+					"from_port": 0,
+					"to": "chip_rm",
+					"to_port": 0
+				},
+				{
+					"from": "chip_rm",
+					"from_port": 0,
+					"to": "chip_ri",
+					"to_port": 1
+				},
+				{
+					"from": "chip_x1",
+					"from_port": 0,
+					"to": "chip_x2",
+					"to_port": 0
+				},
+				{
+					"from": "chip_ri",
+					"from_port": 0,
+					"to": "chip_x2",
+					"to_port": 1
+				},
+				{
+					"from": "chip_x2",
+					"from_port": 0,
+					"to": "chip_s",
+					"to_port": 0
 				}
 			],
 			"label": "Stone Hewn Height v1",
@@ -379,7 +433,11 @@
 					},
 					"parameters": {
 						"chip_amount": 0.12,
+						"chip_dvar": 1.0,
+						"chip_organic": 0.01,
+						"chip_rough": 0.15,
 						"chip_scale": 21.0,
+						"chip_soft": 0.15,
 						"chips_on": 1,
 						"chisel_amount": 0.07,
 						"chisel_on": 1,
@@ -387,9 +445,9 @@
 						"facet_height": 0.0,
 						"facet_scale": 4.0,
 						"grit_amount": 0.6,
-						"sec_chips": 0,
-						"sec_chisel_strokes": 0,
-						"sec_facets": 0,
+						"sec_chips": 0.0,
+						"sec_chisel_strokes": 0.0,
+						"sec_facets": 0.0,
 						"undulation": 0.2
 					},
 					"seed_int": 0,
@@ -581,6 +639,58 @@
 							"longdesc": "Chips across the tile",
 							"name": "chip_scale",
 							"shortdesc": "Chip scale",
+							"type": "linked_control"
+						},
+						{
+							"label": "Chip irregularity",
+							"linked_widgets": [
+								{
+									"node": "chip_wob",
+									"widget": "amount"
+								}
+							],
+							"longdesc": "How ragged and uneven the outlines of the chips are",
+							"name": "chip_organic",
+							"shortdesc": "Chip irregularity",
+							"type": "linked_control"
+						},
+						{
+							"label": "Chip softness",
+							"linked_widgets": [
+								{
+									"node": "chip_t",
+									"widget": "width"
+								}
+							],
+							"longdesc": "How gently the chip walls slope",
+							"name": "chip_soft",
+							"shortdesc": "Chip softness",
+							"type": "linked_control"
+						},
+						{
+							"label": "Chip depth variation",
+							"linked_widgets": [
+								{
+									"node": "chip_dm",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "How much deeper some chips are than others",
+							"name": "chip_dvar",
+							"shortdesc": "Chip depth variation",
+							"type": "linked_control"
+						},
+						{
+							"label": "Chip rough bottom",
+							"linked_widgets": [
+								{
+									"node": "chip_rm",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "Unevenness of the chip floor",
+							"name": "chip_rough",
+							"shortdesc": "Chip rough bottom",
 							"type": "linked_control"
 						}
 					]
@@ -1140,7 +1250,7 @@
 					"parameters": {
 						"invert": false,
 						"value": 0.85,
-						"width": 0.1
+						"width": 0.15
 					},
 					"type": "tones_step"
 				},
@@ -1323,11 +1433,301 @@
 						"source": 1
 					},
 					"type": "switch"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "warp",
+							"to_port": 0
+						},
+						{
+							"from": "noise",
+							"from_port": 0,
+							"to": "strength",
+							"to_port": 0
+						},
+						{
+							"from": "strength",
+							"from_port": 0,
+							"to": "warp",
+							"to_port": 1
+						},
+						{
+							"from": "warp",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						}
+					],
+					"label": "Warp Wobble v1",
+					"longdesc": "Hand-drawn wobble: bends the edges of any input with soft low-frequency noise. Tileable.",
+					"name": "chip_wob",
+					"node_position": {
+						"x": 0,
+						"y": 0
+					},
+					"nodes": [
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -260,
+								"y": 0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "Image to wobble",
+									"name": "port0",
+									"shortdesc": "Image",
+									"type": "rgba"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 780,
+								"y": 0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "Wobbled image",
+									"name": "out0",
+									"shortdesc": "Wobbled",
+									"type": "rgba"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 0,
+								"y": -300
+							},
+							"parameters": {
+								"amount": 0.01,
+								"scale": 40
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Amount",
+									"linked_widgets": [
+										{
+											"node": "strength",
+											"widget": "default_in2"
+										}
+									],
+									"longdesc": "How far edges are pushed (0 = straight; 0.12 is a visible hand-drawn wobble; 0.05 is subtle)",
+									"name": "amount",
+									"shortdesc": "Amount",
+									"type": "linked_control"
+								},
+								{
+									"label": "Scale",
+									"linked_widgets": [
+										{
+											"node": "noise",
+											"widget": "scale_x"
+										},
+										{
+											"node": "noise",
+											"widget": "scale_y"
+										}
+									],
+									"longdesc": "Size of the wobbles (whole numbers keep it tileable; larger = tighter, and stronger)",
+									"name": "scale",
+									"shortdesc": "Scale",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "noise",
+							"node_position": {
+								"x": 0,
+								"y": 0.0
+							},
+							"parameters": {
+								"folds": 0,
+								"iterations": 2,
+								"noise": 1,
+								"offset": 0,
+								"persistence": 0.35,
+								"scale_x": 40,
+								"scale_y": 40
+							},
+							"type": "fbm2"
+						},
+						{
+							"name": "strength",
+							"node_position": {
+								"x": 260,
+								"y": 0.0
+							},
+							"parameters": {
+								"clamp": false,
+								"default_in1": 0,
+								"default_in2": 0.01,
+								"op": 2
+							},
+							"type": "math"
+						},
+						{
+							"name": "warp",
+							"node_position": {
+								"x": 520,
+								"y": 0.0
+							},
+							"parameters": {
+								"amount": 0.02,
+								"mode": 0
+							},
+							"type": "warp2"
+						}
+					],
+					"parameters": {
+						"amount": 0.01,
+						"scale": 40
+					},
+					"scroll_offset": {
+						"x": 0,
+						"y": 0
+					},
+					"seed_int": 0,
+					"shortdesc": "Warp Wobble v1",
+					"type": "graph"
+				},
+				{
+					"name": "chip_dn",
+					"node_position": {
+						"x": 0,
+						"y": 0
+					},
+					"parameters": {
+						"iterations": 3,
+						"noise": 1,
+						"persistence": 0.5,
+						"scale_x": 7,
+						"scale_y": 7
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "chip_dm",
+					"node_position": {
+						"x": 0,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 1.0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "chip_da",
+					"node_position": {
+						"x": 0,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0.3,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "chip_x1",
+					"node_position": {
+						"x": 0,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "chip_rn",
+					"node_position": {
+						"x": 0,
+						"y": 0
+					},
+					"parameters": {
+						"iterations": 2,
+						"noise": 2,
+						"persistence": 0.5,
+						"scale_x": 50,
+						"scale_y": 50
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "chip_rm",
+					"node_position": {
+						"x": 0,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.15,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "chip_ri",
+					"node_position": {
+						"x": 0,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1.0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "chip_x2",
+					"node_position": {
+						"x": 0,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
 				}
 			],
 			"parameters": {
 				"chip_amount": 0.12,
+				"chip_dvar": 1.0,
+				"chip_organic": 0.01,
+				"chip_rough": 0.15,
 				"chip_scale": 21.0,
+				"chip_soft": 0.15,
 				"chips_on": 1,
 				"chisel_amount": 0.07,
 				"chisel_on": 1,
@@ -1386,8 +1786,8 @@
 				{
 					"name": "gen_inputs",
 					"node_position": {
-						"x": -260.0,
-						"y": 0.0
+						"x": -260,
+						"y": 0
 					},
 					"parameters": {},
 					"ports": [
@@ -1404,8 +1804,8 @@
 				{
 					"name": "gen_outputs",
 					"node_position": {
-						"x": 780.0,
-						"y": 0.0
+						"x": 780,
+						"y": 0
 					},
 					"parameters": {},
 					"ports": [
@@ -1422,8 +1822,8 @@
 				{
 					"name": "gen_parameters",
 					"node_position": {
-						"x": 0.0,
-						"y": -300.0
+						"x": 0,
+						"y": -300
 					},
 					"parameters": {
 						"blotch_amount": 0.6,
@@ -1507,13 +1907,13 @@
 				{
 					"name": "blotch",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": 0.0
 					},
 					"parameters": {
-						"folds": 0.0,
-						"iterations": 3.0,
-						"noise": 1.0,
+						"folds": 0,
+						"iterations": 3,
+						"noise": 1,
 						"persistence": 0.55,
 						"scale_x": 9.0,
 						"scale_y": 9.0
@@ -1524,12 +1924,12 @@
 				{
 					"name": "tone_mix",
 					"node_position": {
-						"x": 260.0,
+						"x": 260,
 						"y": 0.0
 					},
 					"parameters": {
 						"amount": 0.6,
-						"blend_type": 0.0
+						"blend_type": 0
 					},
 					"seed": 39804.0,
 					"type": "blend"
@@ -1537,7 +1937,7 @@
 				{
 					"name": "stone_ramp",
 					"node_position": {
-						"x": 520.0,
+						"x": 520,
 						"y": 0.0
 					},
 					"parameters": {
@@ -1604,7 +2004,11 @@
 					"type": "Gradient"
 				}
 			},
-			"seed_int": 2873045248,
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
 			"shortdesc": "Stone Smooth Colour v1",
 			"type": "graph"
 		},
@@ -1694,8 +2098,8 @@
 				{
 					"name": "gen_inputs",
 					"node_position": {
-						"x": -260.0,
-						"y": 0.0
+						"x": -260,
+						"y": 0
 					},
 					"parameters": {},
 					"ports": [
@@ -1724,8 +2128,8 @@
 				{
 					"name": "gen_outputs",
 					"node_position": {
-						"x": 780.0,
-						"y": 0.0
+						"x": 780,
+						"y": 0
 					},
 					"parameters": {},
 					"ports": [
@@ -1766,8 +2170,8 @@
 				{
 					"name": "gen_parameters",
 					"node_position": {
-						"x": 0.0,
-						"y": -300.0
+						"x": 0,
+						"y": -300
 					},
 					"parameters": {
 						"angle": 135.0,
@@ -2334,15 +2738,15 @@
 					"longdesc": "The shared hand-painted finish for any material with a height map: a light rim on the lit edges, a thin dark outline on the unlit edges, crevice darkening in recesses and dark gaps, all painted into the colour. Take the material's colour and height; the optional Profile input is the clean tile shape without surface detail (wire the height to it if there is none). Also outputs the four masks so roughness or overlays can use them. Same stages and controls as the painted bricks, extracted so every new material gets one look.",
 					"name": "style",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": -150.0
 					},
 					"nodes": [
 						{
 							"name": "gen_inputs",
 							"node_position": {
-								"x": -260.0,
-								"y": 0.0
+								"x": -260,
+								"y": 0
 							},
 							"parameters": {},
 							"ports": [
@@ -2371,8 +2775,8 @@
 						{
 							"name": "gen_outputs",
 							"node_position": {
-								"x": 1560.0,
-								"y": 0.0
+								"x": 1560,
+								"y": 0
 							},
 							"parameters": {},
 							"ports": [
@@ -2413,8 +2817,8 @@
 						{
 							"name": "gen_parameters",
 							"node_position": {
-								"x": 0.0,
-								"y": -300.0
+								"x": 0,
+								"y": -300
 							},
 							"parameters": {
 								"angle": 135.0,
@@ -2426,7 +2830,7 @@
 									"type": "Color"
 								},
 								"crev_g": 0.25,
-								"crev_str": 0.8,
+								"crev_str": 1,
 								"crev_w": 2.0,
 								"edge_ramp": {
 									"interpolation": 1,
@@ -2449,7 +2853,7 @@
 									"type": "Gradient"
 								},
 								"edge_soft": 0.31,
-								"edge_str": 0.07,
+								"edge_str": 1,
 								"edge_thr": 0.93,
 								"gap_col": {
 									"a": 1.0,
@@ -2458,7 +2862,7 @@
 									"r": 0.0,
 									"type": "Color"
 								},
-								"gap_str": 0.95,
+								"gap_str": 1,
 								"gap_thr": 0.18,
 								"outline_col": {
 									"a": 1.0,
@@ -2467,7 +2871,7 @@
 									"r": 0.200000002980232,
 									"type": "Color"
 								},
-								"outline_str": 0.14
+								"outline_str": 1
 							},
 							"seed_int": 0,
 							"type": "remote",
@@ -2759,15 +3163,15 @@
 							"longdesc": "Masks from the height for the painted lighting: lit edges, the outline on the unlit edges, crevices and gaps. No colours here.",
 							"name": "masks",
 							"node_position": {
-								"x": 0.0,
+								"x": 0,
 								"y": -225.0
 							},
 							"nodes": [
 								{
 									"name": "gen_inputs",
 									"node_position": {
-										"x": -300.0,
-										"y": 0.0
+										"x": -300,
+										"y": 0
 									},
 									"parameters": {},
 									"ports": [
@@ -2791,7 +3195,7 @@
 									"name": "gen_outputs",
 									"node_position": {
 										"x": 2745.64477539063,
-										"y": 0.0
+										"y": 0
 									},
 									"parameters": {},
 									"ports": [
@@ -2826,8 +3230,8 @@
 								{
 									"name": "gen_parameters",
 									"node_position": {
-										"x": 0.0,
-										"y": -300.0
+										"x": 0,
+										"y": -300
 									},
 									"parameters": {
 										"angle": 135.0,
@@ -2950,8 +3354,8 @@
 								{
 									"name": "edge_light",
 									"node_position": {
-										"x": 3.67164575436618e-05,
-										"y": 1000.0
+										"x": 3.671645754366182e-05,
+										"y": 1000.0000000000002
 									},
 									"parameters": {
 										"param0": 9.0,
@@ -2966,7 +3370,7 @@
 									"name": "shade_mask",
 									"node_position": {
 										"x": 260.000030517578,
-										"y": 1000.0
+										"y": 1000.0000000000002
 									},
 									"parameters": {
 										"invert": true,
@@ -2980,7 +3384,7 @@
 									"name": "cavity_blur",
 									"node_position": {
 										"x": 0.0,
-										"y": 2030.0
+										"y": 2030.0000000000002
 									},
 									"parameters": {
 										"param0": 9.0,
@@ -2994,8 +3398,8 @@
 								{
 									"name": "cavity_sub",
 									"node_position": {
-										"x": 260.0,
-										"y": 1880.0
+										"x": 259.9999999999999,
+										"y": 1880.0000000000002
 									},
 									"parameters": {
 										"clamp": true,
@@ -3009,8 +3413,8 @@
 								{
 									"name": "cavity_gain",
 									"node_position": {
-										"x": 520.0,
-										"y": 1880.0
+										"x": 519.9999999999999,
+										"y": 1880.0000000000002
 									},
 									"parameters": {
 										"clamp": true,
@@ -3025,8 +3429,8 @@
 									"generic_size": 1,
 									"name": "cavity_upright",
 									"node_position": {
-										"x": 780.0,
-										"y": 1880.0
+										"x": 779.9999999999999,
+										"y": 1880.0000000000002
 									},
 									"parameters": {
 										"mode": 1.0,
@@ -3043,7 +3447,7 @@
 									"name": "cavity_soft",
 									"node_position": {
 										"x": 1040.0,
-										"y": 2030.0
+										"y": 2030.0000000000002
 									},
 									"parameters": {
 										"param0": 9.0,
@@ -3057,8 +3461,8 @@
 								{
 									"name": "gap_mask",
 									"node_position": {
-										"x": 780.000061035156,
-										"y": 1300.0
+										"x": 780.0000610351561,
+										"y": 1300.0000000000002
 									},
 									"parameters": {
 										"invert": true,
@@ -3072,7 +3476,7 @@
 									"name": "gap_soft",
 									"node_position": {
 										"x": 1040.0,
-										"y": 1450.0
+										"y": 1450.0000000000002
 									},
 									"parameters": {
 										"param0": 9.0,
@@ -3092,6 +3496,10 @@
 								"edge_thr": 0.93,
 								"gap_thr": 0.18
 							},
+							"scroll_offset": {
+								"x": 0,
+								"y": 0
+							},
 							"seed_int": 0,
 							"shortdesc": "Shading Masks",
 							"type": "graph"
@@ -3099,7 +3507,7 @@
 						{
 							"name": "edge_glow",
 							"node_position": {
-								"x": 260.0,
+								"x": 260,
 								"y": 0.0
 							},
 							"parameters": {
@@ -3130,12 +3538,12 @@
 						{
 							"name": "edge_paint",
 							"node_position": {
-								"x": 520.0,
+								"x": 520,
 								"y": 0.0
 							},
 							"parameters": {
-								"amount": 0.07,
-								"blend_type": 0.0
+								"amount": 1,
+								"blend_type": 0
 							},
 							"seed": 14072.0,
 							"type": "blend"
@@ -3143,7 +3551,7 @@
 						{
 							"name": "outline_color",
 							"node_position": {
-								"x": 0.0,
+								"x": 0,
 								"y": -75.0
 							},
 							"parameters": {
@@ -3161,12 +3569,12 @@
 						{
 							"name": "outline_paint",
 							"node_position": {
-								"x": 780.0,
+								"x": 780,
 								"y": 0.0
 							},
 							"parameters": {
-								"amount": 0.14,
-								"blend_type": 0.0
+								"amount": 1,
+								"blend_type": 0
 							},
 							"seed": 53876.0,
 							"type": "blend"
@@ -3174,7 +3582,7 @@
 						{
 							"name": "crevice_color",
 							"node_position": {
-								"x": 0.0,
+								"x": 0,
 								"y": 75.0
 							},
 							"parameters": {
@@ -3192,12 +3600,12 @@
 						{
 							"name": "crevice_paint",
 							"node_position": {
-								"x": 1040.0,
+								"x": 1040,
 								"y": 0.0
 							},
 							"parameters": {
-								"amount": 0.8,
-								"blend_type": 0.0
+								"amount": 1,
+								"blend_type": 0
 							},
 							"seed": 28144.0,
 							"type": "blend"
@@ -3205,7 +3613,7 @@
 						{
 							"name": "gap_color",
 							"node_position": {
-								"x": 0.0,
+								"x": 0,
 								"y": 225.0
 							},
 							"parameters": {
@@ -3223,12 +3631,12 @@
 						{
 							"name": "gap_paint",
 							"node_position": {
-								"x": 1300.0,
+								"x": 1300,
 								"y": 0.0
 							},
 							"parameters": {
-								"amount": 0.95,
-								"blend_type": 0.0
+								"amount": 1,
+								"blend_type": 0
 							},
 							"seed": 2412.0,
 							"type": "blend"
@@ -3244,7 +3652,7 @@
 							"type": "Color"
 						},
 						"crev_g": 0.25,
-						"crev_str": 0.8,
+						"crev_str": 1,
 						"crev_w": 2.0,
 						"edge_ramp": {
 							"interpolation": 1,
@@ -3267,7 +3675,7 @@
 							"type": "Gradient"
 						},
 						"edge_soft": 0.31,
-						"edge_str": 0.07,
+						"edge_str": 1,
 						"edge_thr": 0.93,
 						"gap_col": {
 							"a": 1.0,
@@ -3276,7 +3684,7 @@
 							"r": 0.0,
 							"type": "Color"
 						},
-						"gap_str": 0.95,
+						"gap_str": 1,
 						"gap_thr": 0.18,
 						"outline_col": {
 							"a": 1.0,
@@ -3285,7 +3693,11 @@
 							"r": 0.200000002980232,
 							"type": "Color"
 						},
-						"outline_str": 0.14
+						"outline_str": 1
+					},
+					"scroll_offset": {
+						"x": 0,
+						"y": 0
 					},
 					"seed_int": 0,
 					"shortdesc": "Style Painted v1",
@@ -3294,13 +3706,13 @@
 				{
 					"name": "macro_noise",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": 0.0
 					},
 					"parameters": {
-						"folds": 0.0,
-						"iterations": 3.0,
-						"noise": 1.0,
+						"folds": 0,
+						"iterations": 3,
+						"noise": 1,
 						"persistence": 0.55,
 						"scale_x": 2.0,
 						"scale_y": 2.0
@@ -3311,12 +3723,12 @@
 				{
 					"name": "macro_mix",
 					"node_position": {
-						"x": 260.0,
+						"x": 260,
 						"y": 0.0
 					},
 					"parameters": {
-						"amount": 0.11,
-						"blend_type": 4.0
+						"amount": 1,
+						"blend_type": 4
 					},
 					"seed": 39804.0,
 					"type": "blend"
@@ -3324,7 +3736,7 @@
 				{
 					"name": "darken_color",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": 150.0
 					},
 					"parameters": {
@@ -3342,12 +3754,12 @@
 				{
 					"name": "darken_mix",
 					"node_position": {
-						"x": 520.0,
+						"x": 520,
 						"y": 0.0
 					},
 					"parameters": {
-						"amount": 0.0,
-						"blend_type": 0.0
+						"amount": 1,
+						"blend_type": 0
 					},
 					"seed": 14072.0,
 					"type": "blend"
@@ -3417,6 +3829,10 @@
 				"outline_str": 0.23,
 				"usage": 1
 			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
 			"seed_int": 0,
 			"shortdesc": "Style Usage v1",
 			"type": "graph"
@@ -3453,8 +3869,8 @@
 				{
 					"name": "gen_inputs",
 					"node_position": {
-						"x": -300.0,
-						"y": 0.0
+						"x": -300,
+						"y": 0
 					},
 					"parameters": {},
 					"ports": [
@@ -3472,7 +3888,7 @@
 					"name": "gen_outputs",
 					"node_position": {
 						"x": 2480.0,
-						"y": 0.0
+						"y": 0
 					},
 					"parameters": {},
 					"ports": [
@@ -3495,8 +3911,8 @@
 				{
 					"name": "gen_parameters",
 					"node_position": {
-						"x": 0.0,
-						"y": -300.0
+						"x": 0,
+						"y": -300
 					},
 					"parameters": {
 						"normal": 1.0,
@@ -3565,6 +3981,10 @@
 				"normal": 1.0,
 				"rough": 0.8
 			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
 			"seed_int": 0,
 			"shortdesc": "Surface Maps",
 			"type": "graph"
@@ -3625,8 +4045,8 @@
 				{
 					"name": "gen_inputs",
 					"node_position": {
-						"x": -260.0,
-						"y": 0.0
+						"x": -260,
+						"y": 0
 					},
 					"parameters": {},
 					"ports": [
@@ -3673,8 +4093,8 @@
 				{
 					"name": "gen_outputs",
 					"node_position": {
-						"x": 520.0,
-						"y": 0.0
+						"x": 520,
+						"y": 0
 					},
 					"parameters": {},
 					"ports": [],
@@ -3684,8 +4104,8 @@
 				{
 					"name": "gen_parameters",
 					"node_position": {
-						"x": 0.0,
-						"y": -300.0
+						"x": 0,
+						"y": -300
 					},
 					"parameters": {
 						"size": 9.0
@@ -3731,13 +4151,11 @@
 				{
 					"name": "export_color",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": -375.0
 					},
 					"parameters": {
-						"custom_height": 0,
-						"custom_width": 0,
-						"format": 0.0,
+						"format": 0,
 						"size": 9.0,
 						"suffix": "$project_Color"
 					},
@@ -3747,13 +4165,11 @@
 				{
 					"name": "export_opacity",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": -225.0
 					},
 					"parameters": {
-						"custom_height": 0,
-						"custom_width": 0,
-						"format": 0.0,
+						"format": 0,
 						"size": 9.0,
 						"suffix": "$project_Opacity"
 					},
@@ -3763,11 +4179,11 @@
 				{
 					"name": "normal_to_opengl",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": -75.0
 					},
 					"parameters": {
-						"op": 0.0
+						"op": 0
 					},
 					"seed": -75.0,
 					"type": "normal_map_convert"
@@ -3775,13 +4191,11 @@
 				{
 					"name": "export_normal",
 					"node_position": {
-						"x": 260.0,
+						"x": 260,
 						"y": 0.0
 					},
 					"parameters": {
-						"custom_height": 0,
-						"custom_width": 0,
-						"format": 0.0,
+						"format": 0,
 						"size": 9.0,
 						"suffix": "$project_NormalGL"
 					},
@@ -3791,13 +4205,11 @@
 				{
 					"name": "export_roughness",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": 75.0
 					},
 					"parameters": {
-						"custom_height": 0,
-						"custom_width": 0,
-						"format": 0.0,
+						"format": 0,
 						"size": 9.0,
 						"suffix": "$project_Roughness"
 					},
@@ -3807,13 +4219,11 @@
 				{
 					"name": "export_metallic",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": 225.0
 					},
 					"parameters": {
-						"custom_height": 0,
-						"custom_width": 0,
-						"format": 0.0,
+						"format": 0,
 						"size": 9.0,
 						"suffix": "$project_Metallic"
 					},
@@ -3823,13 +4233,11 @@
 				{
 					"name": "export_emission",
 					"node_position": {
-						"x": 0.0,
+						"x": 0,
 						"y": 375.0
 					},
 					"parameters": {
-						"custom_height": 0,
-						"custom_width": 0,
-						"format": 0.0,
+						"format": 0,
 						"size": 9.0,
 						"suffix": "$project_Emission"
 					},
@@ -3839,6 +4247,10 @@
 			],
 			"parameters": {
 				"size": 9.0
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
 			},
 			"seed_int": 0,
 			"shortdesc": "Export Standard",

@@ -49,18 +49,6 @@
 			"to_port": 0
 		},
 		{
-			"from": "vor2",
-			"from_port": 0,
-			"to": "chip_t",
-			"to_port": 0
-		},
-		{
-			"from": "chip_t",
-			"from_port": 0,
-			"to": "chip_s",
-			"to_port": 0
-		},
-		{
 			"from": "cell_s",
 			"from_port": 0,
 			"to": "s1",
@@ -191,6 +179,72 @@
 			"from_port": 0,
 			"to": "gen_outputs",
 			"to_port": 3
+		},
+		{
+			"from": "vor2",
+			"from_port": 0,
+			"to": "chip_wob",
+			"to_port": 0
+		},
+		{
+			"from": "chip_wob",
+			"from_port": 0,
+			"to": "chip_t",
+			"to_port": 0
+		},
+		{
+			"from": "chip_dn",
+			"from_port": 0,
+			"to": "chip_dm",
+			"to_port": 0
+		},
+		{
+			"from": "chip_dm",
+			"from_port": 0,
+			"to": "chip_da",
+			"to_port": 0
+		},
+		{
+			"from": "chip_t",
+			"from_port": 0,
+			"to": "chip_x1",
+			"to_port": 0
+		},
+		{
+			"from": "chip_da",
+			"from_port": 0,
+			"to": "chip_x1",
+			"to_port": 1
+		},
+		{
+			"from": "chip_rn",
+			"from_port": 0,
+			"to": "chip_rm",
+			"to_port": 0
+		},
+		{
+			"from": "chip_rm",
+			"from_port": 0,
+			"to": "chip_ri",
+			"to_port": 1
+		},
+		{
+			"from": "chip_x1",
+			"from_port": 0,
+			"to": "chip_x2",
+			"to_port": 0
+		},
+		{
+			"from": "chip_ri",
+			"from_port": 0,
+			"to": "chip_x2",
+			"to_port": 1
+		},
+		{
+			"from": "chip_x2",
+			"from_port": 0,
+			"to": "chip_s",
+			"to_port": 0
 		}
 	],
 	"label": "Stone Hewn Height v1",
@@ -256,7 +310,11 @@
 			},
 			"parameters": {
 				"chip_amount": 0.12,
+				"chip_dvar": 1.0,
+				"chip_organic": 0.01,
+				"chip_rough": 0.15,
 				"chip_scale": 24,
+				"chip_soft": 0.15,
 				"chips_on": true,
 				"chisel_amount": 0.04,
 				"chisel_on": true,
@@ -458,6 +516,58 @@
 					"longdesc": "Chips across the tile",
 					"name": "chip_scale",
 					"shortdesc": "Chip scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Chip irregularity",
+					"linked_widgets": [
+						{
+							"node": "chip_wob",
+							"widget": "amount"
+						}
+					],
+					"longdesc": "How ragged and uneven the outlines of the chips are",
+					"name": "chip_organic",
+					"shortdesc": "Chip irregularity",
+					"type": "linked_control"
+				},
+				{
+					"label": "Chip softness",
+					"linked_widgets": [
+						{
+							"node": "chip_t",
+							"widget": "width"
+						}
+					],
+					"longdesc": "How gently the chip walls slope",
+					"name": "chip_soft",
+					"shortdesc": "Chip softness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Chip depth variation",
+					"linked_widgets": [
+						{
+							"node": "chip_dm",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How much deeper some chips are than others",
+					"name": "chip_dvar",
+					"shortdesc": "Chip depth variation",
+					"type": "linked_control"
+				},
+				{
+					"label": "Chip rough bottom",
+					"linked_widgets": [
+						{
+							"node": "chip_rm",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "Unevenness of the chip floor",
+					"name": "chip_rough",
+					"shortdesc": "Chip rough bottom",
 					"type": "linked_control"
 				}
 			]
@@ -1017,7 +1127,7 @@
 			"parameters": {
 				"invert": false,
 				"value": 0.85,
-				"width": 0.1
+				"width": 0.15
 			},
 			"type": "tones_step"
 		},
@@ -1200,11 +1310,301 @@
 				"source": 1
 			},
 			"type": "switch"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 0
+				},
+				{
+					"from": "noise",
+					"from_port": 0,
+					"to": "strength",
+					"to_port": 0
+				},
+				{
+					"from": "strength",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 1
+				},
+				{
+					"from": "warp",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Warp Wobble v1",
+			"longdesc": "Hand-drawn wobble: bends the edges of any input with soft low-frequency noise. Tileable.",
+			"name": "chip_wob",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Image to wobble",
+							"name": "port0",
+							"shortdesc": "Image",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Wobbled image",
+							"name": "out0",
+							"shortdesc": "Wobbled",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"amount": 0.01,
+						"scale": 40
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Amount",
+							"linked_widgets": [
+								{
+									"node": "strength",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "How far edges are pushed (0 = straight; 0.12 is a visible hand-drawn wobble; 0.05 is subtle)",
+							"name": "amount",
+							"shortdesc": "Amount",
+							"type": "linked_control"
+						},
+						{
+							"label": "Scale",
+							"linked_widgets": [
+								{
+									"node": "noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Size of the wobbles (whole numbers keep it tileable; larger = tighter, and stronger)",
+							"name": "scale",
+							"shortdesc": "Scale",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "noise",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 2,
+						"noise": 1,
+						"offset": 0,
+						"persistence": 0.35,
+						"scale_x": 40,
+						"scale_y": 40
+					},
+					"type": "fbm2"
+				},
+				{
+					"name": "strength",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.01,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "warp",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount": 0.02,
+						"mode": 0
+					},
+					"type": "warp2"
+				}
+			],
+			"parameters": {
+				"amount": 0.01,
+				"scale": 40
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Warp Wobble v1",
+			"type": "graph"
+		},
+		{
+			"name": "chip_dn",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"iterations": 3,
+				"noise": 1,
+				"persistence": 0.5,
+				"scale_x": 7,
+				"scale_y": 7
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "chip_dm",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 1.0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "chip_da",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0.3,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "chip_x1",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "chip_rn",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"iterations": 2,
+				"noise": 2,
+				"persistence": 0.5,
+				"scale_x": 50,
+				"scale_y": 50
+			},
+			"type": "fbm"
+		},
+		{
+			"name": "chip_rm",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.15,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "chip_ri",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1.0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "chip_x2",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
 		}
 	],
 	"parameters": {
 		"chip_amount": 0.12,
+		"chip_dvar": 1.0,
+		"chip_organic": 0.01,
+		"chip_rough": 0.15,
 		"chip_scale": 24,
+		"chip_soft": 0.15,
 		"chips_on": true,
 		"chisel_amount": 0.04,
 		"chisel_on": true,
