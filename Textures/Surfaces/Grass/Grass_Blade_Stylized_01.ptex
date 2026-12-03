@@ -2546,6 +2546,42 @@
 					"from_port": 0,
 					"to": "st_o3",
 					"to_port": 1
+				},
+				{
+					"from": "len_in",
+					"from_port": 0,
+					"to": "len_g",
+					"to_port": 0
+				},
+				{
+					"from": "len_g",
+					"from_port": 0,
+					"to": "len_s",
+					"to_port": 0
+				},
+				{
+					"from": "len_s",
+					"from_port": 0,
+					"to": "len_r",
+					"to_port": 0
+				},
+				{
+					"from": "len_g",
+					"from_port": 0,
+					"to": "len_r",
+					"to_port": 1
+				},
+				{
+					"from": "lw_in",
+					"from_port": 0,
+					"to": "lw_s",
+					"to_port": 0
+				},
+				{
+					"from": "len_r",
+					"from_port": 0,
+					"to": "lw_s",
+					"to_port": 1
 				}
 			],
 			"label": "Ground Grass Upright v1",
@@ -2627,7 +2663,7 @@
 						"edge_h": 0.67,
 						"front_n": 17.0,
 						"front_s": 0.18,
-						"len": 1.23,
+						"len": 4.7,
 						"mid_h": 0.72,
 						"mid_n": 11.0,
 						"mid_s": 0.09,
@@ -2839,11 +2875,11 @@
 									"widget": "sx"
 								},
 								{
-									"node": "len_s",
+									"node": "len_in",
 									"widget": "default_in1"
 								}
 							],
-							"longdesc": "Blade length multiplier",
+							"longdesc": "Blade length relative to its width. Up to 1.85 the blade grows; above that the tip stays inside the stamp (no cut-off) and the blade gets slimmer instead, so the proportion keeps changing.",
 							"name": "len",
 							"shortdesc": "Length",
 							"type": "linked_control"
@@ -2856,7 +2892,7 @@
 									"widget": "s"
 								},
 								{
-									"node": "lw_s",
+									"node": "lw_in",
 									"widget": "default_in1"
 								}
 							],
@@ -3044,9 +3080,9 @@
 					},
 					"parameters": {
 						"clamp": false,
-						"default_in1": 1.23,
-						"default_in2": 0,
-						"op": 0
+						"default_in1": 1.0,
+						"default_in2": 1.85,
+						"op": 13
 					},
 					"seed": 14072.0,
 					"type": "math"
@@ -3059,9 +3095,9 @@
 					},
 					"parameters": {
 						"clamp": false,
-						"default_in1": 1.23,
-						"default_in2": 0,
-						"op": 0
+						"default_in1": 1.0,
+						"default_in2": 1.0,
+						"op": 2
 					},
 					"seed": 53876.0,
 					"type": "math"
@@ -6997,7 +7033,7 @@
 						"y": 11360
 					},
 					"parameters": {
-						"sx": 1.23
+						"sx": 4.7
 					},
 					"seed_int": 0,
 					"type": "custom_uv"
@@ -7049,6 +7085,66 @@
 					},
 					"seed_int": 0,
 					"type": "bricks_uneven"
+				},
+				{
+					"name": "len_in",
+					"node_position": {
+						"x": 260,
+						"y": -200
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 4.7,
+						"default_in2": 0,
+						"op": 0
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "lw_in",
+					"node_position": {
+						"x": 260,
+						"y": -100
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1.23,
+						"default_in2": 1.0,
+						"op": 2
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "len_g",
+					"node_position": {
+						"x": 520,
+						"y": -200
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.01,
+						"op": 14
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "len_r",
+					"node_position": {
+						"x": 780,
+						"y": -200
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 3
+					},
+					"seed_int": 0,
+					"type": "math"
 				}
 			],
 			"parameters": {
@@ -7063,7 +7159,7 @@
 				"edge_h": 0.67,
 				"front_n": 17.0,
 				"front_s": 0.18,
-				"len": 1.23,
+				"len": 4.7,
 				"mid_h": 0.72,
 				"mid_n": 11.0,
 				"mid_s": 0.09,
