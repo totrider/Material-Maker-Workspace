@@ -98,3 +98,5 @@ Mostly consistency, but not only. Real differences that matter, handled as usage
 Hand-painted lighting is the one place a floor and a wall genuinely need different bevel shading.
 
 - Grass blades, fragments fix: the "shards" look came from the blade Width of 2.88 (blades wider than their atlas cell come out clipped into blunt wedges); at 1.5 the blades are whole and pointed. Also added a Foot priority length control (a blade foot never wins over a neighbour) and Tip priority now defaults to 0. Wide blades (fur, leaves) need a wider cell: still open.
+
+- Grass blades, shard diagnosis: single-blade tests showed the geometry was whole; with Base taper 0.35 a wide blade has a round, blunt foot, and the foot blend into the ground then leaves floating wedges with arc-cut bottoms. Base taper 0.8 (foot narrows to a point) with Width 2.0 reads as whole pointed blades rooted in the base coat. Reverted the earlier Width 1.5.
