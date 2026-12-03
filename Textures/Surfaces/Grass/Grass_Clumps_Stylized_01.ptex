@@ -928,13 +928,55 @@
 					"to_port": 0
 				},
 				{
+					"from": "bhw",
+					"from_port": 0,
+					"to": "bhw2",
+					"to_port": 0
+				},
+				{
+					"from": "bedge",
+					"from_port": 0,
+					"to": "rr",
+					"to_port": 0
+				},
+				{
+					"from": "bhw2",
+					"from_port": 0,
+					"to": "rr",
+					"to_port": 1
+				},
+				{
+					"from": "rr",
+					"from_port": 0,
+					"to": "br0",
+					"to_port": 0
+				},
+				{
+					"from": "br0",
+					"from_port": 0,
+					"to": "br",
+					"to_port": 0
+				},
+				{
 					"from": "bm",
+					"from_port": 0,
+					"to": "bh0",
+					"to_port": 0
+				},
+				{
+					"from": "bt1",
+					"from_port": 0,
+					"to": "bh0",
+					"to_port": 1
+				},
+				{
+					"from": "bh0",
 					"from_port": 0,
 					"to": "bh",
 					"to_port": 0
 				},
 				{
-					"from": "bt1",
+					"from": "br",
 					"from_port": 0,
 					"to": "bh",
 					"to_port": 1
@@ -1702,7 +1744,7 @@
 						},
 						"c1_n": 6,
 						"c1_s": 0.62,
-						"c1_shadow": 0.35,
+						"c1_shadow": 0.22,
 						"c1_v": 0.35,
 						"c2_amt": 0.95,
 						"c2_col": {
@@ -1741,7 +1783,7 @@
 						},
 						"c2_n": 10,
 						"c2_s": 0.36,
-						"c2_shadow": 0.3,
+						"c2_shadow": 0.18,
 						"c2_v": 0.35,
 						"c3_amt": 0.95,
 						"c3_col": {
@@ -1780,7 +1822,7 @@
 						},
 						"c3_n": 16,
 						"c3_s": 0.2,
-						"c3_shadow": 0.25,
+						"c3_shadow": 0.15,
 						"c3_v": 0.35,
 						"sec_blade": 0,
 						"sec_c1": 0,
@@ -2261,7 +2303,7 @@
 					"parameters": {
 						"clamp": true,
 						"default_in1": 0,
-						"default_in2": 60,
+						"default_in2": 25,
 						"op": 2
 					},
 					"type": "math"
@@ -2309,9 +2351,79 @@
 					"type": "math"
 				},
 				{
-					"name": "bh",
+					"name": "bhw2",
 					"node_position": {
 						"x": 3900,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.001,
+						"op": 14
+					},
+					"type": "math"
+				},
+				{
+					"name": "rr",
+					"node_position": {
+						"x": 4160,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "br0",
+					"node_position": {
+						"x": 4420,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.55,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "br",
+					"node_position": {
+						"x": 4680,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.45,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "bh0",
+					"node_position": {
+						"x": 4940,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "bh",
+					"node_position": {
+						"x": 5200,
 						"y": 0
 					},
 					"parameters": {
@@ -2325,7 +2437,7 @@
 				{
 					"name": "s0b0_sc",
 					"node_position": {
-						"x": 4160,
+						"x": 5460,
 						"y": 0
 					},
 					"parameters": {
@@ -2341,7 +2453,7 @@
 				{
 					"name": "s0b0_rt",
 					"node_position": {
-						"x": 4420,
+						"x": 5720,
 						"y": 0
 					},
 					"parameters": {
@@ -2357,7 +2469,7 @@
 				{
 					"name": "s0b1_sc",
 					"node_position": {
-						"x": 4680,
+						"x": 5980,
 						"y": 0
 					},
 					"parameters": {
@@ -2373,7 +2485,7 @@
 				{
 					"name": "s0b1_rt",
 					"node_position": {
-						"x": 4940,
+						"x": 6240,
 						"y": 0
 					},
 					"parameters": {
@@ -2389,7 +2501,7 @@
 				{
 					"name": "s0b2_sc",
 					"node_position": {
-						"x": 5200,
+						"x": 6500,
 						"y": 0
 					},
 					"parameters": {
@@ -2405,7 +2517,7 @@
 				{
 					"name": "s0b2_rt",
 					"node_position": {
-						"x": 5460,
+						"x": 6760,
 						"y": 0
 					},
 					"parameters": {
@@ -2421,7 +2533,7 @@
 				{
 					"name": "s0m0",
 					"node_position": {
-						"x": 5720,
+						"x": 7020,
 						"y": 0
 					},
 					"parameters": {
@@ -2435,7 +2547,7 @@
 				{
 					"name": "s0m1",
 					"node_position": {
-						"x": 5980,
+						"x": 7280,
 						"y": 0
 					},
 					"parameters": {
@@ -2449,7 +2561,7 @@
 				{
 					"name": "stamp0",
 					"node_position": {
-						"x": 6240,
+						"x": 7540,
 						"y": 0
 					},
 					"parameters": {
@@ -2465,7 +2577,7 @@
 				{
 					"name": "s1b0_sc",
 					"node_position": {
-						"x": 6500,
+						"x": 7800,
 						"y": 0
 					},
 					"parameters": {
@@ -2481,7 +2593,7 @@
 				{
 					"name": "s1b0_rt",
 					"node_position": {
-						"x": 6760,
+						"x": 8060,
 						"y": 0
 					},
 					"parameters": {
@@ -2497,7 +2609,7 @@
 				{
 					"name": "s1b1_sc",
 					"node_position": {
-						"x": 7020,
+						"x": 8320,
 						"y": 0
 					},
 					"parameters": {
@@ -2513,7 +2625,7 @@
 				{
 					"name": "s1b1_rt",
 					"node_position": {
-						"x": 7280,
+						"x": 8580,
 						"y": 0
 					},
 					"parameters": {
@@ -2529,7 +2641,7 @@
 				{
 					"name": "s1b2_sc",
 					"node_position": {
-						"x": 7540,
+						"x": 8840,
 						"y": 0
 					},
 					"parameters": {
@@ -2545,7 +2657,7 @@
 				{
 					"name": "s1b2_rt",
 					"node_position": {
-						"x": 7800,
+						"x": 9100,
 						"y": 0
 					},
 					"parameters": {
@@ -2561,7 +2673,7 @@
 				{
 					"name": "s1b3_sc",
 					"node_position": {
-						"x": 8060,
+						"x": 9360,
 						"y": 0
 					},
 					"parameters": {
@@ -2577,7 +2689,7 @@
 				{
 					"name": "s1b3_rt",
 					"node_position": {
-						"x": 8320,
+						"x": 9620,
 						"y": 0
 					},
 					"parameters": {
@@ -2593,7 +2705,7 @@
 				{
 					"name": "s1b4_sc",
 					"node_position": {
-						"x": 8580,
+						"x": 9880,
 						"y": 0
 					},
 					"parameters": {
@@ -2609,7 +2721,7 @@
 				{
 					"name": "s1b4_rt",
 					"node_position": {
-						"x": 8840,
+						"x": 10140,
 						"y": 0
 					},
 					"parameters": {
@@ -2625,7 +2737,7 @@
 				{
 					"name": "s1m0",
 					"node_position": {
-						"x": 9100,
+						"x": 10400,
 						"y": 0
 					},
 					"parameters": {
@@ -2639,7 +2751,7 @@
 				{
 					"name": "s1m1",
 					"node_position": {
-						"x": 9360,
+						"x": 10660,
 						"y": 0
 					},
 					"parameters": {
@@ -2653,7 +2765,7 @@
 				{
 					"name": "s1m2",
 					"node_position": {
-						"x": 9620,
+						"x": 10920,
 						"y": 0
 					},
 					"parameters": {
@@ -2667,7 +2779,7 @@
 				{
 					"name": "s1m3",
 					"node_position": {
-						"x": 9880,
+						"x": 11180,
 						"y": 0
 					},
 					"parameters": {
@@ -2681,7 +2793,7 @@
 				{
 					"name": "stamp1",
 					"node_position": {
-						"x": 10140,
+						"x": 11440,
 						"y": 0
 					},
 					"parameters": {
@@ -2697,7 +2809,7 @@
 				{
 					"name": "s2b0_sc",
 					"node_position": {
-						"x": 10400,
+						"x": 11700,
 						"y": 0
 					},
 					"parameters": {
@@ -2713,7 +2825,7 @@
 				{
 					"name": "s2b0_rt",
 					"node_position": {
-						"x": 10660,
+						"x": 11960,
 						"y": 0
 					},
 					"parameters": {
@@ -2729,7 +2841,7 @@
 				{
 					"name": "s2b1_sc",
 					"node_position": {
-						"x": 10920,
+						"x": 12220,
 						"y": 0
 					},
 					"parameters": {
@@ -2745,7 +2857,7 @@
 				{
 					"name": "s2b1_rt",
 					"node_position": {
-						"x": 11180,
+						"x": 12480,
 						"y": 0
 					},
 					"parameters": {
@@ -2761,7 +2873,7 @@
 				{
 					"name": "s2m0",
 					"node_position": {
-						"x": 11440,
+						"x": 12740,
 						"y": 0
 					},
 					"parameters": {
@@ -2775,7 +2887,7 @@
 				{
 					"name": "stamp2",
 					"node_position": {
-						"x": 11700,
+						"x": 13000,
 						"y": 0
 					},
 					"parameters": {
@@ -2791,7 +2903,7 @@
 				{
 					"name": "s3b0_sc",
 					"node_position": {
-						"x": 11960,
+						"x": 13260,
 						"y": 0
 					},
 					"parameters": {
@@ -2807,7 +2919,7 @@
 				{
 					"name": "s3b0_rt",
 					"node_position": {
-						"x": 12220,
+						"x": 13520,
 						"y": 0
 					},
 					"parameters": {
@@ -2823,7 +2935,7 @@
 				{
 					"name": "stamp3",
 					"node_position": {
-						"x": 12480,
+						"x": 13780,
 						"y": 0
 					},
 					"parameters": {
@@ -2839,7 +2951,7 @@
 				{
 					"name": "atlas",
 					"node_position": {
-						"x": 12740,
+						"x": 14040,
 						"y": 0
 					},
 					"parameters": {},
@@ -2848,7 +2960,7 @@
 				{
 					"name": "atlas_buf",
 					"node_position": {
-						"x": 13000,
+						"x": 14300,
 						"y": 0
 					},
 					"parameters": {
@@ -2861,7 +2973,7 @@
 				{
 					"name": "c1_t",
 					"node_position": {
-						"x": 13260,
+						"x": 14560,
 						"y": 0
 					},
 					"parameters": {
@@ -2883,7 +2995,7 @@
 				{
 					"name": "c1_d",
 					"node_position": {
-						"x": 13520,
+						"x": 14820,
 						"y": 0
 					},
 					"parameters": {},
@@ -2892,7 +3004,7 @@
 				{
 					"name": "c1_a0",
 					"node_position": {
-						"x": 13780,
+						"x": 15080,
 						"y": 0
 					},
 					"parameters": {
@@ -2906,13 +3018,13 @@
 				{
 					"name": "c1_foot",
 					"node_position": {
-						"x": 14040,
+						"x": 15340,
 						"y": 0
 					},
 					"parameters": {
 						"clamp": true,
 						"default_in1": 0,
-						"default_in2": 4.0,
+						"default_in2": 3.0,
 						"op": 2
 					},
 					"type": "math"
@@ -2920,13 +3032,13 @@
 				{
 					"name": "c1_r0",
 					"node_position": {
-						"x": 14300,
+						"x": 15600,
 						"y": 0
 					},
 					"parameters": {
 						"clamp": false,
 						"default_in1": 0,
-						"default_in2": 0.2,
+						"default_in2": 0.4,
 						"op": 2
 					},
 					"type": "math"
@@ -2934,7 +3046,7 @@
 				{
 					"name": "c1_h0",
 					"node_position": {
-						"x": 14560,
+						"x": 15860,
 						"y": 0
 					},
 					"parameters": {
@@ -2948,7 +3060,7 @@
 				{
 					"name": "c1_tone",
 					"node_position": {
-						"x": 14820,
+						"x": 16120,
 						"y": 0
 					},
 					"parameters": {
@@ -2962,7 +3074,7 @@
 				{
 					"name": "c1_ramp",
 					"node_position": {
-						"x": 15080,
+						"x": 16380,
 						"y": 0
 					},
 					"parameters": {
@@ -3006,7 +3118,7 @@
 				{
 					"name": "c1_sh_shift",
 					"node_position": {
-						"x": 15340,
+						"x": 16640,
 						"y": 0
 					},
 					"parameters": {
@@ -3022,7 +3134,7 @@
 				{
 					"name": "c1_sh_blur",
 					"node_position": {
-						"x": 15600,
+						"x": 16900,
 						"y": 0
 					},
 					"parameters": {
@@ -3036,13 +3148,13 @@
 				{
 					"name": "c1_sh_k",
 					"node_position": {
-						"x": 15860,
+						"x": 17160,
 						"y": 0
 					},
 					"parameters": {
 						"clamp": true,
 						"default_in1": 0,
-						"default_in2": 0.35,
+						"default_in2": 0.22,
 						"op": 2
 					},
 					"type": "math"
@@ -3050,7 +3162,7 @@
 				{
 					"name": "c1_sh_col",
 					"node_position": {
-						"x": 16120,
+						"x": 17420,
 						"y": 0
 					},
 					"parameters": {
@@ -3067,7 +3179,7 @@
 				{
 					"name": "c1_sh_b",
 					"node_position": {
-						"x": 16380,
+						"x": 17680,
 						"y": 0
 					},
 					"parameters": {
@@ -3079,7 +3191,7 @@
 				{
 					"name": "c1_b",
 					"node_position": {
-						"x": 16640,
+						"x": 17940,
 						"y": 0
 					},
 					"parameters": {
@@ -3091,7 +3203,7 @@
 				{
 					"name": "c1_hh",
 					"node_position": {
-						"x": 16900,
+						"x": 18200,
 						"y": 0
 					},
 					"parameters": {
@@ -3105,7 +3217,7 @@
 				{
 					"name": "c1_hs",
 					"node_position": {
-						"x": 17160,
+						"x": 18460,
 						"y": 0
 					},
 					"parameters": {
@@ -3119,7 +3231,7 @@
 				{
 					"name": "c2_t",
 					"node_position": {
-						"x": 17420,
+						"x": 18720,
 						"y": 0
 					},
 					"parameters": {
@@ -3141,7 +3253,7 @@
 				{
 					"name": "c2_d",
 					"node_position": {
-						"x": 17680,
+						"x": 18980,
 						"y": 0
 					},
 					"parameters": {},
@@ -3150,7 +3262,7 @@
 				{
 					"name": "c2_a0",
 					"node_position": {
-						"x": 17940,
+						"x": 19240,
 						"y": 0
 					},
 					"parameters": {
@@ -3164,13 +3276,13 @@
 				{
 					"name": "c2_foot",
 					"node_position": {
-						"x": 18200,
+						"x": 19500,
 						"y": 0
 					},
 					"parameters": {
 						"clamp": true,
 						"default_in1": 0,
-						"default_in2": 4.0,
+						"default_in2": 3.0,
 						"op": 2
 					},
 					"type": "math"
@@ -3178,13 +3290,13 @@
 				{
 					"name": "c2_r0",
 					"node_position": {
-						"x": 18460,
+						"x": 19760,
 						"y": 0
 					},
 					"parameters": {
 						"clamp": false,
 						"default_in1": 0,
-						"default_in2": 0.2,
+						"default_in2": 0.4,
 						"op": 2
 					},
 					"type": "math"
@@ -3192,7 +3304,7 @@
 				{
 					"name": "c2_h0",
 					"node_position": {
-						"x": 18720,
+						"x": 20020,
 						"y": 0
 					},
 					"parameters": {
@@ -3206,7 +3318,7 @@
 				{
 					"name": "c2_tone",
 					"node_position": {
-						"x": 18980,
+						"x": 20280,
 						"y": 0
 					},
 					"parameters": {
@@ -3220,7 +3332,7 @@
 				{
 					"name": "c2_ramp",
 					"node_position": {
-						"x": 19240,
+						"x": 20540,
 						"y": 0
 					},
 					"parameters": {
@@ -3264,7 +3376,7 @@
 				{
 					"name": "c2_sh_shift",
 					"node_position": {
-						"x": 19500,
+						"x": 20800,
 						"y": 0
 					},
 					"parameters": {
@@ -3280,7 +3392,7 @@
 				{
 					"name": "c2_sh_blur",
 					"node_position": {
-						"x": 19760,
+						"x": 21060,
 						"y": 0
 					},
 					"parameters": {
@@ -3294,13 +3406,13 @@
 				{
 					"name": "c2_sh_k",
 					"node_position": {
-						"x": 20020,
+						"x": 21320,
 						"y": 0
 					},
 					"parameters": {
 						"clamp": true,
 						"default_in1": 0,
-						"default_in2": 0.3,
+						"default_in2": 0.18,
 						"op": 2
 					},
 					"type": "math"
@@ -3308,7 +3420,7 @@
 				{
 					"name": "c2_sh_col",
 					"node_position": {
-						"x": 20280,
+						"x": 21580,
 						"y": 0
 					},
 					"parameters": {
@@ -3325,7 +3437,7 @@
 				{
 					"name": "c2_sh_b",
 					"node_position": {
-						"x": 20540,
+						"x": 21840,
 						"y": 0
 					},
 					"parameters": {
@@ -3337,7 +3449,7 @@
 				{
 					"name": "c2_b",
 					"node_position": {
-						"x": 20800,
+						"x": 22100,
 						"y": 0
 					},
 					"parameters": {
@@ -3349,7 +3461,7 @@
 				{
 					"name": "c2_hh",
 					"node_position": {
-						"x": 21060,
+						"x": 22360,
 						"y": 0
 					},
 					"parameters": {
@@ -3363,7 +3475,7 @@
 				{
 					"name": "c2_hs",
 					"node_position": {
-						"x": 21320,
+						"x": 22620,
 						"y": 0
 					},
 					"parameters": {
@@ -3377,7 +3489,7 @@
 				{
 					"name": "c3_t",
 					"node_position": {
-						"x": 21580,
+						"x": 22880,
 						"y": 0
 					},
 					"parameters": {
@@ -3399,7 +3511,7 @@
 				{
 					"name": "c3_d",
 					"node_position": {
-						"x": 21840,
+						"x": 23140,
 						"y": 0
 					},
 					"parameters": {},
@@ -3408,7 +3520,7 @@
 				{
 					"name": "c3_a0",
 					"node_position": {
-						"x": 22100,
+						"x": 23400,
 						"y": 0
 					},
 					"parameters": {
@@ -3422,13 +3534,13 @@
 				{
 					"name": "c3_foot",
 					"node_position": {
-						"x": 22360,
+						"x": 23660,
 						"y": 0
 					},
 					"parameters": {
 						"clamp": true,
 						"default_in1": 0,
-						"default_in2": 4.0,
+						"default_in2": 3.0,
 						"op": 2
 					},
 					"type": "math"
@@ -3436,13 +3548,13 @@
 				{
 					"name": "c3_r0",
 					"node_position": {
-						"x": 22620,
+						"x": 23920,
 						"y": 0
 					},
 					"parameters": {
 						"clamp": false,
 						"default_in1": 0,
-						"default_in2": 0.2,
+						"default_in2": 0.4,
 						"op": 2
 					},
 					"type": "math"
@@ -3450,7 +3562,7 @@
 				{
 					"name": "c3_h0",
 					"node_position": {
-						"x": 22880,
+						"x": 24180,
 						"y": 0
 					},
 					"parameters": {
@@ -3464,7 +3576,7 @@
 				{
 					"name": "c3_tone",
 					"node_position": {
-						"x": 23140,
+						"x": 24440,
 						"y": 0
 					},
 					"parameters": {
@@ -3478,7 +3590,7 @@
 				{
 					"name": "c3_ramp",
 					"node_position": {
-						"x": 23400,
+						"x": 24700,
 						"y": 0
 					},
 					"parameters": {
@@ -3522,7 +3634,7 @@
 				{
 					"name": "c3_sh_shift",
 					"node_position": {
-						"x": 23660,
+						"x": 24960,
 						"y": 0
 					},
 					"parameters": {
@@ -3538,7 +3650,7 @@
 				{
 					"name": "c3_sh_blur",
 					"node_position": {
-						"x": 23920,
+						"x": 25220,
 						"y": 0
 					},
 					"parameters": {
@@ -3552,13 +3664,13 @@
 				{
 					"name": "c3_sh_k",
 					"node_position": {
-						"x": 24180,
+						"x": 25480,
 						"y": 0
 					},
 					"parameters": {
 						"clamp": true,
 						"default_in1": 0,
-						"default_in2": 0.25,
+						"default_in2": 0.15,
 						"op": 2
 					},
 					"type": "math"
@@ -3566,7 +3678,7 @@
 				{
 					"name": "c3_sh_col",
 					"node_position": {
-						"x": 24440,
+						"x": 25740,
 						"y": 0
 					},
 					"parameters": {
@@ -3583,7 +3695,7 @@
 				{
 					"name": "c3_sh_b",
 					"node_position": {
-						"x": 24700,
+						"x": 26000,
 						"y": 0
 					},
 					"parameters": {
@@ -3595,7 +3707,7 @@
 				{
 					"name": "c3_b",
 					"node_position": {
-						"x": 24960,
+						"x": 26260,
 						"y": 0
 					},
 					"parameters": {
@@ -3607,7 +3719,7 @@
 				{
 					"name": "c3_hh",
 					"node_position": {
-						"x": 25220,
+						"x": 26520,
 						"y": 0
 					},
 					"parameters": {
@@ -3621,7 +3733,7 @@
 				{
 					"name": "c3_hs",
 					"node_position": {
-						"x": 25480,
+						"x": 26780,
 						"y": 0
 					},
 					"parameters": {
@@ -3673,7 +3785,7 @@
 				},
 				"c1_n": 6,
 				"c1_s": 0.62,
-				"c1_shadow": 0.35,
+				"c1_shadow": 0.22,
 				"c1_v": 0.35,
 				"c2_amt": 0.95,
 				"c2_col": {
@@ -3712,7 +3824,7 @@
 				},
 				"c2_n": 10,
 				"c2_s": 0.36,
-				"c2_shadow": 0.3,
+				"c2_shadow": 0.18,
 				"c2_v": 0.35,
 				"c3_amt": 0.95,
 				"c3_col": {
@@ -3751,7 +3863,7 @@
 				},
 				"c3_n": 16,
 				"c3_s": 0.2,
-				"c3_shadow": 0.25,
+				"c3_shadow": 0.15,
 				"c3_v": 0.35,
 				"sec_blade": 0,
 				"sec_c1": 0,
