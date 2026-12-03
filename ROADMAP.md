@@ -124,3 +124,5 @@ Hand-painted lighting is the one place a floor and a wall genuinely need differe
 - Streaks now follow each blade: they are sampled in the blade's own coordinates (across = distance from the curved centreline / half width, along = height from the foot) per atlas variant, then looked up at the Instance UV. Before, the texture ran along the straight cell axis, so on bent or leaning blades it drifted off the blade direction. Streak fineness now counts streaks across a blade (not across the cell).
 
 - Streaks run parallel to the straight foot-to-tip line of each blade (across = (gx - 0.5) - t * tip offset), instead of following the curved outline (which fanned them with the edges and made them bend away from the blade direction). Streak fineness now counts across a band of +-0.25 of the cell, not across the blade width.
+
+- Streaks now follow the BENT centreline (signed distance from it, constant spacing), so they follow Bend, Asymmetry and Length. The straight foot-to-tip version ignored that the blade curves mostly near its tip. Verified with Bend 2.0 on sparse blades: the stripes curve with the blades.

@@ -2362,18 +2362,6 @@
 					"to_port": 1
 				},
 				{
-					"from": "au",
-					"from_port": 0,
-					"to": "ask_a",
-					"to_port": 0
-				},
-				{
-					"from": "ask_ch",
-					"from_port": 0,
-					"to": "ask_a",
-					"to_port": 1
-				},
-				{
 					"from": "btc",
 					"from_port": 0,
 					"to": "bsk_ch",
@@ -2383,18 +2371,6 @@
 					"from": "bbdl",
 					"from_port": 0,
 					"to": "bsk_ch",
-					"to_port": 1
-				},
-				{
-					"from": "bu",
-					"from_port": 0,
-					"to": "bsk_a",
-					"to_port": 0
-				},
-				{
-					"from": "bsk_ch",
-					"from_port": 0,
-					"to": "bsk_a",
 					"to_port": 1
 				},
 				{
@@ -2410,18 +2386,6 @@
 					"to_port": 1
 				},
 				{
-					"from": "cu",
-					"from_port": 0,
-					"to": "csk_a",
-					"to_port": 0
-				},
-				{
-					"from": "csk_ch",
-					"from_port": 0,
-					"to": "csk_a",
-					"to_port": 1
-				},
-				{
 					"from": "dtc",
 					"from_port": 0,
 					"to": "dsk_ch",
@@ -2434,16 +2398,28 @@
 					"to_port": 1
 				},
 				{
-					"from": "du",
+					"from": "aud",
 					"from_port": 0,
-					"to": "dsk_a",
+					"to": "ask_a",
 					"to_port": 0
 				},
 				{
-					"from": "dsk_ch",
+					"from": "bud",
+					"from_port": 0,
+					"to": "bsk_a",
+					"to_port": 0
+				},
+				{
+					"from": "cud",
+					"from_port": 0,
+					"to": "csk_a",
+					"to_port": 0
+				},
+				{
+					"from": "dud",
 					"from_port": 0,
 					"to": "dsk_a",
-					"to_port": 1
+					"to_port": 0
 				}
 			],
 			"label": "Ground Grass Upright v1",
@@ -6326,7 +6302,7 @@
 						"clamp": false,
 						"default_in1": 0,
 						"default_in2": 0,
-						"op": 1
+						"op": 0
 					},
 					"type": "math"
 				},
@@ -6393,7 +6369,7 @@
 						"clamp": false,
 						"default_in1": 0,
 						"default_in2": 0,
-						"op": 1
+						"op": 0
 					},
 					"type": "math"
 				},
@@ -6460,7 +6436,7 @@
 						"clamp": false,
 						"default_in1": 0,
 						"default_in2": 0,
-						"op": 1
+						"op": 0
 					},
 					"type": "math"
 				},
@@ -6527,7 +6503,7 @@
 						"clamp": false,
 						"default_in1": 0,
 						"default_in2": 0,
-						"op": 1
+						"op": 0
 					},
 					"type": "math"
 				},
