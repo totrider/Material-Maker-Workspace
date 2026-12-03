@@ -126,3 +126,5 @@ Hand-painted lighting is the one place a floor and a wall genuinely need differe
 - Streaks run parallel to the straight foot-to-tip line of each blade (across = (gx - 0.5) - t * tip offset), instead of following the curved outline (which fanned them with the edges and made them bend away from the blade direction). Streak fineness now counts across a band of +-0.25 of the cell, not across the blade width.
 
 - Streaks now follow the BENT centreline (signed distance from it, constant spacing), so they follow Bend, Asymmetry and Length. The straight foot-to-tip version ignored that the blade curves mostly near its tip. Verified with Bend 2.0 on sparse blades: the stripes curve with the blades.
+
+- Streak band widened (across = distance from the bent centreline x 0.8 + 0.5, was x 2): the wide blades (width 2.88) are wider than the old +-0.25 band, so the outer part and the tip region were sampled outside the noise image and came out clamped (smooth, no streaks, wrong direction). Verified with an overlay of the blade outline on the raw streaks: the stripes now run parallel to the bent blade edges all the way to the tip.
