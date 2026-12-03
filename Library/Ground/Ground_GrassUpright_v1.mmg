@@ -1957,7 +1957,7 @@
 			"to_port": 1
 		},
 		{
-			"from": "st_cu",
+			"from": "st_o3",
 			"from_port": 0,
 			"to": "gen_outputs",
 			"to_port": 4
@@ -2333,6 +2333,24 @@
 			"from_port": 0,
 			"to": "dsk_a",
 			"to_port": 1
+		},
+		{
+			"from": "st_cu",
+			"from_port": 0,
+			"to": "st_o1",
+			"to_port": 1
+		},
+		{
+			"from": "st_o1",
+			"from_port": 0,
+			"to": "st_o2",
+			"to_port": 0
+		},
+		{
+			"from": "st_o2",
+			"from_port": 0,
+			"to": "st_o3",
+			"to_port": 1
 		}
 	],
 	"label": "Ground Grass Upright v1",
@@ -2424,6 +2442,7 @@
 				"sec_relief": 0,
 				"sec_shape": 0,
 				"sec_streak": 0,
+				"streak_amt": 1,
 				"streak_x": 26,
 				"streak_y": 2,
 				"tip_relief": 1.0,
@@ -2757,6 +2776,19 @@
 					"longdesc": "How long the streaks run along a blade (lower = longer)",
 					"name": "streak_y",
 					"shortdesc": "Streak length",
+					"type": "linked_control"
+				},
+				{
+					"label": "Streak strength",
+					"linked_widgets": [
+						{
+							"node": "st_o2",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How strong the streaks are (0 = none, 1 = full)",
+					"name": "streak_amt",
+					"shortdesc": "Streak strength",
 					"type": "linked_control"
 				}
 			]
@@ -6434,6 +6466,48 @@
 				"op": 2
 			},
 			"type": "math"
+		},
+		{
+			"name": "st_o1",
+			"node_position": {
+				"x": 54000,
+				"y": 300
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "st_o2",
+			"node_position": {
+				"x": 54000,
+				"y": 300
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 1,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "st_o3",
+			"node_position": {
+				"x": 54000,
+				"y": 300
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
 		}
 	],
 	"parameters": {
@@ -6458,6 +6532,7 @@
 		"sec_relief": 0,
 		"sec_shape": 0,
 		"sec_streak": 0,
+		"streak_amt": 1,
 		"streak_x": 26,
 		"streak_y": 2,
 		"tip_relief": 1.0,
