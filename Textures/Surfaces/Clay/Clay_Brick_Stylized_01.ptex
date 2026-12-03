@@ -1188,7 +1188,7 @@
 				{
 					"name": "edge_light",
 					"node_position": {
-						"x": 3.67164575436618e-05,
+						"x": 0.0000367164575436618,
 						"y": 1000.0
 					},
 					"parameters": {
@@ -1558,9 +1558,9 @@
 					"parameters": {
 						"crev_col": {
 							"a": 1.0,
-							"b": 0.0500000007450581,
-							"g": 0.0700000002980232,
-							"r": 0.159999996423721,
+							"b": 0.394134521484375,
+							"g": 0.403146743774414,
+							"r": 0.41015625,
 							"type": "Color"
 						},
 						"crev_str": 0.8,
@@ -2045,9 +2045,9 @@
 					"parameters": {
 						"color": {
 							"a": 1.0,
-							"b": 0.0500000007450581,
-							"g": 0.0700000002980232,
-							"r": 0.159999996423721,
+							"b": 0.394134521484375,
+							"g": 0.403146743774414,
+							"r": 0.41015625,
 							"type": "Color"
 						}
 					},
@@ -2104,9 +2104,9 @@
 			"parameters": {
 				"crev_col": {
 					"a": 1.0,
-					"b": 0.0500000007450581,
-					"g": 0.0700000002980232,
-					"r": 0.159999996423721,
+					"b": 0.394134521484375,
+					"g": 0.403146743774414,
+					"r": 0.41015625,
 					"type": "Color"
 				},
 				"crev_str": 0.8,
@@ -2622,15 +2622,15 @@
 			"longdesc": "Export_Standard_v1. One PNG per connected input, unconnected write nothing: _Color (opaque; the Export node would blend alpha over white), _Opacity (only when connected; mm_bake_opacity folds it into Color's alpha), _NormalGL (OpenGL Y+), _Roughness, _Metallic, _Emission. Named after the saved project. File > Export with any target.",
 			"name": "export_standard",
 			"node_position": {
-				"x": 1300,
-				"y": 250
+				"x": 1300.0,
+				"y": 250.0
 			},
 			"nodes": [
 				{
 					"name": "gen_inputs",
 					"node_position": {
-						"x": -260,
-						"y": 0
+						"x": -260.0,
+						"y": 0.0
 					},
 					"parameters": {},
 					"ports": [
@@ -2677,8 +2677,8 @@
 				{
 					"name": "gen_outputs",
 					"node_position": {
-						"x": 520,
-						"y": 0
+						"x": 520.0,
+						"y": 0.0
 					},
 					"parameters": {},
 					"ports": [],
@@ -2688,11 +2688,11 @@
 				{
 					"name": "gen_parameters",
 					"node_position": {
-						"x": 0,
-						"y": -300
+						"x": 0.0,
+						"y": -300.0
 					},
 					"parameters": {
-						"size": 9
+						"size": 9.0
 					},
 					"seed_int": 0,
 					"type": "remote",
@@ -2735,99 +2735,102 @@
 				{
 					"name": "export_color",
 					"node_position": {
-						"x": 0,
+						"x": 0.0,
 						"y": -375.0
 					},
 					"parameters": {
-						"format": 0,
-						"size": 9,
+						"format": 0.0,
+						"size": 9.0,
 						"suffix": "$project_Color"
 					},
+					"seed": -375.0,
 					"type": "export"
 				},
 				{
 					"name": "export_opacity",
 					"node_position": {
-						"x": 0,
+						"x": 0.0,
 						"y": -225.0
 					},
 					"parameters": {
-						"format": 0,
-						"size": 9,
+						"format": 0.0,
+						"size": 9.0,
 						"suffix": "$project_Opacity"
 					},
+					"seed": -225.0,
 					"type": "export"
 				},
 				{
 					"name": "normal_to_opengl",
 					"node_position": {
-						"x": 0,
+						"x": 0.0,
 						"y": -75.0
 					},
 					"parameters": {
-						"op": 0
+						"op": 0.0
 					},
+					"seed": -75.0,
 					"type": "normal_map_convert"
 				},
 				{
 					"name": "export_normal",
 					"node_position": {
-						"x": 260,
+						"x": 260.0,
 						"y": 0.0
 					},
 					"parameters": {
-						"format": 0,
-						"size": 9,
+						"format": 0.0,
+						"size": 9.0,
 						"suffix": "$project_NormalGL"
 					},
+					"seed": 39804.0,
 					"type": "export"
 				},
 				{
 					"name": "export_roughness",
 					"node_position": {
-						"x": 0,
+						"x": 0.0,
 						"y": 75.0
 					},
 					"parameters": {
-						"format": 0,
-						"size": 9,
+						"format": 0.0,
+						"size": 9.0,
 						"suffix": "$project_Roughness"
 					},
+					"seed": 75.0,
 					"type": "export"
 				},
 				{
 					"name": "export_metallic",
 					"node_position": {
-						"x": 0,
+						"x": 0.0,
 						"y": 225.0
 					},
 					"parameters": {
-						"format": 0,
-						"size": 9,
+						"format": 0.0,
+						"size": 9.0,
 						"suffix": "$project_Metallic"
 					},
+					"seed": 225.0,
 					"type": "export"
 				},
 				{
 					"name": "export_emission",
 					"node_position": {
-						"x": 0,
+						"x": 0.0,
 						"y": 375.0
 					},
 					"parameters": {
-						"format": 0,
-						"size": 9,
+						"format": 0.0,
+						"size": 9.0,
 						"suffix": "$project_Emission"
 					},
+					"seed": 375.0,
 					"type": "export"
 				}
 			],
 			"parameters": {
-				"size": 9
-			},
-			"scroll_offset": {
-				"x": 0,
-				"y": 0
+				"size": 9.0
 			},
 			"seed_int": 0,
 			"shortdesc": "Export Standard",
@@ -2835,7 +2838,7 @@
 		}
 	],
 	"parameters": {},
-	"project_thumbnail": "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",
+	"project_thumbnail": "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",
 	"scroll_offset": {
 		"x": 5.90847778320313,
 		"y": -368.788696289063

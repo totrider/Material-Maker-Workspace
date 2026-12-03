@@ -196,8 +196,8 @@
 			},
 			"name": "Material",
 			"node_position": {
-				"x": 1300.0,
-				"y": 0.0
+				"x": 2701.54321289063,
+				"y": 298.144012451172
 			},
 			"parameters": {
 				"albedo_color": {
@@ -309,11 +309,11 @@
 						"y": -300.0
 					},
 					"parameters": {
-						"bevel": 0.06,
+						"bevel": 0.08,
 						"columns": 4.0,
 						"mortar": 0.0,
 						"offset": 0.5,
-						"round": 0.02,
+						"round": 0.1,
 						"rows": 8.0,
 						"shade": 0.63
 					},
@@ -420,13 +420,13 @@
 						"y": 0.0
 					},
 					"parameters": {
-						"bevel": 0.06,
+						"bevel": 0.08,
 						"columns": 4.0,
 						"corner": 0.0,
 						"mortar": 0.0,
 						"pattern": 0.0,
 						"repeat": 1.0,
-						"round": 0.02,
+						"round": 0.1,
 						"row_offset": 0.5,
 						"rows": 8.0
 					},
@@ -497,15 +497,15 @@
 				}
 			],
 			"parameters": {
-				"bevel": 0.06,
+				"bevel": 0.08,
 				"columns": 4.0,
 				"mortar": 0.0,
 				"offset": 0.5,
-				"round": 0.02,
+				"round": 0.1,
 				"rows": 8.0,
 				"shade": 0.63
 			},
-			"seed_int": 0,
+			"seed_int": 2303711488,
 			"shortdesc": "Tile Layout",
 			"type": "graph"
 		},
@@ -630,8 +630,8 @@
 			"longdesc": "Builds the final height: fibres and knots multiplied into the plank height, soft streaks, a gentle wobble. Also outputs a clean copy of the plank profile without fibres.",
 			"name": "group_1",
 			"node_position": {
-				"x": 520.0,
-				"y": 0.0
+				"x": 603.85302734375,
+				"y": 224.939010620117
 			},
 			"nodes": [
 				{
@@ -956,7 +956,7 @@
 				"soft": 0.0,
 				"wobble": 0.1
 			},
-			"seed_int": 0,
+			"seed_int": 4280103168,
 			"shortdesc": "Height Build",
 			"type": "graph"
 		},
@@ -1063,8 +1063,8 @@
 			"longdesc": "Masks from the height for the painted lighting: lit edges, the outline on the unlit edges, crevices and gaps. No colours here.",
 			"name": "group_2",
 			"node_position": {
-				"x": 780.0,
-				"y": -75.0
+				"x": 983.643005371094,
+				"y": 15.5080108642578
 			},
 			"nodes": [
 				{
@@ -1254,7 +1254,7 @@
 				{
 					"name": "edge_light",
 					"node_position": {
-						"x": 3.67164575436618e-05,
+						"x": 0.0000367164575436618,
 						"y": 1000.0
 					},
 					"parameters": {
@@ -1539,8 +1539,8 @@
 			"longdesc": "ALL the colours in one place: the wood ramp, the fibre hue ramp, the edge glow, the outline, the crevice and the gap colours, with their strengths.",
 			"name": "group_3",
 			"node_position": {
-				"x": 1040.0,
-				"y": 0.0
+				"x": 1298.21398925781,
+				"y": -115.797004699707
 			},
 			"nodes": [
 				{
@@ -1664,29 +1664,29 @@
 							"points": [
 								{
 									"a": 1.0,
-									"b": 0.12109375,
-									"g": 0.12109375,
-									"pos": 0.0,
-									"r": 0.12109375
+									"b": 0.03125,
+									"g": 0.03125,
+									"pos": 0.00360852889432252,
+									"r": 0.03125
 								},
 								{
 									"a": 1.0,
-									"b": 0.38671875,
-									"g": 0.38671875,
+									"b": 0.25,
+									"g": 0.25,
 									"pos": 0.5,
-									"r": 0.38671875
+									"r": 0.25
 								},
 								{
 									"a": 1.0,
-									"b": 0.61328125,
-									"g": 0.61328125,
+									"b": 0.43359375,
+									"g": 0.43359375,
 									"pos": 1.0,
-									"r": 0.61328125
+									"r": 0.43359375
 								}
 							],
 							"type": "Gradient"
 						},
-						"hue_str": 0.54,
+						"hue_str": 0.71,
 						"outline_col": {
 							"a": 1.0,
 							"b": 0.0500000007450581,
@@ -1695,7 +1695,7 @@
 							"type": "Color"
 						},
 						"outline_str": 0.23,
-						"plank_var": 0.34,
+						"plank_var": 0.27,
 						"wood_ramp": {
 							"interpolation": 1,
 							"points": [
@@ -1911,7 +1911,7 @@
 						"y": 0.0
 					},
 					"parameters": {
-						"amount1": 0.34,
+						"amount1": 0.27,
 						"blend_type1": 0.0
 					},
 					"seed": -56182.0,
@@ -1985,24 +1985,24 @@
 							"points": [
 								{
 									"a": 1.0,
-									"b": 0.12109375,
-									"g": 0.12109375,
-									"pos": 0.0,
-									"r": 0.12109375
+									"b": 0.03125,
+									"g": 0.03125,
+									"pos": 0.00360852889432252,
+									"r": 0.03125
 								},
 								{
 									"a": 1.0,
-									"b": 0.38671875,
-									"g": 0.38671875,
+									"b": 0.25,
+									"g": 0.25,
 									"pos": 0.5,
-									"r": 0.38671875
+									"r": 0.25
 								},
 								{
 									"a": 1.0,
-									"b": 0.61328125,
-									"g": 0.61328125,
+									"b": 0.43359375,
+									"g": 0.43359375,
 									"pos": 1.0,
-									"r": 0.61328125
+									"r": 0.43359375
 								}
 							],
 							"type": "Gradient"
@@ -2019,7 +2019,7 @@
 						"y": 410.0
 					},
 					"parameters": {
-						"amount1": 0.54,
+						"amount1": 0.71,
 						"blend_type1": 0.0
 					},
 					"seed": 5084.0,
@@ -2210,29 +2210,29 @@
 					"points": [
 						{
 							"a": 1.0,
-							"b": 0.12109375,
-							"g": 0.12109375,
-							"pos": 0.0,
-							"r": 0.12109375
+							"b": 0.03125,
+							"g": 0.03125,
+							"pos": 0.00360852889432252,
+							"r": 0.03125
 						},
 						{
 							"a": 1.0,
-							"b": 0.38671875,
-							"g": 0.38671875,
+							"b": 0.25,
+							"g": 0.25,
 							"pos": 0.5,
-							"r": 0.38671875
+							"r": 0.25
 						},
 						{
 							"a": 1.0,
-							"b": 0.61328125,
-							"g": 0.61328125,
+							"b": 0.43359375,
+							"g": 0.43359375,
 							"pos": 1.0,
-							"r": 0.61328125
+							"r": 0.43359375
 						}
 					],
 					"type": "Gradient"
 				},
-				"hue_str": 0.54,
+				"hue_str": 0.71,
 				"outline_col": {
 					"a": 1.0,
 					"b": 0.0500000007450581,
@@ -2241,7 +2241,7 @@
 					"type": "Color"
 				},
 				"outline_str": 0.23,
-				"plank_var": 0.34,
+				"plank_var": 0.27,
 				"wood_ramp": {
 					"interpolation": 1,
 					"points": [
@@ -2299,8 +2299,8 @@
 			"longdesc": "The normal map from the final height and a flat roughness.",
 			"name": "group_4",
 			"node_position": {
-				"x": 782.731994628906,
-				"y": 146.033401489258
+				"x": 1568.02209472656,
+				"y": 465.473419189453
 			},
 			"nodes": [
 				{
@@ -2465,8 +2465,8 @@
 			"longdesc": "Painterly stone/brick grit: soft fractal noise smoothed into paint-like blobs, offset per tile so neighbours differ. Technique from the CC0 community material np_stylized_brick_01. Use as the surface detail of a brick or stone height.",
 			"name": "grit",
 			"node_position": {
-				"x": 260.0,
-				"y": 0.0
+				"x": 299.930023193359,
+				"y": -149.072006225586
 			},
 			"nodes": [
 				{
@@ -2635,7 +2635,7 @@
 				"scale": 8.0,
 				"softness": 2.1
 			},
-			"seed_int": 0,
+			"seed_int": 1850324992,
 			"shortdesc": "Noise Stone Grit v1",
 			"type": "graph"
 		},
@@ -2688,8 +2688,8 @@
 			"longdesc": "Export_Standard_v1. One PNG per connected input, unconnected write nothing: _Color (opaque), _Opacity (its own map, only when connected; mm_bake_opacity can optionally fold it into Color's alpha), _NormalGL (OpenGL Y+), _Roughness, _Metallic, _Emission. Named after the saved project. File > Export with any target.",
 			"name": "export_standard",
 			"node_position": {
-				"x": 1300.0,
-				"y": 250.0
+				"x": 2620.35205078125,
+				"y": -22.8550357818604
 			},
 			"nodes": [
 				{
@@ -2805,8 +2805,8 @@
 						"y": -375.0
 					},
 					"parameters": {
-						"custom_height": 0,
-						"custom_width": 0,
+						"custom_height": 0.0,
+						"custom_width": 0.0,
 						"format": 0.0,
 						"size": 9.0,
 						"suffix": "$project_Color"
@@ -2821,8 +2821,8 @@
 						"y": -225.0
 					},
 					"parameters": {
-						"custom_height": 0,
-						"custom_width": 0,
+						"custom_height": 0.0,
+						"custom_width": 0.0,
 						"format": 0.0,
 						"size": 9.0,
 						"suffix": "$project_Opacity"
@@ -2849,8 +2849,8 @@
 						"y": 0.0
 					},
 					"parameters": {
-						"custom_height": 0,
-						"custom_width": 0,
+						"custom_height": 0.0,
+						"custom_width": 0.0,
 						"format": 0.0,
 						"size": 9.0,
 						"suffix": "$project_NormalGL"
@@ -2865,8 +2865,8 @@
 						"y": 75.0
 					},
 					"parameters": {
-						"custom_height": 0,
-						"custom_width": 0,
+						"custom_height": 0.0,
+						"custom_width": 0.0,
 						"format": 0.0,
 						"size": 9.0,
 						"suffix": "$project_Roughness"
@@ -2881,8 +2881,8 @@
 						"y": 225.0
 					},
 					"parameters": {
-						"custom_height": 0,
-						"custom_width": 0,
+						"custom_height": 0.0,
+						"custom_width": 0.0,
 						"format": 0.0,
 						"size": 9.0,
 						"suffix": "$project_Metallic"
@@ -2897,8 +2897,8 @@
 						"y": 375.0
 					},
 					"parameters": {
-						"custom_height": 0,
-						"custom_width": 0,
+						"custom_height": 0.0,
+						"custom_width": 0.0,
 						"format": 0.0,
 						"size": 9.0,
 						"suffix": "$project_Emission"
@@ -2975,8 +2975,8 @@
 			"longdesc": "Per-block variation for any tile layout: from the per-tile random value, shifts each block's hue (cool to warm to ochre ramp) and brightness over the finished colour, and gives each block a small height offset (some sit proud, some recessed). Put the height offset into the height BEFORE the painted finish so the offsets get edges and shading.",
 			"name": "block_variation",
 			"node_position": {
-				"x": 1560.0,
-				"y": 0.0
+				"x": 1637.19799804688,
+				"y": -223.608016967773
 			},
 			"nodes": [
 				{
@@ -3034,38 +3034,38 @@
 						"y": -300.0
 					},
 					"parameters": {
-						"bright_amount": 0.25,
-						"hue_amount": 0.25,
+						"bright_amount": 0.08,
+						"hue_amount": 0.08,
 						"hue_ramp": {
 							"interpolation": 1,
 							"points": [
 								{
 									"a": 1.0,
-									"b": 0.600000023841858,
-									"g": 0.5,
+									"b": 0.46875,
+									"g": 0.41799795627594,
 									"pos": 0.0,
-									"r": 0.419999986886978
+									"r": 0.3753662109375
 								},
 								{
 									"a": 1.0,
-									"b": 0.5,
-									"g": 0.5,
-									"pos": 0.35,
-									"r": 0.5
+									"b": 0.239227294921875,
+									"g": 0.239227294921875,
+									"pos": 0.347397141784202,
+									"r": 0.45703125
 								},
 								{
 									"a": 1.0,
 									"b": 0.400000005960464,
 									"g": 0.5,
-									"pos": 0.7,
+									"pos": 0.699999976704139,
 									"r": 0.600000023841858
 								},
 								{
 									"a": 1.0,
-									"b": 0.360000014305115,
-									"g": 0.560000002384186,
+									"b": 0.360784322023392,
+									"g": 0.560784339904785,
 									"pos": 1.0,
-									"r": 0.620000004768372
+									"r": 0.619607865810394
 								}
 							],
 							"type": "Gradient"
@@ -3141,31 +3141,31 @@
 							"points": [
 								{
 									"a": 1.0,
-									"b": 0.600000023841858,
-									"g": 0.5,
+									"b": 0.46875,
+									"g": 0.41799795627594,
 									"pos": 0.0,
-									"r": 0.419999986886978
+									"r": 0.3753662109375
 								},
 								{
 									"a": 1.0,
-									"b": 0.5,
-									"g": 0.5,
-									"pos": 0.35,
-									"r": 0.5
+									"b": 0.239227294921875,
+									"g": 0.239227294921875,
+									"pos": 0.347397141784202,
+									"r": 0.45703125
 								},
 								{
 									"a": 1.0,
 									"b": 0.400000005960464,
 									"g": 0.5,
-									"pos": 0.7,
+									"pos": 0.699999976704139,
 									"r": 0.600000023841858
 								},
 								{
 									"a": 1.0,
-									"b": 0.360000014305115,
-									"g": 0.560000002384186,
+									"b": 0.360784322023392,
+									"g": 0.560784339904785,
 									"pos": 1.0,
-									"r": 0.620000004768372
+									"r": 0.619607865810394
 								}
 							],
 							"type": "Gradient"
@@ -3181,7 +3181,7 @@
 						"y": -75.0
 					},
 					"parameters": {
-						"amount": 0.25,
+						"amount": 0.08,
 						"blend_type": 4.0
 					},
 					"seed": -39735.0,
@@ -3194,7 +3194,7 @@
 						"y": 0.0
 					},
 					"parameters": {
-						"amount": 0.25,
+						"amount": 0.08,
 						"blend_type": 4.0
 					},
 					"seed": 14072.0,
@@ -3232,38 +3232,38 @@
 				}
 			],
 			"parameters": {
-				"bright_amount": 0.25,
-				"hue_amount": 0.25,
+				"bright_amount": 0.08,
+				"hue_amount": 0.08,
 				"hue_ramp": {
 					"interpolation": 1,
 					"points": [
 						{
 							"a": 1.0,
-							"b": 0.600000023841858,
-							"g": 0.5,
+							"b": 0.46875,
+							"g": 0.41799795627594,
 							"pos": 0.0,
-							"r": 0.419999986886978
+							"r": 0.3753662109375
 						},
 						{
 							"a": 1.0,
-							"b": 0.5,
-							"g": 0.5,
-							"pos": 0.35,
-							"r": 0.5
+							"b": 0.239227294921875,
+							"g": 0.239227294921875,
+							"pos": 0.347397141784202,
+							"r": 0.45703125
 						},
 						{
 							"a": 1.0,
 							"b": 0.400000005960464,
 							"g": 0.5,
-							"pos": 0.7,
+							"pos": 0.699999976704139,
 							"r": 0.600000023841858
 						},
 						{
 							"a": 1.0,
-							"b": 0.360000014305115,
-							"g": 0.560000002384186,
+							"b": 0.360784322023392,
+							"g": 0.560784339904785,
 							"pos": 1.0,
-							"r": 0.620000004768372
+							"r": 0.619607865810394
 						}
 					],
 					"type": "Gradient"
@@ -3401,8 +3401,8 @@
 			"longdesc": "From a height map, derives four \"where should it go\" masks: Cavity (cracks, joints, pits), Edges (convex, exposed corners), Ledges (surfaces facing up, where dust and moss collect) and Flow (Ledges and Cavity smeared vertically, for streaks and runs). Driver for the overlay parts (moss, rust, stains, edge wear). Input white = high.",
 			"name": "kit_profile",
 			"node_position": {
-				"x": 1560.0,
-				"y": 300.0
+				"x": 1524.06298828125,
+				"y": 643.398010253906
 			},
 			"nodes": [
 				{
@@ -4013,8 +4013,8 @@
 			"longdesc": "Overlay (v1 overlay contract): edge wear. Chips bite into exposed edges; the exposed core is the surface's OWN colour made brighter (and optionally more or less saturated), because freshly exposed material has not oxidised or collected grime, dust or water. Core brightness and saturation adapt to any base material (stone, metal, wood: wood usually wants more saturation). A faint halo, scattered dents and a roughness for the worn spots complete it. Driver: the Edges mask, from the Masks Kit for flat tiling materials or from a curvature map baked from a mesh (white = convex edge). Optional painted Mask adds wear anywhere. Outputs Height, Colour, Roughness and Coverage.",
 			"name": "edge_wear",
 			"node_position": {
-				"x": 1820.0,
-				"y": 0.0
+				"x": 1971.73400878906,
+				"y": 214.291015625
 			},
 			"nodes": [
 				{
@@ -4109,7 +4109,7 @@
 						"core_value": 1.35,
 						"dent_depth": 0.06,
 						"dent_scale": 13.0,
-						"dents_on": 1,
+						"dents_on": 1.0,
 						"halo_col": {
 							"a": 1.0,
 							"b": 0.6015625,
@@ -4117,7 +4117,7 @@
 							"r": 0.6015625,
 							"type": "Color"
 						},
-						"halo_on": 1,
+						"halo_on": 1.0,
 						"halo_strength": 0.17,
 						"halo_threshold": 0.33,
 						"raggedness": 1.43,
@@ -4802,7 +4802,7 @@
 				"core_value": 1.35,
 				"dent_depth": 0.06,
 				"dent_scale": 13.0,
-				"dents_on": 1,
+				"dents_on": 1.0,
 				"halo_col": {
 					"a": 1.0,
 					"b": 0.6015625,
@@ -4810,7 +4810,7 @@
 					"r": 0.6015625,
 					"type": "Color"
 				},
-				"halo_on": 1,
+				"halo_on": 1.0,
 				"halo_strength": 0.17,
 				"halo_threshold": 0.33,
 				"raggedness": 1.43,
@@ -4851,8 +4851,8 @@
 			"longdesc": "The normal map from the final height and a flat roughness.",
 			"name": "surface_final",
 			"node_position": {
-				"x": 2080.0,
-				"y": 300.0
+				"x": 2312.92504882813,
+				"y": 453.064971923828
 			},
 			"nodes": [
 				{
@@ -5096,8 +5096,8 @@
 				{
 					"name": "gen_inputs",
 					"node_position": {
-						"x": -260,
-						"y": 0
+						"x": -260.0,
+						"y": 0.0
 					},
 					"parameters": {},
 					"ports": [
@@ -5126,8 +5126,8 @@
 				{
 					"name": "gen_outputs",
 					"node_position": {
-						"x": 2000,
-						"y": 0
+						"x": 2000.0,
+						"y": 0.0
 					},
 					"parameters": {},
 					"ports": [
@@ -5150,8 +5150,8 @@
 				{
 					"name": "gen_parameters",
 					"node_position": {
-						"x": 0,
-						"y": -300
+						"x": 0.0,
+						"y": -300.0
 					},
 					"parameters": {
 						"c_depth": 0.3,
@@ -5168,15 +5168,15 @@
 						"c_var": 0.8,
 						"c_var_scale": 7.0,
 						"c_width": 0.5,
-						"cracks_on": 1,
+						"cracks_on": 1.0,
 						"mortar_depth": 0.2,
-						"mortar_on": 1,
+						"mortar_on": 1.0,
 						"mortar_scale": 10.0,
 						"mortar_share": 0.55,
 						"offset": 0.05,
-						"sec_blocks": 0,
-						"sec_cracks": 0,
-						"sec_mortar": 0
+						"sec_blocks": 0.0,
+						"sec_cracks": 0.0,
+						"sec_mortar": 0.0
 					},
 					"seed_int": 0,
 					"type": "remote",
@@ -5211,14 +5211,14 @@
 								"False": [
 									{
 										"node": "mortar_sw",
-										"value": 0,
+										"value": 0.0,
 										"widget": "source"
 									}
 								],
 								"True": [
 									{
 										"node": "mortar_sw",
-										"value": 1,
+										"value": 1.0,
 										"widget": "source"
 									}
 								]
@@ -5285,14 +5285,14 @@
 								"False": [
 									{
 										"node": "cracks_sw",
-										"value": 0,
+										"value": 0.0,
 										"widget": "source"
 									}
 								],
 								"True": [
 									{
 										"node": "cracks_sw",
-										"value": 1,
+										"value": 1.0,
 										"widget": "source"
 									}
 								]
@@ -5596,15 +5596,15 @@
 					"longdesc": "Masks from the height for the painted lighting: lit edges, the outline on the unlit edges, crevices and gaps. No colours here.",
 					"name": "gap_masks",
 					"node_position": {
-						"x": 0,
-						"y": 0
+						"x": 0.0,
+						"y": 0.0
 					},
 					"nodes": [
 						{
 							"name": "gen_inputs",
 							"node_position": {
-								"x": -300,
-								"y": 0
+								"x": -300.0,
+								"y": 0.0
 							},
 							"parameters": {},
 							"ports": [
@@ -5628,7 +5628,7 @@
 							"name": "gen_outputs",
 							"node_position": {
 								"x": 2745.64477539063,
-								"y": 0
+								"y": 0.0
 							},
 							"parameters": {},
 							"ports": [
@@ -5663,8 +5663,8 @@
 						{
 							"name": "gen_parameters",
 							"node_position": {
-								"x": 0,
-								"y": -300
+								"x": 0.0,
+								"y": -300.0
 							},
 							"parameters": {
 								"angle": 135.0,
@@ -5787,8 +5787,8 @@
 						{
 							"name": "edge_light",
 							"node_position": {
-								"x": 3.671645754366182e-05,
-								"y": 1000.0000000000002
+								"x": 0.0000367164575436618,
+								"y": 1000.0
 							},
 							"parameters": {
 								"param0": 9.0,
@@ -5803,7 +5803,7 @@
 							"name": "shade_mask",
 							"node_position": {
 								"x": 260.000030517578,
-								"y": 1000.0000000000002
+								"y": 1000.0
 							},
 							"parameters": {
 								"invert": true,
@@ -5817,7 +5817,7 @@
 							"name": "cavity_blur",
 							"node_position": {
 								"x": 0.0,
-								"y": 2030.0000000000002
+								"y": 2030.0
 							},
 							"parameters": {
 								"param0": 9.0,
@@ -5831,8 +5831,8 @@
 						{
 							"name": "cavity_sub",
 							"node_position": {
-								"x": 259.9999999999999,
-								"y": 1880.0000000000002
+								"x": 260.0,
+								"y": 1880.0
 							},
 							"parameters": {
 								"clamp": true,
@@ -5846,8 +5846,8 @@
 						{
 							"name": "cavity_gain",
 							"node_position": {
-								"x": 519.9999999999999,
-								"y": 1880.0000000000002
+								"x": 520.0,
+								"y": 1880.0
 							},
 							"parameters": {
 								"clamp": true,
@@ -5862,8 +5862,8 @@
 							"generic_size": 1,
 							"name": "cavity_upright",
 							"node_position": {
-								"x": 779.9999999999999,
-								"y": 1880.0000000000002
+								"x": 780.0,
+								"y": 1880.0
 							},
 							"parameters": {
 								"mode": 1.0,
@@ -5880,7 +5880,7 @@
 							"name": "cavity_soft",
 							"node_position": {
 								"x": 1040.0,
-								"y": 2030.0000000000002
+								"y": 2030.0
 							},
 							"parameters": {
 								"param0": 9.0,
@@ -5894,8 +5894,8 @@
 						{
 							"name": "gap_mask",
 							"node_position": {
-								"x": 780.0000610351561,
-								"y": 1300.0000000000002
+								"x": 780.000061035156,
+								"y": 1300.0
 							},
 							"parameters": {
 								"invert": true,
@@ -5909,7 +5909,7 @@
 							"name": "gap_soft",
 							"node_position": {
 								"x": 1040.0,
-								"y": 1450.0000000000002
+								"y": 1450.0
 							},
 							"parameters": {
 								"param0": 9.0,
@@ -5928,10 +5928,6 @@
 						"edge_soft": 0.31,
 						"edge_thr": 0.93,
 						"gap_thr": 0.14
-					},
-					"scroll_offset": {
-						"x": 0,
-						"y": 0
 					},
 					"seed_int": 0,
 					"shortdesc": "Shading Masks",
@@ -5992,15 +5988,15 @@
 					"longdesc": "Crumbling mortar: in patches the joints are eroded deeper. Takes the height and the gap mask; outputs the height with the deeper joints and the erosion mask. Put it before the painted finish so the deeper joints shade correctly.",
 					"name": "mortar",
 					"node_position": {
-						"x": 0,
-						"y": 0
+						"x": 0.0,
+						"y": 0.0
 					},
 					"nodes": [
 						{
 							"name": "gen_inputs",
 							"node_position": {
-								"x": -260,
-								"y": 0
+								"x": -260.0,
+								"y": 0.0
 							},
 							"parameters": {},
 							"ports": [
@@ -6023,8 +6019,8 @@
 						{
 							"name": "gen_outputs",
 							"node_position": {
-								"x": 1300,
-								"y": 0
+								"x": 1300.0,
+								"y": 0.0
 							},
 							"parameters": {},
 							"ports": [
@@ -6047,8 +6043,8 @@
 						{
 							"name": "gen_parameters",
 							"node_position": {
-								"x": 0,
-								"y": -300
+								"x": 0.0,
+								"y": -300.0
 							},
 							"parameters": {
 								"depth": 0.2,
@@ -6106,23 +6102,24 @@
 						{
 							"name": "patch_noise",
 							"node_position": {
-								"x": 0,
+								"x": 0.0,
 								"y": 0.0
 							},
 							"parameters": {
-								"folds": 0,
-								"iterations": 4,
-								"noise": 1,
+								"folds": 0.0,
+								"iterations": 4.0,
+								"noise": 1.0,
 								"persistence": 0.55,
 								"scale_x": 10.0,
 								"scale_y": 10.0
 							},
+							"seed_int": 0,
 							"type": "fbm"
 						},
 						{
 							"name": "patch_t",
 							"node_position": {
-								"x": 260,
+								"x": 260.0,
 								"y": 0.0
 							},
 							"parameters": {
@@ -6130,48 +6127,52 @@
 								"value": 0.55,
 								"width": 0.3
 							},
+							"seed": 39804.0,
 							"type": "tones_step"
 						},
 						{
 							"name": "erosion",
 							"node_position": {
-								"x": 520,
+								"x": 520.0,
 								"y": 0.0
 							},
 							"parameters": {
 								"clamp": true,
-								"default_in1": 0,
-								"default_in2": 0,
-								"op": 2
+								"default_in1": 0.0,
+								"default_in2": 0.0,
+								"op": 2.0
 							},
+							"seed": 14072.0,
 							"type": "math"
 						},
 						{
 							"name": "depth",
 							"node_position": {
-								"x": 780,
+								"x": 780.0,
 								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
+								"default_in1": 0.0,
 								"default_in2": 0.2,
-								"op": 2
+								"op": 2.0
 							},
+							"seed": 53876.0,
 							"type": "math"
 						},
 						{
 							"name": "h_out",
 							"node_position": {
-								"x": 1040,
+								"x": 1040.0,
 								"y": 0.0
 							},
 							"parameters": {
 								"clamp": true,
-								"default_in1": 0,
-								"default_in2": 0,
-								"op": 1
+								"default_in1": 0.0,
+								"default_in2": 0.0,
+								"op": 1.0
 							},
+							"seed": 28144.0,
 							"type": "math"
 						}
 					],
@@ -6180,10 +6181,6 @@
 						"patch_scale": 10.0,
 						"patch_value": 0.55
 					},
-					"scroll_offset": {
-						"x": 0,
-						"y": 0
-					},
 					"seed_int": 0,
 					"shortdesc": "Brick Mortar Wear v1",
 					"type": "graph"
@@ -6191,56 +6188,60 @@
 				{
 					"name": "mortar_sw",
 					"node_position": {
-						"x": 520,
-						"y": 0
+						"x": 520.0,
+						"y": 0.0
 					},
 					"parameters": {
-						"choices": 2,
-						"outputs": 1,
-						"source": 1
+						"choices": 2.0,
+						"outputs": 1.0,
+						"source": 1.0
 					},
+					"seed": 14072.0,
 					"type": "switch"
 				},
 				{
 					"name": "off_c",
 					"node_position": {
-						"x": 780,
-						"y": 0
+						"x": 780.0,
+						"y": 0.0
 					},
 					"parameters": {
 						"clamp": false,
-						"default_in1": 0,
+						"default_in1": 0.0,
 						"default_in2": 0.5,
-						"op": 1
+						"op": 1.0
 					},
+					"seed": 53876.0,
 					"type": "math"
 				},
 				{
 					"name": "off_s",
 					"node_position": {
-						"x": 1040,
-						"y": 0
+						"x": 1040.0,
+						"y": 0.0
 					},
 					"parameters": {
 						"clamp": false,
-						"default_in1": 0,
+						"default_in1": 0.0,
 						"default_in2": 0.05,
-						"op": 2
+						"op": 2.0
 					},
+					"seed": 28144.0,
 					"type": "math"
 				},
 				{
 					"name": "h_add",
 					"node_position": {
-						"x": 1300,
-						"y": 0
+						"x": 1300.0,
+						"y": 0.0
 					},
 					"parameters": {
 						"clamp": false,
-						"default_in1": 0,
-						"default_in2": 0,
-						"op": 0
+						"default_in1": 0.0,
+						"default_in2": 0.0,
+						"op": 0.0
 					},
+					"seed": 2412.0,
 					"type": "math"
 				},
 				{
@@ -6634,15 +6635,15 @@
 					"longdesc": "Cracks in only some blocks, with shape controls: Width, Thickness variation (the crack thins out and widens along its length; above about 1 it vanishes in stretches and reappears), Organic (straight segments to wobbly lines), Softness (crisp to soft walls) and Depth. Input: the per-block random value. Output 1 (Cracks) is already multiplied by Depth: subtract it from the height before the painted finish. Output 2 is the plain 0..1 mask. Buffered inside, so it can be used in long height chains.",
 					"name": "cracks",
 					"node_position": {
-						"x": 0,
-						"y": 0
+						"x": 0.0,
+						"y": 0.0
 					},
 					"nodes": [
 						{
 							"name": "gen_inputs",
 							"node_position": {
-								"x": -260,
-								"y": 0
+								"x": -260.0,
+								"y": 0.0
 							},
 							"parameters": {},
 							"ports": [
@@ -6659,8 +6660,8 @@
 						{
 							"name": "gen_outputs",
 							"node_position": {
-								"x": 2000,
-								"y": 0
+								"x": 2000.0,
+								"y": 0.0
 							},
 							"parameters": {},
 							"ports": [
@@ -6683,26 +6684,26 @@
 						{
 							"name": "gen_parameters",
 							"node_position": {
-								"x": 0,
-								"y": -300
+								"x": 0.0,
+								"y": -300.0
 							},
 							"parameters": {
 								"depth": 0.3,
 								"depth_follow": 1.0,
 								"depth_var": 1.0,
-								"depth_var_scale": 9,
+								"depth_var_scale": 9.0,
 								"floor_rough": 0.4,
-								"floor_scale": 32,
+								"floor_scale": 32.0,
 								"floor_v": 0.6,
 								"gate_value": 0.75,
 								"lopsided": 0.7,
 								"organic": 0.12,
 								"organic_scale": 4.0,
-								"randomness": 1,
+								"randomness": 1.0,
 								"scale": 5.0,
-								"sec_profile": 0,
-								"sec_shape": 0,
-								"sec_where": 0,
+								"sec_profile": 0.0,
+								"sec_shape": 0.0,
+								"sec_where": 0.0,
 								"softness": 0.3,
 								"var_scale": 7.0,
 								"variation": 0.8,
@@ -6979,17 +6980,18 @@
 						{
 							"name": "vor",
 							"node_position": {
-								"x": 0,
-								"y": 0
+								"x": 0.0,
+								"y": 0.0
 							},
 							"parameters": {
-								"intensity": 1,
-								"randomness": 1,
+								"intensity": 1.0,
+								"randomness": 1.0,
 								"scale_x": 5.0,
 								"scale_y": 5.0,
-								"stretch_x": 1,
-								"stretch_y": 1
+								"stretch_x": 1.0,
+								"stretch_y": 1.0
 							},
+							"seed_int": 0,
 							"type": "voronoi2"
 						},
 						{
@@ -7023,15 +7025,15 @@
 							"longdesc": "Hand-drawn wobble: bends the edges of any input with soft low-frequency noise. Tileable.",
 							"name": "wobble",
 							"node_position": {
-								"x": 0,
-								"y": 0
+								"x": 0.0,
+								"y": 0.0
 							},
 							"nodes": [
 								{
 									"name": "gen_inputs",
 									"node_position": {
-										"x": -260,
-										"y": 0
+										"x": -260.0,
+										"y": 0.0
 									},
 									"parameters": {},
 									"ports": [
@@ -7048,8 +7050,8 @@
 								{
 									"name": "gen_outputs",
 									"node_position": {
-										"x": 780,
-										"y": 0
+										"x": 780.0,
+										"y": 0.0
 									},
 									"parameters": {},
 									"ports": [
@@ -7066,8 +7068,8 @@
 								{
 									"name": "gen_parameters",
 									"node_position": {
-										"x": 0,
-										"y": -300
+										"x": 0.0,
+										"y": -300.0
 									},
 									"parameters": {
 										"amount": 0.12,
@@ -7111,54 +7113,53 @@
 								{
 									"name": "noise",
 									"node_position": {
-										"x": 0,
+										"x": 0.0,
 										"y": 0.0
 									},
 									"parameters": {
-										"folds": 0,
-										"iterations": 2,
-										"noise": 1,
-										"offset": 0,
+										"folds": 0.0,
+										"iterations": 2.0,
+										"noise": 1.0,
+										"offset": 0.0,
 										"persistence": 0.35,
 										"scale_x": 4.0,
 										"scale_y": 4.0
 									},
+									"seed_int": 0,
 									"type": "fbm2"
 								},
 								{
 									"name": "strength",
 									"node_position": {
-										"x": 260,
+										"x": 260.0,
 										"y": 0.0
 									},
 									"parameters": {
 										"clamp": false,
-										"default_in1": 0,
+										"default_in1": 0.0,
 										"default_in2": 0.12,
-										"op": 2
+										"op": 2.0
 									},
+									"seed": 39804.0,
 									"type": "math"
 								},
 								{
 									"name": "warp",
 									"node_position": {
-										"x": 520,
+										"x": 520.0,
 										"y": 0.0
 									},
 									"parameters": {
 										"amount": 0.02,
-										"mode": 0
+										"mode": 0.0
 									},
+									"seed": 14072.0,
 									"type": "warp2"
 								}
 							],
 							"parameters": {
 								"amount": 0.12,
 								"scale": 4.0
-							},
-							"scroll_offset": {
-								"x": 0,
-								"y": 0
 							},
 							"seed_int": 0,
 							"shortdesc": "Warp Wobble v1",
@@ -7167,167 +7168,180 @@
 						{
 							"name": "var_noise",
 							"node_position": {
-								"x": 520,
-								"y": 0
+								"x": 520.0,
+								"y": 0.0
 							},
 							"parameters": {
-								"iterations": 3,
-								"noise": 1,
+								"folds": 0.0,
+								"iterations": 3.0,
+								"noise": 1.0,
 								"persistence": 0.5,
 								"scale_x": 7.0,
 								"scale_y": 7.0
 							},
+							"seed": 14072.0,
 							"type": "fbm"
 						},
 						{
 							"name": "n_c",
 							"node_position": {
-								"x": 780,
-								"y": 0
+								"x": 780.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
+								"default_in1": 0.0,
 								"default_in2": 0.5,
-								"op": 1
+								"op": 1.0
 							},
+							"seed": 53876.0,
 							"type": "math"
 						},
 						{
 							"name": "n_g",
 							"node_position": {
-								"x": 1040,
-								"y": 0
+								"x": 1040.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
+								"default_in1": 0.0,
 								"default_in2": 5.0,
-								"op": 2
+								"op": 2.0
 							},
+							"seed": 28144.0,
 							"type": "math"
 						},
 						{
 							"name": "n_v",
 							"node_position": {
-								"x": 1300,
-								"y": 0
+								"x": 1300.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
+								"default_in1": 0.0,
 								"default_in2": 0.8,
-								"op": 2
+								"op": 2.0
 							},
+							"seed": 2412.0,
 							"type": "math"
 						},
 						{
 							"name": "wf",
 							"node_position": {
-								"x": 1560,
-								"y": 0
+								"x": 1560.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
+								"default_in1": 0.0,
 								"default_in2": 1.0,
-								"op": 0
+								"op": 0.0
 							},
+							"seed": 42216.0,
 							"type": "math"
 						},
 						{
 							"name": "w_c",
 							"node_position": {
-								"x": 1820,
-								"y": 0
+								"x": 1820.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
 								"default_in1": 0.5,
-								"default_in2": 0,
-								"op": 0
+								"default_in2": 0.0,
+								"op": 0.0
 							},
+							"seed": 16484.0,
 							"type": "math"
 						},
 						{
 							"name": "w_u",
 							"node_position": {
-								"x": 2080,
-								"y": 0
+								"x": 2080.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
+								"default_in1": 0.0,
 								"default_in2": 0.04,
-								"op": 2
+								"op": 2.0
 							},
+							"seed": 56288.0,
 							"type": "math"
 						},
 						{
 							"name": "wl",
 							"node_position": {
-								"x": 2340,
-								"y": 0
+								"x": 2340.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
-								"default_in2": 0,
-								"op": 2
+								"default_in1": 0.0,
+								"default_in2": 0.0,
+								"op": 2.0
 							},
+							"seed": 30556.0,
 							"type": "math"
 						},
 						{
 							"name": "soft_c",
 							"node_position": {
-								"x": 2600,
-								"y": 0
+								"x": 2600.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
 								"default_in1": 0.3,
-								"default_in2": 0,
-								"op": 0
+								"default_in2": 0.0,
+								"op": 0.0
 							},
+							"seed": 4824.0,
 							"type": "math"
 						},
 						{
 							"name": "soft_u",
 							"node_position": {
-								"x": 2860,
-								"y": 0
+								"x": 2860.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
+								"default_in1": 0.0,
 								"default_in2": 0.05,
-								"op": 2
+								"op": 2.0
 							},
+							"seed": 44628.0,
 							"type": "math"
 						},
 						{
 							"name": "soft_m",
 							"node_position": {
-								"x": 3120,
-								"y": 0
+								"x": 3120.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
+								"default_in1": 0.0,
 								"default_in2": 0.0005,
-								"op": 14
+								"op": 14.0
 							},
+							"seed": 18896.0,
 							"type": "math"
 						},
 						{
 							"name": "cell_rand",
 							"node_position": {
-								"x": 3380,
-								"y": 0
+								"x": 3380.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"edgecolor": 0.5
 							},
+							"seed": 58700.0,
 							"type": "fill_to_random_grey2"
 						},
 						{
@@ -7361,15 +7375,15 @@
 							"longdesc": "Hand-drawn wobble: bends the edges of any input with soft low-frequency noise. Tileable.",
 							"name": "wobble2",
 							"node_position": {
-								"x": 0,
-								"y": 0
+								"x": 0.0,
+								"y": 0.0
 							},
 							"nodes": [
 								{
 									"name": "gen_inputs",
 									"node_position": {
-										"x": -260,
-										"y": 0
+										"x": -260.0,
+										"y": 0.0
 									},
 									"parameters": {},
 									"ports": [
@@ -7386,8 +7400,8 @@
 								{
 									"name": "gen_outputs",
 									"node_position": {
-										"x": 780,
-										"y": 0
+										"x": 780.0,
+										"y": 0.0
 									},
 									"parameters": {},
 									"ports": [
@@ -7404,8 +7418,8 @@
 								{
 									"name": "gen_parameters",
 									"node_position": {
-										"x": 0,
-										"y": -300
+										"x": 0.0,
+										"y": -300.0
 									},
 									"parameters": {
 										"amount": 0.12,
@@ -7449,54 +7463,53 @@
 								{
 									"name": "noise",
 									"node_position": {
-										"x": 0,
+										"x": 0.0,
 										"y": 0.0
 									},
 									"parameters": {
-										"folds": 0,
-										"iterations": 2,
-										"noise": 1,
-										"offset": 0,
+										"folds": 0.0,
+										"iterations": 2.0,
+										"noise": 1.0,
+										"offset": 0.0,
 										"persistence": 0.35,
 										"scale_x": 4.0,
 										"scale_y": 4.0
 									},
+									"seed_int": 0,
 									"type": "fbm2"
 								},
 								{
 									"name": "strength",
 									"node_position": {
-										"x": 260,
+										"x": 260.0,
 										"y": 0.0
 									},
 									"parameters": {
 										"clamp": false,
-										"default_in1": 0,
+										"default_in1": 0.0,
 										"default_in2": 0.12,
-										"op": 2
+										"op": 2.0
 									},
+									"seed": 39804.0,
 									"type": "math"
 								},
 								{
 									"name": "warp",
 									"node_position": {
-										"x": 520,
+										"x": 520.0,
 										"y": 0.0
 									},
 									"parameters": {
 										"amount": 0.02,
-										"mode": 0
+										"mode": 0.0
 									},
+									"seed": 14072.0,
 									"type": "warp2"
 								}
 							],
 							"parameters": {
 								"amount": 0.12,
 								"scale": 4.0
-							},
-							"scroll_offset": {
-								"x": 0,
-								"y": 0
 							},
 							"seed_int": 0,
 							"shortdesc": "Warp Wobble v1",
@@ -7505,561 +7518,602 @@
 						{
 							"name": "s_c",
 							"node_position": {
-								"x": 3900,
-								"y": 0
+								"x": 3900.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
+								"default_in1": 0.0,
 								"default_in2": 0.5,
-								"op": 1
+								"op": 1.0
 							},
+							"seed": 7236.0,
 							"type": "math"
 						},
 						{
 							"name": "s_g",
 							"node_position": {
-								"x": 4160,
-								"y": 0
+								"x": 4160.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
+								"default_in1": 0.0,
 								"default_in2": 2.0,
-								"op": 2
+								"op": 2.0
 							},
+							"seed": 47040.0,
 							"type": "math"
 						},
 						{
 							"name": "lop",
 							"node_position": {
-								"x": 4420,
-								"y": 0
+								"x": 4420.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
+								"default_in1": 0.0,
 								"default_in2": 0.7,
-								"op": 2
+								"op": 2.0
 							},
+							"seed": 21308.0,
 							"type": "math"
 						},
 						{
 							"name": "sf0",
 							"node_position": {
-								"x": 4680,
-								"y": 0
+								"x": 4680.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
+								"default_in1": 0.0,
 								"default_in2": 1.0,
-								"op": 0
+								"op": 0.0
 							},
+							"seed": 61112.0,
 							"type": "math"
 						},
 						{
 							"name": "sf",
 							"node_position": {
-								"x": 4940,
-								"y": 0
+								"x": 4940.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
+								"default_in1": 0.0,
 								"default_in2": 0.08,
-								"op": 14
+								"op": 14.0
 							},
+							"seed": 35380.0,
 							"type": "math"
 						},
 						{
 							"name": "soft_side",
 							"node_position": {
-								"x": 5200,
-								"y": 0
+								"x": 5200.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
-								"default_in2": 0,
-								"op": 2
+								"default_in1": 0.0,
+								"default_in2": 0.0,
+								"op": 2.0
 							},
+							"seed": 9648.0,
 							"type": "math"
 						},
 						{
 							"name": "core0",
 							"node_position": {
-								"x": 5460,
-								"y": 0
+								"x": 5460.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
-								"default_in2": 0,
-								"op": 1
+								"default_in1": 0.0,
+								"default_in2": 0.0,
+								"op": 1.0
 							},
+							"seed": 49452.0,
 							"type": "math"
 						},
 						{
 							"name": "core",
 							"node_position": {
-								"x": 5720,
-								"y": 0
+								"x": 5720.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
+								"default_in1": 0.0,
 								"default_in2": 0.0,
-								"op": 14
+								"op": 14.0
 							},
+							"seed": 23720.0,
 							"type": "math"
 						},
 						{
 							"name": "d_out",
 							"node_position": {
-								"x": 5980,
-								"y": 0
+								"x": 5980.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
-								"default_in2": 0,
-								"op": 1
+								"default_in1": 0.0,
+								"default_in2": 0.0,
+								"op": 1.0
 							},
+							"seed": 63524.0,
 							"type": "math"
 						},
 						{
 							"name": "ramp",
 							"node_position": {
-								"x": 6240,
-								"y": 0
+								"x": 6240.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
-								"default_in2": 0,
-								"op": 3
+								"default_in1": 0.0,
+								"default_in2": 0.0,
+								"op": 3.0
 							},
+							"seed": 37792.0,
 							"type": "math"
 						},
 						{
 							"name": "wall",
 							"node_position": {
-								"x": 6500,
-								"y": 0
+								"x": 6500.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": true,
 								"default_in1": 1.0,
-								"default_in2": 0,
-								"op": 1
+								"default_in2": 0.0,
+								"op": 1.0
 							},
+							"seed": 12060.0,
 							"type": "math"
 						},
 						{
 							"name": "present",
 							"node_position": {
-								"x": 6760,
-								"y": 0
+								"x": 6760.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": true,
-								"default_in1": 0,
+								"default_in1": 0.0,
 								"default_in2": 3.0,
-								"op": 2
+								"op": 2.0
 							},
+							"seed": 51864.0,
 							"type": "math"
 						},
 						{
 							"name": "core_s",
 							"node_position": {
-								"x": 7020,
-								"y": 0
+								"x": 7020.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
+								"default_in1": 0.0,
 								"default_in2": 0.001,
-								"op": 14
+								"op": 14.0
 							},
+							"seed": 26132.0,
 							"type": "math"
 						},
 						{
 							"name": "cd",
 							"node_position": {
-								"x": 7280,
-								"y": 0
+								"x": 7280.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": true,
-								"default_in1": 0,
-								"default_in2": 0,
-								"op": 3
+								"default_in1": 0.0,
+								"default_in2": 0.0,
+								"op": 3.0
 							},
+							"seed": 400.0,
 							"type": "math"
 						},
 						{
 							"name": "vee",
 							"node_position": {
-								"x": 7540,
-								"y": 0
+								"x": 7540.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
+								"default_in1": 0.0,
 								"default_in2": 0.6,
-								"op": 2
+								"op": 2.0
 							},
+							"seed": 40204.0,
 							"type": "math"
 						},
 						{
 							"name": "vf",
 							"node_position": {
-								"x": 7800,
-								"y": 0
+								"x": 7800.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
 								"default_in1": 1.0,
-								"default_in2": 0,
-								"op": 1
+								"default_in2": 0.0,
+								"op": 1.0
 							},
+							"seed": 14472.0,
 							"type": "math"
 						},
 						{
 							"name": "floor_noise",
 							"node_position": {
-								"x": 8060,
-								"y": 0
+								"x": 8060.0,
+								"y": 0.0
 							},
 							"parameters": {
-								"iterations": 2,
-								"noise": 2,
+								"folds": 0.0,
+								"iterations": 2.0,
+								"noise": 2.0,
 								"persistence": 0.5,
-								"scale_x": 32,
-								"scale_y": 32
+								"scale_x": 32.0,
+								"scale_y": 32.0
 							},
+							"seed": 54276.0,
 							"type": "fbm"
 						},
 						{
 							"name": "fr",
 							"node_position": {
-								"x": 8320,
-								"y": 0
+								"x": 8320.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
+								"default_in1": 0.0,
 								"default_in2": 0.4,
-								"op": 2
+								"op": 2.0
 							},
+							"seed": 28544.0,
 							"type": "math"
 						},
 						{
 							"name": "ff",
 							"node_position": {
-								"x": 8580,
-								"y": 0
+								"x": 8580.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
 								"default_in1": 1.0,
-								"default_in2": 0,
-								"op": 1
+								"default_in2": 0.0,
+								"op": 1.0
 							},
+							"seed": 2812.0,
 							"type": "math"
 						},
 						{
 							"name": "m1",
 							"node_position": {
-								"x": 8840,
-								"y": 0
+								"x": 8840.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
-								"default_in2": 0,
-								"op": 2
+								"default_in1": 0.0,
+								"default_in2": 0.0,
+								"op": 2.0
 							},
+							"seed": 42616.0,
 							"type": "math"
 						},
 						{
 							"name": "m2",
 							"node_position": {
-								"x": 9100,
-								"y": 0
+								"x": 9100.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
-								"default_in2": 0,
-								"op": 2
+								"default_in1": 0.0,
+								"default_in2": 0.0,
+								"op": 2.0
 							},
+							"seed": 16884.0,
 							"type": "math"
 						},
 						{
 							"name": "mask",
 							"node_position": {
-								"x": 9360,
-								"y": 0
+								"x": 9360.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": true,
-								"default_in1": 0,
-								"default_in2": 0,
-								"op": 2
+								"default_in1": 0.0,
+								"default_in2": 0.0,
+								"op": 2.0
 							},
+							"seed": 56688.0,
 							"type": "math"
 						},
 						{
 							"name": "scramble",
 							"node_position": {
-								"x": 9620,
-								"y": 0
+								"x": 9620.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
+								"default_in1": 0.0,
 								"default_in2": 0.137,
-								"op": 3
+								"op": 3.0
 							},
+							"seed": 30956.0,
 							"type": "math"
 						},
 						{
 							"name": "scramble_f",
 							"node_position": {
-								"x": 9880,
-								"y": 0
+								"x": 9880.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
-								"default_in2": 0,
-								"op": 12
+								"default_in1": 0.0,
+								"default_in2": 0.0,
+								"op": 12.0
 							},
+							"seed": 5224.0,
 							"type": "math"
 						},
 						{
 							"name": "gate",
 							"node_position": {
-								"x": 10140,
-								"y": 0
+								"x": 10140.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"invert": false,
 								"value": 0.75,
 								"width": 0.02
 							},
+							"seed": 45028.0,
 							"type": "tones_step"
 						},
 						{
 							"name": "gated",
 							"node_position": {
-								"x": 10400,
-								"y": 0
+								"x": 10400.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": true,
-								"default_in1": 0,
-								"default_in2": 0,
-								"op": 2
+								"default_in1": 0.0,
+								"default_in2": 0.0,
+								"op": 2.0
 							},
+							"seed": 19296.0,
 							"type": "math"
 						},
 						{
 							"name": "buf",
 							"node_position": {
-								"x": 10660,
-								"y": 0
+								"x": 10660.0,
+								"y": 0.0
 							},
 							"parameters": {
-								"f32": true,
-								"lod": 0,
-								"size": 9
+								"lod": 0.0,
+								"size": 9.0
 							},
+							"seed": 59100.0,
 							"type": "buffer"
 						},
 						{
 							"name": "wn",
 							"node_position": {
-								"x": 10920,
-								"y": 0
+								"x": 10920.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": true,
-								"default_in1": 0,
+								"default_in1": 0.0,
 								"default_in2": 1.4,
-								"op": 3
+								"op": 3.0
 							},
+							"seed": 33368.0,
 							"type": "math"
 						},
 						{
 							"name": "wn2",
 							"node_position": {
-								"x": 11180,
-								"y": 0
+								"x": 11180.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
-								"default_in2": 0,
-								"op": 2
+								"default_in1": 0.0,
+								"default_in2": 0.0,
+								"op": 2.0
 							},
+							"seed": 7636.0,
 							"type": "math"
 						},
 						{
 							"name": "wn_i",
 							"node_position": {
-								"x": 11440,
-								"y": 0
+								"x": 11440.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
 								"default_in1": 1.0,
-								"default_in2": 0,
-								"op": 1
+								"default_in2": 0.0,
+								"op": 1.0
 							},
+							"seed": 47440.0,
 							"type": "math"
 						},
 						{
 							"name": "fol",
 							"node_position": {
-								"x": 11700,
-								"y": 0
+								"x": 11700.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
+								"default_in1": 0.0,
 								"default_in2": 1.0,
-								"op": 2
+								"op": 2.0
 							},
+							"seed": 21708.0,
 							"type": "math"
 						},
 						{
 							"name": "df1",
 							"node_position": {
-								"x": 11960,
-								"y": 0
+								"x": 11960.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
 								"default_in1": 1.0,
-								"default_in2": 0,
-								"op": 1
+								"default_in2": 0.0,
+								"op": 1.0
 							},
+							"seed": 61512.0,
 							"type": "math"
 						},
 						{
 							"name": "d_noise",
 							"node_position": {
-								"x": 12220,
-								"y": 0
+								"x": 12220.0,
+								"y": 0.0
 							},
 							"parameters": {
-								"iterations": 3,
-								"noise": 1,
+								"folds": 0.0,
+								"iterations": 3.0,
+								"noise": 1.0,
 								"persistence": 0.5,
-								"scale_x": 9,
-								"scale_y": 9
+								"scale_x": 9.0,
+								"scale_y": 9.0
 							},
+							"seed": 35780.0,
 							"type": "fbm"
 						},
 						{
 							"name": "dn_c",
 							"node_position": {
-								"x": 12480,
-								"y": 0
+								"x": 12480.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
+								"default_in1": 0.0,
 								"default_in2": 0.3,
-								"op": 1
+								"op": 1.0
 							},
+							"seed": 10048.0,
 							"type": "math"
 						},
 						{
 							"name": "dn",
 							"node_position": {
-								"x": 12740,
-								"y": 0
+								"x": 12740.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": true,
-								"default_in1": 0,
+								"default_in1": 0.0,
 								"default_in2": 0.4,
-								"op": 3
+								"op": 3.0
 							},
+							"seed": 49852.0,
 							"type": "math"
 						},
 						{
 							"name": "dv",
 							"node_position": {
-								"x": 13000,
-								"y": 0
+								"x": 13000.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
+								"default_in1": 0.0,
 								"default_in2": 1.0,
-								"op": 2
+								"op": 2.0
 							},
+							"seed": 24120.0,
 							"type": "math"
 						},
 						{
 							"name": "df2",
 							"node_position": {
-								"x": 13260,
-								"y": 0
+								"x": 13260.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
 								"default_in1": 1.0,
-								"default_in2": 0,
-								"op": 1
+								"default_in2": 0.0,
+								"op": 1.0
 							},
+							"seed": 63924.0,
 							"type": "math"
 						},
 						{
 							"name": "df",
 							"node_position": {
-								"x": 13520,
-								"y": 0
+								"x": 13520.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
-								"default_in2": 0,
-								"op": 2
+								"default_in1": 0.0,
+								"default_in2": 0.0,
+								"op": 2.0
 							},
+							"seed": 38192.0,
 							"type": "math"
 						},
 						{
 							"name": "shaped",
 							"node_position": {
-								"x": 13780,
-								"y": 0
+								"x": 13780.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
-								"default_in2": 0,
-								"op": 2
+								"default_in1": 0.0,
+								"default_in2": 0.0,
+								"op": 2.0
 							},
+							"seed": 12460.0,
 							"type": "math"
 						},
 						{
 							"name": "deep",
 							"node_position": {
-								"x": 14040,
-								"y": 0
+								"x": 14040.0,
+								"y": 0.0
 							},
 							"parameters": {
 								"clamp": false,
-								"default_in1": 0,
+								"default_in1": 0.0,
 								"default_in2": 0.3,
-								"op": 2
+								"op": 2.0
 							},
+							"seed": 52264.0,
 							"type": "math"
 						}
 					],
@@ -8067,27 +8121,23 @@
 						"depth": 0.3,
 						"depth_follow": 1.0,
 						"depth_var": 1.0,
-						"depth_var_scale": 9,
+						"depth_var_scale": 9.0,
 						"floor_rough": 0.4,
-						"floor_scale": 32,
+						"floor_scale": 32.0,
 						"floor_v": 0.6,
 						"gate_value": 0.75,
 						"lopsided": 0.7,
 						"organic": 0.12,
 						"organic_scale": 4.0,
-						"randomness": 1,
+						"randomness": 1.0,
 						"scale": 5.0,
-						"sec_profile": 0,
-						"sec_shape": 0,
-						"sec_where": 0,
+						"sec_profile": 0.0,
+						"sec_shape": 0.0,
+						"sec_where": 0.0,
 						"softness": 0.3,
 						"var_scale": 7.0,
 						"variation": 0.8,
 						"width": 0.5
-					},
-					"scroll_offset": {
-						"x": 0,
-						"y": 0
 					},
 					"seed_int": 0,
 					"shortdesc": "Brick Cracks v2",
@@ -8096,55 +8146,58 @@
 				{
 					"name": "off",
 					"node_position": {
-						"x": 1820,
-						"y": 0
+						"x": 1820.0,
+						"y": 0.0
 					},
 					"parameters": {
 						"clamp": false,
 						"default_in1": 0.0,
-						"default_in2": 0,
-						"op": 0
+						"default_in2": 0.0,
+						"op": 0.0
 					},
+					"seed": 16484.0,
 					"type": "math"
 				},
 				{
 					"name": "cracks_sw",
 					"node_position": {
-						"x": 2080,
-						"y": 0
+						"x": 2080.0,
+						"y": 0.0
 					},
 					"parameters": {
-						"choices": 2,
-						"outputs": 1,
-						"source": 1
+						"choices": 2.0,
+						"outputs": 1.0,
+						"source": 1.0
 					},
+					"seed": 56288.0,
 					"type": "switch"
 				},
 				{
 					"name": "h_final",
 					"node_position": {
-						"x": 2340,
-						"y": 0
+						"x": 2340.0,
+						"y": 0.0
 					},
 					"parameters": {
 						"clamp": true,
-						"default_in1": 0,
-						"default_in2": 0,
-						"op": 1
+						"default_in1": 0.0,
+						"default_in2": 0.0,
+						"op": 1.0
 					},
+					"seed": 30556.0,
 					"type": "math"
 				},
 				{
 					"name": "h_buf",
 					"node_position": {
-						"x": 2600,
-						"y": 0
+						"x": 2600.0,
+						"y": 0.0
 					},
 					"parameters": {
-						"f32": true,
-						"lod": 0,
-						"size": 9
+						"lod": 0.0,
+						"size": 9.0
 					},
+					"seed": 4824.0,
 					"type": "buffer"
 				}
 			],
@@ -8163,27 +8216,23 @@
 				"c_var": 0.8,
 				"c_var_scale": 7.0,
 				"c_width": 0.5,
-				"cracks_on": 1,
+				"cracks_on": 1.0,
 				"mortar_depth": 0.2,
-				"mortar_on": 1,
+				"mortar_on": 1.0,
 				"mortar_scale": 10.0,
 				"mortar_share": 0.55,
 				"offset": 0.05,
-				"sec_blocks": 0,
-				"sec_cracks": 0,
-				"sec_mortar": 0
+				"sec_blocks": 0.0,
+				"sec_cracks": 0.0,
+				"sec_mortar": 0.0
 			},
-			"scroll_offset": {
-				"x": 0,
-				"y": 0
-			},
-			"seed_int": 0,
+			"seed_int": 208194944,
 			"shortdesc": "Brick Height Variation v1",
 			"type": "graph"
 		}
 	],
 	"parameters": {},
-	"project_thumbnail": "UklGRg4GAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSJQCAAANoCNteyJJevXrV9HAMpNX7Q9UrMd4gGEea5ksZmYGi3n3AG12ZIzVFT0X4BmrrOXdqqiUUlooyNIJImICmFOsBzh//bn89tcvAK6K1C9SVmbLdb1uM1Y0ZXysX6yVaIx1aRmvObyDqe3OZd3edRt/+PQkGmqR5K945gZIFWIwJFLELu3cv/LMWWPifFry8D0QxFomGoxAjK2Dj374ZtIwjxtd9BN4dcwrksL6lzZvGzg/mxtu+gavDeo0msLNn+xZdX4WN7z2PXyHuo36S5fvP+L8NB1teo/QZoEuNIv7VzVMkvKibwgtFqqhubxnIHFC4id8mwWrv/STbYn/q38Y32Hhzt+8+U0NIOUV96BkqLz04VmJSHwa38jB+PWPPCtRymtuQMlSObhyUmx1GN/Iw/jOvk+tNzuwZGrZ+UPJFlI2kpY2rnEdVTZU9rqCHln3+nSRfITusfObmHwMl43XR7LuyLkVJh9Du0n2vzXbyWSTzGj8l3TIeRh/GV+WTDbJDOBYN0o2UY5Bv0fOfSius/lYCljbuBQlk2iP/YErf9hZ2Uwq+z2u4tN9nWSySA3/FVXUkysHg2YR9HO0JPLsI+uTySA1xq8QIerZD18KmkHQx9ASCObNzTd7tzDfKY4az/9N2vbJpUEXFNo/34lJE6IO9iw3gy4ktKo70JLJwa3eXzS9W4BvV9fhRkz37sj9y5d6NTWl0Pn5DtyQWb1b3fPJzXg1NaTQ0OJO3JDZvQ62bX5pPUFkjhidjh87io6YN0h688NHD7ZIFWIwJFLEWgmfv4wxJfNH9OwzK/t3LlkmGozAse+/BPWJWoPIyU9/2Hhdr3tZp81oODjWL/4AjSV1xyi2XCv6x8bSZBz5v6tKZgdWUDggVAMAADAQAJ0BKjAAMAA+kTqZSSWjIiEx0zgAsBIJZwDLxW2YEuxzAQWRcD7SflNIvSWTSPHv9Wf933Bukx+1XsKfpWx0UbUqlvgnar5m8k/UWe9n4jZfX1nJ97Xbc4YN5I0a94jdIH7UUOvo8gEdZtNBS/BlqR7aIP0K1reUdlQ9kPZElFh9WToiKqf/AAD+/vZd4Xbk98I7ezOvuSqMy4mVm5b/5NPDrwQhPvpBd/wq7UFDQ/GENxD/EgHSfAjL9KAq5EQJDEv3xBEZPqzKkfzkKlvSmHCB0wl3SNZtiiLbnCePG4Je5rtdcG5anNwIG0RFA5Vi7LwZf54/1PoiVi5vGror1VM8fxbZGfaHi52ADWiwB5XpYgxwC73y1dY+eP+DUzdbOGheup5DjQ5g8KjOuPfspzy9VTm7UzWQyrIvZV5nQcNv8MbFNxh8RohW7c2Un+56sqgTZLYnROTeLKB4nv09dfkVXCFListvI33Z8sBdcxi9BVoY+jyRSsKrwcYHjt1S2iPDQI/hArVVXQQZhbOOwXiyJP0tc+lKXFrjiCoXRrMsO1SKWGer/HGxNhSFLCzifQyobvgDzJ7C/yxXfie3X8FHoiXoeMhCY/Q8Owylcm/KxQdGp+UcbEu4H2kP4rIa6zGFv6BAH7I1RqCEFBfM0IeM6+YSGd5635YtlQ0/Dk1fhNR7XAQtx+IeWEJS4EwW5ZximxR5rMcsqnKQjlXg/yD1xPy+AtfXv+4Ubwu6fRdRJyXyKdxM0K44tJ8dive/+0Fdgxldaon7vBb/pOpRoPuOQ0gHIxlgEhfOae+FaSz8Po87AdhYRJGkFP+UKB5EpiBn8jp/9numjRpJ2w2JMLKYPyVsIXD/Ugd/1tcO1s7e0gMtAs444hs75UizsbkW27+vX+GoZDVAItshKM63FIvfB3/P1UGhvYqsD+rgZ/4TLVVE7q/kIKXE122epS5Y04sdRphW75PEa+X9D7vYrgs2RjZ9IeNlye3YUOMU9Tm/+/JE2EUKZD015KQnA/8uQaHuAaDisAGnx4ZToL2z9SvTep2rE/OnNSJoTFjsGXvNSuEzziSFp/2WRFIXkGbim6wruLfoRpDJ+vVIRhqAbZkUAmPe6UH0Bn7Ilg04CAAAAA==",
+	"project_thumbnail": "UklGRr4FAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSJQCAAANoCNteyJJevXrV9HAMpNX7Q9UrMd4gGEea5ksZmYGi3n3AG12ZIzVFT0X4BmrrOXdqqiUUlooyNIJImICmFOsBzh//bn89tcvAK6K1C9SVmbLdb1uM1Y0ZXysX6yVaIx1aRmvObyDqe3OZd3edRt/+PQkGmqR5K945gZIFWIwJFLELu3cv/LMWWPifFry8D0QxFomGoxAjK2Dj374ZtIwjxtd9BN4dcwrksL6lzZvGzg/mxtu+gavDeo0msLNn+xZdX4WN7z2PXyHuo36S5fvP+L8NB1teo/QZoEuNIv7VzVMkvKibwgtFqqhubxnIHFC4id8mwWrv/STbYn/q38Y32Hhzt+8+U0NIOUV96BkqLz04VmJSHwa38jB+PWPPCtRymtuQMlSObhyUmx1GN/Iw/jOvk+tNzuwZGrZ+UPJFlI2kpY2rnEdVTZU9rqCHln3+nSRfITusfObmHwMl43XR7LuyLkVJh9Du0n2vzXbyWSTzGj8l3TIeRh/GV+WTDbJDOBYN0o2UY5Bv0fOfSius/lYCljbuBQlk2iP/YErf9hZ2Uwq+z2u4tN9nWSySA3/FVXUkysHg2YR9HO0JPLsI+uTySA1xq8QIerZD18KmkHQx9ASCObNzTd7tzDfKY4az/9N2vbJpUEXFNo/34lJE6IO9iw3gy4ktKo70JLJwa3eXzS9W4BvV9fhRkz37sj9y5d6NTWl0Pn5DtyQWb1b3fPJzXg1NaTQ0OJO3JDZvQ62bX5pPUFkjhidjh87io6YN0h688NHD7ZIFWIwJFLEWgmfv4wxJfNH9OwzK/t3LlkmGozAse+/BPWJWoPIyU9/2Hhdr3tZp81oODjWL/4AjSV1xyi2XCv6x8bSZBz5v6tKZgdWUDggBAMAAJAPAJ0BKjAAMAA+iTaVR6UjIiE1WqgAoBEJaQDSs3o95dUG0DAN60GyGkLpAppnkS+q//B7h/SN/Xb2M/1gaYjOKMGjPVdom1f3XvpwtIq1ArIe/d8SbiS7DnqHwUDqtKgi6RYKSvmoHotSR2cbYXwmbSCZdCR/++R946RlNGtX63h8MgAA/v98f2wHc1GX6EvYr6iRIOzfh/Blq54cE0VRahNz+3EW38J44kM9bVW8muzO31trcR7ERcysOAnaGY7Kgo4H+L9KZ7Uhi7JbHnlN2l1Wg+8S1KRf7DoTZDn+WaQOX1BjD5Iq/+zoaH96w/8aIcPC4sHw5GCzlk4eluwGNMjlx5j/fbbGuYTwSwQDUxr3GAL+txNeVF41aPdiq5HqcnL6WVBRO2h/r+gbkzTF0Gc1W/L02OO7ReB/ca+rqzJCuuBimqY2fRy0/DM3O26adFMPC+ZoBDlByXZbQo27mxkyi+M4SXoN7l0QA6nBVsUtAd+Dhzf5/CZcbpSOWyODlrggRzkqIXIsD6odAnaC3Q/8jrEfU90mnJAnHuhvwhrLAxoX5URMHXF7G0Ma8fSQlj+OaW+7C6fhob3miBGoATQP+EEAHbEm0H9jqOjNS5P6xAqRWd8HKJGPWrlG9hf+qVYqjhjHBXVIwv9RdawdmOFDJZcJhcxiqFJ8oTQas9zCjiuzrXVyN1GRwytf+fcQmCqYlgmjfbSC5bi46e9XUjyCOdYbo3Pc7Po06t38+cNxK8tjOrysv9U4LJ3D5JmooDw5blCxLHEBiT07n7oiBgBJt3489O6NrdGQ5gCGjtE1Z+Z/tos7g3JxXULJUhr49QoqcQHULt/uthI9iGle/PYMxXZmcaxmiJ1X4/pdFKfl7YZ1OWilQjoaEFivKszUAtOSj1mAV1ExMRUHbylGmwigHNpBMMPETNN4o5P5cbG7NsStmXuXzcA8Sr3kHYl97EgHCIPMruduY/UQz9Eumkj85l+Pdno723AL6ICSH9hq/EkzOhE95jJELRWKhGAAAAA=",
 	"scroll_offset": {
 		"x": 5.90847778320313,
 		"y": -368.788696289063
