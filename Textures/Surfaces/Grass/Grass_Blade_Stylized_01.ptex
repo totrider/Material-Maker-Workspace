@@ -11030,8 +11030,8 @@
 			"longdesc": "The normal map from the final height and a flat roughness.",
 			"name": "surface_maps",
 			"node_position": {
-				"x": 1000.0,
-				"y": 300.0
+				"x": 1223.0,
+				"y": 496.0
 			},
 			"nodes": [
 				{
@@ -11501,15 +11501,15 @@
 			"longdesc": "Builds the final height: the meadow height underneath, the blades on top (faded like the colour), plus the fine streak relief.",
 			"name": "group_0",
 			"node_position": {
-				"x": 885.5,
-				"y": 433.8333333333333
+				"x": 945.5,
+				"y": 497.833343505859
 			},
 			"nodes": [
 				{
 					"name": "gen_inputs",
 					"node_position": {
-						"x": -300,
-						"y": 0
+						"x": -300.0,
+						"y": 0.0
 					},
 					"parameters": {},
 					"ports": [
@@ -11545,7 +11545,7 @@
 					"name": "gen_outputs",
 					"node_position": {
 						"x": 1021.0,
-						"y": 0
+						"y": 0.0
 					},
 					"parameters": {},
 					"ports": [
@@ -11562,8 +11562,8 @@
 				{
 					"name": "gen_parameters",
 					"node_position": {
-						"x": 0,
-						"y": -300
+						"x": 0.0,
+						"y": -300.0
 					},
 					"parameters": {
 						"meadow_h": 0.5,
@@ -11695,10 +11695,6 @@
 				"meadow_h": 0.5,
 				"streak_relief": 0.05
 			},
-			"scroll_offset": {
-				"x": 0,
-				"y": 0
-			},
 			"seed_int": 0,
 			"shortdesc": "Grass Height Mix",
 			"type": "graph"
@@ -11740,15 +11736,15 @@
 			"longdesc": "Tints the blades along their fine streaks (light and dark grain in the colour).",
 			"name": "group_1",
 			"node_position": {
-				"x": 1071.0,
-				"y": 241.0
+				"x": 1205.0,
+				"y": 107.0
 			},
 			"nodes": [
 				{
 					"name": "gen_inputs",
 					"node_position": {
-						"x": -300,
-						"y": 0
+						"x": -300.0,
+						"y": 0.0
 					},
 					"parameters": {},
 					"ports": [
@@ -11778,7 +11774,7 @@
 					"name": "gen_outputs",
 					"node_position": {
 						"x": 700.0,
-						"y": 0
+						"y": 0.0
 					},
 					"parameters": {},
 					"ports": [
@@ -11795,8 +11791,8 @@
 				{
 					"name": "gen_parameters",
 					"node_position": {
-						"x": 0,
-						"y": -300
+						"x": 0.0,
+						"y": -300.0
 					},
 					"parameters": {
 						"tint_amount": 0.7,
@@ -11940,10 +11936,6 @@
 					],
 					"type": "Gradient"
 				}
-			},
-			"scroll_offset": {
-				"x": 0,
-				"y": 0
 			},
 			"seed_int": 0,
 			"shortdesc": "Grass Streak Tint",

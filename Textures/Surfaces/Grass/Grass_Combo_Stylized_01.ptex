@@ -2624,8 +2624,8 @@
 			"longdesc": "Fat curved blades that grow upward with limited angle jitter (Angle spread), in three depth layers: a dark back layer of small blades, a middle layer and a light front layer of larger blades, so the front blades lie over the rest. Each blade has a base-to-tip gradient built in. Outputs the height (layer sets the brightness) and a blade mask. Buffered inside.",
 			"name": "blades",
 			"node_position": {
-				"x": -374.379089355469,
-				"y": 111.031845092773
+				"x": 53.1381492614746,
+				"y": 182.772750854492
 			},
 			"nodes": [
 				{
@@ -8081,8 +8081,8 @@
 			"longdesc": "Colours grass blades and grows them out of the ground colour. The blade colour comes from the blade height through ONE palette (dark at the foot, bright at the tip). Each blade then gets its own random shift in hue, saturation and lightness (like brick variation: the amount sliders set how far, each blade picks its own random value), with a multiplier per layer; some blades get dry bleached tips and a soft colour drift runs across the whole surface. The foot of each blade fades into the ground colour and the blades cast a soft contact shadow on it. Outputs Colour and Fade (how solid each blade is, for the normal map).",
 			"name": "colour",
 			"node_position": {
-				"x": 579.0,
-				"y": -441.0
+				"x": 444.302795410156,
+				"y": 169.52978515625
 			},
 			"nodes": [
 				{
@@ -10232,8 +10232,8 @@
 			"longdesc": "The normal map from the final height and a flat roughness.",
 			"name": "surface_maps",
 			"node_position": {
-				"x": 1471.96228027344,
-				"y": 422.259368896484
+				"x": 1407.54187011719,
+				"y": 356.374877929688
 			},
 			"nodes": [
 				{
@@ -10521,8 +10521,8 @@
 						"y": -375.0
 					},
 					"parameters": {
-						"custom_height": 0,
-						"custom_width": 0,
+						"custom_height": 0.0,
+						"custom_width": 0.0,
 						"format": 0.0,
 						"size": 9.0,
 						"suffix": "$project_Color"
@@ -10537,8 +10537,8 @@
 						"y": -225.0
 					},
 					"parameters": {
-						"custom_height": 0,
-						"custom_width": 0,
+						"custom_height": 0.0,
+						"custom_width": 0.0,
 						"format": 0.0,
 						"size": 9.0,
 						"suffix": "$project_Opacity"
@@ -10565,8 +10565,8 @@
 						"y": 0.0
 					},
 					"parameters": {
-						"custom_height": 0,
-						"custom_width": 0,
+						"custom_height": 0.0,
+						"custom_width": 0.0,
 						"format": 0.0,
 						"size": 9.0,
 						"suffix": "$project_NormalGL"
@@ -10581,8 +10581,8 @@
 						"y": 75.0
 					},
 					"parameters": {
-						"custom_height": 0,
-						"custom_width": 0,
+						"custom_height": 0.0,
+						"custom_width": 0.0,
 						"format": 0.0,
 						"size": 9.0,
 						"suffix": "$project_Roughness"
@@ -10597,8 +10597,8 @@
 						"y": 225.0
 					},
 					"parameters": {
-						"custom_height": 0,
-						"custom_width": 0,
+						"custom_height": 0.0,
+						"custom_width": 0.0,
 						"format": 0.0,
 						"size": 9.0,
 						"suffix": "$project_Metallic"
@@ -10613,8 +10613,8 @@
 						"y": 375.0
 					},
 					"parameters": {
-						"custom_height": 0,
-						"custom_width": 0,
+						"custom_height": 0.0,
+						"custom_width": 0.0,
 						"format": 0.0,
 						"size": 9.0,
 						"suffix": "$project_Emission"
@@ -10856,11 +10856,11 @@
 						},
 						"sec_blobs": 0.0,
 						"sec_strokes": 0.0,
-						"stroke_amount": 0.12,
+						"stroke_amount": 0.06,
 						"stroke_angle": 35.0,
-						"stroke_len": 40.0,
+						"stroke_len": 8.0,
 						"stroke_relief": 0.03,
-						"stroke_width": 40.0
+						"stroke_width": 35.0
 					},
 					"seed_int": 0,
 					"type": "remote",
@@ -11151,8 +11151,8 @@
 						"iterations": 2.0,
 						"noise": 1.0,
 						"persistence": 0.5,
-						"scale_x": 40.0,
-						"scale_y": 40.0
+						"scale_x": 35.0,
+						"scale_y": 35.0
 					},
 					"seed": 56288.0,
 					"type": "fbm"
@@ -11165,7 +11165,7 @@
 					},
 					"parameters": {
 						"param0": 9.0,
-						"param1": 40.0,
+						"param1": 8.0,
 						"param2": 35.0,
 						"param3": 0.0
 					},
@@ -11283,7 +11283,7 @@
 						"y": 0.0
 					},
 					"parameters": {
-						"amount": 0.12,
+						"amount": 0.06,
 						"blend_type": 4.0
 					},
 					"seed": 32968.0,
@@ -11358,7 +11358,7 @@
 						"y": 1480.0
 					},
 					"parameters": {
-						"count": 40.0,
+						"count": 35.0,
 						"i_rotate": 0.0,
 						"i_scale": 0.0,
 						"inputs": 0.0,
@@ -11430,11 +11430,11 @@
 				},
 				"sec_blobs": 0.0,
 				"sec_strokes": 0.0,
-				"stroke_amount": 0.12,
+				"stroke_amount": 0.06,
 				"stroke_angle": 35.0,
-				"stroke_len": 40.0,
+				"stroke_len": 8.0,
 				"stroke_relief": 0.03,
-				"stroke_width": 40.0
+				"stroke_width": 35.0
 			},
 			"seed_int": 0,
 			"shortdesc": "Ground Painted Meadow v1",
@@ -12395,8 +12395,8 @@
 			"longdesc": "Hand-painted grass detail the way it is painted in a graphics program: starting from a base coat, passes of textured-brush dabs are stamped on top, each pass smaller and lighter than the last (dark patches, mid dabs, light dabs), each with a soft drop shadow. Every pass has its own amount, count, size, ragged edge, shadow and colours. Outputs the colour with the dabs and the height with small raised dabs.",
 			"name": "dabs",
 			"node_position": {
-				"x": 122.0,
-				"y": -322.0
+				"x": 26.8334846496582,
+				"y": -813.937622070313
 			},
 			"nodes": [
 				{
@@ -15667,15 +15667,15 @@
 			"longdesc": "Builds the final height: the meadow height underneath, the blades on top (faded like the colour), plus the fine streak relief.",
 			"name": "group_0",
 			"node_position": {
-				"x": 879.7810872395838,
-				"y": 535.5403544108071
+				"x": 1030.58337402344,
+				"y": 326.174011230469
 			},
 			"nodes": [
 				{
 					"name": "gen_inputs",
 					"node_position": {
-						"x": -300,
-						"y": 0
+						"x": -300.0,
+						"y": 0.0
 					},
 					"parameters": {},
 					"ports": [
@@ -15711,7 +15711,7 @@
 					"name": "gen_outputs",
 					"node_position": {
 						"x": 1061.47119140625,
-						"y": 0
+						"y": 0.0
 					},
 					"parameters": {},
 					"ports": [
@@ -15728,8 +15728,8 @@
 				{
 					"name": "gen_parameters",
 					"node_position": {
-						"x": 0,
-						"y": -300
+						"x": 0.0,
+						"y": -300.0
 					},
 					"parameters": {
 						"meadow_h": 0.5,
@@ -15814,8 +15814,8 @@
 				{
 					"name": "sk_h0",
 					"node_position": {
-						"x": 259.01916503906295,
-						"y": 241.22662353515602
+						"x": 259.019165039063,
+						"y": 241.226623535156
 					},
 					"parameters": {
 						"clamp": false,
@@ -15829,8 +15829,8 @@
 				{
 					"name": "sk_h",
 					"node_position": {
-						"x": 458.19616699219,
-						"y": 248.73980712890602
+						"x": 458.196166992188,
+						"y": 248.739807128906
 					},
 					"parameters": {
 						"clamp": false,
@@ -15845,7 +15845,7 @@
 					"name": "hsum2",
 					"node_position": {
 						"x": 661.47119140625,
-						"y": 243.27569580078102
+						"y": 243.275695800781
 					},
 					"parameters": {
 						"clamp": true,
@@ -15860,10 +15860,6 @@
 			"parameters": {
 				"meadow_h": 0.5,
 				"streak_relief": 0.05
-			},
-			"scroll_offset": {
-				"x": 0,
-				"y": 0
 			},
 			"seed_int": 0,
 			"shortdesc": "Grass Height Mix",
@@ -15913,8 +15909,8 @@
 				{
 					"name": "gen_inputs",
 					"node_position": {
-						"x": -300,
-						"y": 0
+						"x": -300.0,
+						"y": 0.0
 					},
 					"parameters": {},
 					"ports": [
@@ -15944,7 +15940,7 @@
 					"name": "gen_outputs",
 					"node_position": {
 						"x": 700.0,
-						"y": 0
+						"y": 0.0
 					},
 					"parameters": {},
 					"ports": [
@@ -15961,8 +15957,8 @@
 				{
 					"name": "gen_parameters",
 					"node_position": {
-						"x": 0,
-						"y": -300
+						"x": 0.0,
+						"y": -300.0
 					},
 					"parameters": {
 						"tint_amount": 0.7,
@@ -16107,17 +16103,13 @@
 					"type": "Gradient"
 				}
 			},
-			"scroll_offset": {
-				"x": 0,
-				"y": 0
-			},
 			"seed_int": 0,
 			"shortdesc": "Grass Streak Tint",
 			"type": "graph"
 		}
 	],
 	"parameters": {},
-	"project_thumbnail": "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",
+	"project_thumbnail": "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",
 	"seed_int": 0,
 	"shortdesc": "",
 	"type": "graph"
