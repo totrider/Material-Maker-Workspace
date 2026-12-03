@@ -263,6 +263,12 @@
 			"from_port": 0,
 			"to": "chip_t",
 			"to_port": 0
+		},
+		{
+			"from": "chip_cap",
+			"from_port": 0,
+			"to": "chip_sz",
+			"to_port": 1
 		}
 	],
 	"label": "Stone Hewn Height v1",
@@ -545,11 +551,11 @@
 					"label": "Chip size",
 					"linked_widgets": [
 						{
-							"node": "chip_sz",
-							"widget": "default_in2"
+							"node": "chip_cap",
+							"widget": "default_in1"
 						}
 					],
-					"longdesc": "How large each chip is, keeping its shape and without changing how many there are (1 = default). Chips that grow into their neighbours merge, so lower Chip count if you want big ones.",
+					"longdesc": "How large each chip is, keeping its shape and without changing how many there are (1 = default, stops at 1.3: a chip cannot grow past the space around it, beyond that the chips turn into hexagonal dishes; lower Chip count for bigger chips).",
 					"name": "chip_size",
 					"shortdesc": "Chip size",
 					"type": "linked_control"
@@ -1672,6 +1678,20 @@
 				"default_in1": 1.0,
 				"default_in2": 0,
 				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "chip_cap",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 1.0,
+				"default_in2": 1.3,
+				"op": 13
 			},
 			"type": "math"
 		}
