@@ -185,6 +185,12 @@
 			"from_port": 0,
 			"to": "chips_on_sw",
 			"to_port": 1
+		},
+		{
+			"from": "facet_rand",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 3
 		}
 	],
 	"label": "Stone Hewn Height v1",
@@ -230,6 +236,12 @@
 					"longdesc": "Crease mask (1 between facets)",
 					"name": "out2",
 					"shortdesc": "creases",
+					"type": "f"
+				},
+				{
+					"longdesc": "A random grey per facet (for per-facet effects such as cracks)",
+					"name": "out3",
+					"shortdesc": "Facet random",
 					"type": "f"
 				}
 			],
