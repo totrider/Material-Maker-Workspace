@@ -114,3 +114,5 @@ Hand-painted lighting is the one place a floor and a wall genuinely need differe
 - Grass clump stamps removed: scattered stamps read as flat vector shapes; reference images show detail that is clustered and tonal, not random. The clump part and material are in git history (commit ee6a758 and dcdcdac).
 
 - Painted dabs: each pass now has Clustering (dabs gather into soft patches driven by low-frequency noise), Patch scale and Patch coverage. Defaults 0.5 / 0.85 / 0.9 for dark patches / mid dabs / light dabs.
+
+- Grass combo: `Textures\Surfaces\Grass\Grass_Combo_Stylized_01` = the painted ground (Painted Meadow + painted dabs, values of Grass_Painted_Stylized_01) used as the Ground under the blades material's blades and colour part (values of Grass_Blade_Stylized_01). Both source materials are unchanged.
