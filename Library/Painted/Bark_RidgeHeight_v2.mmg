@@ -1,0 +1,2602 @@
+{
+	"connections": [
+		{
+			"from": "furrows",
+			"from_port": 2,
+			"to": "dome",
+			"to_port": 0
+		},
+		{
+			"from": "dome",
+			"from_port": 0,
+			"to": "level",
+			"to_port": 0
+		},
+		{
+			"from": "level",
+			"from_port": 0,
+			"to": "cut",
+			"to_port": 0
+		},
+		{
+			"from": "furrows",
+			"from_port": 0,
+			"to": "cut",
+			"to_port": 1
+		},
+		{
+			"from": "furrows",
+			"from_port": 1,
+			"to": "fmask_blur",
+			"to_port": 0
+		},
+		{
+			"from": "fmask_blur",
+			"from_port": 0,
+			"to": "fmask_reach",
+			"to_port": 0
+		},
+		{
+			"from": "fmask_reach",
+			"from_port": 0,
+			"to": "fmask_gain",
+			"to_port": 0
+		},
+		{
+			"from": "cut",
+			"from_port": 0,
+			"to": "hsm_blur",
+			"to_port": 0
+		},
+		{
+			"from": "cut",
+			"from_port": 0,
+			"to": "hsm_mix",
+			"to_port": 0
+		},
+		{
+			"from": "hsm_blur",
+			"from_port": 0,
+			"to": "hsm_mix",
+			"to_port": 1
+		},
+		{
+			"from": "fmask_gain",
+			"from_port": 0,
+			"to": "hsm_mix",
+			"to_port": 2
+		},
+		{
+			"from": "fib_noise",
+			"from_port": 0,
+			"to": "fib_warp",
+			"to_port": 0
+		},
+		{
+			"from": "wander_noise",
+			"from_port": 0,
+			"to": "fib_warp",
+			"to_port": 1
+		},
+		{
+			"from": "wander_amt",
+			"from_port": 0,
+			"to": "fib_warp",
+			"to_port": 2
+		},
+		{
+			"from": "fib_warp",
+			"from_port": 0,
+			"to": "fib_contrast",
+			"to_port": 0
+		},
+		{
+			"from": "hsm_mix",
+			"from_port": 0,
+			"to": "height_fibre",
+			"to_port": 0
+		},
+		{
+			"from": "fib_contrast",
+			"from_port": 0,
+			"to": "height_fibre",
+			"to_port": 1
+		},
+		{
+			"from": "height_fibre",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "fib_contrast",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 1
+		}
+	],
+	"label": "Bark Ridges v2",
+	"longdesc": "Ridged trunk bark height: rounded slabs separated by shaped furrows (Bark Furrows: width, thickness variation, organic wobble, softness, lopsided walls, depth, pointed and rough bottoms), smoothing that applies only in and around the furrows, and lengthwise fibres with their own shape controls. Outputs the height and the fibre detail. Tiles in both directions.",
+	"name": "bark_ridge_height_v2",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 1820,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Height",
+					"name": "out0",
+					"shortdesc": "out0",
+					"type": "f"
+				},
+				{
+					"longdesc": "Fibre detail",
+					"name": "out1",
+					"shortdesc": "out1",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"depth": 0.22,
+				"depth_follow": 0.8,
+				"depth_var": 0.4,
+				"depth_var_scale": 9,
+				"dome": 0.3,
+				"fib_contrast": 1,
+				"fib_detail": 2,
+				"fib_rough": 0.5,
+				"fib_wander": 0.5,
+				"fib_x": 16,
+				"fib_y": 4,
+				"fibre": 0.25,
+				"floor_rough": 0.4,
+				"floor_scale": 32,
+				"floor_v": 0.6,
+				"lopsided": 0.7,
+				"organic": 0.12,
+				"organic_scale": 4,
+				"randomness": 1,
+				"rows": 3,
+				"scale": 14,
+				"sec_fibres": 0,
+				"sec_furrows": 0,
+				"sec_profile": 0,
+				"sec_slabs": 0,
+				"sec_smooth": 0,
+				"smooth_amt": 0.6,
+				"smooth_reach": 0.5,
+				"softness": 0.3,
+				"var_scale": 7,
+				"variation": 0.8,
+				"width": 0.5
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Slabs",
+					"name": "sec_slabs",
+					"type": "section"
+				},
+				{
+					"label": "Slab columns",
+					"linked_widgets": [
+						{
+							"node": "furrows",
+							"widget": "scale"
+						}
+					],
+					"longdesc": "Slab columns across the texture",
+					"name": "scale",
+					"shortdesc": "Slab columns",
+					"type": "linked_control"
+				},
+				{
+					"label": "Slab rows",
+					"linked_widgets": [
+						{
+							"node": "furrows",
+							"widget": "rows"
+						}
+					],
+					"longdesc": "Slab rows down the texture (fewer = longer slabs)",
+					"name": "rows",
+					"shortdesc": "Slab rows",
+					"type": "linked_control"
+				},
+				{
+					"label": "Irregularity",
+					"linked_widgets": [
+						{
+							"node": "furrows",
+							"widget": "randomness"
+						}
+					],
+					"longdesc": "0 = regular grid, 1 = irregular",
+					"name": "randomness",
+					"shortdesc": "Irregularity",
+					"type": "linked_control"
+				},
+				{
+					"label": "Slab roundness",
+					"linked_widgets": [
+						{
+							"node": "dome",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How much each slab domes up between the furrows",
+					"name": "dome",
+					"shortdesc": "Slab roundness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Furrows",
+					"name": "sec_furrows",
+					"type": "section"
+				},
+				{
+					"label": "Furrow width",
+					"linked_widgets": [
+						{
+							"node": "furrows",
+							"widget": "width"
+						}
+					],
+					"longdesc": "Furrow thickness",
+					"name": "width",
+					"shortdesc": "Furrow width",
+					"type": "linked_control"
+				},
+				{
+					"label": "Thickness variation",
+					"linked_widgets": [
+						{
+							"node": "furrows",
+							"widget": "variation"
+						}
+					],
+					"longdesc": "How much a furrow thins and widens along its length",
+					"name": "variation",
+					"shortdesc": "Thickness variation",
+					"type": "linked_control"
+				},
+				{
+					"label": "Variation scale",
+					"linked_widgets": [
+						{
+							"node": "furrows",
+							"widget": "var_scale"
+						}
+					],
+					"longdesc": "How often the thickness changes (higher = shorter stretches)",
+					"name": "var_scale",
+					"shortdesc": "Variation scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Organic",
+					"linked_widgets": [
+						{
+							"node": "furrows",
+							"widget": "organic"
+						}
+					],
+					"longdesc": "0 = straight furrows, higher = wobbly",
+					"name": "organic",
+					"shortdesc": "Organic",
+					"type": "linked_control"
+				},
+				{
+					"label": "Organic scale",
+					"linked_widgets": [
+						{
+							"node": "furrows",
+							"widget": "organic_scale"
+						}
+					],
+					"longdesc": "Size of the wobble (higher = finer)",
+					"name": "organic_scale",
+					"shortdesc": "Organic scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Furrow profile",
+					"name": "sec_profile",
+					"type": "section"
+				},
+				{
+					"label": "Depth",
+					"linked_widgets": [
+						{
+							"node": "furrows",
+							"widget": "depth"
+						}
+					],
+					"longdesc": "How deep the furrows cut",
+					"name": "depth",
+					"shortdesc": "Depth",
+					"type": "linked_control"
+				},
+				{
+					"label": "Depth follows width",
+					"linked_widgets": [
+						{
+							"node": "furrows",
+							"widget": "depth_follow"
+						}
+					],
+					"longdesc": "1 = wide stretches deep; 0 = constant depth",
+					"name": "depth_follow",
+					"shortdesc": "Depth follows width",
+					"type": "linked_control"
+				},
+				{
+					"label": "Depth variation",
+					"linked_widgets": [
+						{
+							"node": "furrows",
+							"widget": "depth_var"
+						}
+					],
+					"longdesc": "Random depth change along a furrow",
+					"name": "depth_var",
+					"shortdesc": "Depth variation",
+					"type": "linked_control"
+				},
+				{
+					"label": "Depth variation scale",
+					"linked_widgets": [
+						{
+							"node": "furrows",
+							"widget": "depth_var_scale"
+						}
+					],
+					"longdesc": "How often the depth changes",
+					"name": "depth_var_scale",
+					"shortdesc": "Depth variation scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Softness",
+					"linked_widgets": [
+						{
+							"node": "furrows",
+							"widget": "softness"
+						}
+					],
+					"longdesc": "Lower = crisp walls, higher = soft",
+					"name": "softness",
+					"shortdesc": "Softness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Lopsided",
+					"linked_widgets": [
+						{
+							"node": "furrows",
+							"widget": "lopsided"
+						}
+					],
+					"longdesc": "0 = both walls the same, higher = one steep wall and one gentle slope",
+					"name": "lopsided",
+					"shortdesc": "Lopsided",
+					"type": "linked_control"
+				},
+				{
+					"label": "Pointed bottom",
+					"linked_widgets": [
+						{
+							"node": "furrows",
+							"widget": "floor_v"
+						}
+					],
+					"longdesc": "0 = flat floor, higher = deepens to a point",
+					"name": "floor_v",
+					"shortdesc": "Pointed bottom",
+					"type": "linked_control"
+				},
+				{
+					"label": "Rough bottom",
+					"linked_widgets": [
+						{
+							"node": "furrows",
+							"widget": "floor_rough"
+						}
+					],
+					"longdesc": "Rubble-like bumps inside the furrow",
+					"name": "floor_rough",
+					"shortdesc": "Rough bottom",
+					"type": "linked_control"
+				},
+				{
+					"label": "Rough bottom scale",
+					"linked_widgets": [
+						{
+							"node": "furrows",
+							"widget": "floor_scale"
+						}
+					],
+					"longdesc": "Size of the bumps (higher = finer)",
+					"name": "floor_scale",
+					"shortdesc": "Rough bottom scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Furrow smoothing",
+					"name": "sec_smooth",
+					"type": "section"
+				},
+				{
+					"label": "Furrow smoothing",
+					"linked_widgets": [
+						{
+							"node": "hsm_mix",
+							"widget": "amount1"
+						}
+					],
+					"longdesc": "Blurs the height inside and around the furrows only (soft creases, no hard normal highlights); slab tops and fibres stay crisp",
+					"name": "smooth_amt",
+					"shortdesc": "Furrow smoothing",
+					"type": "linked_control"
+				},
+				{
+					"label": "Smoothing reach",
+					"linked_widgets": [
+						{
+							"node": "fmask_reach",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How far from the furrow centre the smoothing reaches (0 = off)",
+					"name": "smooth_reach",
+					"shortdesc": "Smoothing reach",
+					"type": "linked_control"
+				},
+				{
+					"label": "Fibres",
+					"name": "sec_fibres",
+					"type": "section"
+				},
+				{
+					"label": "Fibre strength",
+					"linked_widgets": [
+						{
+							"node": "height_fibre",
+							"widget": "amount1"
+						}
+					],
+					"longdesc": "How much the fibres show in the height",
+					"name": "fibre",
+					"shortdesc": "Fibre strength",
+					"type": "linked_control"
+				},
+				{
+					"label": "Fibre density",
+					"linked_widgets": [
+						{
+							"node": "fib_noise",
+							"widget": "scale_x"
+						}
+					],
+					"longdesc": "Fibres across the texture (higher = finer, closer fibres)",
+					"name": "fib_x",
+					"shortdesc": "Fibre density",
+					"type": "linked_control"
+				},
+				{
+					"label": "Fibre length",
+					"linked_widgets": [
+						{
+							"node": "fib_noise",
+							"widget": "scale_y"
+						}
+					],
+					"longdesc": "Fibre breaks down the texture (LOWER = longer fibres)",
+					"name": "fib_y",
+					"shortdesc": "Fibre length",
+					"type": "linked_control"
+				},
+				{
+					"label": "Fibre detail",
+					"linked_widgets": [
+						{
+							"node": "fib_noise",
+							"widget": "iterations"
+						}
+					],
+					"longdesc": "Octaves: more = fine detail on the fibres",
+					"name": "fib_detail",
+					"shortdesc": "Fibre detail",
+					"type": "linked_control"
+				},
+				{
+					"label": "Fibre roughness",
+					"linked_widgets": [
+						{
+							"node": "fib_noise",
+							"widget": "persistence"
+						}
+					],
+					"longdesc": "How strong the fine octaves are (0 = smooth, 1 = rough)",
+					"name": "fib_rough",
+					"shortdesc": "Fibre roughness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Fibre waviness",
+					"linked_widgets": [
+						{
+							"node": "wander_amt",
+							"widget": "default_in1"
+						}
+					],
+					"longdesc": "How much fibres wander sideways (0 = straight)",
+					"name": "fib_wander",
+					"shortdesc": "Fibre waviness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Fibre contrast",
+					"linked_widgets": [
+						{
+							"node": "fib_contrast",
+							"widget": "contrast"
+						}
+					],
+					"longdesc": "Soft (low) to sharp, ridged (high) fibres",
+					"name": "fib_contrast",
+					"shortdesc": "Fibre contrast",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"connections": [
+				{
+					"from": "vor",
+					"from_port": 1,
+					"to": "wobble",
+					"to_port": 0
+				},
+				{
+					"from": "var_noise",
+					"from_port": 0,
+					"to": "n_c",
+					"to_port": 0
+				},
+				{
+					"from": "n_c",
+					"from_port": 0,
+					"to": "n_g",
+					"to_port": 0
+				},
+				{
+					"from": "n_g",
+					"from_port": 0,
+					"to": "n_v",
+					"to_port": 0
+				},
+				{
+					"from": "n_v",
+					"from_port": 0,
+					"to": "wf",
+					"to_port": 0
+				},
+				{
+					"from": "w_c",
+					"from_port": 0,
+					"to": "w_u",
+					"to_port": 0
+				},
+				{
+					"from": "wf",
+					"from_port": 0,
+					"to": "wl",
+					"to_port": 0
+				},
+				{
+					"from": "w_u",
+					"from_port": 0,
+					"to": "wl",
+					"to_port": 1
+				},
+				{
+					"from": "soft_c",
+					"from_port": 0,
+					"to": "soft_u",
+					"to_port": 0
+				},
+				{
+					"from": "soft_u",
+					"from_port": 0,
+					"to": "soft_m",
+					"to_port": 0
+				},
+				{
+					"from": "vor",
+					"from_port": 2,
+					"to": "cell_rand",
+					"to_port": 0
+				},
+				{
+					"from": "cell_rand",
+					"from_port": 0,
+					"to": "wobble2",
+					"to_port": 0
+				},
+				{
+					"from": "wobble2",
+					"from_port": 0,
+					"to": "s_c",
+					"to_port": 0
+				},
+				{
+					"from": "s_c",
+					"from_port": 0,
+					"to": "s_g",
+					"to_port": 0
+				},
+				{
+					"from": "s_g",
+					"from_port": 0,
+					"to": "lop",
+					"to_port": 0
+				},
+				{
+					"from": "lop",
+					"from_port": 0,
+					"to": "sf0",
+					"to_port": 0
+				},
+				{
+					"from": "sf0",
+					"from_port": 0,
+					"to": "sf",
+					"to_port": 0
+				},
+				{
+					"from": "soft_m",
+					"from_port": 0,
+					"to": "soft_side",
+					"to_port": 0
+				},
+				{
+					"from": "sf",
+					"from_port": 0,
+					"to": "soft_side",
+					"to_port": 1
+				},
+				{
+					"from": "wl",
+					"from_port": 0,
+					"to": "core0",
+					"to_port": 0
+				},
+				{
+					"from": "soft_m",
+					"from_port": 0,
+					"to": "core0",
+					"to_port": 1
+				},
+				{
+					"from": "core0",
+					"from_port": 0,
+					"to": "core",
+					"to_port": 0
+				},
+				{
+					"from": "wobble",
+					"from_port": 0,
+					"to": "d_out",
+					"to_port": 0
+				},
+				{
+					"from": "core",
+					"from_port": 0,
+					"to": "d_out",
+					"to_port": 1
+				},
+				{
+					"from": "d_out",
+					"from_port": 0,
+					"to": "ramp",
+					"to_port": 0
+				},
+				{
+					"from": "soft_side",
+					"from_port": 0,
+					"to": "ramp",
+					"to_port": 1
+				},
+				{
+					"from": "ramp",
+					"from_port": 0,
+					"to": "wall",
+					"to_port": 1
+				},
+				{
+					"from": "wf",
+					"from_port": 0,
+					"to": "present",
+					"to_port": 0
+				},
+				{
+					"from": "core",
+					"from_port": 0,
+					"to": "core_s",
+					"to_port": 0
+				},
+				{
+					"from": "wobble",
+					"from_port": 0,
+					"to": "cd",
+					"to_port": 0
+				},
+				{
+					"from": "core_s",
+					"from_port": 0,
+					"to": "cd",
+					"to_port": 1
+				},
+				{
+					"from": "cd",
+					"from_port": 0,
+					"to": "vee",
+					"to_port": 0
+				},
+				{
+					"from": "vee",
+					"from_port": 0,
+					"to": "vf",
+					"to_port": 1
+				},
+				{
+					"from": "floor_noise",
+					"from_port": 0,
+					"to": "fr",
+					"to_port": 0
+				},
+				{
+					"from": "fr",
+					"from_port": 0,
+					"to": "ff",
+					"to_port": 1
+				},
+				{
+					"from": "wall",
+					"from_port": 0,
+					"to": "m1",
+					"to_port": 0
+				},
+				{
+					"from": "present",
+					"from_port": 0,
+					"to": "m1",
+					"to_port": 1
+				},
+				{
+					"from": "m1",
+					"from_port": 0,
+					"to": "m2",
+					"to_port": 0
+				},
+				{
+					"from": "vf",
+					"from_port": 0,
+					"to": "m2",
+					"to_port": 1
+				},
+				{
+					"from": "m2",
+					"from_port": 0,
+					"to": "mask",
+					"to_port": 0
+				},
+				{
+					"from": "ff",
+					"from_port": 0,
+					"to": "mask",
+					"to_port": 1
+				},
+				{
+					"from": "wf",
+					"from_port": 0,
+					"to": "wn",
+					"to_port": 0
+				},
+				{
+					"from": "wn",
+					"from_port": 0,
+					"to": "wn2",
+					"to_port": 0
+				},
+				{
+					"from": "wn",
+					"from_port": 0,
+					"to": "wn2",
+					"to_port": 1
+				},
+				{
+					"from": "wn2",
+					"from_port": 0,
+					"to": "wn_i",
+					"to_port": 1
+				},
+				{
+					"from": "wn_i",
+					"from_port": 0,
+					"to": "fol",
+					"to_port": 0
+				},
+				{
+					"from": "fol",
+					"from_port": 0,
+					"to": "df1",
+					"to_port": 1
+				},
+				{
+					"from": "d_noise",
+					"from_port": 0,
+					"to": "dn_c",
+					"to_port": 0
+				},
+				{
+					"from": "dn_c",
+					"from_port": 0,
+					"to": "dn",
+					"to_port": 0
+				},
+				{
+					"from": "dn",
+					"from_port": 0,
+					"to": "dv",
+					"to_port": 0
+				},
+				{
+					"from": "dv",
+					"from_port": 0,
+					"to": "df2",
+					"to_port": 1
+				},
+				{
+					"from": "df1",
+					"from_port": 0,
+					"to": "df",
+					"to_port": 0
+				},
+				{
+					"from": "df2",
+					"from_port": 0,
+					"to": "df",
+					"to_port": 1
+				},
+				{
+					"from": "buf",
+					"from_port": 0,
+					"to": "shaped",
+					"to_port": 0
+				},
+				{
+					"from": "df",
+					"from_port": 0,
+					"to": "shaped",
+					"to_port": 1
+				},
+				{
+					"from": "shaped",
+					"from_port": 0,
+					"to": "deep",
+					"to_port": 0
+				},
+				{
+					"from": "deep",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "buf",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "mask",
+					"from_port": 0,
+					"to": "buf",
+					"to_port": 0
+				},
+				{
+					"from": "wobble",
+					"from_port": 0,
+					"to": "slab_round",
+					"to_port": 0
+				},
+				{
+					"from": "slab_round",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 2
+				}
+			],
+			"label": "Bark Furrows",
+			"longdesc": "Furrow network for bark, adapted from Brick Cracks v2 (no per-block gating). Output 1 (Furrows) is already multiplied by Depth: subtract it from the height. Output 2 is the plain mask; output 3 the rounded slab profile.",
+			"name": "furrows",
+			"node_position": {
+				"x": 0,
+				"y": -225.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 2000,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Crack height to subtract (mask times Depth)",
+							"name": "out0",
+							"shortdesc": "Cracks",
+							"type": "f"
+						},
+						{
+							"longdesc": "Crack mask, 0..1",
+							"name": "out1",
+							"shortdesc": "Mask",
+							"type": "f"
+						},
+						{
+							"longdesc": "Rounded slab profile, 0 at the furrows rising to 1 in the middle of each slab",
+							"name": "out2",
+							"shortdesc": "Slab",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"depth": 0.22,
+						"depth_follow": 0.8,
+						"depth_var": 0.4,
+						"depth_var_scale": 9,
+						"floor_rough": 0.4,
+						"floor_scale": 32,
+						"floor_v": 0.6,
+						"lopsided": 0.7,
+						"organic": 0.12,
+						"organic_scale": 4,
+						"randomness": 1,
+						"rows": 3,
+						"scale": 14,
+						"sec_profile": 0,
+						"sec_shape": 0,
+						"sec_where": 0,
+						"softness": 0.3,
+						"var_scale": 7,
+						"variation": 0.8,
+						"width": 0.5
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Where",
+							"name": "sec_where",
+							"shortdesc": "Where",
+							"type": "section"
+						},
+						{
+							"label": "Slab columns",
+							"linked_widgets": [
+								{
+									"node": "vor",
+									"widget": "scale_x"
+								}
+							],
+							"longdesc": "Slab columns across the texture",
+							"name": "scale",
+							"shortdesc": "Slab columns",
+							"type": "linked_control"
+						},
+						{
+							"label": "Slab rows",
+							"linked_widgets": [
+								{
+									"node": "vor",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Slab rows down the texture (fewer = longer slabs; furrows across the slabs get wider as rows drop)",
+							"name": "rows",
+							"shortdesc": "Slab rows",
+							"type": "linked_control"
+						},
+						{
+							"label": "Irregularity",
+							"linked_widgets": [
+								{
+									"node": "vor",
+									"widget": "randomness"
+								}
+							],
+							"longdesc": "0 = a regular grid of cracks, 1 = irregular network",
+							"name": "randomness",
+							"shortdesc": "Irregularity",
+							"type": "linked_control"
+						},
+						{
+							"label": "Shape",
+							"name": "sec_shape",
+							"shortdesc": "Shape",
+							"type": "section"
+						},
+						{
+							"label": "Width",
+							"linked_widgets": [
+								{
+									"node": "w_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Crack thickness: 0.5 is the old default, 0.1 a hairline, 1 a wide split (steps of 0.01 are fine steps now)",
+							"name": "width",
+							"shortdesc": "Width",
+							"type": "linked_control"
+						},
+						{
+							"label": "Thickness variation",
+							"linked_widgets": [
+								{
+									"node": "n_v",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "How much a crack thins out and widens along its length. Above about 1 it vanishes in stretches and comes back (interrupted cracks)",
+							"name": "variation",
+							"shortdesc": "Thickness variation",
+							"type": "linked_control"
+						},
+						{
+							"label": "Variation scale",
+							"linked_widgets": [
+								{
+									"node": "var_noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "var_noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "How often the thickness changes along a crack (higher = shorter stretches)",
+							"name": "var_scale",
+							"shortdesc": "Variation scale",
+							"type": "linked_control"
+						},
+						{
+							"label": "Organic",
+							"linked_widgets": [
+								{
+									"node": "wobble",
+									"widget": "amount"
+								},
+								{
+									"node": "wobble2",
+									"widget": "amount"
+								}
+							],
+							"longdesc": "0 = straight crack segments, higher = wobbly, organic lines",
+							"name": "organic",
+							"shortdesc": "Organic",
+							"type": "linked_control"
+						},
+						{
+							"label": "Organic scale",
+							"linked_widgets": [
+								{
+									"node": "wobble",
+									"widget": "scale"
+								},
+								{
+									"node": "wobble2",
+									"widget": "scale"
+								}
+							],
+							"longdesc": "Size of the wobble (higher = finer wiggles)",
+							"name": "organic_scale",
+							"shortdesc": "Organic scale",
+							"type": "linked_control"
+						},
+						{
+							"label": "Profile",
+							"name": "sec_profile",
+							"shortdesc": "Profile",
+							"type": "section"
+						},
+						{
+							"label": "Depth",
+							"linked_widgets": [
+								{
+									"node": "deep",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "How deep the cracks cut (the Cracks output is already multiplied by this)",
+							"name": "depth",
+							"shortdesc": "Depth",
+							"type": "linked_control"
+						},
+						{
+							"label": "Depth follows width",
+							"linked_widgets": [
+								{
+									"node": "fol",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "1 = wide stretches are deep and thinning stretches shallow; 0 = the same depth at any width (a thin crack stays deep: a clean split)",
+							"name": "depth_follow",
+							"shortdesc": "Depth follows width",
+							"type": "linked_control"
+						},
+						{
+							"label": "Depth variation",
+							"linked_widgets": [
+								{
+									"node": "dv",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "Random depth changes along a crack, independent of its width",
+							"name": "depth_var",
+							"shortdesc": "Depth variation",
+							"type": "linked_control"
+						},
+						{
+							"label": "Depth variation scale",
+							"linked_widgets": [
+								{
+									"node": "d_noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "d_noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "How often the depth changes (higher = shorter stretches)",
+							"name": "depth_var_scale",
+							"shortdesc": "Depth variation scale",
+							"type": "linked_control"
+						},
+						{
+							"label": "Softness",
+							"linked_widgets": [
+								{
+									"node": "soft_c",
+									"widget": "default_in1"
+								}
+							],
+							"longdesc": "Lower = crisp, sharp-walled cracks; higher = soft, shallow-sided cracks",
+							"name": "softness",
+							"shortdesc": "Softness",
+							"type": "linked_control"
+						},
+						{
+							"label": "Lopsided",
+							"linked_widgets": [
+								{
+									"node": "lop",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "0 = both walls of a crack slope the same; higher = one wall steep and the other a long gentle slope, which side is random per crack",
+							"name": "lopsided",
+							"shortdesc": "Lopsided",
+							"type": "linked_control"
+						},
+						{
+							"label": "Pointed bottom",
+							"linked_widgets": [
+								{
+									"node": "vee",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "0 = flat floor in wide stretches (a cut groove); higher = the crack keeps deepening to a point along its centre",
+							"name": "floor_v",
+							"shortdesc": "Pointed bottom",
+							"type": "linked_control"
+						},
+						{
+							"label": "Rough bottom",
+							"linked_widgets": [
+								{
+									"node": "fr",
+									"widget": "default_in2"
+								}
+							],
+							"longdesc": "Rubble-like bumps inside the crack so its floor and walls are not smooth (0 = smooth)",
+							"name": "floor_rough",
+							"shortdesc": "Rough bottom",
+							"type": "linked_control"
+						},
+						{
+							"label": "Rough bottom scale",
+							"linked_widgets": [
+								{
+									"node": "floor_noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "floor_noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Size of the bumps inside the crack (higher = finer)",
+							"name": "floor_scale",
+							"shortdesc": "Rough bottom scale",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "vor",
+					"node_position": {
+						"x": 0,
+						"y": 0
+					},
+					"parameters": {
+						"intensity": 1,
+						"randomness": 1,
+						"scale_x": 14,
+						"scale_y": 3,
+						"stretch_x": 1,
+						"stretch_y": 1
+					},
+					"type": "voronoi2"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "warp",
+							"to_port": 0
+						},
+						{
+							"from": "noise",
+							"from_port": 0,
+							"to": "strength",
+							"to_port": 0
+						},
+						{
+							"from": "strength",
+							"from_port": 0,
+							"to": "warp",
+							"to_port": 1
+						},
+						{
+							"from": "warp",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						}
+					],
+					"label": "Warp Wobble v1",
+					"longdesc": "Hand-drawn wobble: bends the edges of any input with soft low-frequency noise. Tileable.",
+					"name": "wobble",
+					"node_position": {
+						"x": 0,
+						"y": 0
+					},
+					"nodes": [
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -260,
+								"y": 0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "Image to wobble",
+									"name": "port0",
+									"shortdesc": "Image",
+									"type": "rgba"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 780,
+								"y": 0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "Wobbled image",
+									"name": "out0",
+									"shortdesc": "Wobbled",
+									"type": "rgba"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 0,
+								"y": -300
+							},
+							"parameters": {
+								"amount": 0.12,
+								"scale": 4
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Amount",
+									"linked_widgets": [
+										{
+											"node": "strength",
+											"widget": "default_in2"
+										}
+									],
+									"longdesc": "How far edges are pushed (0 = straight; 0.12 is a visible hand-drawn wobble; 0.05 is subtle)",
+									"name": "amount",
+									"shortdesc": "Amount",
+									"type": "linked_control"
+								},
+								{
+									"label": "Scale",
+									"linked_widgets": [
+										{
+											"node": "noise",
+											"widget": "scale_x"
+										},
+										{
+											"node": "noise",
+											"widget": "scale_y"
+										}
+									],
+									"longdesc": "Size of the wobbles (whole numbers keep it tileable; larger = tighter, and stronger)",
+									"name": "scale",
+									"shortdesc": "Scale",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "noise",
+							"node_position": {
+								"x": 0,
+								"y": 0.0
+							},
+							"parameters": {
+								"folds": 0,
+								"iterations": 2,
+								"noise": 1,
+								"offset": 0,
+								"persistence": 0.35,
+								"scale_x": 4,
+								"scale_y": 4
+							},
+							"type": "fbm2"
+						},
+						{
+							"name": "strength",
+							"node_position": {
+								"x": 260,
+								"y": 0.0
+							},
+							"parameters": {
+								"clamp": false,
+								"default_in1": 0,
+								"default_in2": 0.12,
+								"op": 2
+							},
+							"type": "math"
+						},
+						{
+							"name": "warp",
+							"node_position": {
+								"x": 520,
+								"y": 0.0
+							},
+							"parameters": {
+								"amount": 0.02,
+								"mode": 0
+							},
+							"type": "warp2"
+						}
+					],
+					"parameters": {
+						"amount": 0.12,
+						"scale": 4
+					},
+					"scroll_offset": {
+						"x": 0,
+						"y": 0
+					},
+					"seed_int": 0,
+					"shortdesc": "Warp Wobble v1",
+					"type": "graph"
+				},
+				{
+					"name": "var_noise",
+					"node_position": {
+						"x": 520,
+						"y": 0
+					},
+					"parameters": {
+						"iterations": 3,
+						"noise": 1,
+						"persistence": 0.5,
+						"scale_x": 7,
+						"scale_y": 7
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "n_c",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.5,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "n_g",
+					"node_position": {
+						"x": 1040,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 5.0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "n_v",
+					"node_position": {
+						"x": 1300,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.8,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "wf",
+					"node_position": {
+						"x": 1560,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 1.0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "w_c",
+					"node_position": {
+						"x": 1820,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.5,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "w_u",
+					"node_position": {
+						"x": 2080,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.12,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "wl",
+					"node_position": {
+						"x": 2340,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "soft_c",
+					"node_position": {
+						"x": 2600,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0.3,
+						"default_in2": 0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "soft_u",
+					"node_position": {
+						"x": 2860,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.05,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "soft_m",
+					"node_position": {
+						"x": 3120,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.0005,
+						"op": 14
+					},
+					"type": "math"
+				},
+				{
+					"name": "cell_rand",
+					"node_position": {
+						"x": 3380,
+						"y": 0
+					},
+					"parameters": {
+						"edgecolor": 0.5
+					},
+					"type": "fill_to_random_grey2"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "warp",
+							"to_port": 0
+						},
+						{
+							"from": "noise",
+							"from_port": 0,
+							"to": "strength",
+							"to_port": 0
+						},
+						{
+							"from": "strength",
+							"from_port": 0,
+							"to": "warp",
+							"to_port": 1
+						},
+						{
+							"from": "warp",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						}
+					],
+					"label": "Warp Wobble v1",
+					"longdesc": "Hand-drawn wobble: bends the edges of any input with soft low-frequency noise. Tileable.",
+					"name": "wobble2",
+					"node_position": {
+						"x": 0,
+						"y": 0
+					},
+					"nodes": [
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -260,
+								"y": 0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "Image to wobble",
+									"name": "port0",
+									"shortdesc": "Image",
+									"type": "rgba"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 780,
+								"y": 0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "Wobbled image",
+									"name": "out0",
+									"shortdesc": "Wobbled",
+									"type": "rgba"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 0,
+								"y": -300
+							},
+							"parameters": {
+								"amount": 0.12,
+								"scale": 4
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Amount",
+									"linked_widgets": [
+										{
+											"node": "strength",
+											"widget": "default_in2"
+										}
+									],
+									"longdesc": "How far edges are pushed (0 = straight; 0.12 is a visible hand-drawn wobble; 0.05 is subtle)",
+									"name": "amount",
+									"shortdesc": "Amount",
+									"type": "linked_control"
+								},
+								{
+									"label": "Scale",
+									"linked_widgets": [
+										{
+											"node": "noise",
+											"widget": "scale_x"
+										},
+										{
+											"node": "noise",
+											"widget": "scale_y"
+										}
+									],
+									"longdesc": "Size of the wobbles (whole numbers keep it tileable; larger = tighter, and stronger)",
+									"name": "scale",
+									"shortdesc": "Scale",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "noise",
+							"node_position": {
+								"x": 0,
+								"y": 0.0
+							},
+							"parameters": {
+								"folds": 0,
+								"iterations": 2,
+								"noise": 1,
+								"offset": 0,
+								"persistence": 0.35,
+								"scale_x": 4,
+								"scale_y": 4
+							},
+							"type": "fbm2"
+						},
+						{
+							"name": "strength",
+							"node_position": {
+								"x": 260,
+								"y": 0.0
+							},
+							"parameters": {
+								"clamp": false,
+								"default_in1": 0,
+								"default_in2": 0.12,
+								"op": 2
+							},
+							"type": "math"
+						},
+						{
+							"name": "warp",
+							"node_position": {
+								"x": 520,
+								"y": 0.0
+							},
+							"parameters": {
+								"amount": 0.02,
+								"mode": 0
+							},
+							"type": "warp2"
+						}
+					],
+					"parameters": {
+						"amount": 0.12,
+						"scale": 4
+					},
+					"scroll_offset": {
+						"x": 0,
+						"y": 0
+					},
+					"seed_int": 0,
+					"shortdesc": "Warp Wobble v1",
+					"type": "graph"
+				},
+				{
+					"name": "s_c",
+					"node_position": {
+						"x": 3900,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.5,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "s_g",
+					"node_position": {
+						"x": 4160,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 2.0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "lop",
+					"node_position": {
+						"x": 4420,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.7,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "sf0",
+					"node_position": {
+						"x": 4680,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 1.0,
+						"op": 0
+					},
+					"type": "math"
+				},
+				{
+					"name": "sf",
+					"node_position": {
+						"x": 4940,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.08,
+						"op": 14
+					},
+					"type": "math"
+				},
+				{
+					"name": "soft_side",
+					"node_position": {
+						"x": 5200,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "core0",
+					"node_position": {
+						"x": 5460,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "core",
+					"node_position": {
+						"x": 5720,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.0,
+						"op": 14
+					},
+					"type": "math"
+				},
+				{
+					"name": "d_out",
+					"node_position": {
+						"x": 5980,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "ramp",
+					"node_position": {
+						"x": 6240,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "wall",
+					"node_position": {
+						"x": 6500,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 1.0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "present",
+					"node_position": {
+						"x": 6760,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 3.0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "core_s",
+					"node_position": {
+						"x": 7020,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.001,
+						"op": 14
+					},
+					"type": "math"
+				},
+				{
+					"name": "cd",
+					"node_position": {
+						"x": 7280,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "vee",
+					"node_position": {
+						"x": 7540,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.6,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "vf",
+					"node_position": {
+						"x": 7800,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1.0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "floor_noise",
+					"node_position": {
+						"x": 8060,
+						"y": 0
+					},
+					"parameters": {
+						"iterations": 2,
+						"noise": 2,
+						"persistence": 0.5,
+						"scale_x": 32,
+						"scale_y": 32
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "fr",
+					"node_position": {
+						"x": 8320,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.4,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "ff",
+					"node_position": {
+						"x": 8580,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1.0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "m1",
+					"node_position": {
+						"x": 8840,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "m2",
+					"node_position": {
+						"x": 9100,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "mask",
+					"node_position": {
+						"x": 9360,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "buf",
+					"node_position": {
+						"x": 10660,
+						"y": 0
+					},
+					"parameters": {
+						"f32": true,
+						"lod": 0,
+						"size": 9
+					},
+					"type": "buffer"
+				},
+				{
+					"name": "wn",
+					"node_position": {
+						"x": 10920,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 1.4,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "wn2",
+					"node_position": {
+						"x": 11180,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "wn_i",
+					"node_position": {
+						"x": 11440,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1.0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "fol",
+					"node_position": {
+						"x": 11700,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.8,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "df1",
+					"node_position": {
+						"x": 11960,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1.0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "d_noise",
+					"node_position": {
+						"x": 12220,
+						"y": 0
+					},
+					"parameters": {
+						"iterations": 3,
+						"noise": 1,
+						"persistence": 0.5,
+						"scale_x": 9,
+						"scale_y": 9
+					},
+					"type": "fbm"
+				},
+				{
+					"name": "dn_c",
+					"node_position": {
+						"x": 12480,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.3,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "dn",
+					"node_position": {
+						"x": 12740,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0.4,
+						"op": 3
+					},
+					"type": "math"
+				},
+				{
+					"name": "dv",
+					"node_position": {
+						"x": 13000,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.4,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "df2",
+					"node_position": {
+						"x": 13260,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 1.0,
+						"default_in2": 0,
+						"op": 1
+					},
+					"type": "math"
+				},
+				{
+					"name": "df",
+					"node_position": {
+						"x": 13520,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "shaped",
+					"node_position": {
+						"x": 13780,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "deep",
+					"node_position": {
+						"x": 14040,
+						"y": 0
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.22,
+						"op": 2
+					},
+					"type": "math"
+				},
+				{
+					"name": "slab_round",
+					"node_position": {
+						"x": 1500,
+						"y": 900
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 0,
+						"default_in2": 0,
+						"op": 36
+					},
+					"seed_int": 0,
+					"type": "math"
+				}
+			],
+			"parameters": {
+				"depth": 0.22,
+				"depth_follow": 0.8,
+				"depth_var": 0.4,
+				"depth_var_scale": 9,
+				"floor_rough": 0.4,
+				"floor_scale": 32,
+				"floor_v": 0.6,
+				"lopsided": 0.7,
+				"organic": 0.12,
+				"organic_scale": 4,
+				"randomness": 1,
+				"rows": 3,
+				"scale": 14,
+				"sec_profile": 0,
+				"sec_shape": 0,
+				"sec_where": 0,
+				"softness": 0.3,
+				"var_scale": 7,
+				"variation": 0.8,
+				"width": 0.5
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Bark Furrows",
+			"type": "graph"
+		},
+		{
+			"name": "dome",
+			"node_position": {
+				"x": 260,
+				"y": -150.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.3,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "level",
+			"node_position": {
+				"x": 520,
+				"y": -150.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "cut",
+			"node_position": {
+				"x": 780,
+				"y": -75.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 1
+			},
+			"type": "math"
+		},
+		{
+			"name": "fmask_blur",
+			"node_position": {
+				"x": 260,
+				"y": 0.0
+			},
+			"parameters": {
+				"param0": 9,
+				"param1": 6,
+				"param2": 0,
+				"param3": true
+			},
+			"type": "gaussian_blur"
+		},
+		{
+			"name": "fmask_reach",
+			"node_position": {
+				"x": 520,
+				"y": 0.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0.5,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "fmask_gain",
+			"node_position": {
+				"x": 780,
+				"y": 75.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 8,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "hsm_blur",
+			"node_position": {
+				"x": 1040,
+				"y": 0.0
+			},
+			"parameters": {
+				"param0": 9,
+				"param1": 4,
+				"param2": 0,
+				"param3": true
+			},
+			"type": "gaussian_blur"
+		},
+		{
+			"generic_size": 1,
+			"name": "hsm_mix",
+			"node_position": {
+				"x": 1300,
+				"y": 0.0
+			},
+			"parameters": {
+				"amount1": 0.6,
+				"blend_type1": 0
+			},
+			"type": "blend2"
+		},
+		{
+			"name": "fib_noise",
+			"node_position": {
+				"x": 0,
+				"y": -75.0
+			},
+			"parameters": {
+				"iterations": 2,
+				"persistence": 0.5,
+				"scale_x": 16,
+				"scale_y": 4
+			},
+			"type": "perlin"
+		},
+		{
+			"name": "wander_noise",
+			"node_position": {
+				"x": 0,
+				"y": 75.0
+			},
+			"parameters": {
+				"iterations": 2,
+				"persistence": 0.5,
+				"scale_x": 3,
+				"scale_y": 6
+			},
+			"type": "perlin"
+		},
+		{
+			"name": "wander_amt",
+			"node_position": {
+				"x": 0,
+				"y": 225.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.5,
+				"default_in2": 0,
+				"op": 0
+			},
+			"type": "math"
+		},
+		{
+			"name": "fib_warp",
+			"node_position": {
+				"x": 260,
+				"y": 150.0
+			},
+			"parameters": {
+				"amount": 0.5,
+				"eps": 0.01,
+				"mode": 0
+			},
+			"type": "warp"
+		},
+		{
+			"name": "fib_contrast",
+			"node_position": {
+				"x": 520,
+				"y": 150.0
+			},
+			"parameters": {
+				"brightness": 0,
+				"contrast": 1
+			},
+			"type": "brightness_contrast"
+		},
+		{
+			"generic_size": 1,
+			"name": "height_fibre",
+			"node_position": {
+				"x": 1560,
+				"y": 0.0
+			},
+			"parameters": {
+				"amount1": 0.25,
+				"blend_type1": 0
+			},
+			"type": "blend2"
+		}
+	],
+	"parameters": {
+		"depth": 0.22,
+		"depth_follow": 0.8,
+		"depth_var": 0.4,
+		"depth_var_scale": 9,
+		"dome": 0.3,
+		"fib_contrast": 1,
+		"fib_detail": 2,
+		"fib_rough": 0.5,
+		"fib_wander": 0.5,
+		"fib_x": 16,
+		"fib_y": 4,
+		"fibre": 0.25,
+		"floor_rough": 0.4,
+		"floor_scale": 32,
+		"floor_v": 0.6,
+		"lopsided": 0.7,
+		"organic": 0.12,
+		"organic_scale": 4,
+		"randomness": 1,
+		"rows": 3,
+		"scale": 14,
+		"sec_fibres": 0,
+		"sec_furrows": 0,
+		"sec_profile": 0,
+		"sec_slabs": 0,
+		"sec_smooth": 0,
+		"smooth_amt": 0.6,
+		"smooth_reach": 0.5,
+		"softness": 0.3,
+		"var_scale": 7,
+		"variation": 0.8,
+		"width": 0.5
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Bark Ridges v2",
+	"type": "graph"
+}
