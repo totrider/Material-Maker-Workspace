@@ -1963,18 +1963,6 @@
 			"to_port": 4
 		},
 		{
-			"from": "aud",
-			"from_port": 0,
-			"to": "ask_a",
-			"to_port": 0
-		},
-		{
-			"from": "aws",
-			"from_port": 0,
-			"to": "ask_a",
-			"to_port": 1
-		},
-		{
 			"from": "ask_a",
 			"from_port": 0,
 			"to": "ask_b",
@@ -2008,18 +1996,6 @@
 			"from": "ask_uv",
 			"from_port": 0,
 			"to": "ask_cu",
-			"to_port": 1
-		},
-		{
-			"from": "bud",
-			"from_port": 0,
-			"to": "bsk_a",
-			"to_port": 0
-		},
-		{
-			"from": "bws",
-			"from_port": 0,
-			"to": "bsk_a",
 			"to_port": 1
 		},
 		{
@@ -2059,18 +2035,6 @@
 			"to_port": 1
 		},
 		{
-			"from": "cud",
-			"from_port": 0,
-			"to": "csk_a",
-			"to_port": 0
-		},
-		{
-			"from": "cws",
-			"from_port": 0,
-			"to": "csk_a",
-			"to_port": 1
-		},
-		{
 			"from": "csk_a",
 			"from_port": 0,
 			"to": "csk_b",
@@ -2104,18 +2068,6 @@
 			"from": "csk_uv",
 			"from_port": 0,
 			"to": "csk_cu",
-			"to_port": 1
-		},
-		{
-			"from": "dud",
-			"from_port": 0,
-			"to": "dsk_a",
-			"to_port": 0
-		},
-		{
-			"from": "dws",
-			"from_port": 0,
-			"to": "dsk_a",
 			"to_port": 1
 		},
 		{
@@ -2189,6 +2141,102 @@
 			"from_port": 0,
 			"to": "st_cu",
 			"to_port": 0
+		},
+		{
+			"from": "atc",
+			"from_port": 0,
+			"to": "ask_ch",
+			"to_port": 0
+		},
+		{
+			"from": "abdl",
+			"from_port": 0,
+			"to": "ask_ch",
+			"to_port": 1
+		},
+		{
+			"from": "au",
+			"from_port": 0,
+			"to": "ask_a",
+			"to_port": 0
+		},
+		{
+			"from": "ask_ch",
+			"from_port": 0,
+			"to": "ask_a",
+			"to_port": 1
+		},
+		{
+			"from": "btc",
+			"from_port": 0,
+			"to": "bsk_ch",
+			"to_port": 0
+		},
+		{
+			"from": "bbdl",
+			"from_port": 0,
+			"to": "bsk_ch",
+			"to_port": 1
+		},
+		{
+			"from": "bu",
+			"from_port": 0,
+			"to": "bsk_a",
+			"to_port": 0
+		},
+		{
+			"from": "bsk_ch",
+			"from_port": 0,
+			"to": "bsk_a",
+			"to_port": 1
+		},
+		{
+			"from": "ctc",
+			"from_port": 0,
+			"to": "csk_ch",
+			"to_port": 0
+		},
+		{
+			"from": "cbdl",
+			"from_port": 0,
+			"to": "csk_ch",
+			"to_port": 1
+		},
+		{
+			"from": "cu",
+			"from_port": 0,
+			"to": "csk_a",
+			"to_port": 0
+		},
+		{
+			"from": "csk_ch",
+			"from_port": 0,
+			"to": "csk_a",
+			"to_port": 1
+		},
+		{
+			"from": "dtc",
+			"from_port": 0,
+			"to": "dsk_ch",
+			"to_port": 0
+		},
+		{
+			"from": "dbdl",
+			"from_port": 0,
+			"to": "dsk_ch",
+			"to_port": 1
+		},
+		{
+			"from": "du",
+			"from_port": 0,
+			"to": "dsk_a",
+			"to_port": 0
+		},
+		{
+			"from": "dsk_ch",
+			"from_port": 0,
+			"to": "dsk_a",
+			"to_port": 1
 		}
 	],
 	"label": "Ground Grass Upright v1",
@@ -5842,7 +5890,7 @@
 				"clamp": false,
 				"default_in1": 0,
 				"default_in2": 0,
-				"op": 3
+				"op": 1
 			},
 			"type": "math"
 		},
@@ -5855,7 +5903,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.5,
+				"default_in2": 2.0,
 				"op": 2
 			},
 			"type": "math"
@@ -5867,7 +5915,7 @@
 				"y": 0
 			},
 			"parameters": {
-				"clamp": true,
+				"clamp": false,
 				"default_in1": 0,
 				"default_in2": 0.5,
 				"op": 0
@@ -5909,7 +5957,7 @@
 				"clamp": false,
 				"default_in1": 0,
 				"default_in2": 0,
-				"op": 3
+				"op": 1
 			},
 			"type": "math"
 		},
@@ -5922,7 +5970,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.5,
+				"default_in2": 2.0,
 				"op": 2
 			},
 			"type": "math"
@@ -5934,7 +5982,7 @@
 				"y": 0
 			},
 			"parameters": {
-				"clamp": true,
+				"clamp": false,
 				"default_in1": 0,
 				"default_in2": 0.5,
 				"op": 0
@@ -5976,7 +6024,7 @@
 				"clamp": false,
 				"default_in1": 0,
 				"default_in2": 0,
-				"op": 3
+				"op": 1
 			},
 			"type": "math"
 		},
@@ -5989,7 +6037,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.5,
+				"default_in2": 2.0,
 				"op": 2
 			},
 			"type": "math"
@@ -6001,7 +6049,7 @@
 				"y": 0
 			},
 			"parameters": {
-				"clamp": true,
+				"clamp": false,
 				"default_in1": 0,
 				"default_in2": 0.5,
 				"op": 0
@@ -6043,7 +6091,7 @@
 				"clamp": false,
 				"default_in1": 0,
 				"default_in2": 0,
-				"op": 3
+				"op": 1
 			},
 			"type": "math"
 		},
@@ -6056,7 +6104,7 @@
 			"parameters": {
 				"clamp": false,
 				"default_in1": 0,
-				"default_in2": 0.5,
+				"default_in2": 2.0,
 				"op": 2
 			},
 			"type": "math"
@@ -6068,7 +6116,7 @@
 				"y": 0
 			},
 			"parameters": {
-				"clamp": true,
+				"clamp": false,
 				"default_in1": 0,
 				"default_in2": 0.5,
 				"op": 0
@@ -6121,6 +6169,62 @@
 				"size": 9
 			},
 			"type": "buffer"
+		},
+		{
+			"name": "ask_ch",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "bsk_ch",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "csk_ch",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"name": "dsk_ch",
+			"node_position": {
+				"x": 54000,
+				"y": 0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0,
+				"default_in2": 0,
+				"op": 2
+			},
+			"type": "math"
 		}
 	],
 	"parameters": {
