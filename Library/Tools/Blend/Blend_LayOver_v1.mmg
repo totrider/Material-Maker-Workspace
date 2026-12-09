@@ -1,0 +1,571 @@
+{
+	"connections": [
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "lay",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "lay",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 2,
+			"to": "lay",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 4,
+			"to": "lay",
+			"to_port": 4
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 5,
+			"to": "lay",
+			"to_port": 5
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 6,
+			"to": "lay",
+			"to_port": 6
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 3,
+			"to": "top_blur",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 3,
+			"to": "top_mix",
+			"to_port": 0
+		},
+		{
+			"from": "top_blur",
+			"from_port": 0,
+			"to": "top_mix",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 3,
+			"to": "top_sw",
+			"to_port": 0
+		},
+		{
+			"from": "top_mix",
+			"from_port": 0,
+			"to": "top_sw",
+			"to_port": 1
+		},
+		{
+			"from": "top_sw",
+			"from_port": 0,
+			"to": "lay",
+			"to_port": 3
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 6,
+			"to": "spread_blur",
+			"to_port": 0
+		},
+		{
+			"from": "spread_blur",
+			"from_port": 0,
+			"to": "lay",
+			"to_port": 7
+		},
+		{
+			"from": "lay",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "lay",
+			"from_port": 1,
+			"to": "gen_outputs",
+			"to_port": 1
+		},
+		{
+			"from": "lay",
+			"from_port": 2,
+			"to": "gen_outputs",
+			"to_port": 2
+		}
+	],
+	"label": "Lay Over",
+	"longdesc": "Lays one finished material on top of another by its opacity, for things that sit on a surface (vines on a wall, cables, roots). Each material is height + colour + roughness; the top one also brings its opacity. Out come the blended height (make the normal map from it, so the top material stands on the base's relief), colour and roughness. Everything specific to either material (tints, highlights, grain) must be done before this part, so it cannot affect the other one. The top material bridges the base's gaps up to Seat level and can cast a soft contact shadow on the base. Optional Top smoothing softens the top material's relief only.",
+	"name": "blend_layover_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -400,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "",
+					"name": "port0",
+					"shortdesc": "Base height",
+					"type": "f"
+				},
+				{
+					"longdesc": "",
+					"name": "port1",
+					"shortdesc": "Base colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "",
+					"name": "port2",
+					"shortdesc": "Base roughness",
+					"type": "f"
+				},
+				{
+					"longdesc": "",
+					"name": "port3",
+					"shortdesc": "Layer height",
+					"type": "f"
+				},
+				{
+					"longdesc": "",
+					"name": "port4",
+					"shortdesc": "Layer colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "",
+					"name": "port5",
+					"shortdesc": "Layer roughness",
+					"type": "f"
+				},
+				{
+					"longdesc": "",
+					"name": "port6",
+					"shortdesc": "Layer opacity",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 560,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "",
+					"name": "out0",
+					"shortdesc": "Height",
+					"type": "f"
+				},
+				{
+					"longdesc": "",
+					"name": "out1",
+					"shortdesc": "Colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "",
+					"name": "out2",
+					"shortdesc": "Roughness",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"bridge": 1.0,
+				"lift": 1.0,
+				"seat": 0.9,
+				"sec_layer": 0,
+				"sec_tsmooth": 0,
+				"shadow": 0.5,
+				"spread": 6.0,
+				"tsmooth": 0.5,
+				"tsmooth_on": false
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"column": true,
+					"label": "Layer settings",
+					"name": "sec_layer",
+					"type": "section"
+				},
+				{
+					"label": "Layer height",
+					"linked_widgets": [
+						{
+							"node": "lay",
+							"widget": "lift"
+						}
+					],
+					"longdesc": "How far the top material stands out from the base in the blended height (1 = its own height unchanged, 0 = flat on the base)",
+					"name": "lift",
+					"shortdesc": "Layer height",
+					"type": "linked_control"
+				},
+				{
+					"label": "Seat level",
+					"linked_widgets": [
+						{
+							"node": "lay",
+							"widget": "seat"
+						}
+					],
+					"longdesc": "Base height the top material rests on: under it, lower parts of the base (gaps, grooves) are bridged up to this level so they do not dent it",
+					"name": "seat",
+					"shortdesc": "Seat level",
+					"type": "linked_control"
+				},
+				{
+					"label": "Bridging",
+					"linked_widgets": [
+						{
+							"node": "lay",
+							"widget": "bridge"
+						}
+					],
+					"longdesc": "How much the top material bridges the gaps of the base instead of following them (0 = follows every groove, 1 = fully bridged)",
+					"name": "bridge",
+					"shortdesc": "Bridging",
+					"type": "linked_control"
+				},
+				{
+					"label": "Contact shadow",
+					"linked_widgets": [
+						{
+							"node": "lay",
+							"widget": "shadow"
+						}
+					],
+					"longdesc": "Darkening of the base right around the top material (0 = off)",
+					"name": "shadow",
+					"shortdesc": "Contact shadow",
+					"type": "linked_control"
+				},
+				{
+					"label": "Shadow size",
+					"linked_widgets": [
+						{
+							"node": "spread_blur",
+							"widget": "param1"
+						}
+					],
+					"longdesc": "How far the contact shadow reaches from the top material, in pixels",
+					"name": "spread",
+					"shortdesc": "Shadow size",
+					"type": "linked_control"
+				},
+				{
+					"label": "Layer smoothing",
+					"name": "sec_tsmooth",
+					"type": "section"
+				},
+				{
+					"configurations": {
+						"False": [
+							{
+								"node": "top_sw",
+								"value": 0,
+								"widget": "source"
+							}
+						],
+						"True": [
+							{
+								"node": "top_sw",
+								"value": 1,
+								"widget": "source"
+							}
+						]
+					},
+					"label": "Enabled",
+					"linked_widgets": [
+						{
+							"node": "top_sw",
+							"widget": "source"
+						}
+					],
+					"longdesc": "Turns smoothing of the top material on or off; its setting keeps its value. Off also skips computing the blur.",
+					"name": "tsmooth_on",
+					"shortdesc": "Enabled",
+					"type": "config_control"
+				},
+				{
+					"label": "Smoothing",
+					"linked_widgets": [
+						{
+							"node": "top_mix",
+							"widget": "amount1"
+						}
+					],
+					"longdesc": "How much the top material's height is blurred (about 3 px) before it is laid on the base, so its sharp creases stop giving hard highlights (0 = none, 1 = fully blurred). The base is not smoothed, and the blur cannot spread past the top material's outline.",
+					"name": "tsmooth",
+					"shortdesc": "Smoothing",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "spread_blur",
+			"node_position": {
+				"x": -60,
+				"y": 260
+			},
+			"parameters": {
+				"param0": 9,
+				"param1": 6,
+				"param2": 0,
+				"param3": true
+			},
+			"type": "gaussian_blur"
+		},
+		{
+			"name": "lay",
+			"node_position": {
+				"x": 200,
+				"y": 0
+			},
+			"parameters": {
+				"bridge": 1.0,
+				"lift": 1.0,
+				"seat": 0.9,
+				"shadow": 0.5
+			},
+			"seed_int": 0,
+			"shader_model": {
+				"code": "float $(name_uv)_o = clamp($to($uv), 0.0, 1.0);\nfloat $(name_uv)_hb = $hb($uv);\nfloat $(name_uv)_sh = clamp($bl($uv) * 1.6, 0.0, 1.0) * (1.0 - $(name_uv)_o);",
+				"global": "",
+				"inputs": [
+					{
+						"default": "0.0",
+						"label": "Base height",
+						"longdesc": "Height of the material underneath",
+						"name": "hb",
+						"shortdesc": "Base height",
+						"type": "f"
+					},
+					{
+						"default": "vec4(0.5, 0.5, 0.5, 1.0)",
+						"label": "Base colour",
+						"longdesc": "Colour of the material underneath",
+						"name": "cb",
+						"shortdesc": "Base colour",
+						"type": "rgba"
+					},
+					{
+						"default": "0.8",
+						"label": "Base roughness",
+						"longdesc": "Roughness of the material underneath",
+						"name": "rb",
+						"shortdesc": "Base roughness",
+						"type": "f"
+					},
+					{
+						"default": "0.0",
+						"label": "Top height",
+						"longdesc": "Height of the material laid on top (0 outside its shape)",
+						"name": "ht",
+						"shortdesc": "Top height",
+						"type": "f"
+					},
+					{
+						"default": "vec4(1.0)",
+						"label": "Top colour",
+						"longdesc": "Colour of the material laid on top",
+						"name": "ct",
+						"shortdesc": "Top colour",
+						"type": "rgba"
+					},
+					{
+						"default": "0.8",
+						"label": "Top roughness",
+						"longdesc": "Roughness of the material laid on top",
+						"name": "rt",
+						"shortdesc": "Top roughness",
+						"type": "f"
+					},
+					{
+						"default": "0.0",
+						"label": "Top opacity",
+						"longdesc": "Shape of the material on top: white where it covers the base",
+						"name": "to",
+						"shortdesc": "Top opacity",
+						"type": "f"
+					},
+					{
+						"default": "0.0",
+						"label": "Spread opacity",
+						"longdesc": "The opacity spread outward (made inside this part)",
+						"name": "bl",
+						"shortdesc": "Spread opacity",
+						"type": "f"
+					}
+				],
+				"instance": "",
+				"longdesc": "Lays one material over another by its opacity.",
+				"name": "Lay Over",
+				"outputs": [
+					{
+						"f": "mix($(name_uv)_hb, max($(name_uv)_hb, $seat), $(name_uv)_o * $bridge) + $lift * $ht($uv) * $(name_uv)_o",
+						"longdesc": "Blended height: the base, with the top material standing on it",
+						"shortdesc": "Height",
+						"type": "f"
+					},
+					{
+						"longdesc": "Blended colour",
+						"rgba": "vec4(mix($cb($uv).rgb * (1.0 - 0.6 * $shadow * $(name_uv)_sh), $ct($uv).rgb, $(name_uv)_o), 1.0)",
+						"shortdesc": "Colour",
+						"type": "rgba"
+					},
+					{
+						"f": "mix($rb($uv), $rt($uv), $(name_uv)_o)",
+						"longdesc": "Blended roughness",
+						"shortdesc": "Roughness",
+						"type": "f"
+					}
+				],
+				"parameters": [
+					{
+						"control": "None",
+						"default": 1.0,
+						"label": "Layer height",
+						"longdesc": "How far the top material stands out from the base in the blended height (1 = its own height unchanged, 0 = flat on the base)",
+						"max": 2.0,
+						"min": 0.0,
+						"name": "lift",
+						"shortdesc": "Layer height",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.9,
+						"label": "Seat level",
+						"longdesc": "Base height the top material rests on: under it, lower parts of the base (gaps, grooves) are bridged up to this level so they do not dent it",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "seat",
+						"shortdesc": "Seat level",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 1.0,
+						"label": "Bridging",
+						"longdesc": "How much the top material bridges the gaps of the base instead of following them (0 = follows every groove, 1 = fully bridged)",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "bridge",
+						"shortdesc": "Bridging",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.5,
+						"label": "Contact shadow",
+						"longdesc": "Darkening of the base right around the top material (0 = off)",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "shadow",
+						"shortdesc": "Contact shadow",
+						"step": 0.01,
+						"type": "float"
+					}
+				],
+				"shortdesc": "Lay Over"
+			},
+			"type": "shader"
+		},
+		{
+			"name": "top_blur",
+			"node_position": {
+				"x": -200,
+				"y": -140
+			},
+			"parameters": {
+				"param0": 9,
+				"param1": 3,
+				"param2": 0,
+				"param3": true
+			},
+			"type": "gaussian_blur"
+		},
+		{
+			"generic_size": 1,
+			"name": "top_mix",
+			"node_position": {
+				"x": -60,
+				"y": -60
+			},
+			"parameters": {
+				"amount1": 0.5,
+				"blend_type1": 0
+			},
+			"type": "blend2"
+		},
+		{
+			"name": "top_sw",
+			"node_position": {
+				"x": 60,
+				"y": -140
+			},
+			"parameters": {
+				"choices": 2,
+				"outputs": 1,
+				"source": 0
+			},
+			"seed_int": 0,
+			"type": "switch"
+		}
+	],
+	"parameters": {
+		"bridge": 1.0,
+		"lift": 1.0,
+		"seat": 0.9,
+		"sec_layer": 0,
+		"sec_tsmooth": 0,
+		"shadow": 0.5,
+		"spread": 6.0,
+		"tsmooth": 0.5,
+		"tsmooth_on": false
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Lay Over",
+	"type": "graph"
+}

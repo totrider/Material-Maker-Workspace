@@ -72,7 +72,7 @@ ef_sheet.png`.
 - [x] **Dirt** (soil, mud, gravel, sand), height-blendable. Painted soil done: `Dirt_Painted_Stylized_01` (clods and pebbles). Mud, gravel and sand variants still open.
 - [x] **Grass** (painted blades, ground cover; tuft variant as cutout). Done: Grass_Blade, Grass_Combo, Grass_Painted, Grass_Undercoat. Tuft cutout still open.
 - [x] **Rough wood / bark** (organic, continuous vertical grain for trees, posts, beams). Done: `Wood_Bark_Stylized_01` (ridged trunk bark; parts Bark Ridges v2 and Bark Furrows, Painted Colour v2 with ramp height remap, Surface Maps v2 with normal smoothing). It tiles in both directions. Other barks (birch, peeling, cork) still open.
-- [ ] **Hanging vines**: cutout strips with Opacity, tileable horizontally.
+- [x] **Hanging vines, first version** (`Textures\Surfaces\Vine\Vine_Hanging_Stylized_Cutout_01`, one part `Library\Vine\Vine_Layer_v1` with outputs Height, Colour, Roughness, Opacity and its sliders in four columns; built from Vine Strands, Age Tint, Crossing Highlight, Vine Roughness): tileable cutout vines with offshoots, crossings that rise over each other, grain, young-growth tint. Laid over other materials with `Library\Tools\Blend\Blend_LayOver_v1` (test: `Sandbox\Vine_Over_Brick_Test_02.ptex`). Columns need the custom app (C11). Next: ivy leaves placed along the stems.
 - [ ] **Lava**: emission map, cooled crust over glowing cracks (first material to use Emission).
 - [ ] **Ice**: discuss Dragon's idea first, then build (transparent/refractive paths exist from glass).
 

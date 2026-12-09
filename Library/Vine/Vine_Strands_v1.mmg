@@ -1,0 +1,1237 @@
+{
+	"connections": [
+		{
+			"from": "vines",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "vines",
+			"from_port": 1,
+			"to": "gen_outputs",
+			"to_port": 1
+		},
+		{
+			"from": "vines",
+			"from_port": 2,
+			"to": "gen_outputs",
+			"to_port": 2
+		},
+		{
+			"from": "vines",
+			"from_port": 3,
+			"to": "gen_outputs",
+			"to_port": 3
+		},
+		{
+			"from": "vines",
+			"from_port": 4,
+			"to": "gen_outputs",
+			"to_port": 4
+		},
+		{
+			"from": "vines",
+			"from_port": 5,
+			"to": "gen_outputs",
+			"to_port": 5
+		},
+		{
+			"from": "vines",
+			"from_port": 6,
+			"to": "gen_outputs",
+			"to_port": 6
+		},
+		{
+			"from": "vines",
+			"from_port": 7,
+			"to": "gen_outputs",
+			"to_port": 7
+		}
+	],
+	"label": "Vine Strands",
+	"longdesc": "Hanging vines as a cutout shape: Opacity, rounded Height, a random per path, and the side position. Every path (vine, offshoot, offshoot of an offshoot) follows the same rule: a wandering and wobbling curve that tapers, with its own offshoots growing from it, smaller at each level, never thicker than the spot they start from. Vines sit on jittered columns so the texture tiles horizontally; Tile vertically makes it tile vertically as well. Custom GLSL; change the node seed for another arrangement.",
+	"name": "vine_strands_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -260,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 300,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "",
+					"name": "out0",
+					"shortdesc": "Opacity",
+					"type": "f"
+				},
+				{
+					"longdesc": "",
+					"name": "out1",
+					"shortdesc": "Height",
+					"type": "f"
+				},
+				{
+					"longdesc": "",
+					"name": "out2",
+					"shortdesc": "Strand random",
+					"type": "f"
+				},
+				{
+					"longdesc": "",
+					"name": "out3",
+					"shortdesc": "Side",
+					"type": "f"
+				},
+				{
+					"longdesc": "",
+					"name": "out4",
+					"shortdesc": "Colour height",
+					"type": "f"
+				},
+				{
+					"longdesc": "",
+					"name": "out5",
+					"shortdesc": "Age",
+					"type": "f"
+				},
+				{
+					"longdesc": "",
+					"name": "out6",
+					"shortdesc": "Grain",
+					"type": "f"
+				},
+				{
+					"longdesc": "",
+					"name": "out7",
+					"shortdesc": "Rise",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"bangfall": 0.6,
+				"bangle": 0.73,
+				"bclump": 0.3,
+				"bcount": 2.6,
+				"bdroop": 0.97,
+				"bend": 0.9,
+				"bfall": 0.5,
+				"bfan": 0.5,
+				"blen": 0.38,
+				"blend": 0.49,
+				"bmin": 0.004,
+				"bshort": 0.8,
+				"bstart": 0.1,
+				"bthick": 0.7,
+				"bvar": 0.4,
+				"bwob": 1.0,
+				"count": 6.0,
+				"crise": 0.75,
+				"dfreq": 1.05,
+				"drift": 0.89,
+				"gdepth": 0.0,
+				"gscale": 0.5,
+				"gstretch": 3.0,
+				"jit": 0.8,
+				"len": 0.75,
+				"lenvar": 0.4,
+				"levels": 2.0,
+				"sec_dist": 0,
+				"sec_grain": 0,
+				"sec_off": 0,
+				"sec_vines": 0,
+				"sec_wander": 0,
+				"shadow": 0.6,
+				"taper": 1.0,
+				"thick": 0.5,
+				"tilev": false,
+				"wfreq": 2.5,
+				"wob": 0.8,
+				"wvar": 0.3,
+				"wvfreq": 5.0
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Vines",
+					"name": "sec_vines",
+					"type": "section"
+				},
+				{
+					"label": "Vines",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "count"
+						}
+					],
+					"longdesc": "Number of hanging vines across the texture (tiles horizontally)",
+					"name": "count",
+					"shortdesc": "Vines",
+					"type": "linked_control"
+				},
+				{
+					"label": "Tile vertically",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "tilev"
+						}
+					],
+					"longdesc": "Every vine runs the full height with the same width and wraps seamlessly top to bottom; offshoots wrap around the bottom edge. Length, length variation and the main taper are ignored.",
+					"name": "tilev",
+					"shortdesc": "Tile vertically",
+					"type": "linked_control"
+				},
+				{
+					"label": "Length",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "len"
+						}
+					],
+					"longdesc": "Average vine length as a fraction of the texture height",
+					"name": "len",
+					"shortdesc": "Length",
+					"type": "linked_control"
+				},
+				{
+					"label": "Length variation",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "lenvar"
+						}
+					],
+					"longdesc": "How much the vine lengths differ",
+					"name": "lenvar",
+					"shortdesc": "Length variation",
+					"type": "linked_control"
+				},
+				{
+					"label": "Thickness",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "thick"
+						}
+					],
+					"longdesc": "Thickness of the vines at the top",
+					"name": "thick",
+					"shortdesc": "Thickness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Taper",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "taper"
+						}
+					],
+					"longdesc": "How much every vine and offshoot thins towards its tip (1 = a sharp point)",
+					"name": "taper",
+					"shortdesc": "Taper",
+					"type": "linked_control"
+				},
+				{
+					"label": "Width variation",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "wvar"
+						}
+					],
+					"longdesc": "Uneven thickness along vines and offshoots: gentle swellings and thinner stretches (0 = perfectly even)",
+					"name": "wvar",
+					"shortdesc": "Width variation",
+					"type": "linked_control"
+				},
+				{
+					"label": "Variation count",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "wvfreq"
+						}
+					],
+					"longdesc": "How many swellings fit along a full-height vine; offshoots get the same spacing",
+					"name": "wvfreq",
+					"shortdesc": "Variation count",
+					"type": "linked_control"
+				},
+				{
+					"label": "Spread",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "jit"
+						}
+					],
+					"longdesc": "Random sideways position of each vine (0 = evenly spaced)",
+					"name": "jit",
+					"shortdesc": "Spread",
+					"type": "linked_control"
+				},
+				{
+					"label": "Wandering",
+					"name": "sec_wander",
+					"type": "section"
+				},
+				{
+					"label": "Wobble",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "wob"
+						}
+					],
+					"longdesc": "Small wiggles along vines and offshoots",
+					"name": "wob",
+					"shortdesc": "Wobble",
+					"type": "linked_control"
+				},
+				{
+					"label": "Wobble frequency",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "wfreq"
+						}
+					],
+					"longdesc": "How often the small wiggles change direction",
+					"name": "wfreq",
+					"shortdesc": "Wobble frequency",
+					"type": "linked_control"
+				},
+				{
+					"label": "Wander",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "drift"
+						}
+					],
+					"longdesc": "Large, slow wandering so paths do not run straight",
+					"name": "drift",
+					"shortdesc": "Wander",
+					"type": "linked_control"
+				},
+				{
+					"label": "Wander scale",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "dfreq"
+						}
+					],
+					"longdesc": "How quickly the wandering changes (low = long lazy curves, high = frequent turns)",
+					"name": "dfreq",
+					"shortdesc": "Wander scale",
+					"type": "linked_control"
+				},
+				{
+					"label": "Offshoots",
+					"name": "sec_off",
+					"type": "section"
+				},
+				{
+					"label": "Levels",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "levels"
+						}
+					],
+					"longdesc": "How many generations of offshoots (1 = offshoots of the vines, 3 = offshoots of offshoots of offshoots)",
+					"name": "levels",
+					"shortdesc": "Levels",
+					"type": "linked_control"
+				},
+				{
+					"label": "Offshoots",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "bcount"
+						}
+					],
+					"longdesc": "Average offshoots per vine; fractions work (2.6 = mostly 3, sometimes 2)",
+					"name": "bcount",
+					"shortdesc": "Offshoots",
+					"type": "linked_control"
+				},
+				{
+					"label": "Fewer per level",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "bfall"
+						}
+					],
+					"longdesc": "How the number of offshoots drops on each level below the vines (1 = same number everywhere)",
+					"name": "bfall",
+					"shortdesc": "Fewer per level",
+					"type": "linked_control"
+				},
+				{
+					"label": "Length ratio",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "blen"
+						}
+					],
+					"longdesc": "Offshoot length relative to the path it grows from; cascades down the levels",
+					"name": "blen",
+					"shortdesc": "Length ratio",
+					"type": "linked_control"
+				},
+				{
+					"label": "Thickness ratio",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "bthick"
+						}
+					],
+					"longdesc": "Offshoot thickness relative to the path where it starts (never thicker than that spot)",
+					"name": "bthick",
+					"shortdesc": "Thickness ratio",
+					"type": "linked_control"
+				},
+				{
+					"label": "Angle",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "bangle"
+						}
+					],
+					"longdesc": "How far offshoots leave their parent sideways (0 = almost parallel, 1 = nearly horizontal)",
+					"name": "bangle",
+					"shortdesc": "Angle",
+					"type": "linked_control"
+				},
+				{
+					"label": "Shorter near the tip",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "bshort"
+						}
+					],
+					"longdesc": "Offshoots that start closer to the tip of a parent are shorter (does not apply to vines that tile vertically)",
+					"name": "bshort",
+					"shortdesc": "Shorter near the tip",
+					"type": "linked_control"
+				},
+				{
+					"label": "Fan spread",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "bfan"
+						}
+					],
+					"longdesc": "How randomly offshoots fan out in different directions (0 = all leave at the same angle, 1 = a loose bouquet)",
+					"name": "bfan",
+					"shortdesc": "Fan spread",
+					"type": "linked_control"
+				},
+				{
+					"label": "Angle per level",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "bangfall"
+						}
+					],
+					"longdesc": "Angle of deeper offshoots relative to the level above (lower = nested offshoots follow their parent more closely)",
+					"name": "bangfall",
+					"shortdesc": "Angle per level",
+					"type": "linked_control"
+				},
+				{
+					"label": "Wobble ratio",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "bwob"
+						}
+					],
+					"longdesc": "Offshoot wobble and wander relative to the vines",
+					"name": "bwob",
+					"shortdesc": "Wobble ratio",
+					"type": "linked_control"
+				},
+				{
+					"label": "Droop",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "bdroop"
+						}
+					],
+					"longdesc": "How strongly offshoots bend down over their length",
+					"name": "bdroop",
+					"shortdesc": "Droop",
+					"type": "linked_control"
+				},
+				{
+					"label": "Minimum thickness",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "bmin"
+						}
+					],
+					"longdesc": "Thinnest an offshoot may get, so deep levels stay vines and not strings",
+					"name": "bmin",
+					"shortdesc": "Minimum thickness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Grain",
+					"name": "sec_grain",
+					"type": "section"
+				},
+				{
+					"label": "Grain fineness",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "gscale"
+						}
+					],
+					"longdesc": "Size of the speckles in the Grain output (0 = coarse blotches, 1 = fine specks)",
+					"name": "gscale",
+					"shortdesc": "Grain fineness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Grain stretch",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "gstretch"
+						}
+					],
+					"longdesc": "How much the grain is drawn out along the vine (1 = round speckles, higher = streaks running lengthwise)",
+					"name": "gstretch",
+					"shortdesc": "Grain stretch",
+					"type": "linked_control"
+				},
+				{
+					"label": "Grain depth",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "gdepth"
+						}
+					],
+					"longdesc": "How strongly the grain is pressed into the Height output, so it shows in the normals as fibres and furrows (0 = smooth surface). The Colour height is not changed.",
+					"name": "gdepth",
+					"shortdesc": "Grain depth",
+					"type": "linked_control"
+				},
+				{
+					"label": "Offshoot placement",
+					"name": "sec_dist",
+					"type": "section"
+				},
+				{
+					"label": "Start",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "bstart"
+						}
+					],
+					"longdesc": "Where along its parent the first offshoot may start (0 = at the top)",
+					"name": "bstart",
+					"shortdesc": "Start",
+					"type": "linked_control"
+				},
+				{
+					"label": "End",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "bend"
+						}
+					],
+					"longdesc": "Where along its parent the last offshoot may start (1 = at the tip)",
+					"name": "bend",
+					"shortdesc": "End",
+					"type": "linked_control"
+				},
+				{
+					"label": "Clumping",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "bclump"
+						}
+					],
+					"longdesc": "0 = offshoots spaced evenly and alternating sides, 1 = bunched together in one spot on random sides",
+					"name": "bclump",
+					"shortdesc": "Clumping",
+					"type": "linked_control"
+				},
+				{
+					"label": "Size variation",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "bvar"
+						}
+					],
+					"longdesc": "Random age difference: younger offshoots are shorter and thinner",
+					"name": "bvar",
+					"shortdesc": "Size variation",
+					"type": "linked_control"
+				},
+				{
+					"label": "Blend",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "blend"
+						}
+					],
+					"longdesc": "How smoothly paths merge where they join or cross (0 = tight, 1 = thick fillets)",
+					"name": "blend",
+					"shortdesc": "Blend",
+					"type": "linked_control"
+				},
+				{
+					"label": "Contact shadow",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "shadow"
+						}
+					],
+					"longdesc": "Darkening of the colour on the lower vine right beside a vine that crosses over it (colour only; does not change the normals)",
+					"name": "shadow",
+					"shortdesc": "Contact shadow",
+					"type": "linked_control"
+				},
+				{
+					"label": "Crossing rise",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "crise"
+						}
+					],
+					"longdesc": "How high a vine climbs where it crosses over another one, in the Height output (normals): 1 = fully over the top of the vine underneath, lower = partly sunk into it, with less shading on the way up and down. Colour and the Rise output are not changed.",
+					"name": "crise",
+					"shortdesc": "Crossing rise",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "vines",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"bangfall": 0.6,
+				"bangle": 0.73,
+				"bclump": 0.3,
+				"bcount": 2.6,
+				"bdroop": 0.97,
+				"bend": 0.9,
+				"bfall": 0.5,
+				"bfan": 0.5,
+				"blen": 0.38,
+				"blend": 0.49,
+				"bmin": 0.004,
+				"bshort": 0.8,
+				"bstart": 0.1,
+				"bthick": 0.7,
+				"bvar": 0.4,
+				"bwob": 1.0,
+				"count": 6.0,
+				"crise": 0.75,
+				"dfreq": 1.05,
+				"drift": 0.89,
+				"gdepth": 0.0,
+				"gscale": 0.5,
+				"gstretch": 3.0,
+				"jit": 0.8,
+				"len": 0.75,
+				"lenvar": 0.4,
+				"levels": 2.0,
+				"shadow": 0.6,
+				"taper": 1.0,
+				"thick": 0.5,
+				"tilev": false,
+				"wfreq": 2.5,
+				"wob": 0.8,
+				"wvar": 0.3,
+				"wvfreq": 5.0
+			},
+			"seed_int": 0,
+			"shader_model": {
+				"code": "float $(name_uv)_c = 0.0; float $(name_uv)_a = 0.0; float $(name_uv)_g = 0.0; float $(name_uv)_gs = 0.0; float $(name_uv)_r = 0.0; vec4 $(name_uv)_v = vn_eval($uv, $count, $tilev, $len, $lenvar, $thick, $taper, $wvar, $wvfreq, $gscale, $gstretch, $jit, $wob, $wfreq, $drift, $dfreq, $levels, $bcount, $bfall, $blen, $bthick, $bangle, $bshort, $bfan, $bangfall, $bmin, $shadow, $crise, $bstart, $bend, $bclump, $bvar, $bdroop, $bwob, $blend, $seed); $(name_uv)_c = cC; $(name_uv)_a = cAge; $(name_uv)_g = cGr; $(name_uv)_gs = cGs; $(name_uv)_r = cRise;",
+				"global": "\nstruct VnP { vec2 o; float h0; float len; float w0; float tap; float a1; float a2; float f1; float f2; float p1; float p2; float p3; float p4; float drp; float rmp; float tile; float sa; float sb; vec2 q; float par; float pw; float draw; float lv; float ag0; float fw; float nseg; float key; };\nVnP g_L[96]; int g_cnt;\nfloat cAge; float cA; float cH; float cC; float cId; float cSide;\nfloat cGr; float cGs; float cRise; float g_gscale; float g_gstretch; float g_wvar; float g_wvfreq; float g_tile; float g_wref; float g_mrg; float g_ext; float g_K; float g_px; float g_km; float g_seed;\nfloat g_wob; float g_wfreq; float g_drift; float g_dfreq; float g_taper;\nfloat g_levels; float g_bcount; float g_bfall; float g_blen; float g_bthick; float g_bangle;\nfloat g_shadow; float g_bshort; float g_bfan; float g_bangfall; float g_bmin;\nfloat g_bstart; float g_bend; float g_bclump; float g_bvar; float g_bdroop; float g_bwob;\n\nfloat vn_hash(float k, float salt, float seed) {\n\treturn fract(sin(k * 127.1 + salt * 311.7 + seed * 74.7) * 43758.5453123);\n}\n// value noise; x repeats every perx cells when perx > 0\nfloat vn_gh(vec2 c, float perx, float salt) {\n\tif (perx > 0.5) c.x = mod(c.x, perx);\n\treturn fract(sin(dot(vec3(c, salt), vec3(127.1, 311.7, 74.7))) * 43758.5453123);\n}\nfloat vn_gn(vec2 p, float perx, float salt) {\n\tvec2 i = floor(p); vec2 f = fract(p);\n\tf = f * f * (3.0 - 2.0 * f);\n\treturn mix(mix(vn_gh(i, perx, salt), vn_gh(i + vec2(1.0, 0.0), perx, salt), f.x),\n\t\tmix(vn_gh(i + vec2(0.0, 1.0), perx, salt), vn_gh(i + vec2(1.0, 1.0), perx, salt), f.x), f.y);\n}\nfloat vn_h(float id, float prop) { return vn_hash(g_km, id * 12.0 + prop, g_seed); }\n\nvec2 vn_pos(VnP P, float s) {\n\tfloat h = P.h0 * (1.0 - P.drp * pow(max(s, 0.0), 1.6));\n\tvec2 dr = vec2(sin(h), cos(h));\n\tvec2 nn = vec2(cos(h), -sin(h));\n\tfloat rp = P.rmp > 0.5 ? smoothstep(0.0, 0.3, s) : 1.0;\n\tfloat off = P.a1 * (0.8 * sin(P.f1 * 6.2832 * s + P.p1) + 0.2 * sin(P.f1 * 12.5664 * s + P.p2))\n\t\t+ P.a2 * (0.8 * sin(P.f2 * 6.2832 * s + P.p3) + 0.2 * sin(P.f2 * 12.5664 * s + P.p4));\n\treturn P.o + P.len * s * dr + nn * off * rp;\n}\nfloat vn_w(VnP P, float s) {\n\tfloat n = 0.6 * sin(P.fw * 6.2832 * s + P.p2 * 1.7) + 0.4 * sin(P.fw * 12.5664 * s + P.p4 * 2.3);\n\tfloat v = 1.0 + g_wvar * 0.45 * n * (P.rmp > 0.5 ? smoothstep(0.0, 0.2, s) : 1.0);\n\treturn max(P.w0 * (1.0 - P.tap * pow(max(s, 0.0), 1.5)) * v, max(min(P.w0, g_bmin), 0.001));\n}\n\n// returns (normalised signed distance, width, position along path, side); dv = vector from the centreline to p\nvec4 vn_dist(VnP P, vec2 p, out vec2 dvo) {\n\tvec2 prev = vn_pos(P, P.sa);\n\tfloat best = 1e3; float bw = 0.001; float bside = 0.5; float snear = 0.0;\n\tvec2 bdv = vec2(0.0);\n\tfloat ns = P.nseg > 0.5 ? P.nseg : clamp(ceil(P.len * (P.sb - P.sa) * 100.0), 8.0, 108.0);\n\tfor (int j = 1; j <= 112; j++) {\n\t\tif (float(j) > ns) break;\n\t\tfloat sj = mix(P.sa, P.sb, float(j) / ns);\n\t\tvec2 cur = vn_pos(P, sj);\n\t\tvec2 ab = cur - prev;\n\t\tvec2 ap = p - prev;\n\t\tfloat hr = dot(ap, ab) / max(dot(ab, ab), 1e-8);\n\t\tif (j == 1 && P.par >= 0.0 && hr < 0.0) { prev = cur; continue; }\n\t\tfloat hh = clamp(hr, 0.0, 1.0);\n\t\tvec2 dv = ap - ab * hh;\n\t\tfloat d = length(dv);\n\t\tfloat sp = mix(P.sa, P.sb, (float(j - 1) + hh) / ns);\n\t\tfloat w = vn_w(P, sp);\n\t\tfloat sd = (d - w) / w;\n\t\tif (sd < best) {\n\t\t\tbest = sd; bw = w; snear = sp; bdv = dv;\n\t\t\tbside = clamp(0.5 + 0.5 * dot(dv, vec2(ab.y, -ab.x)) / max(length(ab), 1e-6) / w, 0.0, 1.0);\n\t\t}\n\t\tprev = cur;\n\t}\n\tdvo = bdv;\n\treturn vec4(best, bw, snear, bside);\n}\n\nfloat vn_sc(float pid, float id, float i, float n) {\n\tfloat jj = vn_h(id, 0.0) - 0.5;\n\t// each parent shifts its row of offshoots, so neighbours do not line up in bands\n\tfloat ph = pid < 0.5 ? fract(g_km * 0.618034 + vn_hash(1.0, 2.0, g_seed)) : vn_hash(g_km + 37.0, pid * 12.0 + 1.0, g_seed);\n\tfloat u = pid < 0.5 && g_tile > 0.5 ? fract((i + ph + jj * 0.5) / n) : clamp((i + 0.5 + (ph - 0.5) * 0.6 + jj * 0.4) / n, 0.0, 1.0);\n\tfloat c = vn_h(pid, 10.0) + jj * 0.15;\n\tu = clamp(mix(u, c, g_bclump * 0.9), 0.0, 1.0);\n\treturn mix(g_bstart, g_bend, u);\n}\n// offshoots alternate sides along their parent; clumping makes the side random\nfloat vn_side(float pid, float id, float i) {\n\tfloat r = vn_h(id, 1.0);\n\tif (r < g_bclump) return fract(r * 7.31) > 0.5 ? 1.0 : -1.0;\n\tfloat st = pid < 0.5 ? g_km : floor(vn_hash(g_km + 37.0, pid * 12.0 + 2.0, g_seed) * 2.0);\n\treturn mod(i + st, 2.0) < 0.5 ? 1.0 : -1.0;\n}\n\nVnP vn_child(VnP par, float parIdx, float id, float sc, float lvl, float dir) {\n\tfloat r1 = vn_h(id, 1.0); float r2 = vn_h(id, 2.0); float r3 = vn_h(id, 3.0);\n\tfloat r4 = vn_h(id, 4.0); float r5 = vn_h(id, 5.0); float r6 = vn_h(id, 6.0);\n\tfloat age = 1.0 - g_bvar * r3;\n\tfloat base = par.len * g_blen * (0.6 + 0.8 * r4) * age;\n\tfloat scmax = min(g_bend, par.tile > 0.5 ? 1.0 : (1.0 - 0.05 / max(base, 0.05)) / max(g_bshort, 0.01));\n\tscmax = max(scmax, g_bstart + 0.02);\n\tif (scmax < g_bend) sc = g_bstart + (sc - g_bstart) * (scmax - g_bstart) / max(g_bend - g_bstart, 0.001);\n\tVnP c;\n\tc.o = vn_pos(par, sc);\n\tvec2 t = vn_pos(par, min(sc + 0.02, 1.0)) - vn_pos(par, max(sc - 0.02, 0.0));\n\tc.h0 = clamp(atan(t.x, t.y) + dir * (0.4 + 1.3 * g_bangle * pow(g_bangfall, lvl - 1.0) * mix(0.85, r2 * 1.3, g_bfan)), -2.4, 2.4);\n\tc.len = clamp(base * mix(1.0 - g_bshort * sc, 1.0, par.tile), 0.05, 1.0);\n\tfloat wp = vn_w(par, sc);\n\tc.w0 = min(wp * 0.8, max(wp * g_bthick * age * (0.8 + 0.2 * r5), g_bmin));\n\tc.tap = g_taper;\n\tc.a1 = g_wob * g_bwob * 0.05 * c.len;\n\tc.a2 = g_drift * g_bwob * 0.16 * c.len;\n\tc.f1 = max(0.4, g_wfreq * c.len / 0.75) * (0.8 + 0.4 * r6);\n\tc.f2 = max(0.3, g_dfreq * c.len / 0.75) * (0.7 + 0.6 * r6);\n\tc.p1 = vn_h(id, 7.0) * 6.2832; c.p2 = vn_h(id, 8.0) * 6.2832;\n\tc.p3 = vn_h(id, 9.0) * 6.2832; c.p4 = vn_h(id, 11.0) * 6.2832;\n\tc.drp = g_bdroop; c.rmp = 1.0; c.tile = 0.0; c.sa = 0.0; c.sb = 1.0;\n\tc.nseg = 0.0; c.key = vn_hash(g_km + 91.0, id * 12.0 + 5.0, g_seed); c.q = par.q; c.par = parIdx; c.pw = wp; c.draw = 1.0; c.lv = lvl; c.fw = max(1.0, g_wvfreq * c.len) * (0.8 + 0.4 * r6); c.ag0 = 0.9 * par.ag0 * (par.tile > 0.5 ? 1.0 : 1.0 - clamp(sc, 0.0, 1.0));\n\treturn c;\n}\nfloat vn_reach(float len, float lvl) {\n\tfloat cr = g_blen * 1.4;\n\tfloat r = 1.0;\n\tif (g_levels > lvl) { r = 1.0 + cr * (g_levels > lvl + 1.0 ? 1.0 + cr : 1.0); }\n\treturn len * 1.2 * r + 0.03;\n}\nfloat vn_n(float id, float mult, float cap) {\n\treturn min(floor(g_bcount * mult + vn_h(id, 11.0)), cap);\n}\nfloat vn_push(VnP P) {\n\tif (g_cnt >= 96) return -1.0;\n\tg_L[g_cnt] = P;\n\tg_cnt++;\n\treturn float(g_cnt - 1);\n}\n\nvec4 vn_eval(vec2 uv, float N, bool tilev, float len, float lenvar, float thick, float taper, float wvar, float wvfreq, float gscale, float gstretch, float jit,\n\t\tfloat wob, float wfreq, float drift, float dfreq,\n\t\tfloat levels, float bcount, float bfall, float blen, float bthick, float bangle,\n\t\tfloat bshort, float bfan, float bangfall, float bmin, float shadow, float crise, float bstart, float bend, float bclump, float bvar, float bdroop, float bwob, float blend, float seed) {\n\tg_seed = seed; g_wob = wob; g_wfreq = wfreq; g_drift = drift; g_dfreq = dfreq; g_taper = taper;\n\tg_levels = levels; g_bcount = bcount; g_bfall = bfall; g_blen = blen; g_bthick = bthick; g_bangle = bangle;\n\tg_bshort = bshort; g_bfan = bfan; g_bangfall = bangfall; g_bmin = bmin; g_shadow = shadow; g_bstart = bstart; g_bend = bend; g_bclump = bclump; g_bvar = bvar; g_bdroop = bdroop; g_bwob = bwob;\n\tg_wvar = wvar; g_wvfreq = wvfreq; g_gscale = gscale; g_gstretch = gstretch;\n\tg_tile = tilev ? 1.0 : 0.0;\n\tg_wref = thick * 0.03;\n\tg_K = 0.05 + 0.5 * blend;\n\tg_px = 1.0 / 512.0;\n\t// a path still matters this far from its centreline: the path on top climbs over it from 3.5 widths away\n\tg_mrg = 0.02 + 4.5 * g_wref * (1.0 + 0.45 * wvar);\n\tg_ext = 0.02 + 9.5 * g_wref * (1.0 + 0.45 * wvar);\n\tcA = 0.0; cH = 0.0; cC = 0.0; cId = 0.0; cSide = 0.5;\n\tg_cnt = 0; cAge = 0.0; cGr = 0.5; cGs = 0.0; cRise = 0.0;\n\tfloat x = uv.x;\n\tfloat Lmax = tilev ? 1.0 : min(len * (1.0 + lenvar), 1.0);\n\tfloat cr = blen * 1.4;\n\tfloat sub = levels >= 1.0 && bcount > 0.0 ? Lmax * 1.2 * cr * (levels >= 2.0 ? 1.0 + cr * (levels >= 3.0 ? 1.0 + cr : 1.0) : 1.0) : 0.0;\n\tfloat xr = (wob * 0.05 + drift * 0.16) * Lmax * 1.1 + sub + 0.03;\n\tint nw = tilev ? 3 : 1;\n\t// ---- gather the paths that can reach this pixel ----\n\tfor (int mi = 0; mi < 16; mi++) {\n\t\tif (float(mi) >= N) break;\n\t\tfor (int cc = -2; cc <= 2; cc++) {\n\t\t\tfloat k = float(mi) + float(cc) * N;\n\t\t\tg_km = float(mi);\n\t\t\tfloat xs = (k + 0.5 + (vn_h(0.0, 0.0) - 0.5) * jit) / N;\n\t\t\tfor (int wi = 0; wi < 3; wi++) {\n\t\t\t\tif (wi >= nw) break;\n\t\t\t\tint wr = wi == 2 ? -1 : wi;\n\t\t\t\tvec2 p = vec2(x, uv.y + float(wr));\n\t\t\t\tif (abs(p.x - xs) > xr) continue;\n\t\t\t\tfloat L = tilev ? 1.0 : clamp(len * (1.0 + (vn_h(0.0, 1.0) - 0.5) * 2.0 * lenvar), 0.04, 1.0);\n\t\t\t\tif (p.y > L + sub) continue;\n\t\t\t\tVnP M;\n\t\t\t\tM.o = vec2(xs, 0.0); M.h0 = 0.0; M.len = L;\n\t\t\t\tM.w0 = thick * 0.03; M.tap = tilev ? 0.0 : taper;\n\t\t\t\tM.a1 = wob * 0.05 * L; M.a2 = drift * 0.16 * L;\n\t\t\t\tM.f1 = tilev ? max(1.0, floor(wfreq + 0.5)) : wfreq;\n\t\t\t\tM.f2 = tilev ? max(1.0, floor(dfreq + 0.5)) : dfreq;\n\t\t\t\tM.p1 = vn_h(0.0, 2.0) * 6.2832; M.p2 = vn_h(0.0, 3.0) * 6.2832;\n\t\t\t\tM.p3 = vn_h(0.0, 4.0) * 6.2832; M.p4 = vn_h(0.0, 5.0) * 6.2832;\n\t\t\t\tM.drp = 0.0; M.rmp = 0.0; M.tile = tilev ? 1.0 : 0.0;\n\t\t\t\tM.sa = tilev ? -0.06 : 0.0; M.sb = tilev ? 1.06 : 1.0;\n\t\t\t\t// the wrapped copies only serve the offshoots that cross the top or bottom edge: a stub that reaches as far past the edge as an offshoot's joint with it can\n\t\t\t\t// (every tiling vine is cut into steps of exactly 0.01, so the full vine and its stubs have the same surface)\n\t\t\t\tM.nseg = tilev ? 112.0 : 0.0;\n\t\t\t\tif (wr == 1) { M.sa = 0.85; M.nseg = ceil((0.15 + g_ext) * 100.0); M.sb = M.sa + M.nseg * 0.01; }\n\t\t\t\tif (wr == -1) { float nb = ceil(g_ext * 100.0); M.sa = -nb * 0.01; M.sb = 0.15; M.nseg = nb + 15.0; }\n\t\t\t\t// one random number per vine, the same in every repeat of the texture (decides which of two equal vines lies on top, and the Strand random)\n\t\t\t\tM.key = vn_hash(g_km + 91.0, 5.0, g_seed);\n\t\t\t\tM.lv = 0.0; M.fw = tilev ? max(1.0, floor(wvfreq + 0.5)) : wvfreq * L; M.ag0 = 1.0; M.q = p; M.par = -1.0; M.pw = 0.0; M.draw = wr != 0 ? 0.0 : 1.0;\n\t\t\t\tfloat i0 = abs(p.x - xs) <= (wob * 0.05 + drift * 0.16) * L * 1.1 + g_mrg && (wr == 0 || (p.y >= M.sa - g_mrg && p.y <= M.sb + g_mrg)) ? vn_push(M) : -1.0;\n\t\t\t\tif (levels < 1.0 || bcount <= 0.0) continue;\n\t\t\t\tfloat n1 = vn_n(0.0, 1.0, 5.0);\n\t\t\t\tfor (int i = 0; i < 5; i++) {\n\t\t\t\t\tif (float(i) >= n1) break;\n\t\t\t\t\tfloat id1 = 1.0 + float(i);\n\t\t\t\t\tVnP C1 = vn_child(M, i0, id1, vn_sc(0.0, id1, float(i), n1), 1.0, vn_side(0.0, id1, float(i)));\n\t\t\t\t\tif (length(p - C1.o) > vn_reach(C1.len, 1.0)) continue;\n\t\t\t\t\tfloat i1 = length(p - C1.o) <= C1.len * 1.05 + g_mrg ? vn_push(C1) : -1.0;\n\t\t\t\t\tif (levels < 2.0) continue;\n\t\t\t\t\tfloat n2 = vn_n(id1, bfall, 3.0);\n\t\t\t\t\tfor (int j = 0; j < 3; j++) {\n\t\t\t\t\t\tif (float(j) >= n2) break;\n\t\t\t\t\t\tfloat id2 = 10.0 + float(i) * 3.0 + float(j);\n\t\t\t\t\t\tVnP C2 = vn_child(C1, i1, id2, vn_sc(id1, id2, float(j), n2), 2.0, vn_side(id1, id2, float(j)));\n\t\t\t\t\t\tif (length(p - C2.o) > vn_reach(C2.len, 2.0)) continue;\n\t\t\t\t\t\tfloat i2 = length(p - C2.o) <= C2.len * 1.05 + g_mrg ? vn_push(C2) : -1.0;\n\t\t\t\t\t\tif (levels < 3.0) continue;\n\t\t\t\t\t\tfloat n3 = vn_n(id2, bfall * bfall, 2.0);\n\t\t\t\t\t\tfor (int m = 0; m < 2; m++) {\n\t\t\t\t\t\t\tif (float(m) >= n3) break;\n\t\t\t\t\t\t\tfloat id3 = 30.0 + (float(i) * 3.0 + float(j)) * 2.0 + float(m);\n\t\t\t\t\t\t\tVnP C3 = vn_child(C2, i2, id3, vn_sc(id2, id3, float(m), n3), 3.0, vn_side(id2, id3, float(m)));\n\t\t\t\t\t\t\tif (length(p - C3.o) > vn_reach(C3.len, 3.0)) continue;\n\t\t\t\t\t\t\tif (length(p - C3.o) <= C3.len * 1.05 + g_mrg) vn_push(C3);\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\t// ---- distances of every gathered path at its pixel ----\n\tvec4 R[96]; vec2 DV[96]; float zz[96]; float dn[96];\n\tfor (int i = 0; i < 96; i++) {\n\t\tif (i >= g_cnt) break;\n\t\tR[i] = vn_dist(g_L[i], g_L[i].q, DV[i]);\n\t\tzz[i] = -g_L[i].w0 + g_L[i].key * 0.00001;\n\t\tdn[i] = 0.0;\n\t}\n\t// ---- composite from the thickest (lowest) to the thinnest (on top) ----\n\tfor (int pass = 0; pass < 96; pass++) {\n\t\tif (pass >= g_cnt) break;\n\t\tint j = -1; float zbest = 1e9;\n\t\tfor (int i = 0; i < 96; i++) {\n\t\t\tif (i >= g_cnt) break;\n\t\t\tif (dn[i] < 0.5 && zz[i] < zbest) { zbest = zz[i]; j = i; }\n\t\t}\n\t\tif (j < 0) break;\n\t\tdn[j] = 1.0;\n\t\tVnP P = g_L[j];\n\t\tfloat best = R[j].x; float bw = R[j].y; float snear = R[j].z; float bside = R[j].w;\n\t\tfloat rnd = fract(P.key * 7.31 + 0.37);\n\t\tfloat e = exp(-min(best, 8.0) / g_K);\n\t\tfloat ec = e;\n\t\tfloat wsum = e * bw;\n\t\tfloat jw = 0.0; float psdn = 1e3; float pw = P.pw; float inP = 0.0;\n\t\tbool hasP = P.par >= 0.0;\n\t\tif (hasP) {\n\t\t\tint pi = int(P.par);\n\t\t\tpsdn = R[pi].x;\n\t\t\tjw = 1.0 - smoothstep(1.2 * pw, 3.5 * pw, snear * P.len);\n\t\t\tfloat e2 = jw * exp(-min(psdn, 8.0) / g_K);\n\t\t\te += e2; wsum += e2 * R[pi].y;\n\t\t\tinP = 1.0 - smoothstep(-0.3, 0.3, psdn);\n\t\t}\n\t\tfloat wd = max(wsum / e, 0.001);\n\t\tfloat sdn = -g_K * log(e);\n\t\tfloat mn = hasP && jw > 0.0 ? min(best, mix(1e3, psdn, jw)) : best;\n\t\tif (hasP) sdn = mn - (mn - sdn) * smoothstep(-0.6, 0.1, mn);\n\t\tfloat dOut = sdn * wd;\n\t\tfloat la = (dOut > 2.0 * wd + 0.02 || P.draw < 0.5) ? 0.0 : 1.0 - smoothstep(-g_px, g_px, dOut);\n\t\t// joined to its parent, an offshoot's outline includes the parent; away from the joint only the offshoot's own shape may be drawn,\n\t\t// or it would repaint its parent wherever something else lies on it\n\t\tif (hasP && la > 0.0) {\n\t\t\tfloat own = 1.0 - smoothstep(-g_px, g_px, best * bw);\n\t\t\tfloat nearJ = 1.0 - smoothstep(4.0 * pw, 6.0 * pw, length(P.q - P.o));\n\t\t\tla = min(la, max(own, nearJ));\n\t\t}\n\t\tfloat lq = clamp(1.0 + sdn, 0.0, 1.0);\n\t\tfloat lh = sqrt(1.0 - lq * lq);\n\t\tfloat inA = max(jw, inP * (1.0 - smoothstep(3.0 * pw, 8.0 * pw, snear * P.len)));\n\t\t// how high the paths underneath are along this path's own centreline\n\t\tfloat E = 0.0; float Er = 0.0; float Et = 0.0;\n\t\tif (la > 0.0 && inA < 0.99) {\n\t\t\tvec2 cpt = P.q - DV[j];\n\t\t\tfor (int k = 0; k < 96; k++) {\n\t\t\t\tif (k >= g_cnt) break;\n\t\t\t\tif (dn[k] < 0.5 || k == j) continue;\n\t\t\t\tvec2 dvk;\n\t\t\t\tvec4 rk = vn_dist(g_L[k], cpt + (g_L[k].q - P.q), dvk);\n\t\t\t\tfloat hk = 0.75 * smoothstep(2.5, -1.0, rk.x);\n\t\t\t\thk *= rk.y / g_wref;\n\t\t\t\tfloat hr2 = smoothstep(1.0, -0.3, rk.x);\n\t\t\t\t// the real height of that path under this path's centreline\n\t\t\t\tfloat qk = clamp(1.0 + rk.x, 0.0, 1.0); float ht = sqrt(1.0 - qk * qk) * rk.y / g_wref;\n\t\t\t\t// its own parent (also the parent's repeat past the top or bottom edge) is not climbed near the joint\n\t\t\t\tif (hasP && g_L[k].lv == g_L[int(P.par)].lv && distance(g_L[k].o, g_L[int(P.par)].o) < 0.00001) { float pa = smoothstep(2.0 * pw, 6.0 * pw, snear * P.len); hk *= pa; hr2 *= pa; ht *= pa; }\n\t\t\t\tE = max(E, hk); Er = max(Er, hr2); Et = max(Et, ht);\n\t\t\t}\n\t\t}\n\t\t// heights are in proportion to thickness: a thin offshoot is lower than its thick parent\n\t\tfloat sc = wd / g_wref;\n\t\tfloat hU = lh * sc;\n\t\tfloat lowH = cH;\n\t\t// the path on top is a round tube riding on a smooth ramp (the height of what lies under its centreline), so the\n\t\t// path underneath cannot show through it as a second ridge; only its outer rim settles onto the surface below\n\t\tfloat Vtop = max(crise * E / 0.75 + lh * sc, lowH + 0.15 * sc * lh);\n\t\tfloat Hadd = mix(lowH, Vtop, smoothstep(0.0, 0.5, lh));\n\t\tcH = mix(lowH, mix(Hadd, max(lowH, hU), inA), la);\n\t\t// at a junction the offshoot only shows where its surface is above the parent's\n\t\tfloat visJ = smoothstep(-0.1, 0.1, (hU - lowH) / max(sc, 0.01));\n\t\tfloat wbd = 0.5 * wd + 0.001;\n\t\tfloat bt = 1.0 - smoothstep(0.0, wbd, max(dOut, 0.0));\n\t\tfloat band = cA * bt * bt * (1.0 - la) * (1.0 - inA) * (P.draw > 0.5 ? 1.0 : 0.0);\n\t\tfloat lowC = cC * (1.0 - 0.55 * g_shadow * band);\n\t\tcC = mix(lowC, mix(lh, mix(lowC, lh, visJ), inA), la);\n\t\tfloat laVis = la * mix(1.0, visJ * ec / e, inA);\n\t\tcRise = mix(cRise, Er, laVis);\n\t\tcAge = mix(cAge, P.ag0 * (P.tile > 0.5 ? 1.0 : 1.0 - clamp(snear, 0.0, 1.0)), laVis);\n\t\tif (laVis > 0.0) {\n\t\t\tfloat fa = 20.0 + 100.0 * g_gscale;\n\t\t\tfloat nx = max(4.0, floor(fa * P.len / 4.0 + 0.5) * 4.0);\n\t\t\tfloat per = P.tile > 0.5 ? 1.0 : 0.0;\n\t\t\tfloat gy = (bside - 0.5) * 2.0 * bw * fa * g_gstretch;\n\t\t\tfloat salt = rnd * 91.0;\n\t\t\tfloat gr = 0.6 * vn_gn(vec2(snear * nx, gy), per * nx, salt)\n\t\t\t\t+ 0.4 * vn_gn(vec2(snear * nx * 0.25, gy * 1.7 + 31.0), per * nx * 0.25, salt + 7.0);\n\t\t\tgr = clamp((gr - 0.5) * 1.8 + 0.5, 0.0, 1.0);\n\t\t\tcGr = mix(cGr, gr, laVis);\n\t\t\t// grain relief is in proportion to the path's thickness and fades towards its edges\n\t\t\tcGs = mix(cGs, sc * (0.35 + 0.65 * lh), laVis);\n\t\t}\n\t\tcId = mix(cId, rnd, laVis);\n\t\tcSide = mix(cSide, bside, laVis);\n\t\tcA = 1.0 - (1.0 - cA) * (1.0 - la);\n\t}\n\treturn vec4(cA, cH * cA, cId, cSide);\n}\n",
+				"inputs": [],
+				"instance": "",
+				"longdesc": "Hanging vines with cascading offshoots.",
+				"name": "Vine Strands",
+				"outputs": [
+					{
+						"f": "$(name_uv)_v.x",
+						"longdesc": "Coverage, 1 on the vines (use as Opacity)",
+						"shortdesc": "Opacity",
+						"type": "f"
+					},
+					{
+						"f": "$(name_uv)_v.y + $gdepth * 0.35 * ($(name_uv)_g - 0.5) * $(name_uv)_gs * $(name_uv)_v.x",
+						"longdesc": "Rounded stem height, with the grain pressed in by Grain depth",
+						"shortdesc": "Height",
+						"type": "f"
+					},
+					{
+						"f": "$(name_uv)_v.z",
+						"longdesc": "Random value per vine or offshoot",
+						"shortdesc": "Strand random",
+						"type": "f"
+					},
+					{
+						"f": "$(name_uv)_v.w",
+						"longdesc": "Position across the stem, 0 one side to 1 the other",
+						"shortdesc": "Side",
+						"type": "f"
+					},
+					{
+						"f": "$(name_uv)_c * $(name_uv)_v.x",
+						"longdesc": "Height for the colour ramp: the rounded height with contact shadow where a vine crosses another",
+						"shortdesc": "Colour height",
+						"type": "f"
+					},
+					{
+						"f": "$(name_uv)_a * $(name_uv)_v.x",
+						"longdesc": "Age of the vine at this spot: 1 on old growth, falling steadily along each offshoot to 0 at its tip; an offshoot starts a little younger than the spot it grows from (use it to blend towards a young-growth colour)",
+						"shortdesc": "Age",
+						"type": "f"
+					},
+					{
+						"f": "$(name_uv)_g",
+						"longdesc": "Speckle and streak noise that follows each vine along its length, 0 to 1 (mix it into the Tile random of the colour to break up the clean surface)",
+						"shortdesc": "Grain",
+						"type": "f"
+					},
+					{
+						"f": "$(name_uv)_r * $(name_uv)_v.x",
+						"longdesc": "Where a vine rises over another one: 0 on a vine lying flat, climbing smoothly to 1 along the stretch that crosses over a vine underneath (use it to brighten the vine on top, so the crossing reads as raised)",
+						"shortdesc": "Rise",
+						"type": "f"
+					}
+				],
+				"parameters": [
+					{
+						"control": "None",
+						"default": 6.0,
+						"label": "Vines",
+						"longdesc": "Number of hanging vines across the texture (tiles horizontally)",
+						"max": 16.0,
+						"min": 1.0,
+						"name": "count",
+						"shortdesc": "Vines",
+						"step": 1.0,
+						"type": "float"
+					},
+					{
+						"default": false,
+						"label": "Tile vertically",
+						"longdesc": "Every vine runs the full height with the same width and wraps seamlessly top to bottom; offshoots wrap around the bottom edge. Length, length variation and the main taper are ignored.",
+						"name": "tilev",
+						"shortdesc": "Tile vertically",
+						"type": "boolean"
+					},
+					{
+						"control": "None",
+						"default": 0.75,
+						"label": "Length",
+						"longdesc": "Average vine length as a fraction of the texture height",
+						"max": 1.0,
+						"min": 0.05,
+						"name": "len",
+						"shortdesc": "Length",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.4,
+						"label": "Length variation",
+						"longdesc": "How much the vine lengths differ",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "lenvar",
+						"shortdesc": "Length variation",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.5,
+						"label": "Thickness",
+						"longdesc": "Thickness of the vines at the top",
+						"max": 1.0,
+						"min": 0.05,
+						"name": "thick",
+						"shortdesc": "Thickness",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 1.0,
+						"label": "Taper",
+						"longdesc": "How much every vine and offshoot thins towards its tip (1 = a sharp point)",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "taper",
+						"shortdesc": "Taper",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.3,
+						"label": "Width variation",
+						"longdesc": "Uneven thickness along vines and offshoots: gentle swellings and thinner stretches (0 = perfectly even)",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "wvar",
+						"shortdesc": "Width variation",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 5.0,
+						"label": "Variation count",
+						"longdesc": "How many swellings fit along a full-height vine; offshoots get the same spacing",
+						"max": 12.0,
+						"min": 1.0,
+						"name": "wvfreq",
+						"shortdesc": "Variation count",
+						"step": 0.5,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.5,
+						"label": "Grain fineness",
+						"longdesc": "Size of the speckles in the Grain output (0 = coarse blotches, 1 = fine specks)",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "gscale",
+						"shortdesc": "Grain fineness",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.0,
+						"label": "Grain depth",
+						"longdesc": "How strongly the grain is pressed into the Height output, so it shows in the normals as fibres and furrows (0 = smooth surface). The Colour height is not changed.",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "gdepth",
+						"shortdesc": "Grain depth",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 3.0,
+						"label": "Grain stretch",
+						"longdesc": "How much the grain is drawn out along the vine (1 = round speckles, higher = streaks running lengthwise)",
+						"max": 8.0,
+						"min": 1.0,
+						"name": "gstretch",
+						"shortdesc": "Grain stretch",
+						"step": 0.1,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.8,
+						"label": "Spread",
+						"longdesc": "Random sideways position of each vine (0 = evenly spaced)",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "jit",
+						"shortdesc": "Spread",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.8,
+						"label": "Wobble",
+						"longdesc": "Small wiggles along vines and offshoots",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "wob",
+						"shortdesc": "Wobble",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 2.5,
+						"label": "Wobble frequency",
+						"longdesc": "How often the small wiggles change direction",
+						"max": 6.0,
+						"min": 0.5,
+						"name": "wfreq",
+						"shortdesc": "Wobble frequency",
+						"step": 0.1,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.89,
+						"label": "Wander",
+						"longdesc": "Large, slow wandering so paths do not run straight",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "drift",
+						"shortdesc": "Wander",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 1.05,
+						"label": "Wander scale",
+						"longdesc": "How quickly the wandering changes (low = long lazy curves, high = frequent turns)",
+						"max": 3.0,
+						"min": 0.2,
+						"name": "dfreq",
+						"shortdesc": "Wander scale",
+						"step": 0.05,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 2.0,
+						"label": "Levels",
+						"longdesc": "How many generations of offshoots (1 = offshoots of the vines, 3 = offshoots of offshoots of offshoots)",
+						"max": 3.0,
+						"min": 1.0,
+						"name": "levels",
+						"shortdesc": "Levels",
+						"step": 1.0,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 2.6,
+						"label": "Offshoots",
+						"longdesc": "Average offshoots per vine; fractions work (2.6 = mostly 3, sometimes 2)",
+						"max": 5.0,
+						"min": 0.0,
+						"name": "bcount",
+						"shortdesc": "Offshoots",
+						"step": 0.1,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.5,
+						"label": "Fewer per level",
+						"longdesc": "How the number of offshoots drops on each level below the vines (1 = same number everywhere)",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "bfall",
+						"shortdesc": "Fewer per level",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.38,
+						"label": "Length ratio",
+						"longdesc": "Offshoot length relative to the path it grows from; cascades down the levels",
+						"max": 1.0,
+						"min": 0.05,
+						"name": "blen",
+						"shortdesc": "Length ratio",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.7,
+						"label": "Thickness ratio",
+						"longdesc": "Offshoot thickness relative to the path where it starts (never thicker than that spot)",
+						"max": 1.0,
+						"min": 0.1,
+						"name": "bthick",
+						"shortdesc": "Thickness ratio",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.73,
+						"label": "Angle",
+						"longdesc": "How far offshoots leave their parent sideways (0 = almost parallel, 1 = nearly horizontal)",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "bangle",
+						"shortdesc": "Angle",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.8,
+						"label": "Shorter near the tip",
+						"longdesc": "Offshoots that start closer to the tip of a parent are shorter (does not apply to vines that tile vertically)",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "bshort",
+						"shortdesc": "Shorter near the tip",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.5,
+						"label": "Fan spread",
+						"longdesc": "How randomly offshoots fan out in different directions (0 = all leave at the same angle, 1 = a loose bouquet)",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "bfan",
+						"shortdesc": "Fan spread",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.6,
+						"label": "Angle per level",
+						"longdesc": "Angle of deeper offshoots relative to the level above (lower = nested offshoots follow their parent more closely)",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "bangfall",
+						"shortdesc": "Angle per level",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.004,
+						"label": "Minimum thickness",
+						"longdesc": "Thinnest an offshoot may get, so deep levels stay vines and not strings",
+						"max": 0.02,
+						"min": 0.0,
+						"name": "bmin",
+						"shortdesc": "Minimum thickness",
+						"step": 0.001,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.75,
+						"label": "Crossing rise",
+						"longdesc": "How high a vine climbs where it crosses over another one, in the Height output (normals): 1 = fully over the top of the vine underneath, lower = partly sunk into it, with less shading on the way up and down. Colour and the Rise output are not changed.",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "crise",
+						"shortdesc": "Crossing rise",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.6,
+						"label": "Contact shadow",
+						"longdesc": "Darkening of the colour on the lower vine right beside a vine that crosses over it (colour only; does not change the normals)",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "shadow",
+						"shortdesc": "Contact shadow",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 1.0,
+						"label": "Wobble ratio",
+						"longdesc": "Offshoot wobble and wander relative to the vines",
+						"max": 2.0,
+						"min": 0.0,
+						"name": "bwob",
+						"shortdesc": "Wobble ratio",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.97,
+						"label": "Droop",
+						"longdesc": "How strongly offshoots bend down over their length",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "bdroop",
+						"shortdesc": "Droop",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.1,
+						"label": "Start",
+						"longdesc": "Where along its parent the first offshoot may start (0 = at the top)",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "bstart",
+						"shortdesc": "Start",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.9,
+						"label": "End",
+						"longdesc": "Where along its parent the last offshoot may start (1 = at the tip)",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "bend",
+						"shortdesc": "End",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.3,
+						"label": "Clumping",
+						"longdesc": "0 = offshoots spaced evenly and alternating sides, 1 = bunched together in one spot on random sides",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "bclump",
+						"shortdesc": "Clumping",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.4,
+						"label": "Size variation",
+						"longdesc": "Random age difference: younger offshoots are shorter and thinner",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "bvar",
+						"shortdesc": "Size variation",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.49,
+						"label": "Blend",
+						"longdesc": "How smoothly paths merge where they join or cross (0 = tight, 1 = thick fillets)",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "blend",
+						"shortdesc": "Blend",
+						"step": 0.01,
+						"type": "float"
+					}
+				],
+				"shortdesc": "Vine Strands"
+			},
+			"type": "shader"
+		}
+	],
+	"parameters": {
+		"bangfall": 0.6,
+		"bangle": 0.73,
+		"bclump": 0.3,
+		"bcount": 2.6,
+		"bdroop": 0.97,
+		"bend": 0.9,
+		"bfall": 0.5,
+		"bfan": 0.5,
+		"blen": 0.38,
+		"blend": 0.49,
+		"bmin": 0.004,
+		"bshort": 0.8,
+		"bstart": 0.1,
+		"bthick": 0.7,
+		"bvar": 0.4,
+		"bwob": 1.0,
+		"count": 6.0,
+		"crise": 0.75,
+		"dfreq": 1.05,
+		"drift": 0.89,
+		"gdepth": 0.0,
+		"gscale": 0.5,
+		"gstretch": 3.0,
+		"jit": 0.8,
+		"len": 0.75,
+		"lenvar": 0.4,
+		"levels": 2.0,
+		"sec_dist": 0,
+		"sec_grain": 0,
+		"sec_off": 0,
+		"sec_vines": 0,
+		"sec_wander": 0,
+		"shadow": 0.6,
+		"taper": 1.0,
+		"thick": 0.5,
+		"tilev": false,
+		"wfreq": 2.5,
+		"wob": 0.8,
+		"wvar": 0.3,
+		"wvfreq": 5.0
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Vine Strands",
+	"type": "graph"
+}

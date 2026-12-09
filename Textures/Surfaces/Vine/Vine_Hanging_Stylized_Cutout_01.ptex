@@ -1,0 +1,5542 @@
+{
+	"connections": [
+		{
+			"from": "vine_layer",
+			"from_port": 0,
+			"to": "maps",
+			"to_port": 0
+		},
+		{
+			"from": "vine_layer",
+			"from_port": 1,
+			"to": "export_standard",
+			"to_port": 0
+		},
+		{
+			"from": "vine_layer",
+			"from_port": 3,
+			"to": "export_standard",
+			"to_port": 1
+		},
+		{
+			"from": "maps",
+			"from_port": 0,
+			"to": "export_standard",
+			"to_port": 2
+		},
+		{
+			"from": "vine_layer",
+			"from_port": 2,
+			"to": "export_standard",
+			"to_port": 3
+		},
+		{
+			"from": "vine_layer",
+			"from_port": 1,
+			"to": "Material",
+			"to_port": 0
+		},
+		{
+			"from": "maps",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 4
+		},
+		{
+			"from": "vine_layer",
+			"from_port": 2,
+			"to": "Material",
+			"to_port": 2
+		}
+	],
+	"label": "Graph",
+	"longdesc": "",
+	"name": "Vine_Test_01",
+	"node_position": {
+		"x": 0.0,
+		"y": 0.0
+	},
+	"nodes": [
+		{
+			"export_paths": {},
+			"name": "Material",
+			"node_position": {
+				"x": 2314.7080078125,
+				"y": 257.193023681641
+			},
+			"parameters": {
+				"albedo_color": {
+					"a": 1.0,
+					"b": 1.0,
+					"g": 1.0,
+					"r": 1.0,
+					"type": "Color"
+				},
+				"ao": 1.0,
+				"depth_scale": 0.0,
+				"emission_energy": 0.0,
+				"flags_transparent": false,
+				"metallic": 0.0,
+				"normal": 1.0,
+				"roughness": 1.0,
+				"size": 9.0,
+				"sss": 0.0
+			},
+			"seed": 53752.0,
+			"type": "material"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "export_color",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "export_opacity",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 2,
+					"to": "normal_to_opengl",
+					"to_port": 0
+				},
+				{
+					"from": "normal_to_opengl",
+					"from_port": 0,
+					"to": "export_normal",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 3,
+					"to": "export_roughness",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 4,
+					"to": "export_metallic",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 5,
+					"to": "export_emission",
+					"to_port": 0
+				}
+			],
+			"label": "Export Standard",
+			"longdesc": "Export_Standard_v1. One PNG per connected input, unconnected write nothing: _Color (opaque), _Opacity (its own map, only when connected; mm_bake_opacity can optionally fold it into Color's alpha), _NormalGL (OpenGL Y+), _Roughness, _Metallic, _Emission. Named after the saved project. File > Export with any target.",
+			"name": "export_standard",
+			"node_position": {
+				"x": 2239.978515625,
+				"y": 618.515747070313
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260.0,
+						"y": 0.0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Colour (albedo)",
+							"name": "port0",
+							"shortdesc": "colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Optional opacity, exported as its own _Opacity map",
+							"name": "port1",
+							"shortdesc": "opacity",
+							"type": "f"
+						},
+						{
+							"longdesc": "Normal map straight from the Normal map node",
+							"name": "port2",
+							"shortdesc": "normal",
+							"type": "rgb"
+						},
+						{
+							"longdesc": "Roughness",
+							"name": "port3",
+							"shortdesc": "roughness",
+							"type": "f"
+						},
+						{
+							"longdesc": "Optional metallic",
+							"name": "port4",
+							"shortdesc": "metallic",
+							"type": "f"
+						},
+						{
+							"longdesc": "Optional emission",
+							"name": "port5",
+							"shortdesc": "emission",
+							"type": "rgb"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 520.0,
+						"y": 0.0
+					},
+					"parameters": {},
+					"ports": [],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0.0,
+						"y": -300.0
+					},
+					"parameters": {
+						"size": 9.0
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Size",
+							"linked_widgets": [
+								{
+									"node": "export_color",
+									"widget": "size"
+								},
+								{
+									"node": "export_opacity",
+									"widget": "size"
+								},
+								{
+									"node": "export_normal",
+									"widget": "size"
+								},
+								{
+									"node": "export_roughness",
+									"widget": "size"
+								},
+								{
+									"node": "export_metallic",
+									"widget": "size"
+								},
+								{
+									"node": "export_emission",
+									"widget": "size"
+								}
+							],
+							"longdesc": "Size of every exported map (512x512 by default)",
+							"name": "size",
+							"shortdesc": "Size",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "export_color",
+					"node_position": {
+						"x": 0.0,
+						"y": -375.0
+					},
+					"parameters": {
+						"custom_height": 0,
+						"custom_width": 0,
+						"format": 0.0,
+						"size": 9.0,
+						"suffix": "$project_Color"
+					},
+					"seed": -375.0,
+					"type": "export"
+				},
+				{
+					"name": "export_opacity",
+					"node_position": {
+						"x": 0.0,
+						"y": -225.0
+					},
+					"parameters": {
+						"custom_height": 0,
+						"custom_width": 0,
+						"format": 0.0,
+						"size": 9.0,
+						"suffix": "$project_Opacity"
+					},
+					"seed": -225.0,
+					"type": "export"
+				},
+				{
+					"name": "normal_to_opengl",
+					"node_position": {
+						"x": 0.0,
+						"y": -75.0
+					},
+					"parameters": {
+						"op": 0.0
+					},
+					"seed": -75.0,
+					"type": "normal_map_convert"
+				},
+				{
+					"name": "export_normal",
+					"node_position": {
+						"x": 260.0,
+						"y": 0.0
+					},
+					"parameters": {
+						"custom_height": 0,
+						"custom_width": 0,
+						"format": 0.0,
+						"size": 9.0,
+						"suffix": "$project_NormalGL"
+					},
+					"seed": 39804.0,
+					"type": "export"
+				},
+				{
+					"name": "export_roughness",
+					"node_position": {
+						"x": 0.0,
+						"y": 75.0
+					},
+					"parameters": {
+						"custom_height": 0,
+						"custom_width": 0,
+						"format": 0.0,
+						"size": 9.0,
+						"suffix": "$project_Roughness"
+					},
+					"seed": 75.0,
+					"type": "export"
+				},
+				{
+					"name": "export_metallic",
+					"node_position": {
+						"x": 0.0,
+						"y": 225.0
+					},
+					"parameters": {
+						"custom_height": 0,
+						"custom_width": 0,
+						"format": 0.0,
+						"size": 9.0,
+						"suffix": "$project_Metallic"
+					},
+					"seed": 225.0,
+					"type": "export"
+				},
+				{
+					"name": "export_emission",
+					"node_position": {
+						"x": 0.0,
+						"y": 375.0
+					},
+					"parameters": {
+						"custom_height": 0,
+						"custom_width": 0,
+						"format": 0.0,
+						"size": 9.0,
+						"suffix": "$project_Emission"
+					},
+					"seed": 375.0,
+					"type": "export"
+				}
+			],
+			"parameters": {
+				"size": 9.0
+			},
+			"seed_int": 0,
+			"shortdesc": "Export Standard",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "smooth_blur",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "smooth_mix",
+					"to_port": 0
+				},
+				{
+					"from": "smooth_blur",
+					"from_port": 0,
+					"to": "smooth_mix",
+					"to_port": 1
+				},
+				{
+					"from": "normals",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "rough",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "smooth_sw",
+					"to_port": 0
+				},
+				{
+					"from": "smooth_mix",
+					"from_port": 0,
+					"to": "smooth_sw",
+					"to_port": 1
+				},
+				{
+					"from": "smooth_sw",
+					"from_port": 0,
+					"to": "normals",
+					"to_port": 0
+				}
+			],
+			"label": "Surface Maps",
+			"longdesc": "The normal map from the final height and a flat roughness. Optional Normal smoothing (off by default, so existing materials look the same): blurs the height (about 3 px) before the normal is made, so sharp creases stop giving hard highlights. Off skips computing the blur.",
+			"name": "maps",
+			"node_position": {
+				"x": 1819.35070800781,
+				"y": 722.60888671875
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260.0,
+						"y": 0.0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "",
+							"name": "port0",
+							"shortdesc": "Final height",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 780.0,
+						"y": 0.0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "",
+							"name": "out0",
+							"shortdesc": "Normal map",
+							"type": "rgb"
+						},
+						{
+							"longdesc": "",
+							"name": "out1",
+							"shortdesc": "Roughness",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0.0,
+						"y": -300.0
+					},
+					"parameters": {
+						"normal": 1.0,
+						"rough": 0.8,
+						"sec_smooth": 0.0,
+						"smooth": 0.25,
+						"smooth_on": 1.0
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Normal str.",
+							"linked_widgets": [
+								{
+									"node": "normals",
+									"widget": "strength"
+								}
+							],
+							"longdesc": "Strength of the normal map",
+							"name": "normal",
+							"shortdesc": "Normal str.",
+							"type": "linked_control"
+						},
+						{
+							"label": "Roughness",
+							"linked_widgets": [
+								{
+									"node": "rough",
+									"widget": "color"
+								}
+							],
+							"longdesc": "Roughness value (0 = glossy, 1 = matte)",
+							"name": "rough",
+							"shortdesc": "Roughness",
+							"type": "linked_control"
+						},
+						{
+							"label": "Normal smoothing",
+							"name": "sec_smooth",
+							"type": "section"
+						},
+						{
+							"configurations": {
+								"False": [
+									{
+										"node": "smooth_sw",
+										"value": 0.0,
+										"widget": "source"
+									}
+								],
+								"True": [
+									{
+										"node": "smooth_sw",
+										"value": 1.0,
+										"widget": "source"
+									}
+								]
+							},
+							"label": "Enabled",
+							"linked_widgets": [
+								{
+									"node": "smooth_sw",
+									"widget": "source"
+								}
+							],
+							"longdesc": "Turns the normal smoothing on or off; its setting keeps its value. Off also skips computing the blur.",
+							"name": "smooth_on",
+							"shortdesc": "Enabled",
+							"type": "config_control"
+						},
+						{
+							"label": "Smoothing",
+							"linked_widgets": [
+								{
+									"node": "smooth_mix",
+									"widget": "amount1"
+								}
+							],
+							"longdesc": "How much the height is blurred before the normal is made (0 = none, 1 = fully blurred). Applies to the whole material.",
+							"name": "smooth",
+							"shortdesc": "Smoothing",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "smooth_blur",
+					"node_position": {
+						"x": 0.0,
+						"y": -75.0
+					},
+					"parameters": {
+						"param0": 9.0,
+						"param1": 3.0,
+						"param2": 0.0,
+						"param3": true
+					},
+					"seed": -75.0,
+					"type": "gaussian_blur"
+				},
+				{
+					"generic_size": 1,
+					"name": "smooth_mix",
+					"node_position": {
+						"x": 260.0,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount1": 0.25,
+						"blend_type1": 0.0
+					},
+					"seed": 39804.0,
+					"type": "blend2"
+				},
+				{
+					"name": "normals",
+					"node_position": {
+						"x": 520.0,
+						"y": 0.0
+					},
+					"parameters": {
+						"buffer": 1.0,
+						"param2": 0.0,
+						"size": 9.0,
+						"strength": 1.0
+					},
+					"seed": 14072.0,
+					"type": "normal_map2"
+				},
+				{
+					"name": "rough",
+					"node_position": {
+						"x": 0.0,
+						"y": 75.0
+					},
+					"parameters": {
+						"color": 0.8
+					},
+					"seed": 75.0,
+					"type": "uniform_greyscale"
+				},
+				{
+					"name": "smooth_sw",
+					"node_position": {
+						"x": 520.0,
+						"y": 0.0
+					},
+					"parameters": {
+						"choices": 2.0,
+						"outputs": 1.0,
+						"source": 1.0
+					},
+					"seed_int": 0,
+					"type": "switch"
+				}
+			],
+			"parameters": {
+				"normal": 1.0,
+				"rough": 0.8,
+				"sec_smooth": 0.0,
+				"smooth": 0.25,
+				"smooth_on": 1.0
+			},
+			"seed_int": 0,
+			"shortdesc": "Surface Maps",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "vines",
+					"from_port": 4,
+					"to": "masks",
+					"to_port": 0
+				},
+				{
+					"from": "vines",
+					"from_port": 4,
+					"to": "masks",
+					"to_port": 1
+				},
+				{
+					"from": "vines",
+					"from_port": 4,
+					"to": "colour",
+					"to_port": 2
+				},
+				{
+					"from": "vines",
+					"from_port": 2,
+					"to": "colour",
+					"to_port": 0
+				},
+				{
+					"from": "masks",
+					"from_port": 0,
+					"to": "colour",
+					"to_port": 3
+				},
+				{
+					"from": "masks",
+					"from_port": 1,
+					"to": "colour",
+					"to_port": 4
+				},
+				{
+					"from": "masks",
+					"from_port": 2,
+					"to": "colour",
+					"to_port": 5
+				},
+				{
+					"from": "masks",
+					"from_port": 3,
+					"to": "colour",
+					"to_port": 6
+				},
+				{
+					"from": "vines",
+					"from_port": 2,
+					"to": "grain_mix",
+					"to_port": 0
+				},
+				{
+					"from": "vines",
+					"from_port": 6,
+					"to": "grain_mix",
+					"to_port": 1
+				},
+				{
+					"from": "grain_mix",
+					"from_port": 0,
+					"to": "colour",
+					"to_port": 1
+				},
+				{
+					"from": "colour",
+					"from_port": 0,
+					"to": "age_tint",
+					"to_port": 0
+				},
+				{
+					"from": "vines",
+					"from_port": 5,
+					"to": "age_tint",
+					"to_port": 1
+				},
+				{
+					"from": "age_tint",
+					"from_port": 0,
+					"to": "cross_hl",
+					"to_port": 0
+				},
+				{
+					"from": "vines",
+					"from_port": 7,
+					"to": "cross_hl",
+					"to_port": 1
+				},
+				{
+					"from": "vines",
+					"from_port": 6,
+					"to": "vine_rough",
+					"to_port": 0
+				},
+				{
+					"from": "vines",
+					"from_port": 5,
+					"to": "vine_rough",
+					"to_port": 1
+				},
+				{
+					"from": "vines",
+					"from_port": 1,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "cross_hl",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "vine_rough",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 2
+				},
+				{
+					"from": "vines",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 3
+				}
+			],
+			"label": "Vine Layer",
+			"longdesc": "The complete hanging-vines material as one layer: shape, colour, age tint, crossing highlight and roughness, all inside. Four outputs in the layer order: Height, Colour, Roughness, Opacity. Use it on its own as a cutout (Height to Surface Maps, Opacity to the export) or wire the four outputs to the Top inputs of Lay Over to put the vines on another surface. Open the node to change how it is built.",
+			"name": "vine_layer",
+			"node_position": {
+				"x": 744.628051757813,
+				"y": 199.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -400.0,
+						"y": 0.0
+					},
+					"parameters": {},
+					"ports": [],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 1460.0,
+						"y": 0.0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Height of the vines, 0 outside them (rounded stems, crossings, grain relief)",
+							"name": "out0",
+							"shortdesc": "Height",
+							"type": "f"
+						},
+						{
+							"longdesc": "Finished vine colour",
+							"name": "out1",
+							"shortdesc": "Colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Vine roughness",
+							"name": "out2",
+							"shortdesc": "Roughness",
+							"type": "f"
+						},
+						{
+							"longdesc": "Shape of the vines: white on a vine, black elsewhere (the cutout mask, or the Top opacity of Lay Over)",
+							"name": "out3",
+							"shortdesc": "Opacity",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 300.0,
+						"y": -560.0
+					},
+					"parameters": {
+						"a_hue": 0.03,
+						"a_old": 1.0,
+						"a_sat": 0.9,
+						"a_strength": 1.0,
+						"a_val": 1.1,
+						"a_young": 0.12,
+						"bangfall": 0.36,
+						"bangle": 1.0,
+						"bclump": 0.0,
+						"bcount": 3.2,
+						"bdroop": 0.23,
+						"bend": 1.0,
+						"bfall": 0.38,
+						"bfan": 0.75,
+						"blen": 0.58,
+						"blend": 0.3,
+						"bmin": 0.004,
+						"bshort": 0.76,
+						"bstart": 0.0,
+						"bthick": 0.94,
+						"bvar": 0.28,
+						"bwob": 0.96,
+						"c_crev_col": {
+							"a": 1.0,
+							"b": 0.0399999991059303,
+							"g": 0.0700000002980232,
+							"r": 0.140000000596046,
+							"type": "Color"
+						},
+						"c_crev_str": 0.8,
+						"c_edge_ramp": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 1.0,
+									"pos": 0.0,
+									"r": 1.0
+								},
+								{
+									"a": 1.0,
+									"b": 0.490000009536743,
+									"g": 0.810000002384186,
+									"pos": 1.0,
+									"r": 1.0
+								}
+							],
+							"type": "Gradient"
+						},
+						"c_edge_str": 0.08,
+						"c_gap_col": {
+							"a": 1.0,
+							"b": 0.025000000372529,
+							"g": 0.0450000017881393,
+							"r": 0.0900000035762787,
+							"type": "Color"
+						},
+						"c_gap_str": 0.85,
+						"c_grain": 0.8,
+						"c_hue_ramp": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1.0,
+									"b": 0.0900000035762787,
+									"g": 0.180000007152557,
+									"pos": 0.0,
+									"r": 0.5
+								},
+								{
+									"a": 1.0,
+									"b": 0.159999996423721,
+									"g": 0.449999988079071,
+									"pos": 0.5,
+									"r": 0.860000014305115
+								},
+								{
+									"a": 1.0,
+									"b": 0.319999992847443,
+									"g": 0.720000028610229,
+									"pos": 1.0,
+									"r": 0.959999978542328
+								}
+							],
+							"type": "Gradient"
+						},
+						"c_hue_str": 0.0,
+						"c_outline_col": {
+							"a": 1.0,
+							"b": 0.0599999986588955,
+							"g": 0.100000001490116,
+							"r": 0.219999998807907,
+							"type": "Color"
+						},
+						"c_outline_str": 0.23,
+						"c_plank_var": 0.4,
+						"c_ramp_high": 1.0,
+						"c_ramp_low": 0.0,
+						"c_wood_ramp": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1.0,
+									"b": 0.0217437744140625,
+									"g": 0.0348625183105469,
+									"pos": 0.0,
+									"r": 0.07421875
+								},
+								{
+									"a": 1.0,
+									"b": 0.084503173828125,
+									"g": 0.160048976540565,
+									"pos": 0.449999992664044,
+									"r": 0.27734375
+								},
+								{
+									"a": 1.0,
+									"b": 0.091949462890625,
+									"g": 0.310342967510223,
+									"pos": 0.850000014671913,
+									"r": 0.51171875
+								}
+							],
+							"type": "Gradient"
+						},
+						"count": 5.0,
+						"crise": 0.75,
+						"dfreq": 1.7,
+						"drift": 0.78,
+						"gdepth": 0.16,
+						"gscale": 0.88,
+						"gstretch": 2.9,
+						"h_full": 0.8,
+						"h_sat": 1.0,
+						"h_start": 0.0,
+						"h_strength": 1.0,
+						"h_val": 1.125,
+						"jit": 0.8,
+						"len": 0.75,
+						"lenvar": 0.41,
+						"levels": 3.0,
+						"m_angle": 135.0,
+						"m_crev_g": 0.25,
+						"m_crev_w": 6.0,
+						"m_edge_soft": 0.31,
+						"m_edge_thr": 0.93,
+						"m_gap_thr": 0.14,
+						"r_age": 0.0,
+						"r_base": 0.8,
+						"r_grain": 0.3,
+						"sec_age": 0.0,
+						"sec_colour": 0.0,
+						"sec_cross": 0.0,
+						"sec_dist": 0.0,
+						"sec_grain": 0.0,
+						"sec_off": 0.0,
+						"sec_rough": 0.0,
+						"sec_shade": 0.0,
+						"sec_vines": 0.0,
+						"sec_wander": 0.0,
+						"shadow": 0.6,
+						"taper": 0.8,
+						"thick": 0.78,
+						"tilev": true,
+						"wfreq": 2.5,
+						"wob": 0.8,
+						"wvar": 0.33,
+						"wvfreq": 4.5
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"column": true,
+							"label": "Vines",
+							"name": "sec_vines",
+							"type": "section"
+						},
+						{
+							"label": "Vines",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "count"
+								}
+							],
+							"longdesc": "Number of hanging vines across the texture (tiles horizontally)",
+							"name": "count",
+							"shortdesc": "Vines",
+							"type": "linked_control"
+						},
+						{
+							"label": "Tile vertically",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "tilev"
+								}
+							],
+							"longdesc": "Every vine runs the full height with the same width and wraps seamlessly top to bottom; offshoots wrap around the bottom edge. Length, length variation and the main taper are ignored.",
+							"name": "tilev",
+							"shortdesc": "Tile vertically",
+							"type": "linked_control"
+						},
+						{
+							"label": "Length",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "len"
+								}
+							],
+							"longdesc": "Average vine length as a fraction of the texture height",
+							"name": "len",
+							"shortdesc": "Length",
+							"type": "linked_control"
+						},
+						{
+							"label": "Length variation",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "lenvar"
+								}
+							],
+							"longdesc": "How much the vine lengths differ",
+							"name": "lenvar",
+							"shortdesc": "Length variation",
+							"type": "linked_control"
+						},
+						{
+							"label": "Thickness",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "thick"
+								}
+							],
+							"longdesc": "Thickness of the vines at the top",
+							"name": "thick",
+							"shortdesc": "Thickness",
+							"type": "linked_control"
+						},
+						{
+							"label": "Taper",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "taper"
+								}
+							],
+							"longdesc": "How much every vine and offshoot thins towards its tip (1 = a sharp point)",
+							"name": "taper",
+							"shortdesc": "Taper",
+							"type": "linked_control"
+						},
+						{
+							"label": "Width variation",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "wvar"
+								}
+							],
+							"longdesc": "Uneven thickness along vines and offshoots: gentle swellings and thinner stretches (0 = perfectly even)",
+							"name": "wvar",
+							"shortdesc": "Width variation",
+							"type": "linked_control"
+						},
+						{
+							"label": "Variation count",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "wvfreq"
+								}
+							],
+							"longdesc": "How many swellings fit along a full-height vine; offshoots get the same spacing",
+							"name": "wvfreq",
+							"shortdesc": "Variation count",
+							"type": "linked_control"
+						},
+						{
+							"label": "Spread",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "jit"
+								}
+							],
+							"longdesc": "Random sideways position of each vine (0 = evenly spaced)",
+							"name": "jit",
+							"shortdesc": "Spread",
+							"type": "linked_control"
+						},
+						{
+							"label": "Wandering",
+							"name": "sec_wander",
+							"type": "section"
+						},
+						{
+							"label": "Wobble",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "wob"
+								}
+							],
+							"longdesc": "Small wiggles along vines and offshoots",
+							"name": "wob",
+							"shortdesc": "Wobble",
+							"type": "linked_control"
+						},
+						{
+							"label": "Wobble frequency",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "wfreq"
+								}
+							],
+							"longdesc": "How often the small wiggles change direction",
+							"name": "wfreq",
+							"shortdesc": "Wobble frequency",
+							"type": "linked_control"
+						},
+						{
+							"label": "Wander",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "drift"
+								}
+							],
+							"longdesc": "Large, slow wandering so paths do not run straight",
+							"name": "drift",
+							"shortdesc": "Wander",
+							"type": "linked_control"
+						},
+						{
+							"label": "Wander scale",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "dfreq"
+								}
+							],
+							"longdesc": "How quickly the wandering changes (low = long lazy curves, high = frequent turns)",
+							"name": "dfreq",
+							"shortdesc": "Wander scale",
+							"type": "linked_control"
+						},
+						{
+							"label": "Grain",
+							"name": "sec_grain",
+							"type": "section"
+						},
+						{
+							"label": "Grain fineness",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "gscale"
+								}
+							],
+							"longdesc": "Size of the speckles in the Grain output (0 = coarse blotches, 1 = fine specks)",
+							"name": "gscale",
+							"shortdesc": "Grain fineness",
+							"type": "linked_control"
+						},
+						{
+							"label": "Grain stretch",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "gstretch"
+								}
+							],
+							"longdesc": "How much the grain is drawn out along the vine (1 = round speckles, higher = streaks running lengthwise)",
+							"name": "gstretch",
+							"shortdesc": "Grain stretch",
+							"type": "linked_control"
+						},
+						{
+							"label": "Grain depth",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "gdepth"
+								}
+							],
+							"longdesc": "How strongly the grain is pressed into the Height output, so it shows in the normals as fibres and furrows (0 = smooth surface). The Colour height is not changed.",
+							"name": "gdepth",
+							"shortdesc": "Grain depth",
+							"type": "linked_control"
+						},
+						{
+							"column": true,
+							"label": "Offshoots",
+							"name": "sec_off",
+							"type": "section"
+						},
+						{
+							"label": "Levels",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "levels"
+								}
+							],
+							"longdesc": "How many generations of offshoots (1 = offshoots of the vines, 3 = offshoots of offshoots of offshoots)",
+							"name": "levels",
+							"shortdesc": "Levels",
+							"type": "linked_control"
+						},
+						{
+							"label": "Offshoots",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "bcount"
+								}
+							],
+							"longdesc": "Average offshoots per vine; fractions work (2.6 = mostly 3, sometimes 2)",
+							"name": "bcount",
+							"shortdesc": "Offshoots",
+							"type": "linked_control"
+						},
+						{
+							"label": "Fewer per level",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "bfall"
+								}
+							],
+							"longdesc": "How the number of offshoots drops on each level below the vines (1 = same number everywhere)",
+							"name": "bfall",
+							"shortdesc": "Fewer per level",
+							"type": "linked_control"
+						},
+						{
+							"label": "Length ratio",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "blen"
+								}
+							],
+							"longdesc": "Offshoot length relative to the path it grows from; cascades down the levels",
+							"name": "blen",
+							"shortdesc": "Length ratio",
+							"type": "linked_control"
+						},
+						{
+							"label": "Thickness ratio",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "bthick"
+								}
+							],
+							"longdesc": "Offshoot thickness relative to the path where it starts (never thicker than that spot)",
+							"name": "bthick",
+							"shortdesc": "Thickness ratio",
+							"type": "linked_control"
+						},
+						{
+							"label": "Angle",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "bangle"
+								}
+							],
+							"longdesc": "How far offshoots leave their parent sideways (0 = almost parallel, 1 = nearly horizontal)",
+							"name": "bangle",
+							"shortdesc": "Angle",
+							"type": "linked_control"
+						},
+						{
+							"label": "Shorter near the tip",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "bshort"
+								}
+							],
+							"longdesc": "Offshoots that start closer to the tip of a parent are shorter (does not apply to vines that tile vertically)",
+							"name": "bshort",
+							"shortdesc": "Shorter near the tip",
+							"type": "linked_control"
+						},
+						{
+							"label": "Fan spread",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "bfan"
+								}
+							],
+							"longdesc": "How randomly offshoots fan out in different directions (0 = all leave at the same angle, 1 = a loose bouquet)",
+							"name": "bfan",
+							"shortdesc": "Fan spread",
+							"type": "linked_control"
+						},
+						{
+							"label": "Angle per level",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "bangfall"
+								}
+							],
+							"longdesc": "Angle of deeper offshoots relative to the level above (lower = nested offshoots follow their parent more closely)",
+							"name": "bangfall",
+							"shortdesc": "Angle per level",
+							"type": "linked_control"
+						},
+						{
+							"label": "Wobble ratio",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "bwob"
+								}
+							],
+							"longdesc": "Offshoot wobble and wander relative to the vines",
+							"name": "bwob",
+							"shortdesc": "Wobble ratio",
+							"type": "linked_control"
+						},
+						{
+							"label": "Droop",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "bdroop"
+								}
+							],
+							"longdesc": "How strongly offshoots bend down over their length",
+							"name": "bdroop",
+							"shortdesc": "Droop",
+							"type": "linked_control"
+						},
+						{
+							"label": "Minimum thickness",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "bmin"
+								}
+							],
+							"longdesc": "Thinnest an offshoot may get, so deep levels stay vines and not strings",
+							"name": "bmin",
+							"shortdesc": "Minimum thickness",
+							"type": "linked_control"
+						},
+						{
+							"label": "Offshoot placement",
+							"name": "sec_dist",
+							"type": "section"
+						},
+						{
+							"label": "Start",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "bstart"
+								}
+							],
+							"longdesc": "Where along its parent the first offshoot may start (0 = at the top)",
+							"name": "bstart",
+							"shortdesc": "Start",
+							"type": "linked_control"
+						},
+						{
+							"label": "End",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "bend"
+								}
+							],
+							"longdesc": "Where along its parent the last offshoot may start (1 = at the tip)",
+							"name": "bend",
+							"shortdesc": "End",
+							"type": "linked_control"
+						},
+						{
+							"label": "Clumping",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "bclump"
+								}
+							],
+							"longdesc": "0 = offshoots spaced evenly and alternating sides, 1 = bunched together in one spot on random sides",
+							"name": "bclump",
+							"shortdesc": "Clumping",
+							"type": "linked_control"
+						},
+						{
+							"label": "Size variation",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "bvar"
+								}
+							],
+							"longdesc": "Random age difference: younger offshoots are shorter and thinner",
+							"name": "bvar",
+							"shortdesc": "Size variation",
+							"type": "linked_control"
+						},
+						{
+							"label": "Blend",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "blend"
+								}
+							],
+							"longdesc": "How smoothly paths merge where they join or cross (0 = tight, 1 = thick fillets)",
+							"name": "blend",
+							"shortdesc": "Blend",
+							"type": "linked_control"
+						},
+						{
+							"label": "Contact shadow",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "shadow"
+								}
+							],
+							"longdesc": "Darkening of the colour on the lower vine right beside a vine that crosses over it (colour only; does not change the normals)",
+							"name": "shadow",
+							"shortdesc": "Contact shadow",
+							"type": "linked_control"
+						},
+						{
+							"label": "Crossing rise",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "crise"
+								}
+							],
+							"longdesc": "How high a vine climbs where it crosses over another one, in the Height output (normals): 1 = fully over the top of the vine underneath, lower = partly sunk into it, with less shading on the way up and down. Colour and the Rise output are not changed.",
+							"name": "crise",
+							"shortdesc": "Crossing rise",
+							"type": "linked_control"
+						},
+						{
+							"column": true,
+							"label": "Colour",
+							"name": "sec_colour",
+							"type": "section"
+						},
+						{
+							"label": "Wood ramp",
+							"linked_widgets": [
+								{
+									"node": "colour",
+									"widget": "wood_ramp"
+								}
+							],
+							"longdesc": "Colours from the height (gaps to ridges)",
+							"name": "c_wood_ramp",
+							"shortdesc": "Wood ramp",
+							"type": "linked_control"
+						},
+						{
+							"label": "Ramp: height low",
+							"linked_widgets": [
+								{
+									"node": "colour",
+									"widget": "ramp_low"
+								}
+							],
+							"longdesc": "Height value that maps to the START of the wood ramp (raise it if the dark end of the ramp never shows)",
+							"name": "c_ramp_low",
+							"shortdesc": "Ramp: height low",
+							"type": "linked_control"
+						},
+						{
+							"label": "Ramp: height high",
+							"linked_widgets": [
+								{
+									"node": "colour",
+									"widget": "ramp_high"
+								}
+							],
+							"longdesc": "Height value that maps to the END of the wood ramp (lower it if the light end never shows)",
+							"name": "c_ramp_high",
+							"shortdesc": "Ramp: height high",
+							"type": "linked_control"
+						},
+						{
+							"label": "Hue ramp",
+							"linked_widgets": [
+								{
+									"node": "colour",
+									"widget": "hue_ramp"
+								}
+							],
+							"longdesc": "Hue shift along the fibres",
+							"name": "c_hue_ramp",
+							"shortdesc": "Hue ramp",
+							"type": "linked_control"
+						},
+						{
+							"label": "Hue strength",
+							"linked_widgets": [
+								{
+									"node": "colour",
+									"widget": "hue_str"
+								}
+							],
+							"longdesc": "How much the fibre hue ramp shows",
+							"name": "c_hue_str",
+							"shortdesc": "Hue strength",
+							"type": "linked_control"
+						},
+						{
+							"label": "Tile variety",
+							"linked_widgets": [
+								{
+									"node": "colour",
+									"widget": "plank_var"
+								}
+							],
+							"longdesc": "Brightness difference between planks",
+							"name": "c_plank_var",
+							"shortdesc": "Tile variety",
+							"type": "linked_control"
+						},
+						{
+							"label": "Edge ramp",
+							"linked_widgets": [
+								{
+									"node": "colour",
+									"widget": "edge_ramp"
+								}
+							],
+							"longdesc": "Colours of the lit edges",
+							"name": "c_edge_ramp",
+							"shortdesc": "Edge ramp",
+							"type": "linked_control"
+						},
+						{
+							"label": "Edge strength",
+							"linked_widgets": [
+								{
+									"node": "colour",
+									"widget": "edge_str"
+								}
+							],
+							"longdesc": "Opacity of the edge glow",
+							"name": "c_edge_str",
+							"shortdesc": "Edge strength",
+							"type": "linked_control"
+						},
+						{
+							"label": "Outline col.",
+							"linked_widgets": [
+								{
+									"node": "colour",
+									"widget": "outline_col"
+								}
+							],
+							"longdesc": "Colour of the outline on the unlit edges",
+							"name": "c_outline_col",
+							"shortdesc": "Outline col.",
+							"type": "linked_control"
+						},
+						{
+							"label": "Outline str.",
+							"linked_widgets": [
+								{
+									"node": "colour",
+									"widget": "outline_str"
+								}
+							],
+							"longdesc": "Opacity of the outline",
+							"name": "c_outline_str",
+							"shortdesc": "Outline str.",
+							"type": "linked_control"
+						},
+						{
+							"label": "Crevice col.",
+							"linked_widgets": [
+								{
+									"node": "colour",
+									"widget": "crev_col"
+								}
+							],
+							"longdesc": "Colour of the crevice darkening",
+							"name": "c_crev_col",
+							"shortdesc": "Crevice col.",
+							"type": "linked_control"
+						},
+						{
+							"label": "Crevice str.",
+							"linked_widgets": [
+								{
+									"node": "colour",
+									"widget": "crev_str"
+								}
+							],
+							"longdesc": "Opacity of the crevice darkening",
+							"name": "c_crev_str",
+							"shortdesc": "Crevice str.",
+							"type": "linked_control"
+						},
+						{
+							"label": "Gap colour",
+							"linked_widgets": [
+								{
+									"node": "colour",
+									"widget": "gap_col"
+								}
+							],
+							"longdesc": "Colour in the deepest gaps",
+							"name": "c_gap_col",
+							"shortdesc": "Gap colour",
+							"type": "linked_control"
+						},
+						{
+							"label": "Gap darkness",
+							"linked_widgets": [
+								{
+									"node": "colour",
+									"widget": "gap_str"
+								}
+							],
+							"longdesc": "Opacity of the gap colour",
+							"name": "c_gap_str",
+							"shortdesc": "Gap darkness",
+							"type": "linked_control"
+						},
+						{
+							"label": "Grain in colour",
+							"linked_widgets": [
+								{
+									"node": "grain_mix",
+									"widget": "amount1"
+								}
+							],
+							"longdesc": "How much of the per-vine colour variation comes from the grain (0 = each vine one flat shade, 1 = all grain)",
+							"name": "c_grain",
+							"shortdesc": "Grain in colour",
+							"type": "linked_control"
+						},
+						{
+							"label": "Shading masks",
+							"name": "sec_shade",
+							"type": "section"
+						},
+						{
+							"label": "Light angle",
+							"linked_widgets": [
+								{
+									"node": "masks",
+									"widget": "angle"
+								}
+							],
+							"longdesc": "Direction of the painted light (degrees)",
+							"name": "m_angle",
+							"shortdesc": "Light angle",
+							"type": "linked_control"
+						},
+						{
+							"label": "Edge thresh",
+							"linked_widgets": [
+								{
+									"node": "masks",
+									"widget": "edge_thr"
+								}
+							],
+							"longdesc": "Curvature above which an edge glows",
+							"name": "m_edge_thr",
+							"shortdesc": "Edge thresh",
+							"type": "linked_control"
+						},
+						{
+							"label": "Edge softness",
+							"linked_widgets": [
+								{
+									"node": "masks",
+									"widget": "edge_soft"
+								}
+							],
+							"longdesc": "Width of the transition",
+							"name": "m_edge_soft",
+							"shortdesc": "Edge softness",
+							"type": "linked_control"
+						},
+						{
+							"label": "Crevice width",
+							"linked_widgets": [
+								{
+									"node": "masks",
+									"widget": "crev_w"
+								}
+							],
+							"longdesc": "Blur of the cavity map: wider = darkening reaches further from a recess",
+							"name": "m_crev_w",
+							"shortdesc": "Crevice width",
+							"type": "linked_control"
+						},
+						{
+							"label": "Crevice divisor",
+							"linked_widgets": [
+								{
+									"node": "masks",
+									"widget": "crev_g"
+								}
+							],
+							"longdesc": "Lower = stronger crevice mask",
+							"name": "m_crev_g",
+							"shortdesc": "Crevice divisor",
+							"type": "linked_control"
+						},
+						{
+							"label": "Gap thresh",
+							"linked_widgets": [
+								{
+									"node": "masks",
+									"widget": "gap_thr"
+								}
+							],
+							"longdesc": "Height below which a point counts as gap",
+							"name": "m_gap_thr",
+							"shortdesc": "Gap thresh",
+							"type": "linked_control"
+						},
+						{
+							"column": true,
+							"label": "Age tint (young growth)",
+							"name": "sec_age",
+							"type": "section"
+						},
+						{
+							"label": "Strength",
+							"linked_widgets": [
+								{
+									"node": "age_tint",
+									"widget": "strength"
+								}
+							],
+							"longdesc": "How strongly young growth takes the young colour (0 = everything keeps its colour)",
+							"name": "a_strength",
+							"shortdesc": "Strength",
+							"type": "linked_control"
+						},
+						{
+							"label": "Young brightness",
+							"linked_widgets": [
+								{
+									"node": "age_tint",
+									"widget": "val"
+								}
+							],
+							"longdesc": "Brightness of young growth relative to old growth (1 = the same)",
+							"name": "a_val",
+							"shortdesc": "Young brightness",
+							"type": "linked_control"
+						},
+						{
+							"label": "Young saturation",
+							"linked_widgets": [
+								{
+									"node": "age_tint",
+									"widget": "sat"
+								}
+							],
+							"longdesc": "Colour strength of young growth relative to old growth (1 = the same)",
+							"name": "a_sat",
+							"shortdesc": "Young saturation",
+							"type": "linked_control"
+						},
+						{
+							"label": "Young hue shift",
+							"linked_widgets": [
+								{
+									"node": "age_tint",
+									"widget": "hue"
+								}
+							],
+							"longdesc": "Shifts the hue of young growth away from old growth (0 = the same hue; small values are enough)",
+							"name": "a_hue",
+							"shortdesc": "Young hue shift",
+							"type": "linked_control"
+						},
+						{
+							"label": "Fully young below",
+							"linked_widgets": [
+								{
+									"node": "age_tint",
+									"widget": "young"
+								}
+							],
+							"longdesc": "Growth younger than this gets the full young colour (0 = only the very tips)",
+							"name": "a_young",
+							"shortdesc": "Fully young below",
+							"type": "linked_control"
+						},
+						{
+							"label": "Fully old above",
+							"linked_widgets": [
+								{
+									"node": "age_tint",
+									"widget": "old"
+								}
+							],
+							"longdesc": "Growth older than this keeps its colour (lower it to keep more of each offshoot unchanged)",
+							"name": "a_old",
+							"shortdesc": "Fully old above",
+							"type": "linked_control"
+						},
+						{
+							"label": "Crossing highlight",
+							"name": "sec_cross",
+							"type": "section"
+						},
+						{
+							"label": "Strength",
+							"linked_widgets": [
+								{
+									"node": "cross_hl",
+									"widget": "strength"
+								}
+							],
+							"longdesc": "How strongly the crossing stretch takes the highlight (0 = off)",
+							"name": "h_strength",
+							"shortdesc": "Strength",
+							"type": "linked_control"
+						},
+						{
+							"label": "Brightness",
+							"linked_widgets": [
+								{
+									"node": "cross_hl",
+									"widget": "val"
+								}
+							],
+							"longdesc": "Brightness of the raised stretch relative to the rest of the vine (1 = the same)",
+							"name": "h_val",
+							"shortdesc": "Brightness",
+							"type": "linked_control"
+						},
+						{
+							"label": "Saturation",
+							"linked_widgets": [
+								{
+									"node": "cross_hl",
+									"widget": "sat"
+								}
+							],
+							"longdesc": "Colour strength of the raised stretch relative to the rest of the vine (1 = the same)",
+							"name": "h_sat",
+							"shortdesc": "Saturation",
+							"type": "linked_control"
+						},
+						{
+							"label": "Starts at",
+							"linked_widgets": [
+								{
+									"node": "cross_hl",
+									"widget": "start"
+								}
+							],
+							"longdesc": "Rise below this gets no highlight (raise it to shorten the fade before and after the crossing)",
+							"name": "h_start",
+							"shortdesc": "Starts at",
+							"type": "linked_control"
+						},
+						{
+							"label": "Full at",
+							"linked_widgets": [
+								{
+									"node": "cross_hl",
+									"widget": "full"
+								}
+							],
+							"longdesc": "Rise above this gets the full highlight (lower it for a wider fully lit stretch)",
+							"name": "h_full",
+							"shortdesc": "Full at",
+							"type": "linked_control"
+						},
+						{
+							"label": "Roughness",
+							"name": "sec_rough",
+							"type": "section"
+						},
+						{
+							"label": "Roughness",
+							"linked_widgets": [
+								{
+									"node": "vine_rough",
+									"widget": "base"
+								}
+							],
+							"longdesc": "Roughness of old, plain vine surface (0 = glossy, 1 = matte)",
+							"name": "r_base",
+							"shortdesc": "Roughness",
+							"type": "linked_control"
+						},
+						{
+							"label": "Grain amount",
+							"linked_widgets": [
+								{
+									"node": "vine_rough",
+									"widget": "grain"
+								}
+							],
+							"longdesc": "How much the grain varies the roughness: fibres become alternately rougher and smoother around the base value (0 = off)",
+							"name": "r_grain",
+							"shortdesc": "Grain amount",
+							"type": "linked_control"
+						},
+						{
+							"label": "Young smoothness",
+							"linked_widgets": [
+								{
+									"node": "vine_rough",
+									"widget": "age"
+								}
+							],
+							"longdesc": "How much smoother young growth is than old growth: tips and fresh offshoots get glossier (0 = off)",
+							"name": "r_age",
+							"shortdesc": "Young smoothness",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"connections": [
+						{
+							"from": "vines",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "vines",
+							"from_port": 1,
+							"to": "gen_outputs",
+							"to_port": 1
+						},
+						{
+							"from": "vines",
+							"from_port": 2,
+							"to": "gen_outputs",
+							"to_port": 2
+						},
+						{
+							"from": "vines",
+							"from_port": 3,
+							"to": "gen_outputs",
+							"to_port": 3
+						},
+						{
+							"from": "vines",
+							"from_port": 4,
+							"to": "gen_outputs",
+							"to_port": 4
+						},
+						{
+							"from": "vines",
+							"from_port": 5,
+							"to": "gen_outputs",
+							"to_port": 5
+						},
+						{
+							"from": "vines",
+							"from_port": 6,
+							"to": "gen_outputs",
+							"to_port": 6
+						},
+						{
+							"from": "vines",
+							"from_port": 7,
+							"to": "gen_outputs",
+							"to_port": 7
+						}
+					],
+					"label": "Vine Strands",
+					"longdesc": "Hanging vines as a cutout shape: Opacity, rounded Height, a random per path, and the side position. Every path (vine, offshoot, offshoot of an offshoot) follows the same rule: a wandering and wobbling curve that tapers, with its own offshoots growing from it, smaller at each level, never thicker than the spot they start from. Vines sit on jittered columns so the texture tiles horizontally; Tile vertically makes it tile vertically as well. Custom GLSL; change the node seed for another arrangement.",
+					"name": "vines",
+					"node_position": {
+						"x": 0.0,
+						"y": 0.0
+					},
+					"nodes": [
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -260.0,
+								"y": 0.0
+							},
+							"parameters": {},
+							"ports": [],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 300.0,
+								"y": 0.0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "",
+									"name": "out0",
+									"shortdesc": "Opacity",
+									"type": "f"
+								},
+								{
+									"longdesc": "",
+									"name": "out1",
+									"shortdesc": "Height",
+									"type": "f"
+								},
+								{
+									"longdesc": "",
+									"name": "out2",
+									"shortdesc": "Strand random",
+									"type": "f"
+								},
+								{
+									"longdesc": "",
+									"name": "out3",
+									"shortdesc": "Side",
+									"type": "f"
+								},
+								{
+									"longdesc": "",
+									"name": "out4",
+									"shortdesc": "Colour height",
+									"type": "f"
+								},
+								{
+									"longdesc": "",
+									"name": "out5",
+									"shortdesc": "Age",
+									"type": "f"
+								},
+								{
+									"longdesc": "",
+									"name": "out6",
+									"shortdesc": "Grain",
+									"type": "f"
+								},
+								{
+									"longdesc": "",
+									"name": "out7",
+									"shortdesc": "Rise",
+									"type": "f"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 0.0,
+								"y": -300.0
+							},
+							"parameters": {
+								"bangfall": 0.36,
+								"bangle": 1.0,
+								"bclump": 0.0,
+								"bcount": 3.2,
+								"bdroop": 0.23,
+								"bend": 1.0,
+								"bfall": 0.38,
+								"bfan": 0.75,
+								"blen": 0.58,
+								"blend": 0.3,
+								"bmin": 0.004,
+								"bshort": 0.76,
+								"bstart": 0.0,
+								"bthick": 0.94,
+								"bvar": 0.28,
+								"bwob": 0.96,
+								"count": 5.0,
+								"crise": 0.75,
+								"dfreq": 1.7,
+								"drift": 0.78,
+								"gdepth": 0.16,
+								"gscale": 0.88,
+								"gstretch": 2.9,
+								"jit": 0.8,
+								"len": 0.75,
+								"lenvar": 0.41,
+								"levels": 3.0,
+								"sec_dist": 0.0,
+								"sec_grain": 0.0,
+								"sec_off": 0.0,
+								"sec_vines": 0.0,
+								"sec_wander": 0.0,
+								"shadow": 0.6,
+								"taper": 0.8,
+								"thick": 0.78,
+								"tilev": true,
+								"wfreq": 2.5,
+								"wob": 0.8,
+								"wvar": 0.33,
+								"wvfreq": 4.5
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Vines",
+									"name": "sec_vines",
+									"type": "section"
+								},
+								{
+									"label": "Vines",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "count"
+										}
+									],
+									"longdesc": "Number of hanging vines across the texture (tiles horizontally)",
+									"name": "count",
+									"shortdesc": "Vines",
+									"type": "linked_control"
+								},
+								{
+									"label": "Tile vertically",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "tilev"
+										}
+									],
+									"longdesc": "Every vine runs the full height with the same width and wraps seamlessly top to bottom; offshoots wrap around the bottom edge. Length, length variation and the main taper are ignored.",
+									"name": "tilev",
+									"shortdesc": "Tile vertically",
+									"type": "linked_control"
+								},
+								{
+									"label": "Length",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "len"
+										}
+									],
+									"longdesc": "Average vine length as a fraction of the texture height",
+									"name": "len",
+									"shortdesc": "Length",
+									"type": "linked_control"
+								},
+								{
+									"label": "Length variation",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "lenvar"
+										}
+									],
+									"longdesc": "How much the vine lengths differ",
+									"name": "lenvar",
+									"shortdesc": "Length variation",
+									"type": "linked_control"
+								},
+								{
+									"label": "Thickness",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "thick"
+										}
+									],
+									"longdesc": "Thickness of the vines at the top",
+									"name": "thick",
+									"shortdesc": "Thickness",
+									"type": "linked_control"
+								},
+								{
+									"label": "Taper",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "taper"
+										}
+									],
+									"longdesc": "How much every vine and offshoot thins towards its tip (1 = a sharp point)",
+									"name": "taper",
+									"shortdesc": "Taper",
+									"type": "linked_control"
+								},
+								{
+									"label": "Width variation",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "wvar"
+										}
+									],
+									"longdesc": "Uneven thickness along vines and offshoots: gentle swellings and thinner stretches (0 = perfectly even)",
+									"name": "wvar",
+									"shortdesc": "Width variation",
+									"type": "linked_control"
+								},
+								{
+									"label": "Variation count",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "wvfreq"
+										}
+									],
+									"longdesc": "How many swellings fit along a full-height vine; offshoots get the same spacing",
+									"name": "wvfreq",
+									"shortdesc": "Variation count",
+									"type": "linked_control"
+								},
+								{
+									"label": "Spread",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "jit"
+										}
+									],
+									"longdesc": "Random sideways position of each vine (0 = evenly spaced)",
+									"name": "jit",
+									"shortdesc": "Spread",
+									"type": "linked_control"
+								},
+								{
+									"label": "Wandering",
+									"name": "sec_wander",
+									"type": "section"
+								},
+								{
+									"label": "Wobble",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "wob"
+										}
+									],
+									"longdesc": "Small wiggles along vines and offshoots",
+									"name": "wob",
+									"shortdesc": "Wobble",
+									"type": "linked_control"
+								},
+								{
+									"label": "Wobble frequency",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "wfreq"
+										}
+									],
+									"longdesc": "How often the small wiggles change direction",
+									"name": "wfreq",
+									"shortdesc": "Wobble frequency",
+									"type": "linked_control"
+								},
+								{
+									"label": "Wander",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "drift"
+										}
+									],
+									"longdesc": "Large, slow wandering so paths do not run straight",
+									"name": "drift",
+									"shortdesc": "Wander",
+									"type": "linked_control"
+								},
+								{
+									"label": "Wander scale",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "dfreq"
+										}
+									],
+									"longdesc": "How quickly the wandering changes (low = long lazy curves, high = frequent turns)",
+									"name": "dfreq",
+									"shortdesc": "Wander scale",
+									"type": "linked_control"
+								},
+								{
+									"label": "Offshoots",
+									"name": "sec_off",
+									"type": "section"
+								},
+								{
+									"label": "Levels",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "levels"
+										}
+									],
+									"longdesc": "How many generations of offshoots (1 = offshoots of the vines, 3 = offshoots of offshoots of offshoots)",
+									"name": "levels",
+									"shortdesc": "Levels",
+									"type": "linked_control"
+								},
+								{
+									"label": "Offshoots",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "bcount"
+										}
+									],
+									"longdesc": "Average offshoots per vine; fractions work (2.6 = mostly 3, sometimes 2)",
+									"name": "bcount",
+									"shortdesc": "Offshoots",
+									"type": "linked_control"
+								},
+								{
+									"label": "Fewer per level",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "bfall"
+										}
+									],
+									"longdesc": "How the number of offshoots drops on each level below the vines (1 = same number everywhere)",
+									"name": "bfall",
+									"shortdesc": "Fewer per level",
+									"type": "linked_control"
+								},
+								{
+									"label": "Length ratio",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "blen"
+										}
+									],
+									"longdesc": "Offshoot length relative to the path it grows from; cascades down the levels",
+									"name": "blen",
+									"shortdesc": "Length ratio",
+									"type": "linked_control"
+								},
+								{
+									"label": "Thickness ratio",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "bthick"
+										}
+									],
+									"longdesc": "Offshoot thickness relative to the path where it starts (never thicker than that spot)",
+									"name": "bthick",
+									"shortdesc": "Thickness ratio",
+									"type": "linked_control"
+								},
+								{
+									"label": "Angle",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "bangle"
+										}
+									],
+									"longdesc": "How far offshoots leave their parent sideways (0 = almost parallel, 1 = nearly horizontal)",
+									"name": "bangle",
+									"shortdesc": "Angle",
+									"type": "linked_control"
+								},
+								{
+									"label": "Shorter near the tip",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "bshort"
+										}
+									],
+									"longdesc": "Offshoots that start closer to the tip of a parent are shorter (does not apply to vines that tile vertically)",
+									"name": "bshort",
+									"shortdesc": "Shorter near the tip",
+									"type": "linked_control"
+								},
+								{
+									"label": "Fan spread",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "bfan"
+										}
+									],
+									"longdesc": "How randomly offshoots fan out in different directions (0 = all leave at the same angle, 1 = a loose bouquet)",
+									"name": "bfan",
+									"shortdesc": "Fan spread",
+									"type": "linked_control"
+								},
+								{
+									"label": "Angle per level",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "bangfall"
+										}
+									],
+									"longdesc": "Angle of deeper offshoots relative to the level above (lower = nested offshoots follow their parent more closely)",
+									"name": "bangfall",
+									"shortdesc": "Angle per level",
+									"type": "linked_control"
+								},
+								{
+									"label": "Wobble ratio",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "bwob"
+										}
+									],
+									"longdesc": "Offshoot wobble and wander relative to the vines",
+									"name": "bwob",
+									"shortdesc": "Wobble ratio",
+									"type": "linked_control"
+								},
+								{
+									"label": "Droop",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "bdroop"
+										}
+									],
+									"longdesc": "How strongly offshoots bend down over their length",
+									"name": "bdroop",
+									"shortdesc": "Droop",
+									"type": "linked_control"
+								},
+								{
+									"label": "Minimum thickness",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "bmin"
+										}
+									],
+									"longdesc": "Thinnest an offshoot may get, so deep levels stay vines and not strings",
+									"name": "bmin",
+									"shortdesc": "Minimum thickness",
+									"type": "linked_control"
+								},
+								{
+									"label": "Grain",
+									"name": "sec_grain",
+									"type": "section"
+								},
+								{
+									"label": "Grain fineness",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "gscale"
+										}
+									],
+									"longdesc": "Size of the speckles in the Grain output (0 = coarse blotches, 1 = fine specks)",
+									"name": "gscale",
+									"shortdesc": "Grain fineness",
+									"type": "linked_control"
+								},
+								{
+									"label": "Grain stretch",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "gstretch"
+										}
+									],
+									"longdesc": "How much the grain is drawn out along the vine (1 = round speckles, higher = streaks running lengthwise)",
+									"name": "gstretch",
+									"shortdesc": "Grain stretch",
+									"type": "linked_control"
+								},
+								{
+									"label": "Grain depth",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "gdepth"
+										}
+									],
+									"longdesc": "How strongly the grain is pressed into the Height output, so it shows in the normals as fibres and furrows (0 = smooth surface). The Colour height is not changed.",
+									"name": "gdepth",
+									"shortdesc": "Grain depth",
+									"type": "linked_control"
+								},
+								{
+									"label": "Offshoot placement",
+									"name": "sec_dist",
+									"type": "section"
+								},
+								{
+									"label": "Start",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "bstart"
+										}
+									],
+									"longdesc": "Where along its parent the first offshoot may start (0 = at the top)",
+									"name": "bstart",
+									"shortdesc": "Start",
+									"type": "linked_control"
+								},
+								{
+									"label": "End",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "bend"
+										}
+									],
+									"longdesc": "Where along its parent the last offshoot may start (1 = at the tip)",
+									"name": "bend",
+									"shortdesc": "End",
+									"type": "linked_control"
+								},
+								{
+									"label": "Clumping",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "bclump"
+										}
+									],
+									"longdesc": "0 = offshoots spaced evenly and alternating sides, 1 = bunched together in one spot on random sides",
+									"name": "bclump",
+									"shortdesc": "Clumping",
+									"type": "linked_control"
+								},
+								{
+									"label": "Size variation",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "bvar"
+										}
+									],
+									"longdesc": "Random age difference: younger offshoots are shorter and thinner",
+									"name": "bvar",
+									"shortdesc": "Size variation",
+									"type": "linked_control"
+								},
+								{
+									"label": "Blend",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "blend"
+										}
+									],
+									"longdesc": "How smoothly paths merge where they join or cross (0 = tight, 1 = thick fillets)",
+									"name": "blend",
+									"shortdesc": "Blend",
+									"type": "linked_control"
+								},
+								{
+									"label": "Contact shadow",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "shadow"
+										}
+									],
+									"longdesc": "Darkening of the colour on the lower vine right beside a vine that crosses over it (colour only; does not change the normals)",
+									"name": "shadow",
+									"shortdesc": "Contact shadow",
+									"type": "linked_control"
+								},
+								{
+									"label": "Crossing rise",
+									"linked_widgets": [
+										{
+											"node": "vines",
+											"widget": "crise"
+										}
+									],
+									"longdesc": "How high a vine climbs where it crosses over another one, in the Height output (normals): 1 = fully over the top of the vine underneath, lower = partly sunk into it, with less shading on the way up and down. Colour and the Rise output are not changed.",
+									"name": "crise",
+									"shortdesc": "Crossing rise",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "vines",
+							"node_position": {
+								"x": 0.0,
+								"y": 0.0
+							},
+							"parameters": {
+								"bangfall": 0.36,
+								"bangle": 1.0,
+								"bclump": 0.0,
+								"bcount": 3.2,
+								"bdroop": 0.23,
+								"bend": 1.0,
+								"bfall": 0.38,
+								"bfan": 0.75,
+								"blen": 0.58,
+								"blend": 0.3,
+								"bmin": 0.004,
+								"bshort": 0.76,
+								"bstart": 0.0,
+								"bthick": 0.94,
+								"bvar": 0.28,
+								"bwob": 0.96,
+								"count": 5.0,
+								"crise": 0.75,
+								"dfreq": 1.7,
+								"drift": 0.78,
+								"gdepth": 0.16,
+								"gscale": 0.88,
+								"gstretch": 2.9,
+								"jit": 0.8,
+								"len": 0.75,
+								"lenvar": 0.41,
+								"levels": 3.0,
+								"shadow": 0.6,
+								"taper": 0.8,
+								"thick": 0.78,
+								"tilev": true,
+								"wfreq": 2.5,
+								"wob": 0.8,
+								"wvar": 0.33,
+								"wvfreq": 4.5
+							},
+							"seed_int": 0,
+							"shader_model": {
+								"code": "float $(name_uv)_c = 0.0; float $(name_uv)_a = 0.0; float $(name_uv)_g = 0.0; float $(name_uv)_gs = 0.0; float $(name_uv)_r = 0.0; vec4 $(name_uv)_v = vn_eval($uv, $count, $tilev, $len, $lenvar, $thick, $taper, $wvar, $wvfreq, $gscale, $gstretch, $jit, $wob, $wfreq, $drift, $dfreq, $levels, $bcount, $bfall, $blen, $bthick, $bangle, $bshort, $bfan, $bangfall, $bmin, $shadow, $crise, $bstart, $bend, $bclump, $bvar, $bdroop, $bwob, $blend, $seed); $(name_uv)_c = cC; $(name_uv)_a = cAge; $(name_uv)_g = cGr; $(name_uv)_gs = cGs; $(name_uv)_r = cRise;",
+								"global": "\nstruct VnP { vec2 o; float h0; float len; float w0; float tap; float a1; float a2; float f1; float f2; float p1; float p2; float p3; float p4; float drp; float rmp; float tile; float sa; float sb; vec2 q; float par; float pw; float draw; float lv; float ag0; float fw; float nseg; float key; };\nVnP g_L[96]; int g_cnt;\nfloat cAge; float cA; float cH; float cC; float cId; float cSide;\nfloat cGr; float cGs; float cRise; float g_gscale; float g_gstretch; float g_wvar; float g_wvfreq; float g_tile; float g_wref; float g_mrg; float g_ext; float g_K; float g_px; float g_km; float g_seed;\nfloat g_wob; float g_wfreq; float g_drift; float g_dfreq; float g_taper;\nfloat g_levels; float g_bcount; float g_bfall; float g_blen; float g_bthick; float g_bangle;\nfloat g_shadow; float g_bshort; float g_bfan; float g_bangfall; float g_bmin;\nfloat g_bstart; float g_bend; float g_bclump; float g_bvar; float g_bdroop; float g_bwob;\n\nfloat vn_hash(float k, float salt, float seed) {\n\treturn fract(sin(k * 127.1 + salt * 311.7 + seed * 74.7) * 43758.5453123);\n}\n// value noise; x repeats every perx cells when perx > 0\nfloat vn_gh(vec2 c, float perx, float salt) {\n\tif (perx > 0.5) c.x = mod(c.x, perx);\n\treturn fract(sin(dot(vec3(c, salt), vec3(127.1, 311.7, 74.7))) * 43758.5453123);\n}\nfloat vn_gn(vec2 p, float perx, float salt) {\n\tvec2 i = floor(p); vec2 f = fract(p);\n\tf = f * f * (3.0 - 2.0 * f);\n\treturn mix(mix(vn_gh(i, perx, salt), vn_gh(i + vec2(1.0, 0.0), perx, salt), f.x),\n\t\tmix(vn_gh(i + vec2(0.0, 1.0), perx, salt), vn_gh(i + vec2(1.0, 1.0), perx, salt), f.x), f.y);\n}\nfloat vn_h(float id, float prop) { return vn_hash(g_km, id * 12.0 + prop, g_seed); }\n\nvec2 vn_pos(VnP P, float s) {\n\tfloat h = P.h0 * (1.0 - P.drp * pow(max(s, 0.0), 1.6));\n\tvec2 dr = vec2(sin(h), cos(h));\n\tvec2 nn = vec2(cos(h), -sin(h));\n\tfloat rp = P.rmp > 0.5 ? smoothstep(0.0, 0.3, s) : 1.0;\n\tfloat off = P.a1 * (0.8 * sin(P.f1 * 6.2832 * s + P.p1) + 0.2 * sin(P.f1 * 12.5664 * s + P.p2))\n\t\t+ P.a2 * (0.8 * sin(P.f2 * 6.2832 * s + P.p3) + 0.2 * sin(P.f2 * 12.5664 * s + P.p4));\n\treturn P.o + P.len * s * dr + nn * off * rp;\n}\nfloat vn_w(VnP P, float s) {\n\tfloat n = 0.6 * sin(P.fw * 6.2832 * s + P.p2 * 1.7) + 0.4 * sin(P.fw * 12.5664 * s + P.p4 * 2.3);\n\tfloat v = 1.0 + g_wvar * 0.45 * n * (P.rmp > 0.5 ? smoothstep(0.0, 0.2, s) : 1.0);\n\treturn max(P.w0 * (1.0 - P.tap * pow(max(s, 0.0), 1.5)) * v, max(min(P.w0, g_bmin), 0.001));\n}\n\n// returns (normalised signed distance, width, position along path, side); dv = vector from the centreline to p\nvec4 vn_dist(VnP P, vec2 p, out vec2 dvo) {\n\tvec2 prev = vn_pos(P, P.sa);\n\tfloat best = 1e3; float bw = 0.001; float bside = 0.5; float snear = 0.0;\n\tvec2 bdv = vec2(0.0);\n\tfloat ns = P.nseg > 0.5 ? P.nseg : clamp(ceil(P.len * (P.sb - P.sa) * 100.0), 8.0, 108.0);\n\tfor (int j = 1; j <= 112; j++) {\n\t\tif (float(j) > ns) break;\n\t\tfloat sj = mix(P.sa, P.sb, float(j) / ns);\n\t\tvec2 cur = vn_pos(P, sj);\n\t\tvec2 ab = cur - prev;\n\t\tvec2 ap = p - prev;\n\t\tfloat hr = dot(ap, ab) / max(dot(ab, ab), 1e-8);\n\t\tif (j == 1 && P.par >= 0.0 && hr < 0.0) { prev = cur; continue; }\n\t\tfloat hh = clamp(hr, 0.0, 1.0);\n\t\tvec2 dv = ap - ab * hh;\n\t\tfloat d = length(dv);\n\t\tfloat sp = mix(P.sa, P.sb, (float(j - 1) + hh) / ns);\n\t\tfloat w = vn_w(P, sp);\n\t\tfloat sd = (d - w) / w;\n\t\tif (sd < best) {\n\t\t\tbest = sd; bw = w; snear = sp; bdv = dv;\n\t\t\tbside = clamp(0.5 + 0.5 * dot(dv, vec2(ab.y, -ab.x)) / max(length(ab), 1e-6) / w, 0.0, 1.0);\n\t\t}\n\t\tprev = cur;\n\t}\n\tdvo = bdv;\n\treturn vec4(best, bw, snear, bside);\n}\n\nfloat vn_sc(float pid, float id, float i, float n) {\n\tfloat jj = vn_h(id, 0.0) - 0.5;\n\t// each parent shifts its row of offshoots, so neighbours do not line up in bands\n\tfloat ph = pid < 0.5 ? fract(g_km * 0.618034 + vn_hash(1.0, 2.0, g_seed)) : vn_hash(g_km + 37.0, pid * 12.0 + 1.0, g_seed);\n\tfloat u = pid < 0.5 && g_tile > 0.5 ? fract((i + ph + jj * 0.5) / n) : clamp((i + 0.5 + (ph - 0.5) * 0.6 + jj * 0.4) / n, 0.0, 1.0);\n\tfloat c = vn_h(pid, 10.0) + jj * 0.15;\n\tu = clamp(mix(u, c, g_bclump * 0.9), 0.0, 1.0);\n\treturn mix(g_bstart, g_bend, u);\n}\n// offshoots alternate sides along their parent; clumping makes the side random\nfloat vn_side(float pid, float id, float i) {\n\tfloat r = vn_h(id, 1.0);\n\tif (r < g_bclump) return fract(r * 7.31) > 0.5 ? 1.0 : -1.0;\n\tfloat st = pid < 0.5 ? g_km : floor(vn_hash(g_km + 37.0, pid * 12.0 + 2.0, g_seed) * 2.0);\n\treturn mod(i + st, 2.0) < 0.5 ? 1.0 : -1.0;\n}\n\nVnP vn_child(VnP par, float parIdx, float id, float sc, float lvl, float dir) {\n\tfloat r1 = vn_h(id, 1.0); float r2 = vn_h(id, 2.0); float r3 = vn_h(id, 3.0);\n\tfloat r4 = vn_h(id, 4.0); float r5 = vn_h(id, 5.0); float r6 = vn_h(id, 6.0);\n\tfloat age = 1.0 - g_bvar * r3;\n\tfloat base = par.len * g_blen * (0.6 + 0.8 * r4) * age;\n\tfloat scmax = min(g_bend, par.tile > 0.5 ? 1.0 : (1.0 - 0.05 / max(base, 0.05)) / max(g_bshort, 0.01));\n\tscmax = max(scmax, g_bstart + 0.02);\n\tif (scmax < g_bend) sc = g_bstart + (sc - g_bstart) * (scmax - g_bstart) / max(g_bend - g_bstart, 0.001);\n\tVnP c;\n\tc.o = vn_pos(par, sc);\n\tvec2 t = vn_pos(par, min(sc + 0.02, 1.0)) - vn_pos(par, max(sc - 0.02, 0.0));\n\tc.h0 = clamp(atan(t.x, t.y) + dir * (0.4 + 1.3 * g_bangle * pow(g_bangfall, lvl - 1.0) * mix(0.85, r2 * 1.3, g_bfan)), -2.4, 2.4);\n\tc.len = clamp(base * mix(1.0 - g_bshort * sc, 1.0, par.tile), 0.05, 1.0);\n\tfloat wp = vn_w(par, sc);\n\tc.w0 = min(wp * 0.8, max(wp * g_bthick * age * (0.8 + 0.2 * r5), g_bmin));\n\tc.tap = g_taper;\n\tc.a1 = g_wob * g_bwob * 0.05 * c.len;\n\tc.a2 = g_drift * g_bwob * 0.16 * c.len;\n\tc.f1 = max(0.4, g_wfreq * c.len / 0.75) * (0.8 + 0.4 * r6);\n\tc.f2 = max(0.3, g_dfreq * c.len / 0.75) * (0.7 + 0.6 * r6);\n\tc.p1 = vn_h(id, 7.0) * 6.2832; c.p2 = vn_h(id, 8.0) * 6.2832;\n\tc.p3 = vn_h(id, 9.0) * 6.2832; c.p4 = vn_h(id, 11.0) * 6.2832;\n\tc.drp = g_bdroop; c.rmp = 1.0; c.tile = 0.0; c.sa = 0.0; c.sb = 1.0;\n\tc.nseg = 0.0; c.key = vn_hash(g_km + 91.0, id * 12.0 + 5.0, g_seed); c.q = par.q; c.par = parIdx; c.pw = wp; c.draw = 1.0; c.lv = lvl; c.fw = max(1.0, g_wvfreq * c.len) * (0.8 + 0.4 * r6); c.ag0 = 0.9 * par.ag0 * (par.tile > 0.5 ? 1.0 : 1.0 - clamp(sc, 0.0, 1.0));\n\treturn c;\n}\nfloat vn_reach(float len, float lvl) {\n\tfloat cr = g_blen * 1.4;\n\tfloat r = 1.0;\n\tif (g_levels > lvl) { r = 1.0 + cr * (g_levels > lvl + 1.0 ? 1.0 + cr : 1.0); }\n\treturn len * 1.2 * r + 0.03;\n}\nfloat vn_n(float id, float mult, float cap) {\n\treturn min(floor(g_bcount * mult + vn_h(id, 11.0)), cap);\n}\nfloat vn_push(VnP P) {\n\tif (g_cnt >= 96) return -1.0;\n\tg_L[g_cnt] = P;\n\tg_cnt++;\n\treturn float(g_cnt - 1);\n}\n\nvec4 vn_eval(vec2 uv, float N, bool tilev, float len, float lenvar, float thick, float taper, float wvar, float wvfreq, float gscale, float gstretch, float jit,\n\t\tfloat wob, float wfreq, float drift, float dfreq,\n\t\tfloat levels, float bcount, float bfall, float blen, float bthick, float bangle,\n\t\tfloat bshort, float bfan, float bangfall, float bmin, float shadow, float crise, float bstart, float bend, float bclump, float bvar, float bdroop, float bwob, float blend, float seed) {\n\tg_seed = seed; g_wob = wob; g_wfreq = wfreq; g_drift = drift; g_dfreq = dfreq; g_taper = taper;\n\tg_levels = levels; g_bcount = bcount; g_bfall = bfall; g_blen = blen; g_bthick = bthick; g_bangle = bangle;\n\tg_bshort = bshort; g_bfan = bfan; g_bangfall = bangfall; g_bmin = bmin; g_shadow = shadow; g_bstart = bstart; g_bend = bend; g_bclump = bclump; g_bvar = bvar; g_bdroop = bdroop; g_bwob = bwob;\n\tg_wvar = wvar; g_wvfreq = wvfreq; g_gscale = gscale; g_gstretch = gstretch;\n\tg_tile = tilev ? 1.0 : 0.0;\n\tg_wref = thick * 0.03;\n\tg_K = 0.05 + 0.5 * blend;\n\tg_px = 1.0 / 512.0;\n\t// a path still matters this far from its centreline: the path on top climbs over it from 3.5 widths away\n\tg_mrg = 0.02 + 4.5 * g_wref * (1.0 + 0.45 * wvar);\n\tg_ext = 0.02 + 9.5 * g_wref * (1.0 + 0.45 * wvar);\n\tcA = 0.0; cH = 0.0; cC = 0.0; cId = 0.0; cSide = 0.5;\n\tg_cnt = 0; cAge = 0.0; cGr = 0.5; cGs = 0.0; cRise = 0.0;\n\tfloat x = uv.x;\n\tfloat Lmax = tilev ? 1.0 : min(len * (1.0 + lenvar), 1.0);\n\tfloat cr = blen * 1.4;\n\tfloat sub = levels >= 1.0 && bcount > 0.0 ? Lmax * 1.2 * cr * (levels >= 2.0 ? 1.0 + cr * (levels >= 3.0 ? 1.0 + cr : 1.0) : 1.0) : 0.0;\n\tfloat xr = (wob * 0.05 + drift * 0.16) * Lmax * 1.1 + sub + 0.03;\n\tint nw = tilev ? 3 : 1;\n\t// ---- gather the paths that can reach this pixel ----\n\tfor (int mi = 0; mi < 16; mi++) {\n\t\tif (float(mi) >= N) break;\n\t\tfor (int cc = -2; cc <= 2; cc++) {\n\t\t\tfloat k = float(mi) + float(cc) * N;\n\t\t\tg_km = float(mi);\n\t\t\tfloat xs = (k + 0.5 + (vn_h(0.0, 0.0) - 0.5) * jit) / N;\n\t\t\tfor (int wi = 0; wi < 3; wi++) {\n\t\t\t\tif (wi >= nw) break;\n\t\t\t\tint wr = wi == 2 ? -1 : wi;\n\t\t\t\tvec2 p = vec2(x, uv.y + float(wr));\n\t\t\t\tif (abs(p.x - xs) > xr) continue;\n\t\t\t\tfloat L = tilev ? 1.0 : clamp(len * (1.0 + (vn_h(0.0, 1.0) - 0.5) * 2.0 * lenvar), 0.04, 1.0);\n\t\t\t\tif (p.y > L + sub) continue;\n\t\t\t\tVnP M;\n\t\t\t\tM.o = vec2(xs, 0.0); M.h0 = 0.0; M.len = L;\n\t\t\t\tM.w0 = thick * 0.03; M.tap = tilev ? 0.0 : taper;\n\t\t\t\tM.a1 = wob * 0.05 * L; M.a2 = drift * 0.16 * L;\n\t\t\t\tM.f1 = tilev ? max(1.0, floor(wfreq + 0.5)) : wfreq;\n\t\t\t\tM.f2 = tilev ? max(1.0, floor(dfreq + 0.5)) : dfreq;\n\t\t\t\tM.p1 = vn_h(0.0, 2.0) * 6.2832; M.p2 = vn_h(0.0, 3.0) * 6.2832;\n\t\t\t\tM.p3 = vn_h(0.0, 4.0) * 6.2832; M.p4 = vn_h(0.0, 5.0) * 6.2832;\n\t\t\t\tM.drp = 0.0; M.rmp = 0.0; M.tile = tilev ? 1.0 : 0.0;\n\t\t\t\tM.sa = tilev ? -0.06 : 0.0; M.sb = tilev ? 1.06 : 1.0;\n\t\t\t\t// the wrapped copies only serve the offshoots that cross the top or bottom edge: a stub that reaches as far past the edge as an offshoot's joint with it can\n\t\t\t\t// (every tiling vine is cut into steps of exactly 0.01, so the full vine and its stubs have the same surface)\n\t\t\t\tM.nseg = tilev ? 112.0 : 0.0;\n\t\t\t\tif (wr == 1) { M.sa = 0.85; M.nseg = ceil((0.15 + g_ext) * 100.0); M.sb = M.sa + M.nseg * 0.01; }\n\t\t\t\tif (wr == -1) { float nb = ceil(g_ext * 100.0); M.sa = -nb * 0.01; M.sb = 0.15; M.nseg = nb + 15.0; }\n\t\t\t\t// one random number per vine, the same in every repeat of the texture (decides which of two equal vines lies on top, and the Strand random)\n\t\t\t\tM.key = vn_hash(g_km + 91.0, 5.0, g_seed);\n\t\t\t\tM.lv = 0.0; M.fw = tilev ? max(1.0, floor(wvfreq + 0.5)) : wvfreq * L; M.ag0 = 1.0; M.q = p; M.par = -1.0; M.pw = 0.0; M.draw = wr != 0 ? 0.0 : 1.0;\n\t\t\t\tfloat i0 = abs(p.x - xs) <= (wob * 0.05 + drift * 0.16) * L * 1.1 + g_mrg && (wr == 0 || (p.y >= M.sa - g_mrg && p.y <= M.sb + g_mrg)) ? vn_push(M) : -1.0;\n\t\t\t\tif (levels < 1.0 || bcount <= 0.0) continue;\n\t\t\t\tfloat n1 = vn_n(0.0, 1.0, 5.0);\n\t\t\t\tfor (int i = 0; i < 5; i++) {\n\t\t\t\t\tif (float(i) >= n1) break;\n\t\t\t\t\tfloat id1 = 1.0 + float(i);\n\t\t\t\t\tVnP C1 = vn_child(M, i0, id1, vn_sc(0.0, id1, float(i), n1), 1.0, vn_side(0.0, id1, float(i)));\n\t\t\t\t\tif (length(p - C1.o) > vn_reach(C1.len, 1.0)) continue;\n\t\t\t\t\tfloat i1 = length(p - C1.o) <= C1.len * 1.05 + g_mrg ? vn_push(C1) : -1.0;\n\t\t\t\t\tif (levels < 2.0) continue;\n\t\t\t\t\tfloat n2 = vn_n(id1, bfall, 3.0);\n\t\t\t\t\tfor (int j = 0; j < 3; j++) {\n\t\t\t\t\t\tif (float(j) >= n2) break;\n\t\t\t\t\t\tfloat id2 = 10.0 + float(i) * 3.0 + float(j);\n\t\t\t\t\t\tVnP C2 = vn_child(C1, i1, id2, vn_sc(id1, id2, float(j), n2), 2.0, vn_side(id1, id2, float(j)));\n\t\t\t\t\t\tif (length(p - C2.o) > vn_reach(C2.len, 2.0)) continue;\n\t\t\t\t\t\tfloat i2 = length(p - C2.o) <= C2.len * 1.05 + g_mrg ? vn_push(C2) : -1.0;\n\t\t\t\t\t\tif (levels < 3.0) continue;\n\t\t\t\t\t\tfloat n3 = vn_n(id2, bfall * bfall, 2.0);\n\t\t\t\t\t\tfor (int m = 0; m < 2; m++) {\n\t\t\t\t\t\t\tif (float(m) >= n3) break;\n\t\t\t\t\t\t\tfloat id3 = 30.0 + (float(i) * 3.0 + float(j)) * 2.0 + float(m);\n\t\t\t\t\t\t\tVnP C3 = vn_child(C2, i2, id3, vn_sc(id2, id3, float(m), n3), 3.0, vn_side(id2, id3, float(m)));\n\t\t\t\t\t\t\tif (length(p - C3.o) > vn_reach(C3.len, 3.0)) continue;\n\t\t\t\t\t\t\tif (length(p - C3.o) <= C3.len * 1.05 + g_mrg) vn_push(C3);\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\t// ---- distances of every gathered path at its pixel ----\n\tvec4 R[96]; vec2 DV[96]; float zz[96]; float dn[96];\n\tfor (int i = 0; i < 96; i++) {\n\t\tif (i >= g_cnt) break;\n\t\tR[i] = vn_dist(g_L[i], g_L[i].q, DV[i]);\n\t\tzz[i] = -g_L[i].w0 + g_L[i].key * 0.00001;\n\t\tdn[i] = 0.0;\n\t}\n\t// ---- composite from the thickest (lowest) to the thinnest (on top) ----\n\tfor (int pass = 0; pass < 96; pass++) {\n\t\tif (pass >= g_cnt) break;\n\t\tint j = -1; float zbest = 1e9;\n\t\tfor (int i = 0; i < 96; i++) {\n\t\t\tif (i >= g_cnt) break;\n\t\t\tif (dn[i] < 0.5 && zz[i] < zbest) { zbest = zz[i]; j = i; }\n\t\t}\n\t\tif (j < 0) break;\n\t\tdn[j] = 1.0;\n\t\tVnP P = g_L[j];\n\t\tfloat best = R[j].x; float bw = R[j].y; float snear = R[j].z; float bside = R[j].w;\n\t\tfloat rnd = fract(P.key * 7.31 + 0.37);\n\t\tfloat e = exp(-min(best, 8.0) / g_K);\n\t\tfloat ec = e;\n\t\tfloat wsum = e * bw;\n\t\tfloat jw = 0.0; float psdn = 1e3; float pw = P.pw; float inP = 0.0;\n\t\tbool hasP = P.par >= 0.0;\n\t\tif (hasP) {\n\t\t\tint pi = int(P.par);\n\t\t\tpsdn = R[pi].x;\n\t\t\tjw = 1.0 - smoothstep(1.2 * pw, 3.5 * pw, snear * P.len);\n\t\t\tfloat e2 = jw * exp(-min(psdn, 8.0) / g_K);\n\t\t\te += e2; wsum += e2 * R[pi].y;\n\t\t\tinP = 1.0 - smoothstep(-0.3, 0.3, psdn);\n\t\t}\n\t\tfloat wd = max(wsum / e, 0.001);\n\t\tfloat sdn = -g_K * log(e);\n\t\tfloat mn = hasP && jw > 0.0 ? min(best, mix(1e3, psdn, jw)) : best;\n\t\tif (hasP) sdn = mn - (mn - sdn) * smoothstep(-0.6, 0.1, mn);\n\t\tfloat dOut = sdn * wd;\n\t\tfloat la = (dOut > 2.0 * wd + 0.02 || P.draw < 0.5) ? 0.0 : 1.0 - smoothstep(-g_px, g_px, dOut);\n\t\t// joined to its parent, an offshoot's outline includes the parent; away from the joint only the offshoot's own shape may be drawn,\n\t\t// or it would repaint its parent wherever something else lies on it\n\t\tif (hasP && la > 0.0) {\n\t\t\tfloat own = 1.0 - smoothstep(-g_px, g_px, best * bw);\n\t\t\tfloat nearJ = 1.0 - smoothstep(4.0 * pw, 6.0 * pw, length(P.q - P.o));\n\t\t\tla = min(la, max(own, nearJ));\n\t\t}\n\t\tfloat lq = clamp(1.0 + sdn, 0.0, 1.0);\n\t\tfloat lh = sqrt(1.0 - lq * lq);\n\t\tfloat inA = max(jw, inP * (1.0 - smoothstep(3.0 * pw, 8.0 * pw, snear * P.len)));\n\t\t// how high the paths underneath are along this path's own centreline\n\t\tfloat E = 0.0; float Er = 0.0; float Et = 0.0;\n\t\tif (la > 0.0 && inA < 0.99) {\n\t\t\tvec2 cpt = P.q - DV[j];\n\t\t\tfor (int k = 0; k < 96; k++) {\n\t\t\t\tif (k >= g_cnt) break;\n\t\t\t\tif (dn[k] < 0.5 || k == j) continue;\n\t\t\t\tvec2 dvk;\n\t\t\t\tvec4 rk = vn_dist(g_L[k], cpt + (g_L[k].q - P.q), dvk);\n\t\t\t\tfloat hk = 0.75 * smoothstep(2.5, -1.0, rk.x);\n\t\t\t\thk *= rk.y / g_wref;\n\t\t\t\tfloat hr2 = smoothstep(1.0, -0.3, rk.x);\n\t\t\t\t// the real height of that path under this path's centreline\n\t\t\t\tfloat qk = clamp(1.0 + rk.x, 0.0, 1.0); float ht = sqrt(1.0 - qk * qk) * rk.y / g_wref;\n\t\t\t\t// its own parent (also the parent's repeat past the top or bottom edge) is not climbed near the joint\n\t\t\t\tif (hasP && g_L[k].lv == g_L[int(P.par)].lv && distance(g_L[k].o, g_L[int(P.par)].o) < 0.00001) { float pa = smoothstep(2.0 * pw, 6.0 * pw, snear * P.len); hk *= pa; hr2 *= pa; ht *= pa; }\n\t\t\t\tE = max(E, hk); Er = max(Er, hr2); Et = max(Et, ht);\n\t\t\t}\n\t\t}\n\t\t// heights are in proportion to thickness: a thin offshoot is lower than its thick parent\n\t\tfloat sc = wd / g_wref;\n\t\tfloat hU = lh * sc;\n\t\tfloat lowH = cH;\n\t\t// the path on top is a round tube riding on a smooth ramp (the height of what lies under its centreline), so the\n\t\t// path underneath cannot show through it as a second ridge; only its outer rim settles onto the surface below\n\t\tfloat Vtop = max(crise * E / 0.75 + lh * sc, lowH + 0.15 * sc * lh);\n\t\tfloat Hadd = mix(lowH, Vtop, smoothstep(0.0, 0.5, lh));\n\t\tcH = mix(lowH, mix(Hadd, max(lowH, hU), inA), la);\n\t\t// at a junction the offshoot only shows where its surface is above the parent's\n\t\tfloat visJ = smoothstep(-0.1, 0.1, (hU - lowH) / max(sc, 0.01));\n\t\tfloat wbd = 0.5 * wd + 0.001;\n\t\tfloat bt = 1.0 - smoothstep(0.0, wbd, max(dOut, 0.0));\n\t\tfloat band = cA * bt * bt * (1.0 - la) * (1.0 - inA) * (P.draw > 0.5 ? 1.0 : 0.0);\n\t\tfloat lowC = cC * (1.0 - 0.55 * g_shadow * band);\n\t\tcC = mix(lowC, mix(lh, mix(lowC, lh, visJ), inA), la);\n\t\tfloat laVis = la * mix(1.0, visJ * ec / e, inA);\n\t\tcRise = mix(cRise, Er, laVis);\n\t\tcAge = mix(cAge, P.ag0 * (P.tile > 0.5 ? 1.0 : 1.0 - clamp(snear, 0.0, 1.0)), laVis);\n\t\tif (laVis > 0.0) {\n\t\t\tfloat fa = 20.0 + 100.0 * g_gscale;\n\t\t\tfloat nx = max(4.0, floor(fa * P.len / 4.0 + 0.5) * 4.0);\n\t\t\tfloat per = P.tile > 0.5 ? 1.0 : 0.0;\n\t\t\tfloat gy = (bside - 0.5) * 2.0 * bw * fa * g_gstretch;\n\t\t\tfloat salt = rnd * 91.0;\n\t\t\tfloat gr = 0.6 * vn_gn(vec2(snear * nx, gy), per * nx, salt)\n\t\t\t\t+ 0.4 * vn_gn(vec2(snear * nx * 0.25, gy * 1.7 + 31.0), per * nx * 0.25, salt + 7.0);\n\t\t\tgr = clamp((gr - 0.5) * 1.8 + 0.5, 0.0, 1.0);\n\t\t\tcGr = mix(cGr, gr, laVis);\n\t\t\t// grain relief is in proportion to the path's thickness and fades towards its edges\n\t\t\tcGs = mix(cGs, sc * (0.35 + 0.65 * lh), laVis);\n\t\t}\n\t\tcId = mix(cId, rnd, laVis);\n\t\tcSide = mix(cSide, bside, laVis);\n\t\tcA = 1.0 - (1.0 - cA) * (1.0 - la);\n\t}\n\treturn vec4(cA, cH * cA, cId, cSide);\n}\n",
+								"inputs": [],
+								"instance": "",
+								"longdesc": "Hanging vines with cascading offshoots.",
+								"name": "Vine Strands",
+								"outputs": [
+									{
+										"f": "$(name_uv)_v.x",
+										"longdesc": "Coverage, 1 on the vines (use as Opacity)",
+										"shortdesc": "Opacity",
+										"type": "f"
+									},
+									{
+										"f": "$(name_uv)_v.y + $gdepth * 0.35 * ($(name_uv)_g - 0.5) * $(name_uv)_gs * $(name_uv)_v.x",
+										"longdesc": "Rounded stem height, with the grain pressed in by Grain depth",
+										"shortdesc": "Height",
+										"type": "f"
+									},
+									{
+										"f": "$(name_uv)_v.z",
+										"longdesc": "Random value per vine or offshoot",
+										"shortdesc": "Strand random",
+										"type": "f"
+									},
+									{
+										"f": "$(name_uv)_v.w",
+										"longdesc": "Position across the stem, 0 one side to 1 the other",
+										"shortdesc": "Side",
+										"type": "f"
+									},
+									{
+										"f": "$(name_uv)_c * $(name_uv)_v.x",
+										"longdesc": "Height for the colour ramp: the rounded height with contact shadow where a vine crosses another",
+										"shortdesc": "Colour height",
+										"type": "f"
+									},
+									{
+										"f": "$(name_uv)_a * $(name_uv)_v.x",
+										"longdesc": "Age of the vine at this spot: 1 on old growth, falling steadily along each offshoot to 0 at its tip; an offshoot starts a little younger than the spot it grows from (use it to blend towards a young-growth colour)",
+										"shortdesc": "Age",
+										"type": "f"
+									},
+									{
+										"f": "$(name_uv)_g",
+										"longdesc": "Speckle and streak noise that follows each vine along its length, 0 to 1 (mix it into the Tile random of the colour to break up the clean surface)",
+										"shortdesc": "Grain",
+										"type": "f"
+									},
+									{
+										"f": "$(name_uv)_r * $(name_uv)_v.x",
+										"longdesc": "Where a vine rises over another one: 0 on a vine lying flat, climbing smoothly to 1 along the stretch that crosses over a vine underneath (use it to brighten the vine on top, so the crossing reads as raised)",
+										"shortdesc": "Rise",
+										"type": "f"
+									}
+								],
+								"parameters": [
+									{
+										"control": "None",
+										"default": 6.0,
+										"label": "Vines",
+										"longdesc": "Number of hanging vines across the texture (tiles horizontally)",
+										"max": 16.0,
+										"min": 1.0,
+										"name": "count",
+										"shortdesc": "Vines",
+										"step": 1.0,
+										"type": "float"
+									},
+									{
+										"default": false,
+										"label": "Tile vertically",
+										"longdesc": "Every vine runs the full height with the same width and wraps seamlessly top to bottom; offshoots wrap around the bottom edge. Length, length variation and the main taper are ignored.",
+										"name": "tilev",
+										"shortdesc": "Tile vertically",
+										"type": "boolean"
+									},
+									{
+										"control": "None",
+										"default": 0.75,
+										"label": "Length",
+										"longdesc": "Average vine length as a fraction of the texture height",
+										"max": 1.0,
+										"min": 0.05,
+										"name": "len",
+										"shortdesc": "Length",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.4,
+										"label": "Length variation",
+										"longdesc": "How much the vine lengths differ",
+										"max": 1.0,
+										"min": 0.0,
+										"name": "lenvar",
+										"shortdesc": "Length variation",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.5,
+										"label": "Thickness",
+										"longdesc": "Thickness of the vines at the top",
+										"max": 1.0,
+										"min": 0.05,
+										"name": "thick",
+										"shortdesc": "Thickness",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 1.0,
+										"label": "Taper",
+										"longdesc": "How much every vine and offshoot thins towards its tip (1 = a sharp point)",
+										"max": 1.0,
+										"min": 0.0,
+										"name": "taper",
+										"shortdesc": "Taper",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.3,
+										"label": "Width variation",
+										"longdesc": "Uneven thickness along vines and offshoots: gentle swellings and thinner stretches (0 = perfectly even)",
+										"max": 1.0,
+										"min": 0.0,
+										"name": "wvar",
+										"shortdesc": "Width variation",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 5.0,
+										"label": "Variation count",
+										"longdesc": "How many swellings fit along a full-height vine; offshoots get the same spacing",
+										"max": 12.0,
+										"min": 1.0,
+										"name": "wvfreq",
+										"shortdesc": "Variation count",
+										"step": 0.5,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.5,
+										"label": "Grain fineness",
+										"longdesc": "Size of the speckles in the Grain output (0 = coarse blotches, 1 = fine specks)",
+										"max": 1.0,
+										"min": 0.0,
+										"name": "gscale",
+										"shortdesc": "Grain fineness",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.0,
+										"label": "Grain depth",
+										"longdesc": "How strongly the grain is pressed into the Height output, so it shows in the normals as fibres and furrows (0 = smooth surface). The Colour height is not changed.",
+										"max": 1.0,
+										"min": 0.0,
+										"name": "gdepth",
+										"shortdesc": "Grain depth",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 3.0,
+										"label": "Grain stretch",
+										"longdesc": "How much the grain is drawn out along the vine (1 = round speckles, higher = streaks running lengthwise)",
+										"max": 8.0,
+										"min": 1.0,
+										"name": "gstretch",
+										"shortdesc": "Grain stretch",
+										"step": 0.1,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.8,
+										"label": "Spread",
+										"longdesc": "Random sideways position of each vine (0 = evenly spaced)",
+										"max": 1.0,
+										"min": 0.0,
+										"name": "jit",
+										"shortdesc": "Spread",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.8,
+										"label": "Wobble",
+										"longdesc": "Small wiggles along vines and offshoots",
+										"max": 1.0,
+										"min": 0.0,
+										"name": "wob",
+										"shortdesc": "Wobble",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 2.5,
+										"label": "Wobble frequency",
+										"longdesc": "How often the small wiggles change direction",
+										"max": 6.0,
+										"min": 0.5,
+										"name": "wfreq",
+										"shortdesc": "Wobble frequency",
+										"step": 0.1,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.89,
+										"label": "Wander",
+										"longdesc": "Large, slow wandering so paths do not run straight",
+										"max": 1.0,
+										"min": 0.0,
+										"name": "drift",
+										"shortdesc": "Wander",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 1.05,
+										"label": "Wander scale",
+										"longdesc": "How quickly the wandering changes (low = long lazy curves, high = frequent turns)",
+										"max": 3.0,
+										"min": 0.2,
+										"name": "dfreq",
+										"shortdesc": "Wander scale",
+										"step": 0.05,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 2.0,
+										"label": "Levels",
+										"longdesc": "How many generations of offshoots (1 = offshoots of the vines, 3 = offshoots of offshoots of offshoots)",
+										"max": 3.0,
+										"min": 1.0,
+										"name": "levels",
+										"shortdesc": "Levels",
+										"step": 1.0,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 2.6,
+										"label": "Offshoots",
+										"longdesc": "Average offshoots per vine; fractions work (2.6 = mostly 3, sometimes 2)",
+										"max": 5.0,
+										"min": 0.0,
+										"name": "bcount",
+										"shortdesc": "Offshoots",
+										"step": 0.1,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.5,
+										"label": "Fewer per level",
+										"longdesc": "How the number of offshoots drops on each level below the vines (1 = same number everywhere)",
+										"max": 1.0,
+										"min": 0.0,
+										"name": "bfall",
+										"shortdesc": "Fewer per level",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.38,
+										"label": "Length ratio",
+										"longdesc": "Offshoot length relative to the path it grows from; cascades down the levels",
+										"max": 1.0,
+										"min": 0.05,
+										"name": "blen",
+										"shortdesc": "Length ratio",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.7,
+										"label": "Thickness ratio",
+										"longdesc": "Offshoot thickness relative to the path where it starts (never thicker than that spot)",
+										"max": 1.0,
+										"min": 0.1,
+										"name": "bthick",
+										"shortdesc": "Thickness ratio",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.73,
+										"label": "Angle",
+										"longdesc": "How far offshoots leave their parent sideways (0 = almost parallel, 1 = nearly horizontal)",
+										"max": 1.0,
+										"min": 0.0,
+										"name": "bangle",
+										"shortdesc": "Angle",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.8,
+										"label": "Shorter near the tip",
+										"longdesc": "Offshoots that start closer to the tip of a parent are shorter (does not apply to vines that tile vertically)",
+										"max": 1.0,
+										"min": 0.0,
+										"name": "bshort",
+										"shortdesc": "Shorter near the tip",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.5,
+										"label": "Fan spread",
+										"longdesc": "How randomly offshoots fan out in different directions (0 = all leave at the same angle, 1 = a loose bouquet)",
+										"max": 1.0,
+										"min": 0.0,
+										"name": "bfan",
+										"shortdesc": "Fan spread",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.6,
+										"label": "Angle per level",
+										"longdesc": "Angle of deeper offshoots relative to the level above (lower = nested offshoots follow their parent more closely)",
+										"max": 1.0,
+										"min": 0.0,
+										"name": "bangfall",
+										"shortdesc": "Angle per level",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.004,
+										"label": "Minimum thickness",
+										"longdesc": "Thinnest an offshoot may get, so deep levels stay vines and not strings",
+										"max": 0.02,
+										"min": 0.0,
+										"name": "bmin",
+										"shortdesc": "Minimum thickness",
+										"step": 0.001,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.75,
+										"label": "Crossing rise",
+										"longdesc": "How high a vine climbs where it crosses over another one, in the Height output (normals): 1 = fully over the top of the vine underneath, lower = partly sunk into it, with less shading on the way up and down. Colour and the Rise output are not changed.",
+										"max": 1.0,
+										"min": 0.0,
+										"name": "crise",
+										"shortdesc": "Crossing rise",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.6,
+										"label": "Contact shadow",
+										"longdesc": "Darkening of the colour on the lower vine right beside a vine that crosses over it (colour only; does not change the normals)",
+										"max": 1.0,
+										"min": 0.0,
+										"name": "shadow",
+										"shortdesc": "Contact shadow",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 1.0,
+										"label": "Wobble ratio",
+										"longdesc": "Offshoot wobble and wander relative to the vines",
+										"max": 2.0,
+										"min": 0.0,
+										"name": "bwob",
+										"shortdesc": "Wobble ratio",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.97,
+										"label": "Droop",
+										"longdesc": "How strongly offshoots bend down over their length",
+										"max": 1.0,
+										"min": 0.0,
+										"name": "bdroop",
+										"shortdesc": "Droop",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.1,
+										"label": "Start",
+										"longdesc": "Where along its parent the first offshoot may start (0 = at the top)",
+										"max": 1.0,
+										"min": 0.0,
+										"name": "bstart",
+										"shortdesc": "Start",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.9,
+										"label": "End",
+										"longdesc": "Where along its parent the last offshoot may start (1 = at the tip)",
+										"max": 1.0,
+										"min": 0.0,
+										"name": "bend",
+										"shortdesc": "End",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.3,
+										"label": "Clumping",
+										"longdesc": "0 = offshoots spaced evenly and alternating sides, 1 = bunched together in one spot on random sides",
+										"max": 1.0,
+										"min": 0.0,
+										"name": "bclump",
+										"shortdesc": "Clumping",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.4,
+										"label": "Size variation",
+										"longdesc": "Random age difference: younger offshoots are shorter and thinner",
+										"max": 1.0,
+										"min": 0.0,
+										"name": "bvar",
+										"shortdesc": "Size variation",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.49,
+										"label": "Blend",
+										"longdesc": "How smoothly paths merge where they join or cross (0 = tight, 1 = thick fillets)",
+										"max": 1.0,
+										"min": 0.0,
+										"name": "blend",
+										"shortdesc": "Blend",
+										"step": 0.01,
+										"type": "float"
+									}
+								],
+								"shortdesc": "Vine Strands"
+							},
+							"type": "shader"
+						}
+					],
+					"parameters": {
+						"bangfall": 0.36,
+						"bangle": 1.0,
+						"bclump": 0.0,
+						"bcount": 3.2,
+						"bdroop": 0.23,
+						"bend": 1.0,
+						"bfall": 0.38,
+						"bfan": 0.75,
+						"blen": 0.58,
+						"blend": 0.3,
+						"bmin": 0.004,
+						"bshort": 0.76,
+						"bstart": 0.0,
+						"bthick": 0.94,
+						"bvar": 0.28,
+						"bwob": 0.96,
+						"count": 5.0,
+						"crise": 0.75,
+						"dfreq": 1.7,
+						"drift": 0.78,
+						"gdepth": 0.16,
+						"gscale": 0.88,
+						"gstretch": 2.9,
+						"jit": 0.8,
+						"len": 0.75,
+						"lenvar": 0.41,
+						"levels": 3.0,
+						"sec_dist": 0.0,
+						"sec_grain": 0.0,
+						"sec_off": 0.0,
+						"sec_vines": 0.0,
+						"sec_wander": 0.0,
+						"shadow": 0.6,
+						"taper": 0.8,
+						"thick": 0.78,
+						"tilev": true,
+						"wfreq": 2.5,
+						"wob": 0.8,
+						"wvar": 0.33,
+						"wvfreq": 4.5
+					},
+					"seed_int": 387712864,
+					"shortdesc": "Vine Strands",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "curvature",
+							"from_port": 0,
+							"to": "edge_mask",
+							"to_port": 0
+						},
+						{
+							"from": "edge_light",
+							"from_port": 0,
+							"to": "shade_mask",
+							"to_port": 0
+						},
+						{
+							"from": "gap_mask",
+							"from_port": 0,
+							"to": "gap_soft",
+							"to_port": 0
+						},
+						{
+							"from": "cavity_blur",
+							"from_port": 0,
+							"to": "cavity_sub",
+							"to_port": 0
+						},
+						{
+							"from": "cavity_sub",
+							"from_port": 0,
+							"to": "cavity_gain",
+							"to_port": 0
+						},
+						{
+							"from": "cavity_gain",
+							"from_port": 0,
+							"to": "cavity_upright",
+							"to_port": 0
+						},
+						{
+							"from": "cavity_upright",
+							"from_port": 0,
+							"to": "cavity_soft",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "curvature",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "edge_light",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "gap_mask",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 1,
+							"to": "cavity_blur",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 1,
+							"to": "cavity_sub",
+							"to_port": 1
+						},
+						{
+							"from": "edge_mask",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "shade_mask",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 1
+						},
+						{
+							"from": "gap_soft",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 2
+						},
+						{
+							"from": "cavity_soft",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 3
+						}
+					],
+					"label": "Shading Masks",
+					"longdesc": "Masks from the height for the painted lighting: lit edges, the outline on the unlit edges, crevices and gaps. No colours here.",
+					"name": "masks",
+					"node_position": {
+						"x": 300.0,
+						"y": -80.0
+					},
+					"nodes": [
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -300.0,
+								"y": 0.0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "",
+									"name": "port0",
+									"shortdesc": "Final height",
+									"type": "rgba"
+								},
+								{
+									"longdesc": "",
+									"name": "port1",
+									"shortdesc": "Clean plank profile",
+									"type": "rgba"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 2745.64477539063,
+								"y": 0.0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "",
+									"name": "out0",
+									"shortdesc": "Edge mask",
+									"type": "rgba"
+								},
+								{
+									"longdesc": "",
+									"name": "out1",
+									"shortdesc": "Outline mask",
+									"type": "rgba"
+								},
+								{
+									"longdesc": "",
+									"name": "out2",
+									"shortdesc": "Gap mask",
+									"type": "rgba"
+								},
+								{
+									"longdesc": "",
+									"name": "out3",
+									"shortdesc": "Crevice mask",
+									"type": "rgba"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 0.0,
+								"y": -300.0
+							},
+							"parameters": {
+								"angle": 135.0,
+								"crev_g": 0.25,
+								"crev_w": 6.0,
+								"edge_soft": 0.31,
+								"edge_thr": 0.93,
+								"gap_thr": 0.14
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Light angle",
+									"linked_widgets": [
+										{
+											"node": "edge_light",
+											"widget": "param1"
+										}
+									],
+									"longdesc": "Direction of the painted light (degrees)",
+									"name": "angle",
+									"shortdesc": "Light angle",
+									"type": "linked_control"
+								},
+								{
+									"label": "Edge thresh",
+									"linked_widgets": [
+										{
+											"node": "edge_mask",
+											"widget": "value"
+										}
+									],
+									"longdesc": "Curvature above which an edge glows",
+									"name": "edge_thr",
+									"shortdesc": "Edge thresh",
+									"type": "linked_control"
+								},
+								{
+									"label": "Edge softness",
+									"linked_widgets": [
+										{
+											"node": "edge_mask",
+											"widget": "width"
+										}
+									],
+									"longdesc": "Width of the transition",
+									"name": "edge_soft",
+									"shortdesc": "Edge softness",
+									"type": "linked_control"
+								},
+								{
+									"label": "Crevice width",
+									"linked_widgets": [
+										{
+											"node": "cavity_blur",
+											"widget": "param1"
+										}
+									],
+									"longdesc": "Blur of the cavity map: wider = darkening reaches further from a recess",
+									"name": "crev_w",
+									"shortdesc": "Crevice width",
+									"type": "linked_control"
+								},
+								{
+									"label": "Crevice divisor",
+									"linked_widgets": [
+										{
+											"node": "cavity_gain",
+											"widget": "default_in2"
+										}
+									],
+									"longdesc": "Lower = stronger crevice mask",
+									"name": "crev_g",
+									"shortdesc": "Crevice divisor",
+									"type": "linked_control"
+								},
+								{
+									"label": "Gap thresh",
+									"linked_widgets": [
+										{
+											"node": "gap_mask",
+											"widget": "value"
+										}
+									],
+									"longdesc": "Height below which a point counts as gap",
+									"name": "gap_thr",
+									"shortdesc": "Gap thresh",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "curvature",
+							"node_position": {
+								"x": 2085.64477539063,
+								"y": 0.0
+							},
+							"parameters": {
+								"param0": 9.0,
+								"param2": 1.9
+							},
+							"seed": 56288.0,
+							"type": "smooth_curvature"
+						},
+						{
+							"name": "edge_mask",
+							"node_position": {
+								"x": 2345.64477539063,
+								"y": 75.0
+							},
+							"parameters": {
+								"invert": false,
+								"value": 0.93,
+								"width": 0.31
+							},
+							"seed": 30487.0,
+							"type": "tones_step"
+						},
+						{
+							"name": "edge_light",
+							"node_position": {
+								"x": 0.0000367164575436618,
+								"y": 1000.0
+							},
+							"parameters": {
+								"param0": 9.0,
+								"param1": 135.0,
+								"param2": 5.0,
+								"param3": 1.0
+							},
+							"seed": -39027.0,
+							"type": "emboss"
+						},
+						{
+							"name": "shade_mask",
+							"node_position": {
+								"x": 260.000030517578,
+								"y": 1000.0
+							},
+							"parameters": {
+								"invert": true,
+								"value": 0.4,
+								"width": 0.15
+							},
+							"seed": 58154.0,
+							"type": "tones_step"
+						},
+						{
+							"name": "cavity_blur",
+							"node_position": {
+								"x": 0.0,
+								"y": 2030.0
+							},
+							"parameters": {
+								"param0": 9.0,
+								"param1": 6.0,
+								"param2": 0.0,
+								"param3": true
+							},
+							"seed": 2030.0,
+							"type": "gaussian_blur"
+						},
+						{
+							"name": "cavity_sub",
+							"node_position": {
+								"x": 260.0,
+								"y": 1880.0
+							},
+							"parameters": {
+								"clamp": true,
+								"default_in1": 0.0,
+								"default_in2": 0.0,
+								"op": 1.0
+							},
+							"seed": 39972.0,
+							"type": "math"
+						},
+						{
+							"name": "cavity_gain",
+							"node_position": {
+								"x": 520.0,
+								"y": 1880.0
+							},
+							"parameters": {
+								"clamp": true,
+								"default_in1": 0.0,
+								"default_in2": 0.25,
+								"op": 3.0
+							},
+							"seed": 12704.0,
+							"type": "math"
+						},
+						{
+							"generic_size": 1,
+							"name": "cavity_upright",
+							"node_position": {
+								"x": 780.0,
+								"y": 1880.0
+							},
+							"parameters": {
+								"mode": 1.0,
+								"rotate": 0.0,
+								"scale_x": 1.0,
+								"scale_y": 1.0,
+								"translate_x": 0.0,
+								"translate_y": 0.0
+							},
+							"seed": 54572.0,
+							"type": "transform2"
+						},
+						{
+							"name": "cavity_soft",
+							"node_position": {
+								"x": 1040.0,
+								"y": 2030.0
+							},
+							"parameters": {
+								"param0": 9.0,
+								"param1": 1.5,
+								"param2": 0.0,
+								"param3": true
+							},
+							"seed": 27166.0,
+							"type": "gaussian_blur"
+						},
+						{
+							"name": "gap_mask",
+							"node_position": {
+								"x": 780.000061035156,
+								"y": 1300.0
+							},
+							"parameters": {
+								"invert": true,
+								"value": 0.14,
+								"width": 0.3
+							},
+							"seed": 4782.0,
+							"type": "tones_step"
+						},
+						{
+							"name": "gap_soft",
+							"node_position": {
+								"x": 1040.0,
+								"y": 1450.0
+							},
+							"parameters": {
+								"param0": 9.0,
+								"param1": 2.5,
+								"param2": 0.0,
+								"param3": false
+							},
+							"seed": 26714.0,
+							"type": "gaussian_blur"
+						}
+					],
+					"parameters": {
+						"angle": 135.0,
+						"crev_g": 0.25,
+						"crev_w": 6.0,
+						"edge_soft": 0.31,
+						"edge_thr": 0.93,
+						"gap_thr": 0.14
+					},
+					"seed_int": 0,
+					"shortdesc": "Shading Masks",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "upright_random",
+							"from_port": 0,
+							"to": "color_height",
+							"to_port": 1
+						},
+						{
+							"from": "fibre_upright",
+							"from_port": 0,
+							"to": "fibre_hue",
+							"to_port": 0
+						},
+						{
+							"from": "wood_color",
+							"from_port": 0,
+							"to": "hue_mix",
+							"to_port": 0
+						},
+						{
+							"from": "fibre_hue",
+							"from_port": 0,
+							"to": "hue_mix",
+							"to_port": 1
+						},
+						{
+							"from": "edge_glow",
+							"from_port": 0,
+							"to": "albedo_final",
+							"to_port": 1
+						},
+						{
+							"from": "albedo_final",
+							"from_port": 0,
+							"to": "outline_paint",
+							"to_port": 0
+						},
+						{
+							"from": "outline_color",
+							"from_port": 0,
+							"to": "outline_paint",
+							"to_port": 1
+						},
+						{
+							"from": "gap_color",
+							"from_port": 0,
+							"to": "gap_darken",
+							"to_port": 1
+						},
+						{
+							"from": "outline_paint",
+							"from_port": 0,
+							"to": "crevice_paint",
+							"to_port": 0
+						},
+						{
+							"from": "crevice_color",
+							"from_port": 0,
+							"to": "crevice_paint",
+							"to_port": 1
+						},
+						{
+							"from": "crevice_paint",
+							"from_port": 0,
+							"to": "gap_darken",
+							"to_port": 0
+						},
+						{
+							"from": "hue_mix",
+							"from_port": 0,
+							"to": "albedo_final",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "fibre_upright",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 1,
+							"to": "upright_random",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 2,
+							"to": "color_height",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 3,
+							"to": "edge_glow",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 3,
+							"to": "albedo_final",
+							"to_port": 2
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 4,
+							"to": "outline_paint",
+							"to_port": 2
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 5,
+							"to": "gap_darken",
+							"to_port": 2
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 6,
+							"to": "crevice_paint",
+							"to_port": 2
+						},
+						{
+							"from": "gap_darken",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "color_height",
+							"from_port": 0,
+							"to": "ramp_sub",
+							"to_port": 0
+						},
+						{
+							"from": "ramp_sub",
+							"from_port": 0,
+							"to": "ramp_div",
+							"to_port": 0
+						},
+						{
+							"from": "ramp_range",
+							"from_port": 0,
+							"to": "ramp_div",
+							"to_port": 1
+						},
+						{
+							"from": "ramp_div",
+							"from_port": 0,
+							"to": "wood_color",
+							"to_port": 0
+						}
+					],
+					"label": "Painted Colour v2",
+					"longdesc": "ALL the colours in one place: the wood ramp, the fibre hue ramp, the edge glow, the outline, the crevice and the gap colours, with their strengths. v2 adds Ramp: height low / high, which stretch the real height range over the whole wood ramp (defaults 0 and 1 = as v1).",
+					"name": "colour",
+					"node_position": {
+						"x": 600.0,
+						"y": -200.0
+					},
+					"nodes": [
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -300.0,
+								"y": 0.0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "",
+									"name": "port0",
+									"shortdesc": "Detail",
+									"type": "rgba"
+								},
+								{
+									"longdesc": "",
+									"name": "port1",
+									"shortdesc": "Tile random",
+									"type": "f"
+								},
+								{
+									"longdesc": "",
+									"name": "port2",
+									"shortdesc": "Final height",
+									"type": "rgba"
+								},
+								{
+									"longdesc": "",
+									"name": "port3",
+									"shortdesc": "Edge mask",
+									"type": "rgba"
+								},
+								{
+									"longdesc": "",
+									"name": "port4",
+									"shortdesc": "Outline mask",
+									"type": "rgba"
+								},
+								{
+									"longdesc": "",
+									"name": "port5",
+									"shortdesc": "Gap mask",
+									"type": "rgba"
+								},
+								{
+									"longdesc": "",
+									"name": "port6",
+									"shortdesc": "Crevice mask",
+									"type": "rgba"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 3145.41943359375,
+								"y": 0.0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "",
+									"name": "out0",
+									"shortdesc": "Albedo",
+									"type": "rgba"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 0.0,
+								"y": -300.0
+							},
+							"parameters": {
+								"crev_col": {
+									"a": 1.0,
+									"b": 0.0399999991059303,
+									"g": 0.0700000002980232,
+									"r": 0.140000000596046,
+									"type": "Color"
+								},
+								"crev_str": 0.8,
+								"edge_ramp": {
+									"interpolation": 1,
+									"points": [
+										{
+											"a": 1.0,
+											"b": 1.0,
+											"g": 1.0,
+											"pos": 0.0,
+											"r": 1.0
+										},
+										{
+											"a": 1.0,
+											"b": 0.490000009536743,
+											"g": 0.810000002384186,
+											"pos": 1.0,
+											"r": 1.0
+										}
+									],
+									"type": "Gradient"
+								},
+								"edge_str": 0.08,
+								"gap_col": {
+									"a": 1.0,
+									"b": 0.025000000372529,
+									"g": 0.0450000017881393,
+									"r": 0.0900000035762787,
+									"type": "Color"
+								},
+								"gap_str": 0.85,
+								"hue_ramp": {
+									"interpolation": 1,
+									"points": [
+										{
+											"a": 1.0,
+											"b": 0.0900000035762787,
+											"g": 0.180000007152557,
+											"pos": 0.0,
+											"r": 0.5
+										},
+										{
+											"a": 1.0,
+											"b": 0.159999996423721,
+											"g": 0.449999988079071,
+											"pos": 0.5,
+											"r": 0.860000014305115
+										},
+										{
+											"a": 1.0,
+											"b": 0.319999992847443,
+											"g": 0.720000028610229,
+											"pos": 1.0,
+											"r": 0.959999978542328
+										}
+									],
+									"type": "Gradient"
+								},
+								"hue_str": 0.0,
+								"outline_col": {
+									"a": 1.0,
+									"b": 0.0599999986588955,
+									"g": 0.100000001490116,
+									"r": 0.219999998807907,
+									"type": "Color"
+								},
+								"outline_str": 0.23,
+								"plank_var": 0.4,
+								"ramp_high": 1.0,
+								"ramp_low": 0.0,
+								"wood_ramp": {
+									"interpolation": 1,
+									"points": [
+										{
+											"a": 1.0,
+											"b": 0.0217437744140625,
+											"g": 0.0348625183105469,
+											"pos": 0.0,
+											"r": 0.07421875
+										},
+										{
+											"a": 1.0,
+											"b": 0.084503173828125,
+											"g": 0.160048976540565,
+											"pos": 0.449999992664044,
+											"r": 0.27734375
+										},
+										{
+											"a": 1.0,
+											"b": 0.091949462890625,
+											"g": 0.310342967510223,
+											"pos": 0.850000014671913,
+											"r": 0.51171875
+										}
+									],
+									"type": "Gradient"
+								}
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Wood ramp",
+									"linked_widgets": [
+										{
+											"node": "wood_color",
+											"widget": "gradient"
+										}
+									],
+									"longdesc": "Colours from the height (gaps to ridges)",
+									"name": "wood_ramp",
+									"shortdesc": "Wood ramp",
+									"type": "linked_control"
+								},
+								{
+									"label": "Ramp: height low",
+									"linked_widgets": [
+										{
+											"node": "ramp_sub",
+											"widget": "default_in2"
+										},
+										{
+											"node": "ramp_range",
+											"widget": "default_in2"
+										}
+									],
+									"longdesc": "Height value that maps to the START of the wood ramp (raise it if the dark end of the ramp never shows)",
+									"name": "ramp_low",
+									"shortdesc": "Ramp: height low",
+									"type": "linked_control"
+								},
+								{
+									"label": "Ramp: height high",
+									"linked_widgets": [
+										{
+											"node": "ramp_range",
+											"widget": "default_in1"
+										}
+									],
+									"longdesc": "Height value that maps to the END of the wood ramp (lower it if the light end never shows)",
+									"name": "ramp_high",
+									"shortdesc": "Ramp: height high",
+									"type": "linked_control"
+								},
+								{
+									"label": "Hue ramp",
+									"linked_widgets": [
+										{
+											"node": "fibre_hue",
+											"widget": "gradient"
+										}
+									],
+									"longdesc": "Hue shift along the fibres",
+									"name": "hue_ramp",
+									"shortdesc": "Hue ramp",
+									"type": "linked_control"
+								},
+								{
+									"label": "Hue strength",
+									"linked_widgets": [
+										{
+											"node": "hue_mix",
+											"widget": "amount1"
+										}
+									],
+									"longdesc": "How much the fibre hue ramp shows",
+									"name": "hue_str",
+									"shortdesc": "Hue strength",
+									"type": "linked_control"
+								},
+								{
+									"label": "Tile variety",
+									"linked_widgets": [
+										{
+											"node": "color_height",
+											"widget": "amount1"
+										}
+									],
+									"longdesc": "Brightness difference between planks",
+									"name": "plank_var",
+									"shortdesc": "Tile variety",
+									"type": "linked_control"
+								},
+								{
+									"label": "Edge ramp",
+									"linked_widgets": [
+										{
+											"node": "edge_glow",
+											"widget": "gradient"
+										}
+									],
+									"longdesc": "Colours of the lit edges",
+									"name": "edge_ramp",
+									"shortdesc": "Edge ramp",
+									"type": "linked_control"
+								},
+								{
+									"label": "Edge strength",
+									"linked_widgets": [
+										{
+											"node": "albedo_final",
+											"widget": "amount1"
+										}
+									],
+									"longdesc": "Opacity of the edge glow",
+									"name": "edge_str",
+									"shortdesc": "Edge strength",
+									"type": "linked_control"
+								},
+								{
+									"label": "Outline col.",
+									"linked_widgets": [
+										{
+											"node": "outline_color",
+											"widget": "color"
+										}
+									],
+									"longdesc": "Colour of the outline on the unlit edges",
+									"name": "outline_col",
+									"shortdesc": "Outline col.",
+									"type": "linked_control"
+								},
+								{
+									"label": "Outline str.",
+									"linked_widgets": [
+										{
+											"node": "outline_paint",
+											"widget": "amount1"
+										}
+									],
+									"longdesc": "Opacity of the outline",
+									"name": "outline_str",
+									"shortdesc": "Outline str.",
+									"type": "linked_control"
+								},
+								{
+									"label": "Crevice col.",
+									"linked_widgets": [
+										{
+											"node": "crevice_color",
+											"widget": "color"
+										}
+									],
+									"longdesc": "Colour of the crevice darkening",
+									"name": "crev_col",
+									"shortdesc": "Crevice col.",
+									"type": "linked_control"
+								},
+								{
+									"label": "Crevice str.",
+									"linked_widgets": [
+										{
+											"node": "crevice_paint",
+											"widget": "amount1"
+										}
+									],
+									"longdesc": "Opacity of the crevice darkening",
+									"name": "crev_str",
+									"shortdesc": "Crevice str.",
+									"type": "linked_control"
+								},
+								{
+									"label": "Gap colour",
+									"linked_widgets": [
+										{
+											"node": "gap_color",
+											"widget": "color"
+										}
+									],
+									"longdesc": "Colour in the deepest gaps",
+									"name": "gap_col",
+									"shortdesc": "Gap colour",
+									"type": "linked_control"
+								},
+								{
+									"label": "Gap darkness",
+									"linked_widgets": [
+										{
+											"node": "gap_darken",
+											"widget": "amount1"
+										}
+									],
+									"longdesc": "Opacity of the gap colour",
+									"name": "gap_str",
+									"shortdesc": "Gap darkness",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"generic_size": 1,
+							"name": "upright_random",
+							"node_position": {
+								"x": 0.0,
+								"y": 300.0
+							},
+							"parameters": {
+								"mode": 1.0,
+								"rotate": 0.0,
+								"scale_x": 1.0,
+								"scale_y": 1.0,
+								"translate_x": 0.0,
+								"translate_y": 0.0
+							},
+							"seed": 13934.0,
+							"type": "transform2"
+						},
+						{
+							"generic_size": 1,
+							"name": "color_height",
+							"node_position": {
+								"x": 1560.0,
+								"y": 0.0
+							},
+							"parameters": {
+								"amount1": 0.4,
+								"blend_type1": 0.0
+							},
+							"seed": -56182.0,
+							"type": "blend2"
+						},
+						{
+							"name": "wood_color",
+							"node_position": {
+								"x": 1820.0,
+								"y": 75.0
+							},
+							"parameters": {
+								"gradient": {
+									"interpolation": 1,
+									"points": [
+										{
+											"a": 1.0,
+											"b": 0.0217437744140625,
+											"g": 0.0348625183105469,
+											"pos": 0.0,
+											"r": 0.07421875
+										},
+										{
+											"a": 1.0,
+											"b": 0.084503173828125,
+											"g": 0.160048976540565,
+											"pos": 0.449999992664044,
+											"r": 0.27734375
+										},
+										{
+											"a": 1.0,
+											"b": 0.091949462890625,
+											"g": 0.310342967510223,
+											"pos": 0.850000014671913,
+											"r": 0.51171875
+										}
+									],
+									"type": "Gradient"
+								}
+							},
+							"seed": -30487.0,
+							"type": "colorize"
+						},
+						{
+							"generic_size": 1,
+							"name": "fibre_upright",
+							"node_position": {
+								"x": 514.355224609375,
+								"y": 1200.90905761719
+							},
+							"parameters": {
+								"mode": 1.0,
+								"rotate": 0.0,
+								"scale_x": 1.0,
+								"scale_y": 1.0,
+								"translate_x": 0.0,
+								"translate_y": 0.0
+							},
+							"seed": 46892.0,
+							"type": "transform2"
+						},
+						{
+							"name": "fibre_hue",
+							"node_position": {
+								"x": 774.355224609375,
+								"y": 1200.90905761719
+							},
+							"parameters": {
+								"gradient": {
+									"interpolation": 1,
+									"points": [
+										{
+											"a": 1.0,
+											"b": 0.0900000035762787,
+											"g": 0.180000007152557,
+											"pos": 0.0,
+											"r": 0.5
+										},
+										{
+											"a": 1.0,
+											"b": 0.159999996423721,
+											"g": 0.449999988079071,
+											"pos": 0.5,
+											"r": 0.860000014305115
+										},
+										{
+											"a": 1.0,
+											"b": 0.319999992847443,
+											"g": 0.720000028610229,
+											"pos": 1.0,
+											"r": 0.959999978542328
+										}
+									],
+									"type": "Gradient"
+								}
+							},
+							"seed": 19112.0,
+							"type": "colorize"
+						},
+						{
+							"generic_size": 1,
+							"name": "hue_mix",
+							"node_position": {
+								"x": 2080.0,
+								"y": 410.0
+							},
+							"parameters": {
+								"amount1": 0.0,
+								"blend_type1": 0.0
+							},
+							"seed": 5084.0,
+							"type": "blend2"
+						},
+						{
+							"name": "edge_glow",
+							"node_position": {
+								"x": 2485.41943359375,
+								"y": 722.916198730469
+							},
+							"parameters": {
+								"gradient": {
+									"interpolation": 1,
+									"points": [
+										{
+											"a": 1.0,
+											"b": 1.0,
+											"g": 1.0,
+											"pos": 0.0,
+											"r": 1.0
+										},
+										{
+											"a": 1.0,
+											"b": 0.490000009536743,
+											"g": 0.810000002384186,
+											"pos": 1.0,
+											"r": 1.0
+										}
+									],
+									"type": "Gradient"
+								}
+							},
+							"seed": 4824.0,
+							"type": "colorize"
+						},
+						{
+							"generic_size": 1,
+							"name": "albedo_final",
+							"node_position": {
+								"x": 2745.41943359375,
+								"y": 722.916198730469
+							},
+							"parameters": {
+								"amount1": 0.08,
+								"blend_type1": 0.0
+							},
+							"seed": 44628.0,
+							"type": "blend2"
+						},
+						{
+							"name": "outline_color",
+							"node_position": {
+								"x": 139.774627685547,
+								"y": 1872.91625976563
+							},
+							"parameters": {
+								"color": {
+									"a": 1.0,
+									"b": 0.0599999986588955,
+									"g": 0.100000001490116,
+									"r": 0.219999998807907,
+									"type": "Color"
+								}
+							},
+							"seed": 58556.0,
+							"type": "uniform"
+						},
+						{
+							"generic_size": 1,
+							"name": "outline_paint",
+							"node_position": {
+								"x": 399.774658203125,
+								"y": 1722.91625976563
+							},
+							"parameters": {
+								"amount1": 0.23,
+								"blend_type1": 0.0
+							},
+							"seed": 32726.0,
+							"type": "blend2"
+						},
+						{
+							"name": "crevice_color",
+							"node_position": {
+								"x": 919.774597167969,
+								"y": 2902.91625976563
+							},
+							"parameters": {
+								"color": {
+									"a": 1.0,
+									"b": 0.0399999991059303,
+									"g": 0.0700000002980232,
+									"r": 0.140000000596046,
+									"type": "Color"
+								}
+							},
+							"seed": 25972.0,
+							"type": "uniform"
+						},
+						{
+							"generic_size": 1,
+							"name": "crevice_paint",
+							"node_position": {
+								"x": 1179.77465820313,
+								"y": 2602.91625976563
+							},
+							"parameters": {
+								"amount1": 0.8,
+								"blend_type1": 0.0
+							},
+							"seed": 3636.0,
+							"type": "blend2"
+						},
+						{
+							"name": "gap_color",
+							"node_position": {
+								"x": 659.774658203125,
+								"y": 2172.91625976563
+							},
+							"parameters": {
+								"color": {
+									"a": 1.0,
+									"b": 0.025000000372529,
+									"g": 0.0450000017881393,
+									"r": 0.0900000035762787,
+									"type": "Color"
+								}
+							},
+							"seed": 4624.0,
+							"type": "uniform"
+						},
+						{
+							"generic_size": 1,
+							"name": "gap_darken",
+							"node_position": {
+								"x": 919.774597167969,
+								"y": 2022.91625976563
+							},
+							"parameters": {
+								"amount1": 0.85,
+								"blend_type1": 0.0
+							},
+							"seed": 46626.0,
+							"type": "blend2"
+						},
+						{
+							"name": "ramp_sub",
+							"node_position": {
+								"x": 300.0,
+								"y": 500.0
+							},
+							"parameters": {
+								"clamp": false,
+								"default_in1": 0.0,
+								"default_in2": 0.0,
+								"op": 1.0
+							},
+							"seed_int": 0,
+							"type": "math"
+						},
+						{
+							"name": "ramp_range",
+							"node_position": {
+								"x": 300.0,
+								"y": 650.0
+							},
+							"parameters": {
+								"clamp": false,
+								"default_in1": 1.0,
+								"default_in2": 0.0,
+								"op": 1.0
+							},
+							"seed_int": 0,
+							"type": "math"
+						},
+						{
+							"name": "ramp_div",
+							"node_position": {
+								"x": 560.0,
+								"y": 560.0
+							},
+							"parameters": {
+								"clamp": true,
+								"default_in1": 0.0,
+								"default_in2": 0.0,
+								"op": 3.0
+							},
+							"seed_int": 0,
+							"type": "math"
+						}
+					],
+					"parameters": {
+						"crev_col": {
+							"a": 1.0,
+							"b": 0.0399999991059303,
+							"g": 0.0700000002980232,
+							"r": 0.140000000596046,
+							"type": "Color"
+						},
+						"crev_str": 0.8,
+						"edge_ramp": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 1.0,
+									"pos": 0.0,
+									"r": 1.0
+								},
+								{
+									"a": 1.0,
+									"b": 0.490000009536743,
+									"g": 0.810000002384186,
+									"pos": 1.0,
+									"r": 1.0
+								}
+							],
+							"type": "Gradient"
+						},
+						"edge_str": 0.08,
+						"gap_col": {
+							"a": 1.0,
+							"b": 0.025000000372529,
+							"g": 0.0450000017881393,
+							"r": 0.0900000035762787,
+							"type": "Color"
+						},
+						"gap_str": 0.85,
+						"hue_ramp": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1.0,
+									"b": 0.0900000035762787,
+									"g": 0.180000007152557,
+									"pos": 0.0,
+									"r": 0.5
+								},
+								{
+									"a": 1.0,
+									"b": 0.159999996423721,
+									"g": 0.449999988079071,
+									"pos": 0.5,
+									"r": 0.860000014305115
+								},
+								{
+									"a": 1.0,
+									"b": 0.319999992847443,
+									"g": 0.720000028610229,
+									"pos": 1.0,
+									"r": 0.959999978542328
+								}
+							],
+							"type": "Gradient"
+						},
+						"hue_str": 0.0,
+						"outline_col": {
+							"a": 1.0,
+							"b": 0.0599999986588955,
+							"g": 0.100000001490116,
+							"r": 0.219999998807907,
+							"type": "Color"
+						},
+						"outline_str": 0.23,
+						"plank_var": 0.4,
+						"ramp_high": 1.0,
+						"ramp_low": 0.0,
+						"wood_ramp": {
+							"interpolation": 1,
+							"points": [
+								{
+									"a": 1.0,
+									"b": 0.0217437744140625,
+									"g": 0.0348625183105469,
+									"pos": 0.0,
+									"r": 0.07421875
+								},
+								{
+									"a": 1.0,
+									"b": 0.084503173828125,
+									"g": 0.160048976540565,
+									"pos": 0.449999992664044,
+									"r": 0.27734375
+								},
+								{
+									"a": 1.0,
+									"b": 0.091949462890625,
+									"g": 0.310342967510223,
+									"pos": 0.850000014671913,
+									"r": 0.51171875
+								}
+							],
+							"type": "Gradient"
+						}
+					},
+					"seed_int": 0,
+					"shortdesc": "Painted Colour v2",
+					"type": "graph"
+				},
+				{
+					"generic_size": 1,
+					"name": "grain_mix",
+					"node_position": {
+						"x": 300.0,
+						"y": -260.0
+					},
+					"parameters": {
+						"amount1": 0.8,
+						"blend_type1": 0.0
+					},
+					"seed": 58565.0,
+					"type": "blend2"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "age_mix",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "young_adjust",
+							"to_port": 0
+						},
+						{
+							"from": "young_adjust",
+							"from_port": 0,
+							"to": "age_mix",
+							"to_port": 1
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 1,
+							"to": "age_map",
+							"to_port": 0
+						},
+						{
+							"from": "age_map",
+							"from_port": 0,
+							"to": "age_clamp",
+							"to_port": 0
+						},
+						{
+							"from": "age_clamp",
+							"from_port": 0,
+							"to": "age_mix",
+							"to_port": 2
+						},
+						{
+							"from": "age_mix",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						}
+					],
+					"label": "Age Tint",
+					"longdesc": "Colours young growth relative to old growth of the same plant. Inputs: the finished colour and an Age map (1 = old, 0 = young; Vine Strands has an Age output). Output: the colour unchanged where Age is high, fading to a brighter, shifted version of the same colour where it is low. The young colour is set relative to the input colour (brightness, saturation, hue shift), so it follows whatever colours the material uses.",
+					"name": "age_tint",
+					"node_position": {
+						"x": 880.0,
+						"y": -200.0
+					},
+					"nodes": [
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -320.0,
+								"y": 0.0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "",
+									"name": "port0",
+									"shortdesc": "Colour",
+									"type": "rgba"
+								},
+								{
+									"longdesc": "",
+									"name": "port1",
+									"shortdesc": "Age",
+									"type": "f"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 760.0,
+								"y": 0.0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "",
+									"name": "out0",
+									"shortdesc": "Colour",
+									"type": "rgba"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 0.0,
+								"y": -300.0
+							},
+							"parameters": {
+								"hue": 0.03,
+								"old": 1.0,
+								"sat": 0.9,
+								"strength": 1.0,
+								"val": 1.1,
+								"young": 0.12
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Strength",
+									"linked_widgets": [
+										{
+											"node": "age_mix",
+											"widget": "amount1"
+										}
+									],
+									"longdesc": "How strongly young growth takes the young colour (0 = everything keeps its colour)",
+									"name": "strength",
+									"shortdesc": "Strength",
+									"type": "linked_control"
+								},
+								{
+									"label": "Young brightness",
+									"linked_widgets": [
+										{
+											"node": "young_adjust",
+											"widget": "value"
+										}
+									],
+									"longdesc": "Brightness of young growth relative to old growth (1 = the same)",
+									"name": "val",
+									"shortdesc": "Young brightness",
+									"type": "linked_control"
+								},
+								{
+									"label": "Young saturation",
+									"linked_widgets": [
+										{
+											"node": "young_adjust",
+											"widget": "saturation"
+										}
+									],
+									"longdesc": "Colour strength of young growth relative to old growth (1 = the same)",
+									"name": "sat",
+									"shortdesc": "Young saturation",
+									"type": "linked_control"
+								},
+								{
+									"label": "Young hue shift",
+									"linked_widgets": [
+										{
+											"node": "young_adjust",
+											"widget": "hue"
+										}
+									],
+									"longdesc": "Shifts the hue of young growth away from old growth (0 = the same hue; small values are enough)",
+									"name": "hue",
+									"shortdesc": "Young hue shift",
+									"type": "linked_control"
+								},
+								{
+									"label": "Fully young below",
+									"linked_widgets": [
+										{
+											"node": "age_map",
+											"widget": "in_min"
+										}
+									],
+									"longdesc": "Growth younger than this gets the full young colour (0 = only the very tips)",
+									"name": "young",
+									"shortdesc": "Fully young below",
+									"type": "linked_control"
+								},
+								{
+									"label": "Fully old above",
+									"linked_widgets": [
+										{
+											"node": "age_map",
+											"widget": "in_max"
+										}
+									],
+									"longdesc": "Growth older than this keeps its colour (lower it to keep more of each offshoot unchanged)",
+									"name": "old",
+									"shortdesc": "Fully old above",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "young_adjust",
+							"node_position": {
+								"x": 120.0,
+								"y": -80.0
+							},
+							"parameters": {
+								"hue": 0.03,
+								"saturation": 0.9,
+								"value": 1.1
+							},
+							"seed": -38600.0,
+							"type": "adjust_hsv"
+						},
+						{
+							"generic_size": 1,
+							"name": "age_map",
+							"node_position": {
+								"x": 0.0,
+								"y": 120.0
+							},
+							"parameters": {
+								"in_max": 1.0,
+								"in_min": 0.12,
+								"out_max": 0.0,
+								"out_min": 1.0
+							},
+							"seed": 120.0,
+							"type": "tones_map"
+						},
+						{
+							"name": "age_clamp",
+							"node_position": {
+								"x": 240.0,
+								"y": 120.0
+							},
+							"parameters": {
+								"clamp": true,
+								"default_in1": 0.0,
+								"default_in2": 1.0,
+								"op": 2.0
+							},
+							"seed": 11624.0,
+							"type": "math"
+						},
+						{
+							"generic_size": 1,
+							"name": "age_mix",
+							"node_position": {
+								"x": 500.0,
+								"y": 0.0
+							},
+							"parameters": {
+								"amount1": 1.0,
+								"blend_type1": 0.0
+							},
+							"seed": 51340.0,
+							"type": "blend2"
+						}
+					],
+					"parameters": {
+						"hue": 0.03,
+						"old": 1.0,
+						"sat": 0.9,
+						"strength": 1.0,
+						"val": 1.1,
+						"young": 0.12
+					},
+					"seed_int": 0,
+					"shortdesc": "Age Tint",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "rise_mix",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "rise_adjust",
+							"to_port": 0
+						},
+						{
+							"from": "rise_adjust",
+							"from_port": 0,
+							"to": "rise_mix",
+							"to_port": 1
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 1,
+							"to": "rise_map",
+							"to_port": 0
+						},
+						{
+							"from": "rise_map",
+							"from_port": 0,
+							"to": "rise_clamp",
+							"to_port": 0
+						},
+						{
+							"from": "rise_clamp",
+							"from_port": 0,
+							"to": "rise_mix",
+							"to_port": 2
+						},
+						{
+							"from": "rise_mix",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						}
+					],
+					"label": "Crossing Highlight",
+					"longdesc": "Brightens a vine along the stretch where it crosses over another one, so the crossing reads as raised while the vine underneath stays flat. Inputs: the finished colour and a Rise map (0 = lying flat, 1 = crossing over; Vine Strands has a Rise output). The highlight is set relative to the input colour, so it follows whatever colours the material uses.",
+					"name": "cross_hl",
+					"node_position": {
+						"x": 1140.0,
+						"y": -200.0
+					},
+					"nodes": [
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -320.0,
+								"y": 0.0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "",
+									"name": "port0",
+									"shortdesc": "Colour",
+									"type": "rgba"
+								},
+								{
+									"longdesc": "",
+									"name": "port1",
+									"shortdesc": "Rise",
+									"type": "f"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 760.0,
+								"y": 0.0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "",
+									"name": "out0",
+									"shortdesc": "Colour",
+									"type": "rgba"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 0.0,
+								"y": -300.0
+							},
+							"parameters": {
+								"full": 0.8,
+								"sat": 1.0,
+								"start": 0.0,
+								"strength": 1.0,
+								"val": 1.125
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Strength",
+									"linked_widgets": [
+										{
+											"node": "rise_mix",
+											"widget": "amount1"
+										}
+									],
+									"longdesc": "How strongly the crossing stretch takes the highlight (0 = off)",
+									"name": "strength",
+									"shortdesc": "Strength",
+									"type": "linked_control"
+								},
+								{
+									"label": "Brightness",
+									"linked_widgets": [
+										{
+											"node": "rise_adjust",
+											"widget": "value"
+										}
+									],
+									"longdesc": "Brightness of the raised stretch relative to the rest of the vine (1 = the same)",
+									"name": "val",
+									"shortdesc": "Brightness",
+									"type": "linked_control"
+								},
+								{
+									"label": "Saturation",
+									"linked_widgets": [
+										{
+											"node": "rise_adjust",
+											"widget": "saturation"
+										}
+									],
+									"longdesc": "Colour strength of the raised stretch relative to the rest of the vine (1 = the same)",
+									"name": "sat",
+									"shortdesc": "Saturation",
+									"type": "linked_control"
+								},
+								{
+									"label": "Starts at",
+									"linked_widgets": [
+										{
+											"node": "rise_map",
+											"widget": "in_min"
+										}
+									],
+									"longdesc": "Rise below this gets no highlight (raise it to shorten the fade before and after the crossing)",
+									"name": "start",
+									"shortdesc": "Starts at",
+									"type": "linked_control"
+								},
+								{
+									"label": "Full at",
+									"linked_widgets": [
+										{
+											"node": "rise_map",
+											"widget": "in_max"
+										}
+									],
+									"longdesc": "Rise above this gets the full highlight (lower it for a wider fully lit stretch)",
+									"name": "full",
+									"shortdesc": "Full at",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "rise_adjust",
+							"node_position": {
+								"x": 120.0,
+								"y": -80.0
+							},
+							"parameters": {
+								"hue": 0.0,
+								"saturation": 1.0,
+								"value": 1.125
+							},
+							"seed": -38600.0,
+							"type": "adjust_hsv"
+						},
+						{
+							"generic_size": 1,
+							"name": "rise_map",
+							"node_position": {
+								"x": 0.0,
+								"y": 120.0
+							},
+							"parameters": {
+								"in_max": 0.8,
+								"in_min": 0.0,
+								"out_max": 1.0,
+								"out_min": 0.0
+							},
+							"seed": 120.0,
+							"type": "tones_map"
+						},
+						{
+							"name": "rise_clamp",
+							"node_position": {
+								"x": 240.0,
+								"y": 120.0
+							},
+							"parameters": {
+								"clamp": true,
+								"default_in1": 0.0,
+								"default_in2": 1.0,
+								"op": 2.0
+							},
+							"seed": 11624.0,
+							"type": "math"
+						},
+						{
+							"generic_size": 1,
+							"name": "rise_mix",
+							"node_position": {
+								"x": 500.0,
+								"y": 0.0
+							},
+							"parameters": {
+								"amount1": 1.0,
+								"blend_type1": 0.0
+							},
+							"seed": 51340.0,
+							"type": "blend2"
+						}
+					],
+					"parameters": {
+						"full": 0.8,
+						"sat": 1.0,
+						"start": 0.0,
+						"strength": 1.0,
+						"val": 1.125
+					},
+					"seed_int": 0,
+					"shortdesc": "Crossing Highlight",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "rough",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 1,
+							"to": "rough",
+							"to_port": 1
+						},
+						{
+							"from": "rough",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						}
+					],
+					"label": "Vine Roughness",
+					"longdesc": "Roughness for vines, in place of a flat value. Inputs: the Grain and Age maps of Vine Strands. Output: the base roughness, varied by the grain (fibres alternately rougher and smoother) and, optionally, smoother on young growth. Each amount at 0 turns that effect off.",
+					"name": "vine_rough",
+					"node_position": {
+						"x": 600.0,
+						"y": 200.0
+					},
+					"nodes": [
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -300.0,
+								"y": 0.0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "",
+									"name": "port0",
+									"shortdesc": "Grain",
+									"type": "f"
+								},
+								{
+									"longdesc": "",
+									"name": "port1",
+									"shortdesc": "Age",
+									"type": "f"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 320.0,
+								"y": 0.0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "",
+									"name": "out0",
+									"shortdesc": "Roughness",
+									"type": "f"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 0.0,
+								"y": -260.0
+							},
+							"parameters": {
+								"age": 0.0,
+								"base": 0.8,
+								"grain": 0.3
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Roughness",
+									"linked_widgets": [
+										{
+											"node": "rough",
+											"widget": "base"
+										}
+									],
+									"longdesc": "Roughness of old, plain vine surface (0 = glossy, 1 = matte)",
+									"name": "base",
+									"shortdesc": "Roughness",
+									"type": "linked_control"
+								},
+								{
+									"label": "Grain amount",
+									"linked_widgets": [
+										{
+											"node": "rough",
+											"widget": "grain"
+										}
+									],
+									"longdesc": "How much the grain varies the roughness: fibres become alternately rougher and smoother around the base value (0 = off)",
+									"name": "grain",
+									"shortdesc": "Grain amount",
+									"type": "linked_control"
+								},
+								{
+									"label": "Young smoothness",
+									"linked_widgets": [
+										{
+											"node": "rough",
+											"widget": "age"
+										}
+									],
+									"longdesc": "How much smoother young growth is than old growth: tips and fresh offshoots get glossier (0 = off)",
+									"name": "age",
+									"shortdesc": "Young smoothness",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "rough",
+							"node_position": {
+								"x": 0.0,
+								"y": 0.0
+							},
+							"parameters": {
+								"age": 0.0,
+								"base": 0.8,
+								"grain": 0.3
+							},
+							"seed_int": 0,
+							"shader_model": {
+								"code": "",
+								"global": "",
+								"inputs": [
+									{
+										"default": "0.5",
+										"label": "Grain",
+										"longdesc": "Grain map, 0 to 1 (Vine Strands has a Grain output)",
+										"name": "g",
+										"shortdesc": "Grain",
+										"type": "f"
+									},
+									{
+										"default": "1.0",
+										"label": "Age",
+										"longdesc": "Age map, 1 = old, 0 = young (Vine Strands has an Age output)",
+										"name": "a",
+										"shortdesc": "Age",
+										"type": "f"
+									}
+								],
+								"instance": "",
+								"longdesc": "Roughness for vines from their grain and age.",
+								"name": "Vine Roughness",
+								"outputs": [
+									{
+										"f": "clamp($base + $grain * ($g($uv) - 0.5) - $age * 0.5 * (1.0 - $a($uv)), 0.0, 1.0)",
+										"longdesc": "Roughness",
+										"shortdesc": "Roughness",
+										"type": "f"
+									}
+								],
+								"parameters": [
+									{
+										"control": "None",
+										"default": 0.8,
+										"label": "Roughness",
+										"longdesc": "Roughness of old, plain vine surface (0 = glossy, 1 = matte)",
+										"max": 1.0,
+										"min": 0.0,
+										"name": "base",
+										"shortdesc": "Roughness",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.3,
+										"label": "Grain amount",
+										"longdesc": "How much the grain varies the roughness: fibres become alternately rougher and smoother around the base value (0 = off)",
+										"max": 1.0,
+										"min": 0.0,
+										"name": "grain",
+										"shortdesc": "Grain amount",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
+										"default": 0.0,
+										"label": "Young smoothness",
+										"longdesc": "How much smoother young growth is than old growth: tips and fresh offshoots get glossier (0 = off)",
+										"max": 1.0,
+										"min": 0.0,
+										"name": "age",
+										"shortdesc": "Young smoothness",
+										"step": 0.01,
+										"type": "float"
+									}
+								],
+								"shortdesc": "Vine Roughness"
+							},
+							"type": "shader"
+						}
+					],
+					"parameters": {
+						"age": 0.0,
+						"base": 0.8,
+						"grain": 0.3
+					},
+					"seed_int": 0,
+					"shortdesc": "Vine Roughness",
+					"type": "graph"
+				}
+			],
+			"parameters": {
+				"a_hue": 0.03,
+				"a_old": 1.0,
+				"a_sat": 0.9,
+				"a_strength": 1.0,
+				"a_val": 1.1,
+				"a_young": 0.12,
+				"bangfall": 0.36,
+				"bangle": 1.0,
+				"bclump": 0.0,
+				"bcount": 3.2,
+				"bdroop": 0.23,
+				"bend": 1.0,
+				"bfall": 0.38,
+				"bfan": 0.75,
+				"blen": 0.58,
+				"blend": 0.3,
+				"bmin": 0.004,
+				"bshort": 0.76,
+				"bstart": 0.0,
+				"bthick": 0.94,
+				"bvar": 0.28,
+				"bwob": 0.96,
+				"c_crev_col": {
+					"a": 1.0,
+					"b": 0.0399999991059303,
+					"g": 0.0700000002980232,
+					"r": 0.140000000596046,
+					"type": "Color"
+				},
+				"c_crev_str": 0.8,
+				"c_edge_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 1.0,
+							"pos": 0.0,
+							"r": 1.0
+						},
+						{
+							"a": 1.0,
+							"b": 0.490000009536743,
+							"g": 0.810000002384186,
+							"pos": 1.0,
+							"r": 1.0
+						}
+					],
+					"type": "Gradient"
+				},
+				"c_edge_str": 0.08,
+				"c_gap_col": {
+					"a": 1.0,
+					"b": 0.025000000372529,
+					"g": 0.0450000017881393,
+					"r": 0.0900000035762787,
+					"type": "Color"
+				},
+				"c_gap_str": 0.85,
+				"c_grain": 0.8,
+				"c_hue_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.0900000035762787,
+							"g": 0.180000007152557,
+							"pos": 0.0,
+							"r": 0.5
+						},
+						{
+							"a": 1.0,
+							"b": 0.159999996423721,
+							"g": 0.449999988079071,
+							"pos": 0.5,
+							"r": 0.860000014305115
+						},
+						{
+							"a": 1.0,
+							"b": 0.319999992847443,
+							"g": 0.720000028610229,
+							"pos": 1.0,
+							"r": 0.959999978542328
+						}
+					],
+					"type": "Gradient"
+				},
+				"c_hue_str": 0.0,
+				"c_outline_col": {
+					"a": 1.0,
+					"b": 0.0599999986588955,
+					"g": 0.100000001490116,
+					"r": 0.219999998807907,
+					"type": "Color"
+				},
+				"c_outline_str": 0.23,
+				"c_plank_var": 0.4,
+				"c_ramp_high": 1.0,
+				"c_ramp_low": 0.0,
+				"c_wood_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.0217437744140625,
+							"g": 0.0348625183105469,
+							"pos": 0.0,
+							"r": 0.07421875
+						},
+						{
+							"a": 1.0,
+							"b": 0.084503173828125,
+							"g": 0.160048976540565,
+							"pos": 0.449999992664044,
+							"r": 0.27734375
+						},
+						{
+							"a": 1.0,
+							"b": 0.091949462890625,
+							"g": 0.310342967510223,
+							"pos": 0.850000014671913,
+							"r": 0.51171875
+						}
+					],
+					"type": "Gradient"
+				},
+				"count": 5.0,
+				"crise": 0.75,
+				"dfreq": 1.7,
+				"drift": 0.78,
+				"gdepth": 0.16,
+				"gscale": 0.88,
+				"gstretch": 2.9,
+				"h_full": 0.8,
+				"h_sat": 1.0,
+				"h_start": 0.0,
+				"h_strength": 1.0,
+				"h_val": 1.125,
+				"jit": 0.8,
+				"len": 0.75,
+				"lenvar": 0.41,
+				"levels": 3.0,
+				"m_angle": 135.0,
+				"m_crev_g": 0.25,
+				"m_crev_w": 6.0,
+				"m_edge_soft": 0.31,
+				"m_edge_thr": 0.93,
+				"m_gap_thr": 0.14,
+				"r_age": 0.0,
+				"r_base": 0.8,
+				"r_grain": 0.3,
+				"sec_age": 0.0,
+				"sec_colour": 0.0,
+				"sec_cross": 0.0,
+				"sec_dist": 0.0,
+				"sec_grain": 0.0,
+				"sec_off": 0.0,
+				"sec_rough": 0.0,
+				"sec_shade": 0.0,
+				"sec_vines": 0.0,
+				"sec_wander": 0.0,
+				"shadow": 0.6,
+				"taper": 0.8,
+				"thick": 0.78,
+				"tilev": true,
+				"wfreq": 2.5,
+				"wob": 0.8,
+				"wvar": 0.33,
+				"wvfreq": 4.5
+			},
+			"seed_int": 0,
+			"shortdesc": "Vine Layer",
+			"type": "graph"
+		}
+	],
+	"parameters": {},
+	"project_thumbnail": "UklGRpwGAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSJQCAAANoCNteyJJevXrV9HAMpNX7Q9UrMd4gGEea5ksZmYGi3n3AG12ZIzVFT0X4BmrrOXdqqiUUlooyNIJImICmFOsBzh//bn89tcvAK6K1C9SVmbLdb1uM1Y0ZXysX6yVaIx1aRmvObyDqe3OZd3edRt/+PQkGmqR5K945gZIFWIwJFLELu3cv/LMWWPifFry8D0QxFomGoxAjK2Dj374ZtIwjxtd9BN4dcwrksL6lzZvGzg/mxtu+gavDeo0msLNn+xZdX4WN7z2PXyHuo36S5fvP+L8NB1teo/QZoEuNIv7VzVMkvKibwgtFqqhubxnIHFC4id8mwWrv/STbYn/q38Y32Hhzt+8+U0NIOUV96BkqLz04VmJSHwa38jB+PWPPCtRymtuQMlSObhyUmx1GN/Iw/jOvk+tNzuwZGrZ+UPJFlI2kpY2rnEdVTZU9rqCHln3+nSRfITusfObmHwMl43XR7LuyLkVJh9Du0n2vzXbyWSTzGj8l3TIeRh/GV+WTDbJDOBYN0o2UY5Bv0fOfSius/lYCljbuBQlk2iP/YErf9hZ2Uwq+z2u4tN9nWSySA3/FVXUkysHg2YR9HO0JPLsI+uTySA1xq8QIerZD18KmkHQx9ASCObNzTd7tzDfKY4az/9N2vbJpUEXFNo/34lJE6IO9iw3gy4ktKo70JLJwa3eXzS9W4BvV9fhRkz37sj9y5d6NTWl0Pn5DtyQWb1b3fPJzXg1NaTQ0OJO3JDZvQ62bX5pPUFkjhidjh87io6YN0h688NHD7ZIFWIwJFLEWgmfv4wxJfNH9OwzK/t3LlkmGozAse+/BPWJWoPIyU9/2Hhdr3tZp81oODjWL/4AjSV1xyi2XCv6x8bSZBz5v6tKZgdWUDgg4gMAANASAJ0BKjAAMAA+fSyRR6SiIaE43bgAkA+JagCxJUFTO5E1dxg7jHor223PiaZR0Vnqkf7CgLsmygUC/XA988wONbvBjH+bR6t9g3o+/tP7Nn7Rt8ijai+guoef9caIB+SDTa79VeFIVyb/tkXzoIdV+Onu2RWEhPxbuf1Tu+0N7/gb7jxPzI/coj+PUZ0Nau+UCLV10XV/SAfAmfsRAAD+/4f58M6gfUIxJFmubhbeCfMTuRm+P3SXoXNdPt5M6PFw+Wsd5P9WODvz9497i66nYLwZf5SsKnBlmJ/Q5Z1W3fYET5FXNPbIbNh73MQHBwVmVhrVX7vMnuTe1IK2rctjUW1EqRMUDHdzDCLBsGmhwfEOCpU7j84H2jLyktJSnFSQc30p7n8BYHcOGYn+JgDzyJbDfiV7QaBZodzIPh2dnSTQPE/CFxo61vcW7RveE38XoZBGICZKEfuiqWvn2jEUnJqR4PclVWJtBRbOh1tRMEAYYupS+wQPLYg5qelLQcgYfWRznRRWQP0F+gm5fl4sTrX/5AByjDCGObryDl8KBfV1WtcmJYn42/yvmq5nlXTkm5dg155lFj0fPNylpb7MCufFvVbIpU0ZFcAJtos50On+Rnn6SZVRUF5zInMc5fTjFhX/gDkHfwzsM73Q2DgUKkGyetdQiJtbGiJv1/86HnrhT0Gd0vba3EhMU6tLO4xuhN8I41qaFrc9oiX7d6QcROnqlxJfrFuLdbg2tb2D9uyTMVTQHsZCUF8dTGi6nkD+SuIqb8fRmsO9pblmNwSyeqKg2JC6vYMn9WOtMBMkdZc2wNlJrtrdYZ4ELE7Co2VuEoA1kxBPGpG8K/sW4X079FEbI3jULgnb1N6iBte8VqDBq755TIqK7PEIA1JdiD170qOJc/52K9nUBXywwZ8dQ0fl12Hulw2Q35PQVxoUVRjEG13PwDWmmLt0KLcjY9u3KJin/BjlvRJxCx8fq3VyK/6ARe0/y53tC8xouVv2O7bqpAiwW4pXN9fS7yvePFVaxqsN2Q8z3Cd6Hw8bi8vsREf4J/kTmkX0Ht3VfMDOD/mmUH+K1B4Xfm8M1rId4bf8lN7Ie7ldWhHgdfQyc0ww/THCosgj58ZxhPkZMwfxn29jgM5La3mvEHGIZGwI5KbyKtfws4tSBpOecxHYpYx08Vu5fQAEFwIMAS/nYYEPgYuKqHxsOps1bjtEVKXxmaT8ymCJDD6rf0u9CHwwzbki2vOD/0JSF6y5X8NkUAII1oX/jTE0trrzWCREykXTZ1cJWlj7zlECHHcXC5+vEDgNuYq9RvJT7LAvbVjgAbO3wAA=",
+	"seed_int": 0,
+	"shortdesc": "",
+	"type": "graph"
+}

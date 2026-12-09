@@ -1,0 +1,249 @@
+{
+	"connections": [
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "rise_mix",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "rise_adjust",
+			"to_port": 0
+		},
+		{
+			"from": "rise_adjust",
+			"from_port": 0,
+			"to": "rise_mix",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "rise_map",
+			"to_port": 0
+		},
+		{
+			"from": "rise_map",
+			"from_port": 0,
+			"to": "rise_clamp",
+			"to_port": 0
+		},
+		{
+			"from": "rise_clamp",
+			"from_port": 0,
+			"to": "rise_mix",
+			"to_port": 2
+		},
+		{
+			"from": "rise_mix",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		}
+	],
+	"label": "Crossing Highlight",
+	"longdesc": "Brightens a vine along the stretch where it crosses over another one, so the crossing reads as raised while the vine underneath stays flat. Inputs: the finished colour and a Rise map (0 = lying flat, 1 = crossing over; Vine Strands has a Rise output). The highlight is set relative to the input colour, so it follows whatever colours the material uses.",
+	"name": "vine_cross_highlight_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -320,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "",
+					"name": "port0",
+					"shortdesc": "Colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "",
+					"name": "port1",
+					"shortdesc": "Rise",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 760,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "",
+					"name": "out0",
+					"shortdesc": "Colour",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"full": 0.8,
+				"sat": 1.0,
+				"start": 0.0,
+				"strength": 1.0,
+				"val": 1.3
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Strength",
+					"linked_widgets": [
+						{
+							"node": "rise_mix",
+							"widget": "amount1"
+						}
+					],
+					"longdesc": "How strongly the crossing stretch takes the highlight (0 = off)",
+					"name": "strength",
+					"shortdesc": "Strength",
+					"type": "linked_control"
+				},
+				{
+					"label": "Brightness",
+					"linked_widgets": [
+						{
+							"node": "rise_adjust",
+							"widget": "value"
+						}
+					],
+					"longdesc": "Brightness of the raised stretch relative to the rest of the vine (1 = the same)",
+					"name": "val",
+					"shortdesc": "Brightness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Saturation",
+					"linked_widgets": [
+						{
+							"node": "rise_adjust",
+							"widget": "saturation"
+						}
+					],
+					"longdesc": "Colour strength of the raised stretch relative to the rest of the vine (1 = the same)",
+					"name": "sat",
+					"shortdesc": "Saturation",
+					"type": "linked_control"
+				},
+				{
+					"label": "Starts at",
+					"linked_widgets": [
+						{
+							"node": "rise_map",
+							"widget": "in_min"
+						}
+					],
+					"longdesc": "Rise below this gets no highlight (raise it to shorten the fade before and after the crossing)",
+					"name": "start",
+					"shortdesc": "Starts at",
+					"type": "linked_control"
+				},
+				{
+					"label": "Full at",
+					"linked_widgets": [
+						{
+							"node": "rise_map",
+							"widget": "in_max"
+						}
+					],
+					"longdesc": "Rise above this gets the full highlight (lower it for a wider fully lit stretch)",
+					"name": "full",
+					"shortdesc": "Full at",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "rise_adjust",
+			"node_position": {
+				"x": 120,
+				"y": -80
+			},
+			"parameters": {
+				"hue": 0.0,
+				"saturation": 1.0,
+				"value": 1.3
+			},
+			"type": "adjust_hsv"
+		},
+		{
+			"generic_size": 1,
+			"name": "rise_map",
+			"node_position": {
+				"x": 0,
+				"y": 120
+			},
+			"parameters": {
+				"in_max": 0.8,
+				"in_min": 0.0,
+				"out_max": 1.0,
+				"out_min": 0.0
+			},
+			"type": "tones_map"
+		},
+		{
+			"name": "rise_clamp",
+			"node_position": {
+				"x": 240,
+				"y": 120
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 1,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"generic_size": 1,
+			"name": "rise_mix",
+			"node_position": {
+				"x": 500,
+				"y": 0
+			},
+			"parameters": {
+				"amount1": 1.0,
+				"blend_type1": 0
+			},
+			"type": "blend2"
+		}
+	],
+	"parameters": {
+		"full": 0.8,
+		"sat": 1.0,
+		"start": 0.0,
+		"strength": 1.0,
+		"val": 1.3
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Crossing Highlight",
+	"type": "graph"
+}

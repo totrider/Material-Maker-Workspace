@@ -1,0 +1,226 @@
+{
+	"connections": [
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "rough",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "rough",
+			"to_port": 1
+		},
+		{
+			"from": "rough",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		}
+	],
+	"label": "Vine Roughness",
+	"longdesc": "Roughness for vines, in place of a flat value. Inputs: the Grain and Age maps of Vine Strands. Output: the base roughness, varied by the grain (fibres alternately rougher and smoother) and, optionally, smoother on young growth. Each amount at 0 turns that effect off.",
+	"name": "vine_roughness_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -300,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "",
+					"name": "port0",
+					"shortdesc": "Grain",
+					"type": "f"
+				},
+				{
+					"longdesc": "",
+					"name": "port1",
+					"shortdesc": "Age",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 320,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "",
+					"name": "out0",
+					"shortdesc": "Roughness",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -260
+			},
+			"parameters": {
+				"age": 0.0,
+				"base": 0.8,
+				"grain": 0.3
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Roughness",
+					"linked_widgets": [
+						{
+							"node": "rough",
+							"widget": "base"
+						}
+					],
+					"longdesc": "Roughness of old, plain vine surface (0 = glossy, 1 = matte)",
+					"name": "base",
+					"shortdesc": "Roughness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Grain amount",
+					"linked_widgets": [
+						{
+							"node": "rough",
+							"widget": "grain"
+						}
+					],
+					"longdesc": "How much the grain varies the roughness: fibres become alternately rougher and smoother around the base value (0 = off)",
+					"name": "grain",
+					"shortdesc": "Grain amount",
+					"type": "linked_control"
+				},
+				{
+					"label": "Young smoothness",
+					"linked_widgets": [
+						{
+							"node": "rough",
+							"widget": "age"
+						}
+					],
+					"longdesc": "How much smoother young growth is than old growth: tips and fresh offshoots get glossier (0 = off)",
+					"name": "age",
+					"shortdesc": "Young smoothness",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "rough",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"age": 0.0,
+				"base": 0.8,
+				"grain": 0.3
+			},
+			"seed_int": 0,
+			"shader_model": {
+				"code": "",
+				"global": "",
+				"inputs": [
+					{
+						"default": "0.5",
+						"label": "Grain",
+						"longdesc": "Grain map, 0 to 1 (Vine Strands has a Grain output)",
+						"name": "g",
+						"shortdesc": "Grain",
+						"type": "f"
+					},
+					{
+						"default": "1.0",
+						"label": "Age",
+						"longdesc": "Age map, 1 = old, 0 = young (Vine Strands has an Age output)",
+						"name": "a",
+						"shortdesc": "Age",
+						"type": "f"
+					}
+				],
+				"instance": "",
+				"longdesc": "Roughness for vines from their grain and age.",
+				"name": "Vine Roughness",
+				"outputs": [
+					{
+						"f": "clamp($base + $grain * ($g($uv) - 0.5) - $age * 0.5 * (1.0 - $a($uv)), 0.0, 1.0)",
+						"longdesc": "Roughness",
+						"shortdesc": "Roughness",
+						"type": "f"
+					}
+				],
+				"parameters": [
+					{
+						"control": "None",
+						"default": 0.8,
+						"label": "Roughness",
+						"longdesc": "Roughness of old, plain vine surface (0 = glossy, 1 = matte)",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "base",
+						"shortdesc": "Roughness",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.3,
+						"label": "Grain amount",
+						"longdesc": "How much the grain varies the roughness: fibres become alternately rougher and smoother around the base value (0 = off)",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "grain",
+						"shortdesc": "Grain amount",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.0,
+						"label": "Young smoothness",
+						"longdesc": "How much smoother young growth is than old growth: tips and fresh offshoots get glossier (0 = off)",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "age",
+						"shortdesc": "Young smoothness",
+						"step": 0.01,
+						"type": "float"
+					}
+				],
+				"shortdesc": "Vine Roughness"
+			},
+			"type": "shader"
+		}
+	],
+	"parameters": {
+		"age": 0.0,
+		"base": 0.8,
+		"grain": 0.3
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Vine Roughness",
+	"type": "graph"
+}

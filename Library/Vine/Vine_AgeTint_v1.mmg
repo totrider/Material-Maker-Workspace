@@ -1,0 +1,264 @@
+{
+	"connections": [
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "age_mix",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "young_adjust",
+			"to_port": 0
+		},
+		{
+			"from": "young_adjust",
+			"from_port": 0,
+			"to": "age_mix",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "age_map",
+			"to_port": 0
+		},
+		{
+			"from": "age_map",
+			"from_port": 0,
+			"to": "age_clamp",
+			"to_port": 0
+		},
+		{
+			"from": "age_clamp",
+			"from_port": 0,
+			"to": "age_mix",
+			"to_port": 2
+		},
+		{
+			"from": "age_mix",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		}
+	],
+	"label": "Age Tint",
+	"longdesc": "Colours young growth relative to old growth of the same plant. Inputs: the finished colour and an Age map (1 = old, 0 = young; Vine Strands has an Age output). Output: the colour unchanged where Age is high, fading to a brighter, shifted version of the same colour where it is low. The young colour is set relative to the input colour (brightness, saturation, hue shift), so it follows whatever colours the material uses.",
+	"name": "vine_age_tint_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -320,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "",
+					"name": "port0",
+					"shortdesc": "Colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "",
+					"name": "port1",
+					"shortdesc": "Age",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 760,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "",
+					"name": "out0",
+					"shortdesc": "Colour",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"hue": 0.03,
+				"old": 1.0,
+				"sat": 0.9,
+				"strength": 1.0,
+				"val": 1.25,
+				"young": 0.12
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"label": "Strength",
+					"linked_widgets": [
+						{
+							"node": "age_mix",
+							"widget": "amount1"
+						}
+					],
+					"longdesc": "How strongly young growth takes the young colour (0 = everything keeps its colour)",
+					"name": "strength",
+					"shortdesc": "Strength",
+					"type": "linked_control"
+				},
+				{
+					"label": "Young brightness",
+					"linked_widgets": [
+						{
+							"node": "young_adjust",
+							"widget": "value"
+						}
+					],
+					"longdesc": "Brightness of young growth relative to old growth (1 = the same)",
+					"name": "val",
+					"shortdesc": "Young brightness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Young saturation",
+					"linked_widgets": [
+						{
+							"node": "young_adjust",
+							"widget": "saturation"
+						}
+					],
+					"longdesc": "Colour strength of young growth relative to old growth (1 = the same)",
+					"name": "sat",
+					"shortdesc": "Young saturation",
+					"type": "linked_control"
+				},
+				{
+					"label": "Young hue shift",
+					"linked_widgets": [
+						{
+							"node": "young_adjust",
+							"widget": "hue"
+						}
+					],
+					"longdesc": "Shifts the hue of young growth away from old growth (0 = the same hue; small values are enough)",
+					"name": "hue",
+					"shortdesc": "Young hue shift",
+					"type": "linked_control"
+				},
+				{
+					"label": "Fully young below",
+					"linked_widgets": [
+						{
+							"node": "age_map",
+							"widget": "in_min"
+						}
+					],
+					"longdesc": "Growth younger than this gets the full young colour (0 = only the very tips)",
+					"name": "young",
+					"shortdesc": "Fully young below",
+					"type": "linked_control"
+				},
+				{
+					"label": "Fully old above",
+					"linked_widgets": [
+						{
+							"node": "age_map",
+							"widget": "in_max"
+						}
+					],
+					"longdesc": "Growth older than this keeps its colour (lower it to keep more of each offshoot unchanged)",
+					"name": "old",
+					"shortdesc": "Fully old above",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "young_adjust",
+			"node_position": {
+				"x": 120,
+				"y": -80
+			},
+			"parameters": {
+				"hue": 0.03,
+				"saturation": 0.9,
+				"value": 1.25
+			},
+			"type": "adjust_hsv"
+		},
+		{
+			"generic_size": 1,
+			"name": "age_map",
+			"node_position": {
+				"x": 0,
+				"y": 120
+			},
+			"parameters": {
+				"in_max": 1.0,
+				"in_min": 0.12,
+				"out_max": 0.0,
+				"out_min": 1.0
+			},
+			"type": "tones_map"
+		},
+		{
+			"name": "age_clamp",
+			"node_position": {
+				"x": 240,
+				"y": 120
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0,
+				"default_in2": 1,
+				"op": 2
+			},
+			"type": "math"
+		},
+		{
+			"generic_size": 1,
+			"name": "age_mix",
+			"node_position": {
+				"x": 500,
+				"y": 0
+			},
+			"parameters": {
+				"amount1": 1.0,
+				"blend_type1": 0
+			},
+			"type": "blend2"
+		}
+	],
+	"parameters": {
+		"hue": 0.03,
+		"old": 1.0,
+		"sat": 0.9,
+		"strength": 1.0,
+		"val": 1.25,
+		"young": 0.12
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Age Tint",
+	"type": "graph"
+}
