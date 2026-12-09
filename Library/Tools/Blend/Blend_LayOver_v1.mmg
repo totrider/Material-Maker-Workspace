@@ -20,31 +20,25 @@
 		},
 		{
 			"from": "gen_inputs",
+			"from_port": 3,
+			"to": "lay",
+			"to_port": 8
+		},
+		{
+			"from": "gen_inputs",
 			"from_port": 4,
 			"to": "lay",
-			"to_port": 4
+			"to_port": 9
 		},
 		{
 			"from": "gen_inputs",
 			"from_port": 5,
-			"to": "lay",
-			"to_port": 5
-		},
-		{
-			"from": "gen_inputs",
-			"from_port": 6,
-			"to": "lay",
-			"to_port": 6
-		},
-		{
-			"from": "gen_inputs",
-			"from_port": 3,
 			"to": "top_blur",
 			"to_port": 0
 		},
 		{
 			"from": "gen_inputs",
-			"from_port": 3,
+			"from_port": 5,
 			"to": "top_mix",
 			"to_port": 0
 		},
@@ -56,7 +50,7 @@
 		},
 		{
 			"from": "gen_inputs",
-			"from_port": 3,
+			"from_port": 5,
 			"to": "top_sw",
 			"to_port": 0
 		},
@@ -69,12 +63,66 @@
 		{
 			"from": "top_sw",
 			"from_port": 0,
-			"to": "lay",
-			"to_port": 3
+			"to": "layer_sw",
+			"to_port": 6
 		},
 		{
 			"from": "gen_inputs",
 			"from_port": 6,
+			"to": "layer_sw",
+			"to_port": 7
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 7,
+			"to": "layer_sw",
+			"to_port": 8
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 8,
+			"to": "layer_sw",
+			"to_port": 9
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 9,
+			"to": "layer_sw",
+			"to_port": 10
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 10,
+			"to": "layer_sw",
+			"to_port": 11
+		},
+		{
+			"from": "layer_sw",
+			"from_port": 0,
+			"to": "lay",
+			"to_port": 3
+		},
+		{
+			"from": "layer_sw",
+			"from_port": 1,
+			"to": "lay",
+			"to_port": 4
+		},
+		{
+			"from": "layer_sw",
+			"from_port": 2,
+			"to": "lay",
+			"to_port": 5
+		},
+		{
+			"from": "layer_sw",
+			"from_port": 3,
+			"to": "lay",
+			"to_port": 6
+		},
+		{
+			"from": "layer_sw",
+			"from_port": 3,
 			"to": "spread_blur",
 			"to_port": 0
 		},
@@ -83,6 +131,18 @@
 			"from_port": 0,
 			"to": "lay",
 			"to_port": 7
+		},
+		{
+			"from": "layer_sw",
+			"from_port": 4,
+			"to": "lay",
+			"to_port": 10
+		},
+		{
+			"from": "layer_sw",
+			"from_port": 5,
+			"to": "lay",
+			"to_port": 11
 		},
 		{
 			"from": "lay",
@@ -101,10 +161,22 @@
 			"from_port": 2,
 			"to": "gen_outputs",
 			"to_port": 2
+		},
+		{
+			"from": "lay",
+			"from_port": 3,
+			"to": "gen_outputs",
+			"to_port": 3
+		},
+		{
+			"from": "lay",
+			"from_port": 4,
+			"to": "gen_outputs",
+			"to_port": 4
 		}
 	],
 	"label": "Lay Over",
-	"longdesc": "Lays one finished material on top of another by its opacity, for things that sit on a surface (vines on a wall, cables, roots). Each material is height + colour + roughness; the top one also brings its opacity. Out come the blended height (make the normal map from it, so the top material stands on the base's relief), colour and roughness. Everything specific to either material (tints, highlights, grain) must be done before this part, so it cannot affect the other one. The top material bridges the base's gaps up to Seat level and can cast a soft contact shadow on the base (with an optional colour and sideways offset, for a lit-from-one-side look). Optional Top smoothing softens the top material's relief only.",
+	"longdesc": "Lays one finished material on top of another by its opacity, for things that sit on a surface (vines on a wall, cables, roots). Each material is height + colour + roughness (and optionally metallic and emission); the top one also brings its opacity. Out come the blended height (make the normal map from it, so the top material stands on the base's relief), colour, roughness, metallic and emission. Everything specific to either material (tints, highlights, grain) must be done before this part, so it cannot affect the other one. The top material bridges the base's gaps up to Seat level and can cast a soft contact shadow on the base (with an optional colour and sideways offset, for a lit-from-one-side look). Optional Top smoothing softens the top material's relief only.",
 	"name": "blend_layover_v1",
 	"node_position": {
 		"x": 0,
@@ -140,26 +212,50 @@
 				{
 					"longdesc": "",
 					"name": "port3",
-					"shortdesc": "Layer height",
+					"shortdesc": "Base metallic",
 					"type": "f"
 				},
 				{
 					"longdesc": "",
 					"name": "port4",
-					"shortdesc": "Layer colour",
-					"type": "rgba"
+					"shortdesc": "Base emission",
+					"type": "rgb"
 				},
 				{
 					"longdesc": "",
 					"name": "port5",
-					"shortdesc": "Layer roughness",
+					"shortdesc": "Layer height",
 					"type": "f"
 				},
 				{
 					"longdesc": "",
 					"name": "port6",
+					"shortdesc": "Layer colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "",
+					"name": "port7",
+					"shortdesc": "Layer roughness",
+					"type": "f"
+				},
+				{
+					"longdesc": "",
+					"name": "port8",
 					"shortdesc": "Layer opacity",
 					"type": "f"
+				},
+				{
+					"longdesc": "",
+					"name": "port9",
+					"shortdesc": "Layer metallic",
+					"type": "f"
+				},
+				{
+					"longdesc": "",
+					"name": "port10",
+					"shortdesc": "Layer emission",
+					"type": "rgb"
 				}
 			],
 			"seed_int": 0,
@@ -190,6 +286,18 @@
 					"name": "out2",
 					"shortdesc": "Roughness",
 					"type": "f"
+				},
+				{
+					"longdesc": "",
+					"name": "out3",
+					"shortdesc": "Metallic",
+					"type": "f"
+				},
+				{
+					"longdesc": "",
+					"name": "out4",
+					"shortdesc": "Emission",
+					"type": "rgb"
 				}
 			],
 			"seed_int": 0,
@@ -203,6 +311,7 @@
 			},
 			"parameters": {
 				"bridge": 1.0,
+				"enabled": true,
 				"lift": 1.0,
 				"seat": 0.9,
 				"sec_layer": 0,
@@ -229,6 +338,35 @@
 					"label": "Layer settings",
 					"name": "sec_layer",
 					"type": "section"
+				},
+				{
+					"configurations": {
+						"False": [
+							{
+								"node": "layer_sw",
+								"value": 0,
+								"widget": "source"
+							}
+						],
+						"True": [
+							{
+								"node": "layer_sw",
+								"value": 1,
+								"widget": "source"
+							}
+						]
+					},
+					"label": "Enabled",
+					"linked_widgets": [
+						{
+							"node": "layer_sw",
+							"widget": "source"
+						}
+					],
+					"longdesc": "Turns the whole layer on or off. Off passes the base material through unchanged, and the layer is not computed at all, so it is also a way to work faster on what is underneath. Its settings keep their values.",
+					"name": "enabled",
+					"shortdesc": "Enabled",
+					"type": "config_control"
 				},
 				{
 					"label": "Layer height",
@@ -405,6 +543,7 @@
 			},
 			"parameters": {
 				"bridge": 1.0,
+				"enabled": true,
 				"lift": 1.0,
 				"seat": 0.9,
 				"sec_layer": 0,
@@ -491,6 +630,38 @@
 						"name": "bl",
 						"shortdesc": "Spread opacity",
 						"type": "f"
+					},
+					{
+						"default": "0.0",
+						"label": "Base metallic",
+						"longdesc": "Metallic map of the material underneath",
+						"name": "mb",
+						"shortdesc": "Base metallic",
+						"type": "f"
+					},
+					{
+						"default": "vec3(0.0)",
+						"label": "Base emission",
+						"longdesc": "Emission colour of the material underneath",
+						"name": "eb",
+						"shortdesc": "Base emission",
+						"type": "rgb"
+					},
+					{
+						"default": "0.0",
+						"label": "Top metallic",
+						"longdesc": "Metallic map of the material laid on top",
+						"name": "mt",
+						"shortdesc": "Top metallic",
+						"type": "f"
+					},
+					{
+						"default": "vec3(0.0)",
+						"label": "Top emission",
+						"longdesc": "Emission colour of the material laid on top",
+						"name": "et",
+						"shortdesc": "Top emission",
+						"type": "rgb"
 					}
 				],
 				"instance": "",
@@ -514,6 +685,18 @@
 						"longdesc": "Blended roughness",
 						"shortdesc": "Roughness",
 						"type": "f"
+					},
+					{
+						"f": "mix($mb($uv), $mt($uv), $(name_uv)_o)",
+						"longdesc": "Blended metallic: the top material's where it covers the base",
+						"shortdesc": "Metallic",
+						"type": "f"
+					},
+					{
+						"longdesc": "Blended emission: the top material's where it covers the base",
+						"rgb": "mix($eb($uv), $et($uv), $(name_uv)_o)",
+						"shortdesc": "Emission",
+						"type": "rgb"
 					}
 				],
 				"parameters": [
@@ -636,6 +819,20 @@
 			"type": "blend2"
 		},
 		{
+			"name": "layer_sw",
+			"node_position": {
+				"x": 120,
+				"y": -200
+			},
+			"parameters": {
+				"choices": 2,
+				"outputs": 6,
+				"source": 1
+			},
+			"seed_int": 0,
+			"type": "switch"
+		},
+		{
 			"name": "top_sw",
 			"node_position": {
 				"x": 60,
@@ -652,6 +849,7 @@
 	],
 	"parameters": {
 		"bridge": 1.0,
+		"enabled": true,
 		"lift": 1.0,
 		"seat": 0.9,
 		"sec_layer": 0,

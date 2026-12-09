@@ -701,6 +701,12 @@
 			"from_port": 0,
 			"to": "gen_outputs",
 			"to_port": 1
+		},
+		{
+			"from": "drift_mix",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 2
 		}
 	],
 	"label": "Ground Grass Colour v1",
@@ -772,6 +778,12 @@
 					"name": "out1",
 					"shortdesc": "Fade",
 					"type": "f"
+				},
+				{
+					"longdesc": "Blade colour without the ground (the ground shows through where Fade is low); use with Fade as opacity when laying the blades over a ground",
+					"name": "out2",
+					"shortdesc": "Blade colour",
+					"type": "rgba"
 				}
 			],
 			"seed_int": 0,

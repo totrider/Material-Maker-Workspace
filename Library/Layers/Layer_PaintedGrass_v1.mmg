@@ -19,8 +19,8 @@
 			"to_port": 0
 		},
 		{
-			"from": "dabs",
-			"from_port": 1,
+			"from": "hscale",
+			"from_port": 0,
 			"to": "gen_outputs",
 			"to_port": 0
 		},
@@ -41,6 +41,12 @@
 			"from_port": 0,
 			"to": "gen_outputs",
 			"to_port": 3
+		},
+		{
+			"from": "dabs",
+			"from_port": 1,
+			"to": "hscale",
+			"to_port": 0
 		}
 	],
 	"label": "Painted Grass Layer",
@@ -219,6 +225,7 @@
 				"dabs__sec_p1": 0,
 				"dabs__sec_p2": 0,
 				"dabs__sec_p3": 0,
+				"hscale__relief": 1.0,
 				"meadow__blob_scale": 5.0,
 				"meadow__contrast": 2.2,
 				"meadow__detail_scale": 13.0,
@@ -278,6 +285,7 @@
 				"meadow__stroke_relief": 0.03,
 				"meadow__stroke_width": 40.0,
 				"sec_dabs": 0,
+				"sec_hscale": 0,
 				"sec_meadow": 0,
 				"sec_surface_maps": 0,
 				"surface_maps__rough": 0.9
@@ -885,6 +893,24 @@
 					"longdesc": "Roughness value (0 = glossy, 1 = matte)",
 					"name": "surface_maps__rough",
 					"shortdesc": "Roughness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Ground relief",
+					"name": "sec_hscale",
+					"type": "section"
+				},
+				{
+					"label": "Relief",
+					"linked_widgets": [
+						{
+							"node": "hscale",
+							"widget": "default_in2"
+						}
+					],
+					"longdesc": "How strong the ground's height is when other layers are laid on it (1 = its own height, lower = flatter)",
+					"name": "hscale__relief",
+					"shortdesc": "Relief",
 					"type": "linked_control"
 				}
 			]
@@ -6074,6 +6100,21 @@
 				"shortdesc": "One"
 			},
 			"type": "shader"
+		},
+		{
+			"name": "hscale",
+			"node_position": {
+				"x": 0,
+				"y": -400
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.0,
+				"default_in2": 1.0,
+				"op": 2.0
+			},
+			"seed": 0.0,
+			"type": "math"
 		}
 	],
 	"parameters": {
@@ -6191,6 +6232,7 @@
 		"dabs__sec_p1": 0,
 		"dabs__sec_p2": 0,
 		"dabs__sec_p3": 0,
+		"hscale__relief": 1.0,
 		"meadow__blob_scale": 5.0,
 		"meadow__contrast": 2.2,
 		"meadow__detail_scale": 13.0,
@@ -6250,6 +6292,7 @@
 		"meadow__stroke_relief": 0.03,
 		"meadow__stroke_width": 40.0,
 		"sec_dabs": 0,
+		"sec_hscale": 0,
 		"sec_meadow": 0,
 		"sec_surface_maps": 0,
 		"surface_maps__rough": 0.9
