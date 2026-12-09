@@ -3,47 +3,41 @@
 		{
 			"from": "vine_layer",
 			"from_port": 0,
-			"to": "maps",
+			"to": "finish",
 			"to_port": 0
 		},
 		{
 			"from": "vine_layer",
 			"from_port": 1,
-			"to": "export_standard",
-			"to_port": 0
-		},
-		{
-			"from": "vine_layer",
-			"from_port": 3,
-			"to": "export_standard",
+			"to": "finish",
 			"to_port": 1
-		},
-		{
-			"from": "maps",
-			"from_port": 0,
-			"to": "export_standard",
-			"to_port": 2
 		},
 		{
 			"from": "vine_layer",
 			"from_port": 2,
-			"to": "export_standard",
-			"to_port": 3
+			"to": "finish",
+			"to_port": 2
 		},
 		{
 			"from": "vine_layer",
-			"from_port": 1,
+			"from_port": 3,
+			"to": "finish",
+			"to_port": 3
+		},
+		{
+			"from": "finish",
+			"from_port": 0,
 			"to": "Material",
 			"to_port": 0
 		},
 		{
-			"from": "maps",
-			"from_port": 0,
+			"from": "finish",
+			"from_port": 1,
 			"to": "Material",
 			"to_port": 4
 		},
 		{
-			"from": "vine_layer",
+			"from": "finish",
 			"from_port": 2,
 			"to": "Material",
 			"to_port": 2
@@ -84,555 +78,6 @@
 			},
 			"seed": 53752.0,
 			"type": "material"
-		},
-		{
-			"connections": [
-				{
-					"from": "gen_inputs",
-					"from_port": 0,
-					"to": "export_color",
-					"to_port": 0
-				},
-				{
-					"from": "gen_inputs",
-					"from_port": 1,
-					"to": "export_opacity",
-					"to_port": 0
-				},
-				{
-					"from": "gen_inputs",
-					"from_port": 2,
-					"to": "normal_to_opengl",
-					"to_port": 0
-				},
-				{
-					"from": "normal_to_opengl",
-					"from_port": 0,
-					"to": "export_normal",
-					"to_port": 0
-				},
-				{
-					"from": "gen_inputs",
-					"from_port": 3,
-					"to": "export_roughness",
-					"to_port": 0
-				},
-				{
-					"from": "gen_inputs",
-					"from_port": 4,
-					"to": "export_metallic",
-					"to_port": 0
-				},
-				{
-					"from": "gen_inputs",
-					"from_port": 5,
-					"to": "export_emission",
-					"to_port": 0
-				}
-			],
-			"label": "Export Standard",
-			"longdesc": "Export_Standard_v1. One PNG per connected input, unconnected write nothing: _Color (opaque), _Opacity (its own map, only when connected; mm_bake_opacity can optionally fold it into Color's alpha), _NormalGL (OpenGL Y+), _Roughness, _Metallic, _Emission. Named after the saved project. File > Export with any target.",
-			"name": "export_standard",
-			"node_position": {
-				"x": 2239.978515625,
-				"y": 618.515747070313
-			},
-			"nodes": [
-				{
-					"name": "gen_inputs",
-					"node_position": {
-						"x": -260.0,
-						"y": 0.0
-					},
-					"parameters": {},
-					"ports": [
-						{
-							"longdesc": "Colour (albedo)",
-							"name": "port0",
-							"shortdesc": "colour",
-							"type": "rgba"
-						},
-						{
-							"longdesc": "Optional opacity, exported as its own _Opacity map",
-							"name": "port1",
-							"shortdesc": "opacity",
-							"type": "f"
-						},
-						{
-							"longdesc": "Normal map straight from the Normal map node",
-							"name": "port2",
-							"shortdesc": "normal",
-							"type": "rgb"
-						},
-						{
-							"longdesc": "Roughness",
-							"name": "port3",
-							"shortdesc": "roughness",
-							"type": "f"
-						},
-						{
-							"longdesc": "Optional metallic",
-							"name": "port4",
-							"shortdesc": "metallic",
-							"type": "f"
-						},
-						{
-							"longdesc": "Optional emission",
-							"name": "port5",
-							"shortdesc": "emission",
-							"type": "rgb"
-						}
-					],
-					"seed_int": 0,
-					"type": "ios"
-				},
-				{
-					"name": "gen_outputs",
-					"node_position": {
-						"x": 520.0,
-						"y": 0.0
-					},
-					"parameters": {},
-					"ports": [],
-					"seed_int": 0,
-					"type": "ios"
-				},
-				{
-					"name": "gen_parameters",
-					"node_position": {
-						"x": 0.0,
-						"y": -300.0
-					},
-					"parameters": {
-						"size": 9.0
-					},
-					"seed_int": 0,
-					"type": "remote",
-					"widgets": [
-						{
-							"label": "Size",
-							"linked_widgets": [
-								{
-									"node": "export_color",
-									"widget": "size"
-								},
-								{
-									"node": "export_opacity",
-									"widget": "size"
-								},
-								{
-									"node": "export_normal",
-									"widget": "size"
-								},
-								{
-									"node": "export_roughness",
-									"widget": "size"
-								},
-								{
-									"node": "export_metallic",
-									"widget": "size"
-								},
-								{
-									"node": "export_emission",
-									"widget": "size"
-								}
-							],
-							"longdesc": "Size of every exported map (512x512 by default)",
-							"name": "size",
-							"shortdesc": "Size",
-							"type": "linked_control"
-						}
-					]
-				},
-				{
-					"name": "export_color",
-					"node_position": {
-						"x": 0.0,
-						"y": -375.0
-					},
-					"parameters": {
-						"custom_height": 0,
-						"custom_width": 0,
-						"format": 0.0,
-						"size": 9.0,
-						"suffix": "$project_Color"
-					},
-					"seed": -375.0,
-					"type": "export"
-				},
-				{
-					"name": "export_opacity",
-					"node_position": {
-						"x": 0.0,
-						"y": -225.0
-					},
-					"parameters": {
-						"custom_height": 0,
-						"custom_width": 0,
-						"format": 0.0,
-						"size": 9.0,
-						"suffix": "$project_Opacity"
-					},
-					"seed": -225.0,
-					"type": "export"
-				},
-				{
-					"name": "normal_to_opengl",
-					"node_position": {
-						"x": 0.0,
-						"y": -75.0
-					},
-					"parameters": {
-						"op": 0.0
-					},
-					"seed": -75.0,
-					"type": "normal_map_convert"
-				},
-				{
-					"name": "export_normal",
-					"node_position": {
-						"x": 260.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"custom_height": 0,
-						"custom_width": 0,
-						"format": 0.0,
-						"size": 9.0,
-						"suffix": "$project_NormalGL"
-					},
-					"seed": 39804.0,
-					"type": "export"
-				},
-				{
-					"name": "export_roughness",
-					"node_position": {
-						"x": 0.0,
-						"y": 75.0
-					},
-					"parameters": {
-						"custom_height": 0,
-						"custom_width": 0,
-						"format": 0.0,
-						"size": 9.0,
-						"suffix": "$project_Roughness"
-					},
-					"seed": 75.0,
-					"type": "export"
-				},
-				{
-					"name": "export_metallic",
-					"node_position": {
-						"x": 0.0,
-						"y": 225.0
-					},
-					"parameters": {
-						"custom_height": 0,
-						"custom_width": 0,
-						"format": 0.0,
-						"size": 9.0,
-						"suffix": "$project_Metallic"
-					},
-					"seed": 225.0,
-					"type": "export"
-				},
-				{
-					"name": "export_emission",
-					"node_position": {
-						"x": 0.0,
-						"y": 375.0
-					},
-					"parameters": {
-						"custom_height": 0,
-						"custom_width": 0,
-						"format": 0.0,
-						"size": 9.0,
-						"suffix": "$project_Emission"
-					},
-					"seed": 375.0,
-					"type": "export"
-				}
-			],
-			"parameters": {
-				"size": 9.0
-			},
-			"seed_int": 0,
-			"shortdesc": "Export Standard",
-			"type": "graph"
-		},
-		{
-			"connections": [
-				{
-					"from": "gen_inputs",
-					"from_port": 0,
-					"to": "smooth_blur",
-					"to_port": 0
-				},
-				{
-					"from": "gen_inputs",
-					"from_port": 0,
-					"to": "smooth_mix",
-					"to_port": 0
-				},
-				{
-					"from": "smooth_blur",
-					"from_port": 0,
-					"to": "smooth_mix",
-					"to_port": 1
-				},
-				{
-					"from": "normals",
-					"from_port": 0,
-					"to": "gen_outputs",
-					"to_port": 0
-				},
-				{
-					"from": "rough",
-					"from_port": 0,
-					"to": "gen_outputs",
-					"to_port": 1
-				},
-				{
-					"from": "gen_inputs",
-					"from_port": 0,
-					"to": "smooth_sw",
-					"to_port": 0
-				},
-				{
-					"from": "smooth_mix",
-					"from_port": 0,
-					"to": "smooth_sw",
-					"to_port": 1
-				},
-				{
-					"from": "smooth_sw",
-					"from_port": 0,
-					"to": "normals",
-					"to_port": 0
-				}
-			],
-			"label": "Surface Maps",
-			"longdesc": "The normal map from the final height and a flat roughness. Optional Normal smoothing (off by default, so existing materials look the same): blurs the height (about 3 px) before the normal is made, so sharp creases stop giving hard highlights. Off skips computing the blur.",
-			"name": "maps",
-			"node_position": {
-				"x": 1819.35070800781,
-				"y": 722.60888671875
-			},
-			"nodes": [
-				{
-					"name": "gen_inputs",
-					"node_position": {
-						"x": -260.0,
-						"y": 0.0
-					},
-					"parameters": {},
-					"ports": [
-						{
-							"longdesc": "",
-							"name": "port0",
-							"shortdesc": "Final height",
-							"type": "rgba"
-						}
-					],
-					"seed_int": 0,
-					"type": "ios"
-				},
-				{
-					"name": "gen_outputs",
-					"node_position": {
-						"x": 780.0,
-						"y": 0.0
-					},
-					"parameters": {},
-					"ports": [
-						{
-							"longdesc": "",
-							"name": "out0",
-							"shortdesc": "Normal map",
-							"type": "rgb"
-						},
-						{
-							"longdesc": "",
-							"name": "out1",
-							"shortdesc": "Roughness",
-							"type": "f"
-						}
-					],
-					"seed_int": 0,
-					"type": "ios"
-				},
-				{
-					"name": "gen_parameters",
-					"node_position": {
-						"x": 0.0,
-						"y": -300.0
-					},
-					"parameters": {
-						"normal": 1.0,
-						"rough": 0.8,
-						"sec_smooth": 0.0,
-						"smooth": 0.25,
-						"smooth_on": 1.0
-					},
-					"seed_int": 0,
-					"type": "remote",
-					"widgets": [
-						{
-							"label": "Normal str.",
-							"linked_widgets": [
-								{
-									"node": "normals",
-									"widget": "strength"
-								}
-							],
-							"longdesc": "Strength of the normal map",
-							"name": "normal",
-							"shortdesc": "Normal str.",
-							"type": "linked_control"
-						},
-						{
-							"label": "Roughness",
-							"linked_widgets": [
-								{
-									"node": "rough",
-									"widget": "color"
-								}
-							],
-							"longdesc": "Roughness value (0 = glossy, 1 = matte)",
-							"name": "rough",
-							"shortdesc": "Roughness",
-							"type": "linked_control"
-						},
-						{
-							"label": "Normal smoothing",
-							"name": "sec_smooth",
-							"type": "section"
-						},
-						{
-							"configurations": {
-								"False": [
-									{
-										"node": "smooth_sw",
-										"value": 0.0,
-										"widget": "source"
-									}
-								],
-								"True": [
-									{
-										"node": "smooth_sw",
-										"value": 1.0,
-										"widget": "source"
-									}
-								]
-							},
-							"label": "Enabled",
-							"linked_widgets": [
-								{
-									"node": "smooth_sw",
-									"widget": "source"
-								}
-							],
-							"longdesc": "Turns the normal smoothing on or off; its setting keeps its value. Off also skips computing the blur.",
-							"name": "smooth_on",
-							"shortdesc": "Enabled",
-							"type": "config_control"
-						},
-						{
-							"label": "Smoothing",
-							"linked_widgets": [
-								{
-									"node": "smooth_mix",
-									"widget": "amount1"
-								}
-							],
-							"longdesc": "How much the height is blurred before the normal is made (0 = none, 1 = fully blurred). Applies to the whole material.",
-							"name": "smooth",
-							"shortdesc": "Smoothing",
-							"type": "linked_control"
-						}
-					]
-				},
-				{
-					"name": "smooth_blur",
-					"node_position": {
-						"x": 0.0,
-						"y": -75.0
-					},
-					"parameters": {
-						"param0": 9.0,
-						"param1": 3.0,
-						"param2": 0.0,
-						"param3": true
-					},
-					"seed": -75.0,
-					"type": "gaussian_blur"
-				},
-				{
-					"generic_size": 1,
-					"name": "smooth_mix",
-					"node_position": {
-						"x": 260.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"amount1": 0.25,
-						"blend_type1": 0.0
-					},
-					"seed": 39804.0,
-					"type": "blend2"
-				},
-				{
-					"name": "normals",
-					"node_position": {
-						"x": 520.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"buffer": 1.0,
-						"param2": 0.0,
-						"size": 9.0,
-						"strength": 1.0
-					},
-					"seed": 14072.0,
-					"type": "normal_map2"
-				},
-				{
-					"name": "rough",
-					"node_position": {
-						"x": 0.0,
-						"y": 75.0
-					},
-					"parameters": {
-						"color": 0.8
-					},
-					"seed": 75.0,
-					"type": "uniform_greyscale"
-				},
-				{
-					"name": "smooth_sw",
-					"node_position": {
-						"x": 520.0,
-						"y": 0.0
-					},
-					"parameters": {
-						"choices": 2.0,
-						"outputs": 1.0,
-						"source": 1.0
-					},
-					"seed_int": 0,
-					"type": "switch"
-				}
-			],
-			"parameters": {
-				"normal": 1.0,
-				"rough": 0.8,
-				"sec_smooth": 0.0,
-				"smooth": 0.25,
-				"smooth_on": 1.0
-			},
-			"seed_int": 0,
-			"shortdesc": "Surface Maps",
-			"type": "graph"
 		},
 		{
 			"connections": [
@@ -3491,7 +2936,7 @@
 						{
 							"name": "edge_light",
 							"node_position": {
-								"x": 0.0000367164575436618,
+								"x": 3.67164575436618e-05,
 								"y": 1000.0
 							},
 							"parameters": {
@@ -5531,6 +4976,846 @@
 			},
 			"seed_int": 0,
 			"shortdesc": "Vine Layer",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "maps",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "export",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 3,
+					"to": "export",
+					"to_port": 1
+				},
+				{
+					"from": "maps",
+					"from_port": 0,
+					"to": "export",
+					"to_port": 2
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 2,
+					"to": "export",
+					"to_port": 3
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "maps",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 2,
+					"to": "gen_outputs",
+					"to_port": 2
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 3,
+					"to": "gen_outputs",
+					"to_port": 3
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 4,
+					"to": "export",
+					"to_port": 4
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 5,
+					"to": "export",
+					"to_port": 5
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 4,
+					"to": "gen_outputs",
+					"to_port": 4
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 5,
+					"to": "gen_outputs",
+					"to_port": 5
+				}
+			],
+			"label": "Surface Finish",
+			"longdesc": "The end of every material: makes the normal map from the finished height (with optional smoothing across all layers) and writes the export files (Color, NormalGL, Roughness, and Opacity when connected). Inputs are Height, Colour, Roughness, Opacity (the outputs of a layer or of Lay Over) and optionally Metallic and Emission. Outputs are Colour, Normal, Roughness, Opacity, Metallic, Emission, ready for the Material node. Further export maps (ambient occlusion and so on) can be added here later.",
+			"name": "finish",
+			"node_position": {
+				"x": 2239.978515625,
+				"y": 618.515747070313
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -300,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Height of the finished surface: the normal map is made from it",
+							"name": "port0",
+							"shortdesc": "Height",
+							"type": "f"
+						},
+						{
+							"longdesc": "Finished colour",
+							"name": "port1",
+							"shortdesc": "Colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Finished roughness",
+							"name": "port2",
+							"shortdesc": "Roughness",
+							"type": "f"
+						},
+						{
+							"longdesc": "Cutout opacity; leave unconnected for an opaque surface",
+							"name": "port3",
+							"shortdesc": "Opacity",
+							"type": "f"
+						},
+						{
+							"longdesc": "Metallic map (0 = not metal); leave unconnected if the surface has none",
+							"name": "port4",
+							"shortdesc": "Metallic",
+							"type": "f"
+						},
+						{
+							"longdesc": "Emission colour; leave unconnected if the surface has none",
+							"name": "port5",
+							"shortdesc": "Emission",
+							"type": "rgb"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 1100,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Colour, unchanged: to the Material node's Albedo",
+							"name": "out0",
+							"shortdesc": "Colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Normal map made from the height: to the Material node's Normal",
+							"name": "out1",
+							"shortdesc": "Normal",
+							"type": "rgb"
+						},
+						{
+							"longdesc": "Roughness, unchanged",
+							"name": "out2",
+							"shortdesc": "Roughness",
+							"type": "f"
+						},
+						{
+							"longdesc": "Opacity, unchanged",
+							"name": "out3",
+							"shortdesc": "Opacity",
+							"type": "f"
+						},
+						{
+							"longdesc": "Metallic, unchanged",
+							"name": "out4",
+							"shortdesc": "Metallic",
+							"type": "f"
+						},
+						{
+							"longdesc": "Emission, unchanged",
+							"name": "out5",
+							"shortdesc": "Emission",
+							"type": "rgb"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 300,
+						"y": -400
+					},
+					"parameters": {
+						"normal": 1.0,
+						"sec_export": 0,
+						"sec_normal": 0,
+						"sec_smooth": 0,
+						"size": 9.0,
+						"smooth": 0.25,
+						"smooth_on": 1.0
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"column": true,
+							"label": "Normal map",
+							"name": "sec_normal",
+							"type": "section"
+						},
+						{
+							"label": "Normal strength",
+							"linked_widgets": [
+								{
+									"node": "maps",
+									"widget": "normal"
+								}
+							],
+							"longdesc": "Strength of the normal map made from the height",
+							"name": "normal",
+							"shortdesc": "Normal strength",
+							"type": "linked_control"
+						},
+						{
+							"label": "Normal smoothing",
+							"name": "sec_smooth",
+							"type": "section"
+						},
+						{
+							"label": "Enabled",
+							"linked_widgets": [
+								{
+									"node": "maps",
+									"widget": "smooth_on"
+								}
+							],
+							"longdesc": "Turns smoothing of the normal map on or off",
+							"name": "smooth_on",
+							"shortdesc": "Enabled",
+							"type": "linked_control"
+						},
+						{
+							"label": "Smoothing",
+							"linked_widgets": [
+								{
+									"node": "maps",
+									"widget": "smooth"
+								}
+							],
+							"longdesc": "How much the height is smoothed before the normal map is made; it smooths across all layers",
+							"name": "smooth",
+							"shortdesc": "Smoothing",
+							"type": "linked_control"
+						},
+						{
+							"label": "Export",
+							"name": "sec_export",
+							"type": "section"
+						},
+						{
+							"label": "Size",
+							"linked_widgets": [
+								{
+									"node": "export",
+									"widget": "size"
+								}
+							],
+							"longdesc": "Size of the exported files",
+							"name": "size",
+							"shortdesc": "Size",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "smooth_blur",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "smooth_mix",
+							"to_port": 0
+						},
+						{
+							"from": "smooth_blur",
+							"from_port": 0,
+							"to": "smooth_mix",
+							"to_port": 1
+						},
+						{
+							"from": "normals",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "rough",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 1
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "smooth_sw",
+							"to_port": 0
+						},
+						{
+							"from": "smooth_mix",
+							"from_port": 0,
+							"to": "smooth_sw",
+							"to_port": 1
+						},
+						{
+							"from": "smooth_sw",
+							"from_port": 0,
+							"to": "normals",
+							"to_port": 0
+						}
+					],
+					"label": "Surface Maps",
+					"longdesc": "The normal map from the final height and a flat roughness. Optional Normal smoothing (off by default, so existing materials look the same): blurs the height (about 3 px) before the normal is made, so sharp creases stop giving hard highlights. Off skips computing the blur.",
+					"name": "maps",
+					"node_position": {
+						"x": 300,
+						"y": -100
+					},
+					"nodes": [
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -260.0,
+								"y": 0.0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "",
+									"name": "port0",
+									"shortdesc": "Final height",
+									"type": "rgba"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 780.0,
+								"y": 0.0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "",
+									"name": "out0",
+									"shortdesc": "Normal map",
+									"type": "rgb"
+								},
+								{
+									"longdesc": "",
+									"name": "out1",
+									"shortdesc": "Roughness",
+									"type": "f"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 0.0,
+								"y": -300.0
+							},
+							"parameters": {
+								"normal": 1.0,
+								"rough": 0.8,
+								"sec_smooth": 0.0,
+								"smooth": 0.25,
+								"smooth_on": 1.0
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Normal str.",
+									"linked_widgets": [
+										{
+											"node": "normals",
+											"widget": "strength"
+										}
+									],
+									"longdesc": "Strength of the normal map",
+									"name": "normal",
+									"shortdesc": "Normal str.",
+									"type": "linked_control"
+								},
+								{
+									"label": "Roughness",
+									"linked_widgets": [
+										{
+											"node": "rough",
+											"widget": "color"
+										}
+									],
+									"longdesc": "Roughness value (0 = glossy, 1 = matte)",
+									"name": "rough",
+									"shortdesc": "Roughness",
+									"type": "linked_control"
+								},
+								{
+									"label": "Normal smoothing",
+									"name": "sec_smooth",
+									"type": "section"
+								},
+								{
+									"configurations": {
+										"False": [
+											{
+												"node": "smooth_sw",
+												"value": 0.0,
+												"widget": "source"
+											}
+										],
+										"True": [
+											{
+												"node": "smooth_sw",
+												"value": 1.0,
+												"widget": "source"
+											}
+										]
+									},
+									"label": "Enabled",
+									"linked_widgets": [
+										{
+											"node": "smooth_sw",
+											"widget": "source"
+										}
+									],
+									"longdesc": "Turns the normal smoothing on or off; its setting keeps its value. Off also skips computing the blur.",
+									"name": "smooth_on",
+									"shortdesc": "Enabled",
+									"type": "config_control"
+								},
+								{
+									"label": "Smoothing",
+									"linked_widgets": [
+										{
+											"node": "smooth_mix",
+											"widget": "amount1"
+										}
+									],
+									"longdesc": "How much the height is blurred before the normal is made (0 = none, 1 = fully blurred). Applies to the whole material.",
+									"name": "smooth",
+									"shortdesc": "Smoothing",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "smooth_blur",
+							"node_position": {
+								"x": 0.0,
+								"y": -75.0
+							},
+							"parameters": {
+								"param0": 9.0,
+								"param1": 3.0,
+								"param2": 0.0,
+								"param3": true
+							},
+							"seed": -75.0,
+							"type": "gaussian_blur"
+						},
+						{
+							"generic_size": 1,
+							"name": "smooth_mix",
+							"node_position": {
+								"x": 260.0,
+								"y": 0.0
+							},
+							"parameters": {
+								"amount1": 0.25,
+								"blend_type1": 0.0
+							},
+							"seed": 39804.0,
+							"type": "blend2"
+						},
+						{
+							"name": "normals",
+							"node_position": {
+								"x": 520.0,
+								"y": 0.0
+							},
+							"parameters": {
+								"buffer": 1.0,
+								"param2": 0.0,
+								"size": 9.0,
+								"strength": 1.0
+							},
+							"seed": 14072.0,
+							"type": "normal_map2"
+						},
+						{
+							"name": "rough",
+							"node_position": {
+								"x": 0.0,
+								"y": 75.0
+							},
+							"parameters": {
+								"color": 0.8
+							},
+							"seed": 75.0,
+							"type": "uniform_greyscale"
+						},
+						{
+							"name": "smooth_sw",
+							"node_position": {
+								"x": 520.0,
+								"y": 0.0
+							},
+							"parameters": {
+								"choices": 2.0,
+								"outputs": 1.0,
+								"source": 1.0
+							},
+							"seed_int": 0,
+							"type": "switch"
+						}
+					],
+					"parameters": {
+						"normal": 1.0,
+						"rough": 0.8,
+						"sec_smooth": 0.0,
+						"smooth": 0.25,
+						"smooth_on": 1.0
+					},
+					"seed_int": 0,
+					"shortdesc": "Surface Maps",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "export_color",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 1,
+							"to": "export_opacity",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 2,
+							"to": "normal_to_opengl",
+							"to_port": 0
+						},
+						{
+							"from": "normal_to_opengl",
+							"from_port": 0,
+							"to": "export_normal",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 3,
+							"to": "export_roughness",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 4,
+							"to": "export_metallic",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 5,
+							"to": "export_emission",
+							"to_port": 0
+						}
+					],
+					"label": "Export Standard",
+					"longdesc": "Export_Standard_v1. One PNG per connected input, unconnected write nothing: _Color (opaque), _Opacity (its own map, only when connected; mm_bake_opacity can optionally fold it into Color's alpha), _NormalGL (OpenGL Y+), _Roughness, _Metallic, _Emission. Named after the saved project. File > Export with any target.",
+					"name": "export",
+					"node_position": {
+						"x": 700,
+						"y": 100
+					},
+					"nodes": [
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -260.0,
+								"y": 0.0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "Colour (albedo)",
+									"name": "port0",
+									"shortdesc": "colour",
+									"type": "rgba"
+								},
+								{
+									"longdesc": "Optional opacity, exported as its own _Opacity map",
+									"name": "port1",
+									"shortdesc": "opacity",
+									"type": "f"
+								},
+								{
+									"longdesc": "Normal map straight from the Normal map node",
+									"name": "port2",
+									"shortdesc": "normal",
+									"type": "rgb"
+								},
+								{
+									"longdesc": "Roughness",
+									"name": "port3",
+									"shortdesc": "roughness",
+									"type": "f"
+								},
+								{
+									"longdesc": "Optional metallic",
+									"name": "port4",
+									"shortdesc": "metallic",
+									"type": "f"
+								},
+								{
+									"longdesc": "Optional emission",
+									"name": "port5",
+									"shortdesc": "emission",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 520.0,
+								"y": 0.0
+							},
+							"parameters": {},
+							"ports": [],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 0.0,
+								"y": -300.0
+							},
+							"parameters": {
+								"size": 9.0
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Size",
+									"linked_widgets": [
+										{
+											"node": "export_color",
+											"widget": "size"
+										},
+										{
+											"node": "export_opacity",
+											"widget": "size"
+										},
+										{
+											"node": "export_normal",
+											"widget": "size"
+										},
+										{
+											"node": "export_roughness",
+											"widget": "size"
+										},
+										{
+											"node": "export_metallic",
+											"widget": "size"
+										},
+										{
+											"node": "export_emission",
+											"widget": "size"
+										}
+									],
+									"longdesc": "Size of every exported map (512x512 by default)",
+									"name": "size",
+									"shortdesc": "Size",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "export_color",
+							"node_position": {
+								"x": 0.0,
+								"y": -375.0
+							},
+							"parameters": {
+								"custom_height": 0,
+								"custom_width": 0,
+								"format": 0.0,
+								"size": 9.0,
+								"suffix": "$project_Color"
+							},
+							"seed": -375.0,
+							"type": "export"
+						},
+						{
+							"name": "export_opacity",
+							"node_position": {
+								"x": 0.0,
+								"y": -225.0
+							},
+							"parameters": {
+								"custom_height": 0,
+								"custom_width": 0,
+								"format": 0.0,
+								"size": 9.0,
+								"suffix": "$project_Opacity"
+							},
+							"seed": -225.0,
+							"type": "export"
+						},
+						{
+							"name": "normal_to_opengl",
+							"node_position": {
+								"x": 0.0,
+								"y": -75.0
+							},
+							"parameters": {
+								"op": 0.0
+							},
+							"seed": -75.0,
+							"type": "normal_map_convert"
+						},
+						{
+							"name": "export_normal",
+							"node_position": {
+								"x": 260.0,
+								"y": 0.0
+							},
+							"parameters": {
+								"custom_height": 0,
+								"custom_width": 0,
+								"format": 0.0,
+								"size": 9.0,
+								"suffix": "$project_NormalGL"
+							},
+							"seed": 39804.0,
+							"type": "export"
+						},
+						{
+							"name": "export_roughness",
+							"node_position": {
+								"x": 0.0,
+								"y": 75.0
+							},
+							"parameters": {
+								"custom_height": 0,
+								"custom_width": 0,
+								"format": 0.0,
+								"size": 9.0,
+								"suffix": "$project_Roughness"
+							},
+							"seed": 75.0,
+							"type": "export"
+						},
+						{
+							"name": "export_metallic",
+							"node_position": {
+								"x": 0.0,
+								"y": 225.0
+							},
+							"parameters": {
+								"custom_height": 0,
+								"custom_width": 0,
+								"format": 0.0,
+								"size": 9.0,
+								"suffix": "$project_Metallic"
+							},
+							"seed": 225.0,
+							"type": "export"
+						},
+						{
+							"name": "export_emission",
+							"node_position": {
+								"x": 0.0,
+								"y": 375.0
+							},
+							"parameters": {
+								"custom_height": 0,
+								"custom_width": 0,
+								"format": 0.0,
+								"size": 9.0,
+								"suffix": "$project_Emission"
+							},
+							"seed": 375.0,
+							"type": "export"
+						}
+					],
+					"parameters": {
+						"size": 9.0
+					},
+					"seed_int": 0,
+					"shortdesc": "Export Standard",
+					"type": "graph"
+				}
+			],
+			"parameters": {
+				"normal": 1.0,
+				"sec_export": 0,
+				"sec_normal": 0,
+				"sec_smooth": 0,
+				"size": 9.0,
+				"smooth": 0.25,
+				"smooth_on": 1.0
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Surface Finish",
 			"type": "graph"
 		}
 	],

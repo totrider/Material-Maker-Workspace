@@ -1,52 +1,52 @@
 {
 	"connections": [
 		{
-			"from": "glass_hammered",
-			"from_port": 0,
-			"to": "export_standard",
-			"to_port": 0
-		},
-		{
-			"from": "glass_hammered",
-			"from_port": 1,
-			"to": "export_standard",
-			"to_port": 1
-		},
-		{
-			"from": "glass_hammered",
-			"from_port": 3,
-			"to": "export_standard",
-			"to_port": 2
-		},
-		{
-			"from": "glass_hammered",
-			"from_port": 2,
-			"to": "export_standard",
-			"to_port": 3
-		},
-		{
-			"from": "glass_hammered",
+			"from": "finish",
 			"from_port": 0,
 			"to": "Material",
 			"to_port": 0
 		},
 		{
-			"from": "glass_hammered",
+			"from": "finish",
 			"from_port": 1,
 			"to": "Material",
 			"to_port": 7
 		},
 		{
-			"from": "glass_hammered",
+			"from": "finish",
 			"from_port": 2,
 			"to": "Material",
 			"to_port": 2
 		},
 		{
-			"from": "glass_hammered",
+			"from": "finish",
 			"from_port": 3,
 			"to": "Material",
 			"to_port": 4
+		},
+		{
+			"from": "layer",
+			"from_port": 0,
+			"to": "finish",
+			"to_port": 0
+		},
+		{
+			"from": "layer",
+			"from_port": 1,
+			"to": "finish",
+			"to_port": 1
+		},
+		{
+			"from": "layer",
+			"from_port": 2,
+			"to": "finish",
+			"to_port": 2
+		},
+		{
+			"from": "layer",
+			"from_port": 3,
+			"to": "finish",
+			"to_port": 3
 		}
 	],
 	"label": "Graph",
@@ -85,153 +85,33 @@
 		{
 			"connections": [
 				{
-					"from": "cells",
+					"from": "glass_hammered",
 					"from_port": 0,
-					"to": "dimple_profile",
+					"to": "gen_outputs",
 					"to_port": 0
 				},
 				{
-					"from": "dimple_profile",
-					"from_port": 0,
-					"to": "dimple_soft",
-					"to_port": 0
-				},
-				{
-					"from": "dimple_soft",
-					"from_port": 0,
-					"to": "dimple_normals",
-					"to_port": 0
-				},
-				{
-					"from": "ripple_noise",
-					"from_port": 0,
-					"to": "ripple_normals",
-					"to_port": 0
-				},
-				{
-					"from": "dimple_normals",
-					"from_port": 0,
-					"to": "normals",
-					"to_port": 0
-				},
-				{
-					"from": "ripple_normals",
-					"from_port": 0,
-					"to": "normals",
-					"to_port": 1
-				},
-				{
-					"from": "cells",
+					"from": "glass_hammered",
 					"from_port": 1,
-					"to": "inside_cut",
-					"to_port": 0
+					"to": "gen_outputs",
+					"to_port": 1
 				},
 				{
-					"from": "inside_cut",
-					"from_port": 0,
-					"to": "ridges",
-					"to_port": 0
-				},
-				{
-					"from": "cells",
+					"from": "glass_hammered",
 					"from_port": 2,
-					"to": "cell_random",
-					"to_port": 0
-				},
-				{
-					"from": "tint",
-					"from_port": 0,
-					"to": "cell_shade",
-					"to_port": 0
-				},
-				{
-					"from": "cell_random",
-					"from_port": 0,
-					"to": "cell_shade",
-					"to_port": 1
-				},
-				{
-					"from": "cell_shade",
-					"from_port": 0,
-					"to": "ridge_light",
-					"to_port": 0
-				},
-				{
-					"from": "white",
-					"from_port": 0,
-					"to": "ridge_light",
-					"to_port": 1
-				},
-				{
-					"from": "ridges",
-					"from_port": 0,
-					"to": "ridge_light",
-					"to_port": 2
-				},
-				{
-					"from": "glass_alpha",
-					"from_port": 0,
-					"to": "opacity",
-					"to_port": 0
-				},
-				{
-					"from": "ridge_alpha",
-					"from_port": 0,
-					"to": "opacity",
-					"to_port": 1
-				},
-				{
-					"from": "ridges",
-					"from_port": 0,
-					"to": "opacity",
-					"to_port": 2
-				},
-				{
-					"from": "glass_rough",
-					"from_port": 0,
-					"to": "roughness",
-					"to_port": 0
-				},
-				{
-					"from": "ridge_rough",
-					"from_port": 0,
-					"to": "roughness",
-					"to_port": 1
-				},
-				{
-					"from": "ridges",
-					"from_port": 0,
-					"to": "roughness",
-					"to_port": 2
-				},
-				{
-					"from": "ridge_light",
-					"from_port": 0,
-					"to": "gen_outputs",
-					"to_port": 0
-				},
-				{
-					"from": "opacity",
-					"from_port": 0,
-					"to": "gen_outputs",
-					"to_port": 1
-				},
-				{
-					"from": "roughness",
-					"from_port": 0,
 					"to": "gen_outputs",
 					"to_port": 2
 				},
 				{
-					"from": "normals",
-					"from_port": 0,
+					"from": "glass_hammered",
+					"from_port": 3,
 					"to": "gen_outputs",
 					"to_port": 3
 				}
 			],
-			"label": "Glass Hammered",
-			"longdesc": "Glass_Hammered_v1. Clear hammered glass: voronoi dimples (soft, rounded) plus fine ripples, each with its own normal strength, a pale neutral tint with a little shade per dimple, and lit ridges between the dimples (lighter, a bit denser and rougher). Outputs colour, opacity, roughness and normal.",
-			"name": "glass_hammered",
+			"label": "Hammered Glass Layer",
+			"longdesc": "Clear hammered glass as one layer. Outputs Colour, Opacity, Roughness, Normal.",
+			"name": "layer",
 			"node_position": {
 				"x": 0,
 				"y": 0.0
@@ -240,7 +120,7 @@
 				{
 					"name": "gen_inputs",
 					"node_position": {
-						"x": -260,
+						"x": -400,
 						"y": 0
 					},
 					"parameters": {},
@@ -251,33 +131,33 @@
 				{
 					"name": "gen_outputs",
 					"node_position": {
-						"x": 1300,
+						"x": 3000,
 						"y": 0
 					},
 					"parameters": {},
 					"ports": [
 						{
-							"longdesc": "Glass colour",
+							"longdesc": "Finished colour",
 							"name": "out0",
-							"shortdesc": "colour",
+							"shortdesc": "Colour",
 							"type": "rgba"
 						},
 						{
-							"longdesc": "Opacity",
+							"longdesc": "Transparency map",
 							"name": "out1",
-							"shortdesc": "opacity",
+							"shortdesc": "Opacity",
 							"type": "f"
 						},
 						{
 							"longdesc": "Roughness",
 							"name": "out2",
-							"shortdesc": "roughness",
+							"shortdesc": "Roughness",
 							"type": "f"
 						},
 						{
 							"longdesc": "Normal map",
 							"name": "out3",
-							"shortdesc": "normal",
+							"shortdesc": "Normal",
 							"type": "rgb"
 						}
 					],
@@ -287,9 +167,914 @@
 				{
 					"name": "gen_parameters",
 					"node_position": {
-						"x": 0,
-						"y": -300
+						"x": 300,
+						"y": -700
 					},
+					"parameters": {
+						"sec_glass_hammered": 0,
+						"glass_hammered__dimples": 6,
+						"glass_hammered__irregular": 0.8,
+						"glass_hammered__soft": 4,
+						"glass_hammered__dimple_str": 0.8,
+						"glass_hammered__ripple_str": 0.08,
+						"glass_hammered__ripple_size": 8,
+						"glass_hammered__tint": {
+							"a": 1.0,
+							"b": 0.9254901960784314,
+							"g": 0.9019607843137255,
+							"r": 0.8666666666666667,
+							"type": "Color"
+						},
+						"glass_hammered__shade": 0.22,
+						"glass_hammered__ridge_width": 0.12,
+						"glass_hammered__ridge_light": 0.25,
+						"glass_hammered__opacity": 0.3,
+						"glass_hammered__ridge_opacity": 0.5,
+						"glass_hammered__rough": 0.06
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Glass Hammered",
+							"name": "sec_glass_hammered",
+							"type": "section",
+							"column": true
+						},
+						{
+							"label": "Dimples",
+							"linked_widgets": [
+								{
+									"node": "glass_hammered",
+									"widget": "dimples"
+								}
+							],
+							"longdesc": "Dimples per side (whole number so it tiles)",
+							"name": "glass_hammered__dimples",
+							"shortdesc": "Dimples",
+							"type": "linked_control"
+						},
+						{
+							"label": "Irregular",
+							"linked_widgets": [
+								{
+									"node": "glass_hammered",
+									"widget": "irregular"
+								}
+							],
+							"longdesc": "0 = regular dimples, 1 = fully irregular",
+							"name": "glass_hammered__irregular",
+							"shortdesc": "Irregular",
+							"type": "linked_control"
+						},
+						{
+							"label": "Dimple soft",
+							"linked_widgets": [
+								{
+									"node": "glass_hammered",
+									"widget": "soft"
+								}
+							],
+							"longdesc": "How rounded the dimples are",
+							"name": "glass_hammered__soft",
+							"shortdesc": "Dimple soft",
+							"type": "linked_control"
+						},
+						{
+							"label": "Dimple str.",
+							"linked_widgets": [
+								{
+									"node": "glass_hammered",
+									"widget": "dimple_str"
+								}
+							],
+							"longdesc": "Strength of the dimples in the normal map, independent of the ripples",
+							"name": "glass_hammered__dimple_str",
+							"shortdesc": "Dimple str.",
+							"type": "linked_control"
+						},
+						{
+							"label": "Ripple str.",
+							"linked_widgets": [
+								{
+									"node": "glass_hammered",
+									"widget": "ripple_str"
+								}
+							],
+							"longdesc": "Strength of the fine ripples, independent of the dimples",
+							"name": "glass_hammered__ripple_str",
+							"shortdesc": "Ripple str.",
+							"type": "linked_control"
+						},
+						{
+							"label": "Ripple size",
+							"linked_widgets": [
+								{
+									"node": "glass_hammered",
+									"widget": "ripple_size"
+								}
+							],
+							"longdesc": "Scale of the fine ripples (whole number)",
+							"name": "glass_hammered__ripple_size",
+							"shortdesc": "Ripple size",
+							"type": "linked_control"
+						},
+						{
+							"label": "Glass tint",
+							"linked_widgets": [
+								{
+									"node": "glass_hammered",
+									"widget": "tint"
+								}
+							],
+							"longdesc": "Colour of the glass",
+							"name": "glass_hammered__tint",
+							"shortdesc": "Glass tint",
+							"type": "linked_control"
+						},
+						{
+							"label": "Cell shade",
+							"linked_widgets": [
+								{
+									"node": "glass_hammered",
+									"widget": "shade"
+								}
+							],
+							"longdesc": "Random shade variation from dimple to dimple",
+							"name": "glass_hammered__shade",
+							"shortdesc": "Cell shade",
+							"type": "linked_control"
+						},
+						{
+							"label": "Ridge width",
+							"linked_widgets": [
+								{
+									"node": "glass_hammered",
+									"widget": "ridge_width"
+								}
+							],
+							"longdesc": "Width of the lit ridges between the dimples",
+							"name": "glass_hammered__ridge_width",
+							"shortdesc": "Ridge width",
+							"type": "linked_control"
+						},
+						{
+							"label": "Ridge light",
+							"linked_widgets": [
+								{
+									"node": "glass_hammered",
+									"widget": "ridge_light"
+								}
+							],
+							"longdesc": "How bright the ridges are painted",
+							"name": "glass_hammered__ridge_light",
+							"shortdesc": "Ridge light",
+							"type": "linked_control"
+						},
+						{
+							"label": "Glass opacity",
+							"linked_widgets": [
+								{
+									"node": "glass_hammered",
+									"widget": "opacity"
+								}
+							],
+							"longdesc": "Opacity of the clear glass in the dimples",
+							"name": "glass_hammered__opacity",
+							"shortdesc": "Glass opacity",
+							"type": "linked_control"
+						},
+						{
+							"label": "Ridge opacity",
+							"linked_widgets": [
+								{
+									"node": "glass_hammered",
+									"widget": "ridge_opacity"
+								}
+							],
+							"longdesc": "Opacity of the ridges",
+							"name": "glass_hammered__ridge_opacity",
+							"shortdesc": "Ridge opacity",
+							"type": "linked_control"
+						},
+						{
+							"label": "Glass rough",
+							"linked_widgets": [
+								{
+									"node": "glass_hammered",
+									"widget": "rough"
+								}
+							],
+							"longdesc": "0 = glossy, 1 = matte",
+							"name": "glass_hammered__rough",
+							"shortdesc": "Glass rough",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"connections": [
+						{
+							"from": "cells",
+							"from_port": 0,
+							"to": "dimple_profile",
+							"to_port": 0
+						},
+						{
+							"from": "dimple_profile",
+							"from_port": 0,
+							"to": "dimple_soft",
+							"to_port": 0
+						},
+						{
+							"from": "dimple_soft",
+							"from_port": 0,
+							"to": "dimple_normals",
+							"to_port": 0
+						},
+						{
+							"from": "ripple_noise",
+							"from_port": 0,
+							"to": "ripple_normals",
+							"to_port": 0
+						},
+						{
+							"from": "dimple_normals",
+							"from_port": 0,
+							"to": "normals",
+							"to_port": 0
+						},
+						{
+							"from": "ripple_normals",
+							"from_port": 0,
+							"to": "normals",
+							"to_port": 1
+						},
+						{
+							"from": "cells",
+							"from_port": 1,
+							"to": "inside_cut",
+							"to_port": 0
+						},
+						{
+							"from": "inside_cut",
+							"from_port": 0,
+							"to": "ridges",
+							"to_port": 0
+						},
+						{
+							"from": "cells",
+							"from_port": 2,
+							"to": "cell_random",
+							"to_port": 0
+						},
+						{
+							"from": "tint",
+							"from_port": 0,
+							"to": "cell_shade",
+							"to_port": 0
+						},
+						{
+							"from": "cell_random",
+							"from_port": 0,
+							"to": "cell_shade",
+							"to_port": 1
+						},
+						{
+							"from": "cell_shade",
+							"from_port": 0,
+							"to": "ridge_light",
+							"to_port": 0
+						},
+						{
+							"from": "white",
+							"from_port": 0,
+							"to": "ridge_light",
+							"to_port": 1
+						},
+						{
+							"from": "ridges",
+							"from_port": 0,
+							"to": "ridge_light",
+							"to_port": 2
+						},
+						{
+							"from": "glass_alpha",
+							"from_port": 0,
+							"to": "opacity",
+							"to_port": 0
+						},
+						{
+							"from": "ridge_alpha",
+							"from_port": 0,
+							"to": "opacity",
+							"to_port": 1
+						},
+						{
+							"from": "ridges",
+							"from_port": 0,
+							"to": "opacity",
+							"to_port": 2
+						},
+						{
+							"from": "glass_rough",
+							"from_port": 0,
+							"to": "roughness",
+							"to_port": 0
+						},
+						{
+							"from": "ridge_rough",
+							"from_port": 0,
+							"to": "roughness",
+							"to_port": 1
+						},
+						{
+							"from": "ridges",
+							"from_port": 0,
+							"to": "roughness",
+							"to_port": 2
+						},
+						{
+							"from": "ridge_light",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "opacity",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 1
+						},
+						{
+							"from": "roughness",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 2
+						},
+						{
+							"from": "normals",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 3
+						}
+					],
+					"label": "Glass Hammered",
+					"longdesc": "Glass_Hammered_v1. Clear hammered glass: voronoi dimples (soft, rounded) plus fine ripples, each with its own normal strength, a pale neutral tint with a little shade per dimple, and lit ridges between the dimples (lighter, a bit denser and rougher). Outputs colour, opacity, roughness and normal.",
+					"name": "glass_hammered",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"nodes": [
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -260,
+								"y": 0
+							},
+							"parameters": {},
+							"ports": [],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 1300,
+								"y": 0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "Glass colour",
+									"name": "out0",
+									"shortdesc": "colour",
+									"type": "rgba"
+								},
+								{
+									"longdesc": "Opacity",
+									"name": "out1",
+									"shortdesc": "opacity",
+									"type": "f"
+								},
+								{
+									"longdesc": "Roughness",
+									"name": "out2",
+									"shortdesc": "roughness",
+									"type": "f"
+								},
+								{
+									"longdesc": "Normal map",
+									"name": "out3",
+									"shortdesc": "normal",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 0,
+								"y": -300
+							},
+							"parameters": {
+								"dimple_str": 0.8,
+								"dimples": 6,
+								"irregular": 0.8,
+								"opacity": 0.3,
+								"ridge_light": 0.25,
+								"ridge_opacity": 0.5,
+								"ridge_width": 0.12,
+								"ripple_size": 8,
+								"ripple_str": 0.08,
+								"rough": 0.06,
+								"shade": 0.22,
+								"soft": 4,
+								"tint": {
+									"a": 1.0,
+									"b": 0.9254901960784314,
+									"g": 0.9019607843137255,
+									"r": 0.8666666666666667,
+									"type": "Color"
+								}
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Dimples",
+									"linked_widgets": [
+										{
+											"node": "cells",
+											"widget": "scale_x"
+										},
+										{
+											"node": "cells",
+											"widget": "scale_y"
+										}
+									],
+									"longdesc": "Dimples per side (whole number so it tiles)",
+									"name": "dimples",
+									"shortdesc": "Dimples",
+									"type": "linked_control"
+								},
+								{
+									"label": "Irregular",
+									"linked_widgets": [
+										{
+											"node": "cells",
+											"widget": "randomness"
+										}
+									],
+									"longdesc": "0 = regular dimples, 1 = fully irregular",
+									"name": "irregular",
+									"shortdesc": "Irregular",
+									"type": "linked_control"
+								},
+								{
+									"label": "Dimple soft",
+									"linked_widgets": [
+										{
+											"node": "dimple_soft",
+											"widget": "param1"
+										}
+									],
+									"longdesc": "How rounded the dimples are",
+									"name": "soft",
+									"shortdesc": "Dimple soft",
+									"type": "linked_control"
+								},
+								{
+									"label": "Dimple str.",
+									"linked_widgets": [
+										{
+											"node": "dimple_normals",
+											"widget": "strength"
+										}
+									],
+									"longdesc": "Strength of the dimples in the normal map, independent of the ripples",
+									"name": "dimple_str",
+									"shortdesc": "Dimple str.",
+									"type": "linked_control"
+								},
+								{
+									"label": "Ripple str.",
+									"linked_widgets": [
+										{
+											"node": "ripple_normals",
+											"widget": "strength"
+										}
+									],
+									"longdesc": "Strength of the fine ripples, independent of the dimples",
+									"name": "ripple_str",
+									"shortdesc": "Ripple str.",
+									"type": "linked_control"
+								},
+								{
+									"label": "Ripple size",
+									"linked_widgets": [
+										{
+											"node": "ripple_noise",
+											"widget": "scale_x"
+										},
+										{
+											"node": "ripple_noise",
+											"widget": "scale_y"
+										}
+									],
+									"longdesc": "Scale of the fine ripples (whole number)",
+									"name": "ripple_size",
+									"shortdesc": "Ripple size",
+									"type": "linked_control"
+								},
+								{
+									"label": "Glass tint",
+									"linked_widgets": [
+										{
+											"node": "tint",
+											"widget": "color"
+										}
+									],
+									"longdesc": "Colour of the glass",
+									"name": "tint",
+									"shortdesc": "Glass tint",
+									"type": "linked_control"
+								},
+								{
+									"label": "Cell shade",
+									"linked_widgets": [
+										{
+											"node": "cell_shade",
+											"widget": "amount1"
+										}
+									],
+									"longdesc": "Random shade variation from dimple to dimple",
+									"name": "shade",
+									"shortdesc": "Cell shade",
+									"type": "linked_control"
+								},
+								{
+									"label": "Ridge width",
+									"linked_widgets": [
+										{
+											"node": "inside_cut",
+											"widget": "value"
+										}
+									],
+									"longdesc": "Width of the lit ridges between the dimples",
+									"name": "ridge_width",
+									"shortdesc": "Ridge width",
+									"type": "linked_control"
+								},
+								{
+									"label": "Ridge light",
+									"linked_widgets": [
+										{
+											"node": "ridge_light",
+											"widget": "amount1"
+										}
+									],
+									"longdesc": "How bright the ridges are painted",
+									"name": "ridge_light",
+									"shortdesc": "Ridge light",
+									"type": "linked_control"
+								},
+								{
+									"label": "Glass opacity",
+									"linked_widgets": [
+										{
+											"node": "glass_alpha",
+											"widget": "color"
+										}
+									],
+									"longdesc": "Opacity of the clear glass in the dimples",
+									"name": "opacity",
+									"shortdesc": "Glass opacity",
+									"type": "linked_control"
+								},
+								{
+									"label": "Ridge opacity",
+									"linked_widgets": [
+										{
+											"node": "ridge_alpha",
+											"widget": "color"
+										}
+									],
+									"longdesc": "Opacity of the ridges",
+									"name": "ridge_opacity",
+									"shortdesc": "Ridge opacity",
+									"type": "linked_control"
+								},
+								{
+									"label": "Glass rough",
+									"linked_widgets": [
+										{
+											"node": "glass_rough",
+											"widget": "color"
+										}
+									],
+									"longdesc": "0 = glossy, 1 = matte",
+									"name": "rough",
+									"shortdesc": "Glass rough",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "cells",
+							"node_position": {
+								"x": 0,
+								"y": -525.0
+							},
+							"parameters": {
+								"intensity": 1.0,
+								"randomness": 0.8,
+								"scale_x": 6,
+								"scale_y": 6,
+								"stretch_x": 1,
+								"stretch_y": 1
+							},
+							"type": "voronoi2"
+						},
+						{
+							"name": "dimple_profile",
+							"node_position": {
+								"x": 260,
+								"y": -225.0
+							},
+							"parameters": {
+								"gradient": {
+									"interpolation": 1,
+									"points": [
+										{
+											"a": 1.0,
+											"b": 0.0,
+											"g": 0.0,
+											"pos": 0.0,
+											"r": 0.0,
+											"type": "Color"
+										},
+										{
+											"a": 1.0,
+											"b": 0.6352941176470588,
+											"g": 0.6352941176470588,
+											"pos": 0.64,
+											"r": 0.6352941176470588,
+											"type": "Color"
+										},
+										{
+											"a": 1.0,
+											"b": 1.0,
+											"g": 1.0,
+											"pos": 1.0,
+											"r": 1.0,
+											"type": "Color"
+										}
+									],
+									"type": "Gradient"
+								}
+							},
+							"type": "colorize"
+						},
+						{
+							"name": "dimple_soft",
+							"node_position": {
+								"x": 520,
+								"y": -150.0
+							},
+							"parameters": {
+								"param0": 10,
+								"param1": 4,
+								"param2": 0,
+								"param3": false
+							},
+							"type": "gaussian_blur"
+						},
+						{
+							"name": "dimple_normals",
+							"node_position": {
+								"x": 780,
+								"y": -225.0
+							},
+							"parameters": {
+								"buffer": 1.0,
+								"param2": 0.0,
+								"size": 9.0,
+								"strength": 0.8
+							},
+							"type": "normal_map2"
+						},
+						{
+							"name": "ripple_noise",
+							"node_position": {
+								"x": 0,
+								"y": -375.0
+							},
+							"parameters": {
+								"folds": 0,
+								"iterations": 3,
+								"lacunarity": 2.0,
+								"noise": 2,
+								"offset": 0,
+								"persistence": 0.5,
+								"scale_x": 8,
+								"scale_y": 8
+							},
+							"type": "fbm4"
+						},
+						{
+							"name": "ripple_normals",
+							"node_position": {
+								"x": 260,
+								"y": -75.0
+							},
+							"parameters": {
+								"buffer": 1.0,
+								"param2": 0.0,
+								"size": 9.0,
+								"strength": 0.08
+							},
+							"type": "normal_map2"
+						},
+						{
+							"generic_size": 1,
+							"name": "normals",
+							"node_position": {
+								"x": 1040,
+								"y": 0.0
+							},
+							"parameters": {
+								"amount1": 1.0
+							},
+							"type": "normal_blend2"
+						},
+						{
+							"name": "inside_cut",
+							"node_position": {
+								"x": 260,
+								"y": 75.0
+							},
+							"parameters": {
+								"invert": false,
+								"value": 0.12,
+								"width": 0.12
+							},
+							"type": "tones_step"
+						},
+						{
+							"name": "ridges",
+							"node_position": {
+								"x": 520,
+								"y": 0.0
+							},
+							"parameters": {},
+							"type": "invert"
+						},
+						{
+							"name": "cell_random",
+							"node_position": {
+								"x": 260,
+								"y": 225.0
+							},
+							"parameters": {
+								"edgecolor": 1
+							},
+							"type": "fill_to_random_grey2"
+						},
+						{
+							"name": "tint",
+							"node_position": {
+								"x": 0,
+								"y": -225.0
+							},
+							"parameters": {
+								"color": {
+									"a": 1.0,
+									"b": 0.9254901960784314,
+									"g": 0.9019607843137255,
+									"r": 0.8666666666666667,
+									"type": "Color"
+								}
+							},
+							"type": "uniform"
+						},
+						{
+							"generic_size": 1,
+							"name": "cell_shade",
+							"node_position": {
+								"x": 520,
+								"y": 150.0
+							},
+							"parameters": {
+								"amount1": 0.22,
+								"blend_type1": 2
+							},
+							"type": "blend2"
+						},
+						{
+							"name": "white",
+							"node_position": {
+								"x": 0,
+								"y": -75.0
+							},
+							"parameters": {
+								"color": {
+									"a": 1.0,
+									"b": 1.0,
+									"g": 1.0,
+									"r": 1.0,
+									"type": "Color"
+								}
+							},
+							"type": "uniform"
+						},
+						{
+							"generic_size": 1,
+							"name": "ridge_light",
+							"node_position": {
+								"x": 780,
+								"y": -75.0
+							},
+							"parameters": {
+								"amount1": 0.25,
+								"blend_type1": 0
+							},
+							"type": "blend2"
+						},
+						{
+							"name": "glass_alpha",
+							"node_position": {
+								"x": 0,
+								"y": 75.0
+							},
+							"parameters": {
+								"color": 0.3
+							},
+							"type": "uniform_greyscale"
+						},
+						{
+							"name": "ridge_alpha",
+							"node_position": {
+								"x": 0,
+								"y": 225.0
+							},
+							"parameters": {
+								"color": 0.5
+							},
+							"type": "uniform_greyscale"
+						},
+						{
+							"generic_size": 1,
+							"name": "opacity",
+							"node_position": {
+								"x": 780,
+								"y": 75.0
+							},
+							"parameters": {
+								"amount1": 1.0,
+								"blend_type1": 0
+							},
+							"type": "blend2"
+						},
+						{
+							"name": "glass_rough",
+							"node_position": {
+								"x": 0,
+								"y": 375.0
+							},
+							"parameters": {
+								"color": 0.06
+							},
+							"type": "uniform_greyscale"
+						},
+						{
+							"name": "ridge_rough",
+							"node_position": {
+								"x": 0,
+								"y": 525.0
+							},
+							"parameters": {
+								"color": 0.35
+							},
+							"type": "uniform_greyscale"
+						},
+						{
+							"generic_size": 1,
+							"name": "roughness",
+							"node_position": {
+								"x": 780,
+								"y": 225.0
+							},
+							"parameters": {
+								"amount1": 1.0,
+								"blend_type1": 0
+							},
+							"type": "blend2"
+						}
+					],
 					"parameters": {
 						"dimple_str": 0.8,
 						"dimples": 6,
@@ -311,507 +1096,43 @@
 							"type": "Color"
 						}
 					},
+					"scroll_offset": {
+						"x": 0,
+						"y": 0
+					},
 					"seed_int": 0,
-					"type": "remote",
-					"widgets": [
-						{
-							"label": "Dimples",
-							"linked_widgets": [
-								{
-									"node": "cells",
-									"widget": "scale_x"
-								},
-								{
-									"node": "cells",
-									"widget": "scale_y"
-								}
-							],
-							"longdesc": "Dimples per side (whole number so it tiles)",
-							"name": "dimples",
-							"shortdesc": "Dimples",
-							"type": "linked_control"
-						},
-						{
-							"label": "Irregular",
-							"linked_widgets": [
-								{
-									"node": "cells",
-									"widget": "randomness"
-								}
-							],
-							"longdesc": "0 = regular dimples, 1 = fully irregular",
-							"name": "irregular",
-							"shortdesc": "Irregular",
-							"type": "linked_control"
-						},
-						{
-							"label": "Dimple soft",
-							"linked_widgets": [
-								{
-									"node": "dimple_soft",
-									"widget": "param1"
-								}
-							],
-							"longdesc": "How rounded the dimples are",
-							"name": "soft",
-							"shortdesc": "Dimple soft",
-							"type": "linked_control"
-						},
-						{
-							"label": "Dimple str.",
-							"linked_widgets": [
-								{
-									"node": "dimple_normals",
-									"widget": "strength"
-								}
-							],
-							"longdesc": "Strength of the dimples in the normal map, independent of the ripples",
-							"name": "dimple_str",
-							"shortdesc": "Dimple str.",
-							"type": "linked_control"
-						},
-						{
-							"label": "Ripple str.",
-							"linked_widgets": [
-								{
-									"node": "ripple_normals",
-									"widget": "strength"
-								}
-							],
-							"longdesc": "Strength of the fine ripples, independent of the dimples",
-							"name": "ripple_str",
-							"shortdesc": "Ripple str.",
-							"type": "linked_control"
-						},
-						{
-							"label": "Ripple size",
-							"linked_widgets": [
-								{
-									"node": "ripple_noise",
-									"widget": "scale_x"
-								},
-								{
-									"node": "ripple_noise",
-									"widget": "scale_y"
-								}
-							],
-							"longdesc": "Scale of the fine ripples (whole number)",
-							"name": "ripple_size",
-							"shortdesc": "Ripple size",
-							"type": "linked_control"
-						},
-						{
-							"label": "Glass tint",
-							"linked_widgets": [
-								{
-									"node": "tint",
-									"widget": "color"
-								}
-							],
-							"longdesc": "Colour of the glass",
-							"name": "tint",
-							"shortdesc": "Glass tint",
-							"type": "linked_control"
-						},
-						{
-							"label": "Cell shade",
-							"linked_widgets": [
-								{
-									"node": "cell_shade",
-									"widget": "amount1"
-								}
-							],
-							"longdesc": "Random shade variation from dimple to dimple",
-							"name": "shade",
-							"shortdesc": "Cell shade",
-							"type": "linked_control"
-						},
-						{
-							"label": "Ridge width",
-							"linked_widgets": [
-								{
-									"node": "inside_cut",
-									"widget": "value"
-								}
-							],
-							"longdesc": "Width of the lit ridges between the dimples",
-							"name": "ridge_width",
-							"shortdesc": "Ridge width",
-							"type": "linked_control"
-						},
-						{
-							"label": "Ridge light",
-							"linked_widgets": [
-								{
-									"node": "ridge_light",
-									"widget": "amount1"
-								}
-							],
-							"longdesc": "How bright the ridges are painted",
-							"name": "ridge_light",
-							"shortdesc": "Ridge light",
-							"type": "linked_control"
-						},
-						{
-							"label": "Glass opacity",
-							"linked_widgets": [
-								{
-									"node": "glass_alpha",
-									"widget": "color"
-								}
-							],
-							"longdesc": "Opacity of the clear glass in the dimples",
-							"name": "opacity",
-							"shortdesc": "Glass opacity",
-							"type": "linked_control"
-						},
-						{
-							"label": "Ridge opacity",
-							"linked_widgets": [
-								{
-									"node": "ridge_alpha",
-									"widget": "color"
-								}
-							],
-							"longdesc": "Opacity of the ridges",
-							"name": "ridge_opacity",
-							"shortdesc": "Ridge opacity",
-							"type": "linked_control"
-						},
-						{
-							"label": "Glass rough",
-							"linked_widgets": [
-								{
-									"node": "glass_rough",
-									"widget": "color"
-								}
-							],
-							"longdesc": "0 = glossy, 1 = matte",
-							"name": "rough",
-							"shortdesc": "Glass rough",
-							"type": "linked_control"
-						}
-					]
-				},
-				{
-					"name": "cells",
-					"node_position": {
-						"x": 0,
-						"y": -525.0
-					},
-					"parameters": {
-						"intensity": 1.0,
-						"randomness": 0.8,
-						"scale_x": 6,
-						"scale_y": 6,
-						"stretch_x": 1,
-						"stretch_y": 1
-					},
-					"type": "voronoi2"
-				},
-				{
-					"name": "dimple_profile",
-					"node_position": {
-						"x": 260,
-						"y": -225.0
-					},
-					"parameters": {
-						"gradient": {
-							"interpolation": 1,
-							"points": [
-								{
-									"a": 1.0,
-									"b": 0.0,
-									"g": 0.0,
-									"pos": 0.0,
-									"r": 0.0,
-									"type": "Color"
-								},
-								{
-									"a": 1.0,
-									"b": 0.6352941176470588,
-									"g": 0.6352941176470588,
-									"pos": 0.64,
-									"r": 0.6352941176470588,
-									"type": "Color"
-								},
-								{
-									"a": 1.0,
-									"b": 1.0,
-									"g": 1.0,
-									"pos": 1.0,
-									"r": 1.0,
-									"type": "Color"
-								}
-							],
-							"type": "Gradient"
-						}
-					},
-					"type": "colorize"
-				},
-				{
-					"name": "dimple_soft",
-					"node_position": {
-						"x": 520,
-						"y": -150.0
-					},
-					"parameters": {
-						"param0": 10,
-						"param1": 4,
-						"param2": 0,
-						"param3": false
-					},
-					"type": "gaussian_blur"
-				},
-				{
-					"name": "dimple_normals",
-					"node_position": {
-						"x": 780,
-						"y": -225.0
-					},
-					"parameters": {
-						"buffer": 1.0,
-						"param2": 0.0,
-						"size": 9.0,
-						"strength": 0.8
-					},
-					"type": "normal_map2"
-				},
-				{
-					"name": "ripple_noise",
-					"node_position": {
-						"x": 0,
-						"y": -375.0
-					},
-					"parameters": {
-						"folds": 0,
-						"iterations": 3,
-						"lacunarity": 2.0,
-						"noise": 2,
-						"offset": 0,
-						"persistence": 0.5,
-						"scale_x": 8,
-						"scale_y": 8
-					},
-					"type": "fbm4"
-				},
-				{
-					"name": "ripple_normals",
-					"node_position": {
-						"x": 260,
-						"y": -75.0
-					},
-					"parameters": {
-						"buffer": 1.0,
-						"param2": 0.0,
-						"size": 9.0,
-						"strength": 0.08
-					},
-					"type": "normal_map2"
-				},
-				{
-					"generic_size": 1,
-					"name": "normals",
-					"node_position": {
-						"x": 1040,
-						"y": 0.0
-					},
-					"parameters": {
-						"amount1": 1.0
-					},
-					"type": "normal_blend2"
-				},
-				{
-					"name": "inside_cut",
-					"node_position": {
-						"x": 260,
-						"y": 75.0
-					},
-					"parameters": {
-						"invert": false,
-						"value": 0.12,
-						"width": 0.12
-					},
-					"type": "tones_step"
-				},
-				{
-					"name": "ridges",
-					"node_position": {
-						"x": 520,
-						"y": 0.0
-					},
-					"parameters": {},
-					"type": "invert"
-				},
-				{
-					"name": "cell_random",
-					"node_position": {
-						"x": 260,
-						"y": 225.0
-					},
-					"parameters": {
-						"edgecolor": 1
-					},
-					"type": "fill_to_random_grey2"
-				},
-				{
-					"name": "tint",
-					"node_position": {
-						"x": 0,
-						"y": -225.0
-					},
-					"parameters": {
-						"color": {
-							"a": 1.0,
-							"b": 0.9254901960784314,
-							"g": 0.9019607843137255,
-							"r": 0.8666666666666667,
-							"type": "Color"
-						}
-					},
-					"type": "uniform"
-				},
-				{
-					"generic_size": 1,
-					"name": "cell_shade",
-					"node_position": {
-						"x": 520,
-						"y": 150.0
-					},
-					"parameters": {
-						"amount1": 0.22,
-						"blend_type1": 2
-					},
-					"type": "blend2"
-				},
-				{
-					"name": "white",
-					"node_position": {
-						"x": 0,
-						"y": -75.0
-					},
-					"parameters": {
-						"color": {
-							"a": 1.0,
-							"b": 1.0,
-							"g": 1.0,
-							"r": 1.0,
-							"type": "Color"
-						}
-					},
-					"type": "uniform"
-				},
-				{
-					"generic_size": 1,
-					"name": "ridge_light",
-					"node_position": {
-						"x": 780,
-						"y": -75.0
-					},
-					"parameters": {
-						"amount1": 0.25,
-						"blend_type1": 0
-					},
-					"type": "blend2"
-				},
-				{
-					"name": "glass_alpha",
-					"node_position": {
-						"x": 0,
-						"y": 75.0
-					},
-					"parameters": {
-						"color": 0.3
-					},
-					"type": "uniform_greyscale"
-				},
-				{
-					"name": "ridge_alpha",
-					"node_position": {
-						"x": 0,
-						"y": 225.0
-					},
-					"parameters": {
-						"color": 0.5
-					},
-					"type": "uniform_greyscale"
-				},
-				{
-					"generic_size": 1,
-					"name": "opacity",
-					"node_position": {
-						"x": 780,
-						"y": 75.0
-					},
-					"parameters": {
-						"amount1": 1.0,
-						"blend_type1": 0
-					},
-					"type": "blend2"
-				},
-				{
-					"name": "glass_rough",
-					"node_position": {
-						"x": 0,
-						"y": 375.0
-					},
-					"parameters": {
-						"color": 0.06
-					},
-					"type": "uniform_greyscale"
-				},
-				{
-					"name": "ridge_rough",
-					"node_position": {
-						"x": 0,
-						"y": 525.0
-					},
-					"parameters": {
-						"color": 0.35
-					},
-					"type": "uniform_greyscale"
-				},
-				{
-					"generic_size": 1,
-					"name": "roughness",
-					"node_position": {
-						"x": 780,
-						"y": 225.0
-					},
-					"parameters": {
-						"amount1": 1.0,
-						"blend_type1": 0
-					},
-					"type": "blend2"
+					"shortdesc": "Glass Hammered",
+					"type": "graph"
 				}
 			],
 			"parameters": {
-				"dimple_str": 0.8,
-				"dimples": 6,
-				"irregular": 0.8,
-				"opacity": 0.3,
-				"ridge_light": 0.25,
-				"ridge_opacity": 0.5,
-				"ridge_width": 0.12,
-				"ripple_size": 8,
-				"ripple_str": 0.08,
-				"rough": 0.06,
-				"shade": 0.22,
-				"soft": 4,
-				"tint": {
+				"sec_glass_hammered": 0,
+				"glass_hammered__dimples": 6,
+				"glass_hammered__irregular": 0.8,
+				"glass_hammered__soft": 4,
+				"glass_hammered__dimple_str": 0.8,
+				"glass_hammered__ripple_str": 0.08,
+				"glass_hammered__ripple_size": 8,
+				"glass_hammered__tint": {
 					"a": 1.0,
 					"b": 0.9254901960784314,
 					"g": 0.9019607843137255,
 					"r": 0.8666666666666667,
 					"type": "Color"
-				}
+				},
+				"glass_hammered__shade": 0.22,
+				"glass_hammered__ridge_width": 0.12,
+				"glass_hammered__ridge_light": 0.25,
+				"glass_hammered__opacity": 0.3,
+				"glass_hammered__ridge_opacity": 0.5,
+				"glass_hammered__rough": 0.06
 			},
 			"scroll_offset": {
 				"x": 0,
 				"y": 0
 			},
 			"seed_int": 0,
-			"shortdesc": "Glass Hammered",
+			"shortdesc": "Hammered Glass Layer",
 			"type": "graph"
 		},
 		{
@@ -819,49 +1140,79 @@
 				{
 					"from": "gen_inputs",
 					"from_port": 0,
-					"to": "export_color",
+					"to": "export",
 					"to_port": 0
 				},
 				{
 					"from": "gen_inputs",
 					"from_port": 1,
-					"to": "export_opacity",
-					"to_port": 0
-				},
-				{
-					"from": "gen_inputs",
-					"from_port": 2,
-					"to": "normal_to_opengl",
-					"to_port": 0
-				},
-				{
-					"from": "normal_to_opengl",
-					"from_port": 0,
-					"to": "export_normal",
-					"to_port": 0
+					"to": "export",
+					"to_port": 1
 				},
 				{
 					"from": "gen_inputs",
 					"from_port": 3,
-					"to": "export_roughness",
-					"to_port": 0
+					"to": "export",
+					"to_port": 2
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 2,
+					"to": "export",
+					"to_port": 3
 				},
 				{
 					"from": "gen_inputs",
 					"from_port": 4,
-					"to": "export_metallic",
-					"to_port": 0
+					"to": "export",
+					"to_port": 4
 				},
 				{
 					"from": "gen_inputs",
 					"from_port": 5,
-					"to": "export_emission",
+					"to": "export",
+					"to_port": 5
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "gen_outputs",
 					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 2,
+					"to": "gen_outputs",
+					"to_port": 2
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 3,
+					"to": "gen_outputs",
+					"to_port": 3
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 4,
+					"to": "gen_outputs",
+					"to_port": 4
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 5,
+					"to": "gen_outputs",
+					"to_port": 5
 				}
 			],
-			"label": "Export Standard",
-			"longdesc": "Export_Standard_v1. One PNG per connected input, unconnected write nothing: _Color (opaque), _Opacity (its own map, only when connected; mm_bake_opacity can optionally fold it into Color's alpha), _NormalGL (OpenGL Y+), _Roughness, _Metallic, _Emission. Named after the saved project. File > Export with any target.",
-			"name": "export_standard",
+			"label": "Surface Finish Normal",
+			"longdesc": "The end of a material that makes its own normal map (glass, for example): writes the export files (Color, NormalGL, Roughness, Opacity, and Metallic or Emission when connected) and passes everything on to the Material node. Like Surface Finish, but the normal comes in as a map instead of being made from a height.",
+			"name": "finish",
 			"node_position": {
 				"x": 260,
 				"y": 0.0
@@ -870,45 +1221,45 @@
 				{
 					"name": "gen_inputs",
 					"node_position": {
-						"x": -260,
+						"x": -300,
 						"y": 0
 					},
 					"parameters": {},
 					"ports": [
 						{
-							"longdesc": "Colour (albedo)",
+							"longdesc": "Finished colour",
 							"name": "port0",
-							"shortdesc": "colour",
+							"shortdesc": "Colour",
 							"type": "rgba"
 						},
 						{
-							"longdesc": "Optional opacity, exported as its own _Opacity map",
+							"longdesc": "Transparency map: white where the surface is opaque",
 							"name": "port1",
-							"shortdesc": "opacity",
+							"shortdesc": "Opacity",
 							"type": "f"
-						},
-						{
-							"longdesc": "Normal map straight from the Normal map node",
-							"name": "port2",
-							"shortdesc": "normal",
-							"type": "rgb"
 						},
 						{
 							"longdesc": "Roughness",
+							"name": "port2",
+							"shortdesc": "Roughness",
+							"type": "f"
+						},
+						{
+							"longdesc": "Normal map (the surface makes its own normal, there is no height to derive it from)",
 							"name": "port3",
-							"shortdesc": "roughness",
-							"type": "f"
+							"shortdesc": "Normal",
+							"type": "rgb"
 						},
 						{
-							"longdesc": "Optional metallic",
+							"longdesc": "Metallic map; leave unconnected if none",
 							"name": "port4",
-							"shortdesc": "metallic",
+							"shortdesc": "Metallic",
 							"type": "f"
 						},
 						{
-							"longdesc": "Optional emission",
+							"longdesc": "Emission colour; leave unconnected if none",
 							"name": "port5",
-							"shortdesc": "emission",
+							"shortdesc": "Emission",
 							"type": "rgb"
 						}
 					],
@@ -918,55 +1269,79 @@
 				{
 					"name": "gen_outputs",
 					"node_position": {
-						"x": 520,
+						"x": 900,
 						"y": 0
 					},
 					"parameters": {},
-					"ports": [],
+					"ports": [
+						{
+							"longdesc": "Colour, unchanged",
+							"name": "out0",
+							"shortdesc": "Colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Opacity, unchanged",
+							"name": "out1",
+							"shortdesc": "Opacity",
+							"type": "f"
+						},
+						{
+							"longdesc": "Roughness, unchanged",
+							"name": "out2",
+							"shortdesc": "Roughness",
+							"type": "f"
+						},
+						{
+							"longdesc": "Normal, unchanged",
+							"name": "out3",
+							"shortdesc": "Normal",
+							"type": "rgb"
+						},
+						{
+							"longdesc": "Metallic, unchanged",
+							"name": "out4",
+							"shortdesc": "Metallic",
+							"type": "f"
+						},
+						{
+							"longdesc": "Emission, unchanged",
+							"name": "out5",
+							"shortdesc": "Emission",
+							"type": "rgb"
+						}
+					],
 					"seed_int": 0,
 					"type": "ios"
 				},
 				{
 					"name": "gen_parameters",
 					"node_position": {
-						"x": 0,
+						"x": 300,
 						"y": -300
 					},
 					"parameters": {
+						"sec_export": 0,
 						"size": 9
 					},
 					"seed_int": 0,
 					"type": "remote",
 					"widgets": [
 						{
+							"column": true,
+							"label": "Export",
+							"name": "sec_export",
+							"type": "section"
+						},
+						{
 							"label": "Size",
 							"linked_widgets": [
 								{
-									"node": "export_color",
-									"widget": "size"
-								},
-								{
-									"node": "export_opacity",
-									"widget": "size"
-								},
-								{
-									"node": "export_normal",
-									"widget": "size"
-								},
-								{
-									"node": "export_roughness",
-									"widget": "size"
-								},
-								{
-									"node": "export_metallic",
-									"widget": "size"
-								},
-								{
-									"node": "export_emission",
+									"node": "export",
 									"widget": "size"
 								}
 							],
-							"longdesc": "Size of every exported map (512x512 by default)",
+							"longdesc": "Size of the exported files",
 							"name": "size",
 							"shortdesc": "Size",
 							"type": "linked_control"
@@ -974,96 +1349,268 @@
 					]
 				},
 				{
-					"name": "export_color",
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "export_color",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 1,
+							"to": "export_opacity",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 2,
+							"to": "normal_to_opengl",
+							"to_port": 0
+						},
+						{
+							"from": "normal_to_opengl",
+							"from_port": 0,
+							"to": "export_normal",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 3,
+							"to": "export_roughness",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 4,
+							"to": "export_metallic",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 5,
+							"to": "export_emission",
+							"to_port": 0
+						}
+					],
+					"label": "Export Standard",
+					"longdesc": "Export_Standard_v1. One PNG per connected input, unconnected write nothing: _Color (opaque), _Opacity (its own map, only when connected; mm_bake_opacity can optionally fold it into Color's alpha), _NormalGL (OpenGL Y+), _Roughness, _Metallic, _Emission. Named after the saved project. File > Export with any target.",
+					"name": "export",
 					"node_position": {
+						"x": 500,
+						"y": 0
+					},
+					"nodes": [
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -260,
+								"y": 0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "Colour (albedo)",
+									"name": "port0",
+									"shortdesc": "colour",
+									"type": "rgba"
+								},
+								{
+									"longdesc": "Optional opacity, exported as its own _Opacity map",
+									"name": "port1",
+									"shortdesc": "opacity",
+									"type": "f"
+								},
+								{
+									"longdesc": "Normal map straight from the Normal map node",
+									"name": "port2",
+									"shortdesc": "normal",
+									"type": "rgb"
+								},
+								{
+									"longdesc": "Roughness",
+									"name": "port3",
+									"shortdesc": "roughness",
+									"type": "f"
+								},
+								{
+									"longdesc": "Optional metallic",
+									"name": "port4",
+									"shortdesc": "metallic",
+									"type": "f"
+								},
+								{
+									"longdesc": "Optional emission",
+									"name": "port5",
+									"shortdesc": "emission",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 520,
+								"y": 0
+							},
+							"parameters": {},
+							"ports": [],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 0,
+								"y": -300
+							},
+							"parameters": {
+								"size": 9
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Size",
+									"linked_widgets": [
+										{
+											"node": "export_color",
+											"widget": "size"
+										},
+										{
+											"node": "export_opacity",
+											"widget": "size"
+										},
+										{
+											"node": "export_normal",
+											"widget": "size"
+										},
+										{
+											"node": "export_roughness",
+											"widget": "size"
+										},
+										{
+											"node": "export_metallic",
+											"widget": "size"
+										},
+										{
+											"node": "export_emission",
+											"widget": "size"
+										}
+									],
+									"longdesc": "Size of every exported map (512x512 by default)",
+									"name": "size",
+									"shortdesc": "Size",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "export_color",
+							"node_position": {
+								"x": 0,
+								"y": -375.0
+							},
+							"parameters": {
+								"format": 0,
+								"size": 9,
+								"suffix": "$project_Color"
+							},
+							"type": "export"
+						},
+						{
+							"name": "export_opacity",
+							"node_position": {
+								"x": 0,
+								"y": -225.0
+							},
+							"parameters": {
+								"format": 0,
+								"size": 9,
+								"suffix": "$project_Opacity"
+							},
+							"type": "export"
+						},
+						{
+							"name": "normal_to_opengl",
+							"node_position": {
+								"x": 0,
+								"y": -75.0
+							},
+							"parameters": {
+								"op": 0
+							},
+							"type": "normal_map_convert"
+						},
+						{
+							"name": "export_normal",
+							"node_position": {
+								"x": 260,
+								"y": 0.0
+							},
+							"parameters": {
+								"format": 0,
+								"size": 9,
+								"suffix": "$project_NormalGL"
+							},
+							"type": "export"
+						},
+						{
+							"name": "export_roughness",
+							"node_position": {
+								"x": 0,
+								"y": 75.0
+							},
+							"parameters": {
+								"format": 0,
+								"size": 9,
+								"suffix": "$project_Roughness"
+							},
+							"type": "export"
+						},
+						{
+							"name": "export_metallic",
+							"node_position": {
+								"x": 0,
+								"y": 225.0
+							},
+							"parameters": {
+								"format": 0,
+								"size": 9,
+								"suffix": "$project_Metallic"
+							},
+							"type": "export"
+						},
+						{
+							"name": "export_emission",
+							"node_position": {
+								"x": 0,
+								"y": 375.0
+							},
+							"parameters": {
+								"format": 0,
+								"size": 9,
+								"suffix": "$project_Emission"
+							},
+							"type": "export"
+						}
+					],
+					"parameters": {
+						"size": 9
+					},
+					"scroll_offset": {
 						"x": 0,
-						"y": -375.0
+						"y": 0
 					},
-					"parameters": {
-						"format": 0,
-						"size": 9,
-						"suffix": "$project_Color"
-					},
-					"type": "export"
-				},
-				{
-					"name": "export_opacity",
-					"node_position": {
-						"x": 0,
-						"y": -225.0
-					},
-					"parameters": {
-						"format": 0,
-						"size": 9,
-						"suffix": "$project_Opacity"
-					},
-					"type": "export"
-				},
-				{
-					"name": "normal_to_opengl",
-					"node_position": {
-						"x": 0,
-						"y": -75.0
-					},
-					"parameters": {
-						"op": 0
-					},
-					"type": "normal_map_convert"
-				},
-				{
-					"name": "export_normal",
-					"node_position": {
-						"x": 260,
-						"y": 0.0
-					},
-					"parameters": {
-						"format": 0,
-						"size": 9,
-						"suffix": "$project_NormalGL"
-					},
-					"type": "export"
-				},
-				{
-					"name": "export_roughness",
-					"node_position": {
-						"x": 0,
-						"y": 75.0
-					},
-					"parameters": {
-						"format": 0,
-						"size": 9,
-						"suffix": "$project_Roughness"
-					},
-					"type": "export"
-				},
-				{
-					"name": "export_metallic",
-					"node_position": {
-						"x": 0,
-						"y": 225.0
-					},
-					"parameters": {
-						"format": 0,
-						"size": 9,
-						"suffix": "$project_Metallic"
-					},
-					"type": "export"
-				},
-				{
-					"name": "export_emission",
-					"node_position": {
-						"x": 0,
-						"y": 375.0
-					},
-					"parameters": {
-						"format": 0,
-						"size": 9,
-						"suffix": "$project_Emission"
-					},
-					"type": "export"
+					"seed_int": 0,
+					"shortdesc": "Export Standard",
+					"type": "graph"
 				}
 			],
 			"parameters": {
+				"sec_export": 0,
 				"size": 9
 			},
 			"scroll_offset": {
@@ -1071,7 +1618,7 @@
 				"y": 0
 			},
 			"seed_int": 0,
-			"shortdesc": "Export Standard",
+			"shortdesc": "Surface Finish Normal",
 			"type": "graph"
 		}
 	],

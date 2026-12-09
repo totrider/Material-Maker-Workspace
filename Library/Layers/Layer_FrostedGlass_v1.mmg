@@ -1,0 +1,2735 @@
+{
+	"connections": [
+		{
+			"from": "pane_layout",
+			"from_port": 0,
+			"to": "glass_colour",
+			"to_port": 0
+		},
+		{
+			"from": "pane_layout",
+			"from_port": 1,
+			"to": "glass_colour",
+			"to_port": 1
+		},
+		{
+			"from": "pane_layout",
+			"from_port": 2,
+			"to": "glass_colour",
+			"to_port": 2
+		},
+		{
+			"from": "pane_layout",
+			"from_port": 0,
+			"to": "glass_surface",
+			"to_port": 0
+		},
+		{
+			"from": "pane_layout",
+			"from_port": 2,
+			"to": "glass_surface",
+			"to_port": 1
+		},
+		{
+			"from": "pane_layout",
+			"from_port": 0,
+			"to": "glass_frost",
+			"to_port": 0
+		},
+		{
+			"from": "glass_colour",
+			"from_port": 0,
+			"to": "glass_frost",
+			"to_port": 1
+		},
+		{
+			"from": "glass_surface",
+			"from_port": 0,
+			"to": "glass_frost",
+			"to_port": 2
+		},
+		{
+			"from": "glass_surface",
+			"from_port": 1,
+			"to": "glass_frost",
+			"to_port": 3
+		},
+		{
+			"from": "glass_surface",
+			"from_port": 2,
+			"to": "glass_frost",
+			"to_port": 4
+		},
+		{
+			"from": "glass_frost",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "glass_frost",
+			"from_port": 1,
+			"to": "gen_outputs",
+			"to_port": 1
+		},
+		{
+			"from": "glass_frost",
+			"from_port": 2,
+			"to": "gen_outputs",
+			"to_port": 2
+		},
+		{
+			"from": "glass_frost",
+			"from_port": 3,
+			"to": "gen_outputs",
+			"to_port": 3
+		},
+		{
+			"from": "glass_surface",
+			"from_port": 3,
+			"to": "gen_outputs",
+			"to_port": 4
+		}
+	],
+	"label": "Frosted Glass Layer",
+	"longdesc": "Frosted leaded glass as one layer. Outputs Colour, Opacity, Roughness, Normal, Metallic.",
+	"name": "layer_frostedglass_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -400,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 3000,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Finished colour",
+					"name": "out0",
+					"shortdesc": "Colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Transparency map",
+					"name": "out1",
+					"shortdesc": "Opacity",
+					"type": "f"
+				},
+				{
+					"longdesc": "Roughness",
+					"name": "out2",
+					"shortdesc": "Roughness",
+					"type": "f"
+				},
+				{
+					"longdesc": "Normal map",
+					"name": "out3",
+					"shortdesc": "Normal",
+					"type": "rgb"
+				},
+				{
+					"longdesc": "Metallic map",
+					"name": "out4",
+					"shortdesc": "Metallic",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 300,
+				"y": -700
+			},
+			"parameters": {
+				"glass_colour__glow": 0.2,
+				"glass_colour__lead_col": {
+					"a": 1.0,
+					"b": 0.0509803928434849,
+					"g": 0.0431372560560703,
+					"r": 0.0392156876623631,
+					"type": "Color"
+				},
+				"glass_colour__mottle": 0.25,
+				"glass_colour__mottle_size": 8.0,
+				"glass_colour__palette": {
+					"interpolation": 0,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 0.901431083679199,
+							"pos": 0,
+							"r": 0.859375
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 0.901431083679199,
+							"pos": 0.085499292951977,
+							"r": 0.859375
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 0.90771484375,
+							"pos": 0.085519292951977,
+							"r": 0.8359375
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 0.90771484375,
+							"pos": 0.24999,
+							"r": 0.8359375
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 0.907192885875702,
+							"pos": 0.25001,
+							"r": 0.8984375
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 0.907192885875702,
+							"pos": 0.416640000419325,
+							"r": 0.8984375
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 0.93359375,
+							"pos": 0.416660000419325,
+							"r": 0.93878173828125
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 0.93359375,
+							"pos": 0.583339970460848,
+							"r": 0.93878173828125
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 0.861778855323792,
+							"pos": 0.583359970460848,
+							"r": 0.8203125
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 0.861778855323792,
+							"pos": 0.74999,
+							"r": 0.8203125
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 0.857794880867004,
+							"pos": 0.75001,
+							"r": 0.82421875
+						}
+					],
+					"type": "Gradient"
+				},
+				"glass_frost__cloud_size": 3.0,
+				"glass_frost__cloud_soft": 0.53,
+				"glass_frost__coverage": 0.5,
+				"glass_frost__edge": 0.35,
+				"glass_frost__edge_wide": 22.0,
+				"glass_frost__frost_opacity": 0.92,
+				"glass_frost__frost_rough": 0.8,
+				"glass_frost__grain": 0.5,
+				"glass_frost__milk": 0.3,
+				"glass_surface__bump": 0.8,
+				"glass_surface__lead_metal": 0.85,
+				"glass_surface__lead_rough": 0.6,
+				"glass_surface__opacity": 0.35,
+				"glass_surface__ripple_size": 3.0,
+				"glass_surface__ripple_str": 0.21,
+				"glass_surface__rough": 0.12,
+				"pane_layout__dome": 9.0,
+				"pane_layout__irregular": 0.2,
+				"pane_layout__lead": 0.05,
+				"pane_layout__panes": 6.0,
+				"pane_layout__soft": 0.05,
+				"sec_glass_colour": 0,
+				"sec_glass_frost": 0,
+				"sec_glass_surface": 0,
+				"sec_pane_layout": 0
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"column": true,
+					"label": "Pane Layout",
+					"name": "sec_pane_layout",
+					"type": "section"
+				},
+				{
+					"label": "Panes",
+					"linked_widgets": [
+						{
+							"node": "pane_layout",
+							"widget": "panes"
+						}
+					],
+					"longdesc": "Panes per side (whole number so it tiles)",
+					"name": "pane_layout__panes",
+					"shortdesc": "Panes",
+					"type": "linked_control"
+				},
+				{
+					"label": "Irregular",
+					"linked_widgets": [
+						{
+							"node": "pane_layout",
+							"widget": "irregular"
+						}
+					],
+					"longdesc": "0 = regular grid, 1 = fully irregular panes",
+					"name": "pane_layout__irregular",
+					"shortdesc": "Irregular",
+					"type": "linked_control"
+				},
+				{
+					"label": "Lead width",
+					"linked_widgets": [
+						{
+							"node": "pane_layout",
+							"widget": "lead"
+						}
+					],
+					"longdesc": "Thickness of the lead lines",
+					"name": "pane_layout__lead",
+					"shortdesc": "Lead width",
+					"type": "linked_control"
+				},
+				{
+					"label": "Lead soft",
+					"linked_widgets": [
+						{
+							"node": "pane_layout",
+							"widget": "soft"
+						}
+					],
+					"longdesc": "Softness of the lead edge",
+					"name": "pane_layout__soft",
+					"shortdesc": "Lead soft",
+					"type": "linked_control"
+				},
+				{
+					"label": "Dome",
+					"linked_widgets": [
+						{
+							"node": "pane_layout",
+							"widget": "dome"
+						}
+					],
+					"longdesc": "How far the pane dome reaches in from the lead",
+					"name": "pane_layout__dome",
+					"shortdesc": "Dome",
+					"type": "linked_control"
+				},
+				{
+					"label": "Glass Colour",
+					"name": "sec_glass_colour",
+					"type": "section"
+				},
+				{
+					"label": "Glass colours",
+					"linked_widgets": [
+						{
+							"node": "glass_colour",
+							"widget": "palette"
+						}
+					],
+					"longdesc": "Colour of each pane, picked at random from this list",
+					"name": "glass_colour__palette",
+					"shortdesc": "Glass colours",
+					"type": "linked_control"
+				},
+				{
+					"label": "Lead colour",
+					"linked_widgets": [
+						{
+							"node": "glass_colour",
+							"widget": "lead_col"
+						}
+					],
+					"longdesc": "Colour of the lead lines",
+					"name": "glass_colour__lead_col",
+					"shortdesc": "Lead colour",
+					"type": "linked_control"
+				},
+				{
+					"label": "Mottle",
+					"linked_widgets": [
+						{
+							"node": "glass_colour",
+							"widget": "mottle"
+						}
+					],
+					"longdesc": "Cloudy shade variation inside each pane (darkens in patches)",
+					"name": "glass_colour__mottle",
+					"shortdesc": "Mottle",
+					"type": "linked_control"
+				},
+				{
+					"label": "Mottle size",
+					"linked_widgets": [
+						{
+							"node": "glass_colour",
+							"widget": "mottle_size"
+						}
+					],
+					"longdesc": "Scale of the mottling (whole number)",
+					"name": "glass_colour__mottle_size",
+					"shortdesc": "Mottle size",
+					"type": "linked_control"
+				},
+				{
+					"label": "Edge shade",
+					"linked_widgets": [
+						{
+							"node": "glass_colour",
+							"widget": "glow"
+						}
+					],
+					"longdesc": "Darkens each pane toward the lead; 0 = flat colour, the pane centre always keeps its true colour",
+					"name": "glass_colour__glow",
+					"shortdesc": "Edge shade",
+					"type": "linked_control"
+				},
+				{
+					"label": "Glass Surface",
+					"name": "sec_glass_surface",
+					"type": "section"
+				},
+				{
+					"label": "Glass opacity",
+					"linked_widgets": [
+						{
+							"node": "glass_surface",
+							"widget": "opacity"
+						}
+					],
+					"longdesc": "How solid the coloured glass is (lead is always solid)",
+					"name": "glass_surface__opacity",
+					"shortdesc": "Glass opacity",
+					"type": "linked_control"
+				},
+				{
+					"label": "Glass rough",
+					"linked_widgets": [
+						{
+							"node": "glass_surface",
+							"widget": "rough"
+						}
+					],
+					"longdesc": "0 = glossy, 1 = matte",
+					"name": "glass_surface__rough",
+					"shortdesc": "Glass rough",
+					"type": "linked_control"
+				},
+				{
+					"label": "Lead rough",
+					"linked_widgets": [
+						{
+							"node": "glass_surface",
+							"widget": "lead_rough"
+						}
+					],
+					"longdesc": "Roughness of the lead",
+					"name": "glass_surface__lead_rough",
+					"shortdesc": "Lead rough",
+					"type": "linked_control"
+				},
+				{
+					"label": "Lead metal",
+					"linked_widgets": [
+						{
+							"node": "glass_surface",
+							"widget": "lead_metal"
+						}
+					],
+					"longdesc": "How metallic the lead lines are (the glass is never metallic)",
+					"name": "glass_surface__lead_metal",
+					"shortdesc": "Lead metal",
+					"type": "linked_control"
+				},
+				{
+					"label": "Dome str.",
+					"linked_widgets": [
+						{
+							"node": "glass_surface",
+							"widget": "bump"
+						}
+					],
+					"longdesc": "Strength of the pane dome (the shape of each pane), independent of the ripples",
+					"name": "glass_surface__bump",
+					"shortdesc": "Dome str.",
+					"type": "linked_control"
+				},
+				{
+					"label": "Ripple str.",
+					"linked_widgets": [
+						{
+							"node": "glass_surface",
+							"widget": "ripple_str"
+						}
+					],
+					"longdesc": "Strength of the hand-made ripples on the glass, independent of the dome",
+					"name": "glass_surface__ripple_str",
+					"shortdesc": "Ripple str.",
+					"type": "linked_control"
+				},
+				{
+					"label": "Ripple size",
+					"linked_widgets": [
+						{
+							"node": "glass_surface",
+							"widget": "ripple_size"
+						}
+					],
+					"longdesc": "Scale of the ripples (whole number; higher = finer, more even)",
+					"name": "glass_surface__ripple_size",
+					"shortdesc": "Ripple size",
+					"type": "linked_control"
+				},
+				{
+					"column": true,
+					"label": "Glass Frost",
+					"name": "sec_glass_frost",
+					"type": "section"
+				},
+				{
+					"label": "Cloud cover",
+					"linked_widgets": [
+						{
+							"node": "glass_frost",
+							"widget": "coverage"
+						}
+					],
+					"longdesc": "How much of the glass the cloudy frost covers (via the cloud threshold; lower = more frost)",
+					"name": "glass_frost__coverage",
+					"shortdesc": "Cloud cover",
+					"type": "linked_control"
+				},
+				{
+					"label": "Cloud soft",
+					"linked_widgets": [
+						{
+							"node": "glass_frost",
+							"widget": "cloud_soft"
+						}
+					],
+					"longdesc": "Softness of the cloud patch edges",
+					"name": "glass_frost__cloud_soft",
+					"shortdesc": "Cloud soft",
+					"type": "linked_control"
+				},
+				{
+					"label": "Cloud size",
+					"linked_widgets": [
+						{
+							"node": "glass_frost",
+							"widget": "cloud_size"
+						}
+					],
+					"longdesc": "Scale of the clouds (whole number)",
+					"name": "glass_frost__cloud_size",
+					"shortdesc": "Cloud size",
+					"type": "linked_control"
+				},
+				{
+					"label": "Edge frost",
+					"linked_widgets": [
+						{
+							"node": "glass_frost",
+							"widget": "edge"
+						}
+					],
+					"longdesc": "0 = clouds only, 1 = frost only creeping in from the lead",
+					"name": "glass_frost__edge",
+					"shortdesc": "Edge frost",
+					"type": "linked_control"
+				},
+				{
+					"label": "Edge width",
+					"linked_widgets": [
+						{
+							"node": "glass_frost",
+							"widget": "edge_wide"
+						}
+					],
+					"longdesc": "How far the edge frost reaches in from the lead",
+					"name": "glass_frost__edge_wide",
+					"shortdesc": "Edge width",
+					"type": "linked_control"
+				},
+				{
+					"label": "Whiten",
+					"linked_widgets": [
+						{
+							"node": "glass_frost",
+							"widget": "milk"
+						}
+					],
+					"longdesc": "How milky white the frosted glass looks",
+					"name": "glass_frost__milk",
+					"shortdesc": "Whiten",
+					"type": "linked_control"
+				},
+				{
+					"label": "Frost opacity",
+					"linked_widgets": [
+						{
+							"node": "glass_frost",
+							"widget": "frost_opacity"
+						}
+					],
+					"longdesc": "Opacity of fully frosted glass",
+					"name": "glass_frost__frost_opacity",
+					"shortdesc": "Frost opacity",
+					"type": "linked_control"
+				},
+				{
+					"label": "Frost rough",
+					"linked_widgets": [
+						{
+							"node": "glass_frost",
+							"widget": "frost_rough"
+						}
+					],
+					"longdesc": "Roughness of fully frosted glass",
+					"name": "glass_frost__frost_rough",
+					"shortdesc": "Frost rough",
+					"type": "linked_control"
+				},
+				{
+					"label": "Grain str.",
+					"linked_widgets": [
+						{
+							"node": "glass_frost",
+							"widget": "grain"
+						}
+					],
+					"longdesc": "Strength of the fine sandblasted grain in the normal map",
+					"name": "glass_frost__grain",
+					"shortdesc": "Grain str.",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"connections": [
+				{
+					"from": "cells",
+					"from_port": 1,
+					"to": "lead_cut",
+					"to_port": 0
+				},
+				{
+					"from": "cells",
+					"from_port": 2,
+					"to": "pane_random",
+					"to_port": 0
+				},
+				{
+					"from": "lead_cut",
+					"from_port": 0,
+					"to": "pane_dome",
+					"to_port": 0
+				},
+				{
+					"from": "lead_cut",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "pane_random",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "pane_dome",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 2
+				}
+			],
+			"label": "Pane Layout",
+			"longdesc": "Glass_PaneLayout_v1. Voronoi panes with lead lines. Outputs the glass mask, a random value per pane and a soft dome height. Panes must be a whole number to tile.",
+			"name": "pane_layout",
+			"node_position": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Glass mask: 1 inside a pane, 0 on the lead lines",
+							"name": "out0",
+							"shortdesc": "glass",
+							"type": "f"
+						},
+						{
+							"longdesc": "Random value per pane",
+							"name": "out1",
+							"shortdesc": "random",
+							"type": "f"
+						},
+						{
+							"longdesc": "Soft pane height: high in the pane centre, 0 on the lead",
+							"name": "out2",
+							"shortdesc": "dome",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"dome": 9.0,
+						"irregular": 0.2,
+						"lead": 0.05,
+						"panes": 6.0,
+						"soft": 0.05
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Panes",
+							"linked_widgets": [
+								{
+									"node": "cells",
+									"widget": "scale_x"
+								},
+								{
+									"node": "cells",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Panes per side (whole number so it tiles)",
+							"name": "panes",
+							"shortdesc": "Panes",
+							"type": "linked_control"
+						},
+						{
+							"label": "Irregular",
+							"linked_widgets": [
+								{
+									"node": "cells",
+									"widget": "randomness"
+								}
+							],
+							"longdesc": "0 = regular grid, 1 = fully irregular panes",
+							"name": "irregular",
+							"shortdesc": "Irregular",
+							"type": "linked_control"
+						},
+						{
+							"label": "Lead width",
+							"linked_widgets": [
+								{
+									"node": "rg_lead",
+									"widget": "width"
+								},
+								{
+									"node": "lead_cut",
+									"widget": "value"
+								}
+							],
+							"longdesc": "Thickness of the lead lines",
+							"name": "lead",
+							"shortdesc": "Lead width",
+							"type": "linked_control"
+						},
+						{
+							"label": "Lead soft",
+							"linked_widgets": [
+								{
+									"node": "rg_soft",
+									"widget": "width"
+								},
+								{
+									"node": "lead_cut",
+									"widget": "width"
+								}
+							],
+							"longdesc": "Softness of the lead edge",
+							"name": "soft",
+							"shortdesc": "Lead soft",
+							"type": "linked_control"
+						},
+						{
+							"label": "Dome",
+							"linked_widgets": [
+								{
+									"node": "pane_dome",
+									"widget": "param1"
+								}
+							],
+							"longdesc": "How far the pane dome reaches in from the lead",
+							"name": "dome",
+							"shortdesc": "Dome",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "cells",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"intensity": 1.0,
+						"randomness": 0.2,
+						"scale_x": 6.0,
+						"scale_y": 6.0,
+						"stretch_x": 1,
+						"stretch_y": 1
+					},
+					"seed_int": 0,
+					"type": "voronoi2"
+				},
+				{
+					"name": "lead_cut",
+					"node_position": {
+						"x": 260,
+						"y": -75.0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.05,
+						"width": 0.05
+					},
+					"seed": -39735.0,
+					"type": "tones_step"
+				},
+				{
+					"name": "pane_random",
+					"node_position": {
+						"x": 260,
+						"y": 75.0
+					},
+					"parameters": {
+						"edgecolor": 1
+					},
+					"seed": 39735.0,
+					"type": "fill_to_random_grey2"
+				},
+				{
+					"name": "pane_dome",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"param0": 10,
+						"param1": 9.0,
+						"param2": 0,
+						"param3": false
+					},
+					"seed": 14072.0,
+					"type": "gaussian_blur"
+				},
+				{
+					"name": "rg_lead",
+					"node_position": {
+						"x": 0,
+						"y": 880
+					},
+					"parameters": {
+						"width": 0.05
+					},
+					"seed_int": 0,
+					"type": "mwf_mix_smooth"
+				},
+				{
+					"name": "rg_soft",
+					"node_position": {
+						"x": 0,
+						"y": 920
+					},
+					"parameters": {
+						"width": 0.05
+					},
+					"seed_int": 0,
+					"type": "mwf_mix_smooth"
+				}
+			],
+			"parameters": {
+				"dome": 9.0,
+				"irregular": 0.2,
+				"lead": 0.05,
+				"panes": 6.0,
+				"soft": 0.05
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 732359104,
+			"shortdesc": "Pane Layout",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "pane_colours",
+					"to_port": 0
+				},
+				{
+					"from": "pane_colours",
+					"from_port": 0,
+					"to": "mottle",
+					"to_port": 0
+				},
+				{
+					"from": "mottle_noise",
+					"from_port": 0,
+					"to": "mottle",
+					"to_port": 1
+				},
+				{
+					"from": "mottle",
+					"from_port": 0,
+					"to": "edge_shade",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 2,
+					"to": "edge_shade",
+					"to_port": 1
+				},
+				{
+					"from": "lead_colour",
+					"from_port": 0,
+					"to": "lead_over",
+					"to_port": 0
+				},
+				{
+					"from": "edge_shade",
+					"from_port": 0,
+					"to": "lead_over",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "lead_over",
+					"to_port": 2
+				},
+				{
+					"from": "lead_over",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Glass Colour",
+			"longdesc": "Glass_Colour_v1. Jewel colours per pane, mottled (Multiply), darkened toward the lead (Multiply with the pane dome), over dark lead lines.",
+			"name": "glass_colour",
+			"node_position": {
+				"x": 260.0,
+				"y": -75.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Glass mask",
+							"name": "port0",
+							"shortdesc": "glass",
+							"type": "f"
+						},
+						{
+							"longdesc": "Random value per pane",
+							"name": "port1",
+							"shortdesc": "random",
+							"type": "f"
+						},
+						{
+							"longdesc": "Soft pane height",
+							"name": "port2",
+							"shortdesc": "dome",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 1040,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Glass and lead colour",
+							"name": "out0",
+							"shortdesc": "colour",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"glow": 0.2,
+						"lead_col": {
+							"a": 1.0,
+							"b": 0.0509803928434849,
+							"g": 0.0431372560560703,
+							"r": 0.0392156876623631,
+							"type": "Color"
+						},
+						"mottle": 0.25,
+						"mottle_size": 8.0,
+						"palette": {
+							"interpolation": 0,
+							"points": [
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 0.901431083679199,
+									"pos": 0,
+									"r": 0.859375
+								},
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 0.901431083679199,
+									"pos": 0.085499292951977,
+									"r": 0.859375
+								},
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 0.90771484375,
+									"pos": 0.085519292951977,
+									"r": 0.8359375
+								},
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 0.90771484375,
+									"pos": 0.24999,
+									"r": 0.8359375
+								},
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 0.907192885875702,
+									"pos": 0.25001,
+									"r": 0.8984375
+								},
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 0.907192885875702,
+									"pos": 0.416640000419325,
+									"r": 0.8984375
+								},
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 0.93359375,
+									"pos": 0.416660000419325,
+									"r": 0.93878173828125
+								},
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 0.93359375,
+									"pos": 0.583339970460848,
+									"r": 0.93878173828125
+								},
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 0.861778855323792,
+									"pos": 0.583359970460848,
+									"r": 0.8203125
+								},
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 0.861778855323792,
+									"pos": 0.74999,
+									"r": 0.8203125
+								},
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 0.857794880867004,
+									"pos": 0.75001,
+									"r": 0.82421875
+								}
+							],
+							"type": "Gradient"
+						}
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Glass colours",
+							"linked_widgets": [
+								{
+									"node": "pane_colours",
+									"widget": "gradient"
+								}
+							],
+							"longdesc": "Colour of each pane, picked at random from this list",
+							"name": "palette",
+							"shortdesc": "Glass colours",
+							"type": "linked_control"
+						},
+						{
+							"label": "Lead colour",
+							"linked_widgets": [
+								{
+									"node": "lead_colour",
+									"widget": "color"
+								}
+							],
+							"longdesc": "Colour of the lead lines",
+							"name": "lead_col",
+							"shortdesc": "Lead colour",
+							"type": "linked_control"
+						},
+						{
+							"label": "Mottle",
+							"linked_widgets": [
+								{
+									"node": "mottle",
+									"widget": "amount1"
+								}
+							],
+							"longdesc": "Cloudy shade variation inside each pane (darkens in patches)",
+							"name": "mottle",
+							"shortdesc": "Mottle",
+							"type": "linked_control"
+						},
+						{
+							"label": "Mottle size",
+							"linked_widgets": [
+								{
+									"node": "mottle_noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "mottle_noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Scale of the mottling (whole number)",
+							"name": "mottle_size",
+							"shortdesc": "Mottle size",
+							"type": "linked_control"
+						},
+						{
+							"label": "Edge shade",
+							"linked_widgets": [
+								{
+									"node": "edge_shade",
+									"widget": "amount1"
+								}
+							],
+							"longdesc": "Darkens each pane toward the lead; 0 = flat colour, the pane centre always keeps its true colour",
+							"name": "glow",
+							"shortdesc": "Edge shade",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "pane_colours",
+					"node_position": {
+						"x": 0,
+						"y": -150.0
+					},
+					"parameters": {
+						"gradient": {
+							"interpolation": 0,
+							"points": [
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 0.901431083679199,
+									"pos": 0,
+									"r": 0.859375
+								},
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 0.901431083679199,
+									"pos": 0.085499292951977,
+									"r": 0.859375
+								},
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 0.90771484375,
+									"pos": 0.085519292951977,
+									"r": 0.8359375
+								},
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 0.90771484375,
+									"pos": 0.24999,
+									"r": 0.8359375
+								},
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 0.907192885875702,
+									"pos": 0.25001,
+									"r": 0.8984375
+								},
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 0.907192885875702,
+									"pos": 0.416640000419325,
+									"r": 0.8984375
+								},
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 0.93359375,
+									"pos": 0.416660000419325,
+									"r": 0.93878173828125
+								},
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 0.93359375,
+									"pos": 0.583339970460848,
+									"r": 0.93878173828125
+								},
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 0.861778855323792,
+									"pos": 0.583359970460848,
+									"r": 0.8203125
+								},
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 0.861778855323792,
+									"pos": 0.74999,
+									"r": 0.8203125
+								},
+								{
+									"a": 1.0,
+									"b": 1.0,
+									"g": 0.857794880867004,
+									"pos": 0.75001,
+									"r": 0.82421875
+								}
+							],
+							"type": "Gradient"
+						}
+					},
+					"seed": -150.0,
+					"type": "colorize"
+				},
+				{
+					"name": "mottle_noise",
+					"node_position": {
+						"x": 0,
+						"y": 0.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 5,
+						"lacunarity": 2.0,
+						"noise": 1,
+						"offset": 0,
+						"persistence": 0.5,
+						"scale_x": 8.0,
+						"scale_y": 8.0
+					},
+					"seed_int": 0,
+					"type": "fbm4"
+				},
+				{
+					"generic_size": 1,
+					"name": "mottle",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount1": 0.25,
+						"blend_type1": 2
+					},
+					"seed": 39804.0,
+					"type": "blend2"
+				},
+				{
+					"generic_size": 1,
+					"name": "edge_shade",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount1": 0.2,
+						"blend_type1": 2
+					},
+					"seed": 14072.0,
+					"type": "blend2"
+				},
+				{
+					"name": "lead_colour",
+					"node_position": {
+						"x": 0,
+						"y": 150.0
+					},
+					"parameters": {
+						"color": {
+							"a": 1.0,
+							"b": 0.0509803928434849,
+							"g": 0.0431372560560703,
+							"r": 0.0392156876623631,
+							"type": "Color"
+						}
+					},
+					"seed": 150.0,
+					"type": "uniform"
+				},
+				{
+					"generic_size": 1,
+					"name": "lead_over",
+					"node_position": {
+						"x": 780,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount1": 1.0,
+						"blend_type1": 0
+					},
+					"seed": 53876.0,
+					"type": "blend2"
+				}
+			],
+			"parameters": {
+				"glow": 0.2,
+				"lead_col": {
+					"a": 1.0,
+					"b": 0.0509803928434849,
+					"g": 0.0431372560560703,
+					"r": 0.0392156876623631,
+					"type": "Color"
+				},
+				"mottle": 0.25,
+				"mottle_size": 8.0,
+				"palette": {
+					"interpolation": 0,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 0.901431083679199,
+							"pos": 0,
+							"r": 0.859375
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 0.901431083679199,
+							"pos": 0.085499292951977,
+							"r": 0.859375
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 0.90771484375,
+							"pos": 0.085519292951977,
+							"r": 0.8359375
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 0.90771484375,
+							"pos": 0.24999,
+							"r": 0.8359375
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 0.907192885875702,
+							"pos": 0.25001,
+							"r": 0.8984375
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 0.907192885875702,
+							"pos": 0.416640000419325,
+							"r": 0.8984375
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 0.93359375,
+							"pos": 0.416660000419325,
+							"r": 0.93878173828125
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 0.93359375,
+							"pos": 0.583339970460848,
+							"r": 0.93878173828125
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 0.861778855323792,
+							"pos": 0.583359970460848,
+							"r": 0.8203125
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 0.861778855323792,
+							"pos": 0.74999,
+							"r": 0.8203125
+						},
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 0.857794880867004,
+							"pos": 0.75001,
+							"r": 0.82421875
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 3616416512,
+			"shortdesc": "Glass Colour",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "lead_alpha",
+					"from_port": 0,
+					"to": "opacity",
+					"to_port": 0
+				},
+				{
+					"from": "glass_alpha",
+					"from_port": 0,
+					"to": "opacity",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "opacity",
+					"to_port": 2
+				},
+				{
+					"from": "lead_rough",
+					"from_port": 0,
+					"to": "roughness",
+					"to_port": 0
+				},
+				{
+					"from": "glass_rough",
+					"from_port": 0,
+					"to": "roughness",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "roughness",
+					"to_port": 2
+				},
+				{
+					"from": "lead_metal",
+					"from_port": 0,
+					"to": "metallic",
+					"to_port": 0
+				},
+				{
+					"from": "glass_metal",
+					"from_port": 0,
+					"to": "metallic",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "metallic",
+					"to_port": 2
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "dome_normals",
+					"to_port": 0
+				},
+				{
+					"from": "ripple_noise",
+					"from_port": 0,
+					"to": "ripple_normals",
+					"to_port": 0
+				},
+				{
+					"from": "dome_normals",
+					"from_port": 0,
+					"to": "normals",
+					"to_port": 0
+				},
+				{
+					"from": "ripple_normals",
+					"from_port": 0,
+					"to": "normals",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "normals",
+					"to_port": 2
+				},
+				{
+					"from": "opacity",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "roughness",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "normals",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 2
+				},
+				{
+					"from": "metallic",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 3
+				}
+			],
+			"label": "Glass Surface",
+			"longdesc": "Glass_Surface_v1. Opacity, roughness, metallic (the lead is metal) and a normal map made of a pane dome (Dome str.) plus evenly spread ripples (Ripple str.), blended only on the glass, never on the lead.",
+			"name": "glass_surface",
+			"node_position": {
+				"x": 267.0,
+				"y": 132.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Glass mask",
+							"name": "port0",
+							"shortdesc": "glass",
+							"type": "f"
+						},
+						{
+							"longdesc": "Soft pane height",
+							"name": "port1",
+							"shortdesc": "dome",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 780,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Opacity (exported as _Opacity, baked into the Color alpha afterwards)",
+							"name": "out0",
+							"shortdesc": "opacity",
+							"type": "f"
+						},
+						{
+							"longdesc": "Roughness",
+							"name": "out1",
+							"shortdesc": "roughness",
+							"type": "f"
+						},
+						{
+							"longdesc": "Normal map",
+							"name": "out2",
+							"shortdesc": "normal",
+							"type": "rgb"
+						},
+						{
+							"longdesc": "Metallic: the lead is metal, the glass is not",
+							"name": "out3",
+							"shortdesc": "metallic",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"bump": 0.8,
+						"lead_metal": 0.85,
+						"lead_rough": 0.6,
+						"opacity": 0.35,
+						"ripple_size": 3.0,
+						"ripple_str": 0.21,
+						"rough": 0.12
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Glass opacity",
+							"linked_widgets": [
+								{
+									"node": "glass_alpha",
+									"widget": "color"
+								}
+							],
+							"longdesc": "How solid the coloured glass is (lead is always solid)",
+							"name": "opacity",
+							"shortdesc": "Glass opacity",
+							"type": "linked_control"
+						},
+						{
+							"label": "Glass rough",
+							"linked_widgets": [
+								{
+									"node": "glass_rough",
+									"widget": "color"
+								}
+							],
+							"longdesc": "0 = glossy, 1 = matte",
+							"name": "rough",
+							"shortdesc": "Glass rough",
+							"type": "linked_control"
+						},
+						{
+							"label": "Lead rough",
+							"linked_widgets": [
+								{
+									"node": "lead_rough",
+									"widget": "color"
+								}
+							],
+							"longdesc": "Roughness of the lead",
+							"name": "lead_rough",
+							"shortdesc": "Lead rough",
+							"type": "linked_control"
+						},
+						{
+							"label": "Lead metal",
+							"linked_widgets": [
+								{
+									"node": "lead_metal",
+									"widget": "color"
+								}
+							],
+							"longdesc": "How metallic the lead lines are (the glass is never metallic)",
+							"name": "lead_metal",
+							"shortdesc": "Lead metal",
+							"type": "linked_control"
+						},
+						{
+							"label": "Dome str.",
+							"linked_widgets": [
+								{
+									"node": "dome_normals",
+									"widget": "strength"
+								}
+							],
+							"longdesc": "Strength of the pane dome (the shape of each pane), independent of the ripples",
+							"name": "bump",
+							"shortdesc": "Dome str.",
+							"type": "linked_control"
+						},
+						{
+							"label": "Ripple str.",
+							"linked_widgets": [
+								{
+									"node": "ripple_normals",
+									"widget": "strength"
+								}
+							],
+							"longdesc": "Strength of the hand-made ripples on the glass, independent of the dome",
+							"name": "ripple_str",
+							"shortdesc": "Ripple str.",
+							"type": "linked_control"
+						},
+						{
+							"label": "Ripple size",
+							"linked_widgets": [
+								{
+									"node": "ripple_noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "ripple_noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Scale of the ripples (whole number; higher = finer, more even)",
+							"name": "ripple_size",
+							"shortdesc": "Ripple size",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "lead_alpha",
+					"node_position": {
+						"x": 0,
+						"y": -525.0
+					},
+					"parameters": {
+						"color": 1.0
+					},
+					"seed": -525.0,
+					"type": "uniform_greyscale"
+				},
+				{
+					"name": "glass_alpha",
+					"node_position": {
+						"x": 0,
+						"y": -375.0
+					},
+					"parameters": {
+						"color": 0.35
+					},
+					"seed": -375.0,
+					"type": "uniform_greyscale"
+				},
+				{
+					"generic_size": 1,
+					"name": "opacity",
+					"node_position": {
+						"x": 260,
+						"y": -225.0
+					},
+					"parameters": {
+						"amount1": 1.0,
+						"blend_type1": 0
+					},
+					"seed": -39837.0,
+					"type": "blend2"
+				},
+				{
+					"name": "lead_rough",
+					"node_position": {
+						"x": 0,
+						"y": -225.0
+					},
+					"parameters": {
+						"color": 0.6
+					},
+					"seed": -225.0,
+					"type": "uniform_greyscale"
+				},
+				{
+					"name": "glass_rough",
+					"node_position": {
+						"x": 0,
+						"y": -75.0
+					},
+					"parameters": {
+						"color": 0.12
+					},
+					"seed": -75.0,
+					"type": "uniform_greyscale"
+				},
+				{
+					"generic_size": 1,
+					"name": "roughness",
+					"node_position": {
+						"x": 260,
+						"y": -75.0
+					},
+					"parameters": {
+						"amount1": 1.0,
+						"blend_type1": 0
+					},
+					"seed": -39735.0,
+					"type": "blend2"
+				},
+				{
+					"name": "lead_metal",
+					"node_position": {
+						"x": 0,
+						"y": 75.0
+					},
+					"parameters": {
+						"color": 0.85
+					},
+					"seed": 75.0,
+					"type": "uniform_greyscale"
+				},
+				{
+					"name": "glass_metal",
+					"node_position": {
+						"x": 0,
+						"y": 225.0
+					},
+					"parameters": {
+						"color": 0.0
+					},
+					"seed": 225.0,
+					"type": "uniform_greyscale"
+				},
+				{
+					"generic_size": 1,
+					"name": "metallic",
+					"node_position": {
+						"x": 260,
+						"y": 75.0
+					},
+					"parameters": {
+						"amount1": 1.0,
+						"blend_type1": 0
+					},
+					"seed": 39735.0,
+					"type": "blend2"
+				},
+				{
+					"name": "dome_normals",
+					"node_position": {
+						"x": 0,
+						"y": 375.0
+					},
+					"parameters": {
+						"buffer": 1.0,
+						"param2": 0.0,
+						"size": 9.0,
+						"strength": 0.8
+					},
+					"seed": 375.0,
+					"type": "normal_map2"
+				},
+				{
+					"name": "ripple_noise",
+					"node_position": {
+						"x": 0,
+						"y": 525.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 4,
+						"lacunarity": 2.0,
+						"noise": 2,
+						"offset": 0,
+						"persistence": 0.5,
+						"scale_x": 3.0,
+						"scale_y": 3.0
+					},
+					"seed": 525.0,
+					"type": "fbm4"
+				},
+				{
+					"name": "ripple_normals",
+					"node_position": {
+						"x": 260,
+						"y": 225.0
+					},
+					"parameters": {
+						"buffer": 1.0,
+						"param2": 0.0,
+						"size": 9.0,
+						"strength": 0.21
+					},
+					"seed": 39837.0,
+					"type": "normal_map2"
+				},
+				{
+					"generic_size": 1,
+					"name": "normals",
+					"node_position": {
+						"x": 520,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount1": 1.0
+					},
+					"seed": 14072.0,
+					"type": "normal_blend2"
+				}
+			],
+			"parameters": {
+				"bump": 0.8,
+				"lead_metal": 0.85,
+				"lead_rough": 0.6,
+				"opacity": 0.35,
+				"ripple_size": 3.0,
+				"ripple_str": 0.21,
+				"rough": 0.12
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Glass Surface",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "cloud_noise",
+					"from_port": 0,
+					"to": "cloud_patches",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "mask_soft",
+					"to_port": 0
+				},
+				{
+					"from": "mask_soft",
+					"from_port": 0,
+					"to": "edge_frost",
+					"to_port": 0
+				},
+				{
+					"from": "cloud_patches",
+					"from_port": 0,
+					"to": "frost_mix",
+					"to_port": 0
+				},
+				{
+					"from": "edge_frost",
+					"from_port": 0,
+					"to": "frost_mix",
+					"to_port": 1
+				},
+				{
+					"from": "frost_mix",
+					"from_port": 0,
+					"to": "frost_on_glass",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "frost_on_glass",
+					"to_port": 1
+				},
+				{
+					"from": "grain_noise",
+					"from_port": 0,
+					"to": "grain_soft",
+					"to_port": 0
+				},
+				{
+					"from": "grain_soft",
+					"from_port": 0,
+					"to": "grain_normals",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "colour_out",
+					"to_port": 0
+				},
+				{
+					"from": "milk",
+					"from_port": 0,
+					"to": "colour_out",
+					"to_port": 1
+				},
+				{
+					"from": "frost_on_glass",
+					"from_port": 0,
+					"to": "colour_out",
+					"to_port": 2
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 2,
+					"to": "opacity_out",
+					"to_port": 0
+				},
+				{
+					"from": "frost_opacity",
+					"from_port": 0,
+					"to": "opacity_out",
+					"to_port": 1
+				},
+				{
+					"from": "frost_on_glass",
+					"from_port": 0,
+					"to": "opacity_out",
+					"to_port": 2
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 3,
+					"to": "roughness_out",
+					"to_port": 0
+				},
+				{
+					"from": "frost_rough",
+					"from_port": 0,
+					"to": "roughness_out",
+					"to_port": 1
+				},
+				{
+					"from": "frost_on_glass",
+					"from_port": 0,
+					"to": "roughness_out",
+					"to_port": 2
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 4,
+					"to": "normal_out",
+					"to_port": 0
+				},
+				{
+					"from": "grain_normals",
+					"from_port": 0,
+					"to": "normal_out",
+					"to_port": 1
+				},
+				{
+					"from": "frost_on_glass",
+					"from_port": 0,
+					"to": "normal_out",
+					"to_port": 2
+				},
+				{
+					"from": "colour_out",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "opacity_out",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "roughness_out",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 2
+				},
+				{
+					"from": "normal_out",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 3
+				}
+			],
+			"label": "Glass Frost",
+			"longdesc": "Glass_Frost_v1. An add-on stage for any glass: frosts the colour, opacity, roughness and normal where cloudy patches and frost creeping in from the lead say so, with a fine sandblasted grain in the normal map. Only on the glass, never on the lead.",
+			"name": "glass_frost",
+			"node_position": {
+				"x": 520.0,
+				"y": 0.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Glass mask (frost only on the glass, never on the lead)",
+							"name": "port0",
+							"shortdesc": "glass",
+							"type": "f"
+						},
+						{
+							"longdesc": "Glass colour",
+							"name": "port1",
+							"shortdesc": "colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Glass opacity",
+							"name": "port2",
+							"shortdesc": "opacity",
+							"type": "f"
+						},
+						{
+							"longdesc": "Glass roughness",
+							"name": "port3",
+							"shortdesc": "roughness",
+							"type": "f"
+						},
+						{
+							"longdesc": "Glass normal map",
+							"name": "port4",
+							"shortdesc": "normal",
+							"type": "rgb"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 1300,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Frosted colour",
+							"name": "out0",
+							"shortdesc": "colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Frosted opacity",
+							"name": "out1",
+							"shortdesc": "opacity",
+							"type": "f"
+						},
+						{
+							"longdesc": "Frosted roughness",
+							"name": "out2",
+							"shortdesc": "roughness",
+							"type": "f"
+						},
+						{
+							"longdesc": "Frosted normal map",
+							"name": "out3",
+							"shortdesc": "normal",
+							"type": "rgb"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"cloud_size": 3.0,
+						"cloud_soft": 0.53,
+						"coverage": 0.5,
+						"edge": 0.35,
+						"edge_wide": 22.0,
+						"frost_opacity": 0.92,
+						"frost_rough": 0.8,
+						"grain": 0.5,
+						"milk": 0.3
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Cloud cover",
+							"linked_widgets": [
+								{
+									"node": "cloud_patches",
+									"widget": "value"
+								}
+							],
+							"longdesc": "How much of the glass the cloudy frost covers (via the cloud threshold; lower = more frost)",
+							"name": "coverage",
+							"shortdesc": "Cloud cover",
+							"type": "linked_control"
+						},
+						{
+							"label": "Cloud soft",
+							"linked_widgets": [
+								{
+									"node": "cloud_patches",
+									"widget": "width"
+								}
+							],
+							"longdesc": "Softness of the cloud patch edges",
+							"name": "cloud_soft",
+							"shortdesc": "Cloud soft",
+							"type": "linked_control"
+						},
+						{
+							"label": "Cloud size",
+							"linked_widgets": [
+								{
+									"node": "cloud_noise",
+									"widget": "scale_x"
+								},
+								{
+									"node": "cloud_noise",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Scale of the clouds (whole number)",
+							"name": "cloud_size",
+							"shortdesc": "Cloud size",
+							"type": "linked_control"
+						},
+						{
+							"label": "Edge frost",
+							"linked_widgets": [
+								{
+									"node": "frost_mix",
+									"widget": "amount1"
+								}
+							],
+							"longdesc": "0 = clouds only, 1 = frost only creeping in from the lead",
+							"name": "edge",
+							"shortdesc": "Edge frost",
+							"type": "linked_control"
+						},
+						{
+							"label": "Edge width",
+							"linked_widgets": [
+								{
+									"node": "mask_soft",
+									"widget": "param1"
+								}
+							],
+							"longdesc": "How far the edge frost reaches in from the lead",
+							"name": "edge_wide",
+							"shortdesc": "Edge width",
+							"type": "linked_control"
+						},
+						{
+							"label": "Whiten",
+							"linked_widgets": [
+								{
+									"node": "colour_out",
+									"widget": "amount1"
+								}
+							],
+							"longdesc": "How milky white the frosted glass looks",
+							"name": "milk",
+							"shortdesc": "Whiten",
+							"type": "linked_control"
+						},
+						{
+							"label": "Frost opacity",
+							"linked_widgets": [
+								{
+									"node": "frost_opacity",
+									"widget": "color"
+								}
+							],
+							"longdesc": "Opacity of fully frosted glass",
+							"name": "frost_opacity",
+							"shortdesc": "Frost opacity",
+							"type": "linked_control"
+						},
+						{
+							"label": "Frost rough",
+							"linked_widgets": [
+								{
+									"node": "frost_rough",
+									"widget": "color"
+								}
+							],
+							"longdesc": "Roughness of fully frosted glass",
+							"name": "frost_rough",
+							"shortdesc": "Frost rough",
+							"type": "linked_control"
+						},
+						{
+							"label": "Grain str.",
+							"linked_widgets": [
+								{
+									"node": "grain_normals",
+									"widget": "strength"
+								}
+							],
+							"longdesc": "Strength of the fine sandblasted grain in the normal map",
+							"name": "grain",
+							"shortdesc": "Grain str.",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "cloud_noise",
+					"node_position": {
+						"x": 0,
+						"y": -375.0
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 4,
+						"lacunarity": 2.0,
+						"noise": 2,
+						"offset": 0,
+						"persistence": 0.55,
+						"scale_x": 3.0,
+						"scale_y": 3.0
+					},
+					"seed": -375.0,
+					"type": "fbm4"
+				},
+				{
+					"name": "cloud_patches",
+					"node_position": {
+						"x": 260,
+						"y": -150.0
+					},
+					"parameters": {
+						"invert": false,
+						"value": 0.5,
+						"width": 0.53
+					},
+					"seed": -39914.0,
+					"type": "tones_step"
+				},
+				{
+					"name": "mask_soft",
+					"node_position": {
+						"x": 0,
+						"y": -225.0
+					},
+					"parameters": {
+						"param0": 10,
+						"param1": 22.0,
+						"param2": 0,
+						"param3": false
+					},
+					"seed": -225.0,
+					"type": "gaussian_blur"
+				},
+				{
+					"name": "edge_frost",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {},
+					"seed": 39804.0,
+					"type": "invert"
+				},
+				{
+					"generic_size": 1,
+					"name": "frost_mix",
+					"node_position": {
+						"x": 520,
+						"y": -75.0
+					},
+					"parameters": {
+						"amount1": 0.35,
+						"blend_type1": 0
+					},
+					"seed": -14003.0,
+					"type": "blend2"
+				},
+				{
+					"generic_size": 1,
+					"name": "frost_on_glass",
+					"node_position": {
+						"x": 780,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount1": 1.0,
+						"blend_type1": 2
+					},
+					"seed": 53876.0,
+					"type": "blend2"
+				},
+				{
+					"name": "grain_noise",
+					"node_position": {
+						"x": 0,
+						"y": -75.0
+					},
+					"parameters": {
+						"size": 9
+					},
+					"seed": -75.0,
+					"type": "noise_white"
+				},
+				{
+					"name": "grain_soft",
+					"node_position": {
+						"x": 260,
+						"y": 150.0
+					},
+					"parameters": {
+						"param0": 9,
+						"param1": 1.2,
+						"param2": 0,
+						"param3": false
+					},
+					"seed": 39914.0,
+					"type": "gaussian_blur"
+				},
+				{
+					"name": "grain_normals",
+					"node_position": {
+						"x": 520,
+						"y": 75.0
+					},
+					"parameters": {
+						"buffer": 1.0,
+						"param2": 0.0,
+						"size": 9.0,
+						"strength": 0.5
+					},
+					"seed": 14003.0,
+					"type": "normal_map2"
+				},
+				{
+					"name": "milk",
+					"node_position": {
+						"x": 0,
+						"y": 75.0
+					},
+					"parameters": {
+						"color": {
+							"a": 1.0,
+							"b": 0.9176470588235294,
+							"g": 0.9450980392156862,
+							"r": 0.9568627450980393,
+							"type": "Color"
+						}
+					},
+					"seed": 75.0,
+					"type": "uniform"
+				},
+				{
+					"generic_size": 1,
+					"name": "colour_out",
+					"node_position": {
+						"x": 1040,
+						"y": -225.0
+					},
+					"parameters": {
+						"amount1": 0.3,
+						"blend_type1": 0
+					},
+					"seed": -27921.0,
+					"type": "blend2"
+				},
+				{
+					"name": "frost_opacity",
+					"node_position": {
+						"x": 0,
+						"y": 225.0
+					},
+					"parameters": {
+						"color": 0.92
+					},
+					"seed": 225.0,
+					"type": "uniform_greyscale"
+				},
+				{
+					"generic_size": 1,
+					"name": "opacity_out",
+					"node_position": {
+						"x": 1040,
+						"y": -75.0
+					},
+					"parameters": {
+						"amount1": 1.0,
+						"blend_type1": 0
+					},
+					"seed": -28091.0,
+					"type": "blend2"
+				},
+				{
+					"name": "frost_rough",
+					"node_position": {
+						"x": 0,
+						"y": 375.0
+					},
+					"parameters": {
+						"color": 0.8
+					},
+					"seed": 375.0,
+					"type": "uniform_greyscale"
+				},
+				{
+					"generic_size": 1,
+					"name": "roughness_out",
+					"node_position": {
+						"x": 1040,
+						"y": 75.0
+					},
+					"parameters": {
+						"amount1": 1.0,
+						"blend_type1": 0
+					},
+					"seed": 28091.0,
+					"type": "blend2"
+				},
+				{
+					"generic_size": 1,
+					"name": "normal_out",
+					"node_position": {
+						"x": 1040,
+						"y": 225.0
+					},
+					"parameters": {
+						"amount1": 1.0
+					},
+					"seed": 27921.0,
+					"type": "normal_blend2"
+				}
+			],
+			"parameters": {
+				"cloud_size": 3.0,
+				"cloud_soft": 0.53,
+				"coverage": 0.5,
+				"edge": 0.35,
+				"edge_wide": 22.0,
+				"frost_opacity": 0.92,
+				"frost_rough": 0.8,
+				"grain": 0.5,
+				"milk": 0.3
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Glass Frost",
+			"type": "graph"
+		}
+	],
+	"parameters": {
+		"glass_colour__glow": 0.2,
+		"glass_colour__lead_col": {
+			"a": 1.0,
+			"b": 0.0509803928434849,
+			"g": 0.0431372560560703,
+			"r": 0.0392156876623631,
+			"type": "Color"
+		},
+		"glass_colour__mottle": 0.25,
+		"glass_colour__mottle_size": 8.0,
+		"glass_colour__palette": {
+			"interpolation": 0,
+			"points": [
+				{
+					"a": 1.0,
+					"b": 1.0,
+					"g": 0.901431083679199,
+					"pos": 0,
+					"r": 0.859375
+				},
+				{
+					"a": 1.0,
+					"b": 1.0,
+					"g": 0.901431083679199,
+					"pos": 0.085499292951977,
+					"r": 0.859375
+				},
+				{
+					"a": 1.0,
+					"b": 1.0,
+					"g": 0.90771484375,
+					"pos": 0.085519292951977,
+					"r": 0.8359375
+				},
+				{
+					"a": 1.0,
+					"b": 1.0,
+					"g": 0.90771484375,
+					"pos": 0.24999,
+					"r": 0.8359375
+				},
+				{
+					"a": 1.0,
+					"b": 1.0,
+					"g": 0.907192885875702,
+					"pos": 0.25001,
+					"r": 0.8984375
+				},
+				{
+					"a": 1.0,
+					"b": 1.0,
+					"g": 0.907192885875702,
+					"pos": 0.416640000419325,
+					"r": 0.8984375
+				},
+				{
+					"a": 1.0,
+					"b": 1.0,
+					"g": 0.93359375,
+					"pos": 0.416660000419325,
+					"r": 0.93878173828125
+				},
+				{
+					"a": 1.0,
+					"b": 1.0,
+					"g": 0.93359375,
+					"pos": 0.583339970460848,
+					"r": 0.93878173828125
+				},
+				{
+					"a": 1.0,
+					"b": 1.0,
+					"g": 0.861778855323792,
+					"pos": 0.583359970460848,
+					"r": 0.8203125
+				},
+				{
+					"a": 1.0,
+					"b": 1.0,
+					"g": 0.861778855323792,
+					"pos": 0.74999,
+					"r": 0.8203125
+				},
+				{
+					"a": 1.0,
+					"b": 1.0,
+					"g": 0.857794880867004,
+					"pos": 0.75001,
+					"r": 0.82421875
+				}
+			],
+			"type": "Gradient"
+		},
+		"glass_frost__cloud_size": 3.0,
+		"glass_frost__cloud_soft": 0.53,
+		"glass_frost__coverage": 0.5,
+		"glass_frost__edge": 0.35,
+		"glass_frost__edge_wide": 22.0,
+		"glass_frost__frost_opacity": 0.92,
+		"glass_frost__frost_rough": 0.8,
+		"glass_frost__grain": 0.5,
+		"glass_frost__milk": 0.3,
+		"glass_surface__bump": 0.8,
+		"glass_surface__lead_metal": 0.85,
+		"glass_surface__lead_rough": 0.6,
+		"glass_surface__opacity": 0.35,
+		"glass_surface__ripple_size": 3.0,
+		"glass_surface__ripple_str": 0.21,
+		"glass_surface__rough": 0.12,
+		"pane_layout__dome": 9.0,
+		"pane_layout__irregular": 0.2,
+		"pane_layout__lead": 0.05,
+		"pane_layout__panes": 6.0,
+		"pane_layout__soft": 0.05,
+		"sec_glass_colour": 0,
+		"sec_glass_frost": 0,
+		"sec_glass_surface": 0,
+		"sec_pane_layout": 0
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Frosted Glass Layer",
+	"type": "graph"
+}

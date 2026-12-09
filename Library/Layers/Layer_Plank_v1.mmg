@@ -1,97 +1,97 @@
 {
 	"connections": [
 		{
-			"from": "layout",
-			"from_port": 0,
-			"to": "height",
-			"to_port": 1
-		},
-		{
-			"from": "height",
-			"from_port": 0,
-			"to": "masks",
+			"from": "group_0",
+			"from_port": 1,
+			"to": "fibres",
 			"to_port": 0
 		},
 		{
-			"from": "height",
-			"from_port": 1,
-			"to": "masks",
-			"to_port": 1
-		},
-		{
-			"from": "layout",
-			"from_port": 1,
-			"to": "colour",
-			"to_port": 1
-		},
-		{
-			"from": "height",
+			"from": "fibres",
 			"from_port": 0,
-			"to": "colour",
+			"to": "group_1",
+			"to_port": 0
+		},
+		{
+			"from": "group_0",
+			"from_port": 0,
+			"to": "group_1",
+			"to_port": 1
+		},
+		{
+			"from": "group_1",
+			"from_port": 0,
+			"to": "group_2",
+			"to_port": 0
+		},
+		{
+			"from": "group_1",
+			"from_port": 1,
+			"to": "group_2",
+			"to_port": 1
+		},
+		{
+			"from": "fibres",
+			"from_port": 0,
+			"to": "group_3",
+			"to_port": 0
+		},
+		{
+			"from": "group_0",
+			"from_port": 1,
+			"to": "group_3",
+			"to_port": 1
+		},
+		{
+			"from": "group_1",
+			"from_port": 0,
+			"to": "group_3",
 			"to_port": 2
 		},
 		{
-			"from": "masks",
+			"from": "group_2",
 			"from_port": 0,
-			"to": "colour",
+			"to": "group_3",
 			"to_port": 3
 		},
 		{
-			"from": "masks",
+			"from": "group_2",
 			"from_port": 1,
-			"to": "colour",
+			"to": "group_3",
 			"to_port": 4
 		},
 		{
-			"from": "masks",
+			"from": "group_2",
 			"from_port": 2,
-			"to": "colour",
+			"to": "group_3",
 			"to_port": 5
 		},
 		{
-			"from": "masks",
+			"from": "group_2",
 			"from_port": 3,
-			"to": "colour",
+			"to": "group_3",
 			"to_port": 6
 		},
 		{
-			"from": "height",
+			"from": "group_1",
 			"from_port": 0,
-			"to": "maps",
+			"to": "group_4",
 			"to_port": 0
 		},
 		{
-			"from": "layout",
-			"from_port": 1,
-			"to": "grit",
-			"to_port": 0
-		},
-		{
-			"from": "grit",
-			"from_port": 0,
-			"to": "height",
-			"to_port": 0
-		},
-		{
-			"from": "grit",
-			"from_port": 0,
-			"to": "colour",
-			"to_port": 0
-		},
-		{
-			"from": "height",
+			"from": "group_1",
 			"from_port": 0,
 			"to": "gen_outputs",
 			"to_port": 0
 		},
 		{
-			"from": "colour",
+			"from": "group_3",
 			"from_port": 0,
 			"to": "gen_outputs",
 			"to_port": 1
 		},
 		{
-			"from": "maps",
+			"from": "group_4",
 			"from_port": 1,
 			"to": "gen_outputs",
 			"to_port": 2
@@ -103,9 +103,9 @@
 			"to_port": 3
 		}
 	],
-	"label": "Clay Brick Layer",
-	"longdesc": "The complete clay brick wall as one layer: tile layout, height build, grit, shading masks, painted colour and roughness, all inside. Four outputs in the layer order: Height, Colour, Roughness, Opacity (always 1). Use it as the base of a Lay Over chain, or on its own. Open the node to change how it is built.",
-	"name": "layer_claybrick_v1",
+	"label": "Plank Layer",
+	"longdesc": "Wooden planks as one layer: tile layout, wood fibres, height build, shading masks, painted colour and roughness, all inside. Four outputs in the layer order: Height, Colour, Roughness, Opacity (always 1).",
+	"name": "layer_plank_v1",
 	"node_position": {
 		"x": 0,
 		"y": 0
@@ -125,31 +125,31 @@
 		{
 			"name": "gen_outputs",
 			"node_position": {
-				"x": 1200,
+				"x": 3000,
 				"y": 0
 			},
 			"parameters": {},
 			"ports": [
 				{
-					"longdesc": "Final height of the bricks (domed tiles, gaps low, grit and streaks)",
+					"longdesc": "Height of the surface",
 					"name": "out0",
 					"shortdesc": "Height",
 					"type": "f"
 				},
 				{
-					"longdesc": "Finished brick colour",
+					"longdesc": "Finished colour",
 					"name": "out1",
 					"shortdesc": "Colour",
 					"type": "rgba"
 				},
 				{
-					"longdesc": "Brick roughness",
+					"longdesc": "Roughness",
 					"name": "out2",
 					"shortdesc": "Roughness",
 					"type": "f"
 				},
 				{
-					"longdesc": "Always 1: the layer is fully opaque (so it can also be used as a layer in a composite)",
+					"longdesc": "Always 1: the layer is fully opaque",
 					"name": "out3",
 					"shortdesc": "Opacity",
 					"type": "f"
@@ -162,18 +162,39 @@
 			"name": "gen_parameters",
 			"node_position": {
 				"x": 300,
-				"y": -560
+				"y": -700
 			},
 			"parameters": {
-				"c_crev_col": {
+				"fibres__fibre_density": 146.0,
+				"fibres__fibre_length": 4.0,
+				"fibres__knot_bend": 0.18,
+				"fibres__knot_count": 4.0,
+				"group_0__bevel": 0.05,
+				"group_0__columns": 2.0,
+				"group_0__mortar": 0.012,
+				"group_0__offset": 0.5,
+				"group_0__round": 0.05,
+				"group_0__rows": 6.0,
+				"group_0__shade": 0.72,
+				"group_1__fibre": 0.35,
+				"group_1__fine": 0.02,
+				"group_1__soft": 0.22,
+				"group_1__wobble": 0.08,
+				"group_2__angle": 135.0,
+				"group_2__crev_g": 0.25,
+				"group_2__crev_w": 6.0,
+				"group_2__edge_soft": 0.31,
+				"group_2__edge_thr": 0.93,
+				"group_2__gap_thr": 0.14,
+				"group_3__crev_col": {
 					"a": 1.0,
-					"b": 0.394134521484375,
-					"g": 0.403146743774414,
-					"r": 0.41015625,
+					"b": 0.0399999991059303,
+					"g": 0.0700000002980232,
+					"r": 0.140000000596046,
 					"type": "Color"
 				},
-				"c_crev_str": 0.8,
-				"c_edge_ramp": {
+				"group_3__crev_str": 0.8,
+				"group_3__edge_ramp": {
 					"interpolation": 1,
 					"points": [
 						{
@@ -185,134 +206,114 @@
 						},
 						{
 							"a": 1.0,
-							"b": 0.550000011920929,
-							"g": 0.779999971389771,
+							"b": 0.490000009536743,
+							"g": 0.810000002384186,
 							"pos": 1.0,
 							"r": 1.0
 						}
 					],
 					"type": "Gradient"
 				},
-				"c_edge_str": 0.11,
-				"c_gap_col": {
+				"group_3__edge_str": 0.11,
+				"group_3__gap_col": {
 					"a": 1.0,
-					"b": 0.15911865234375,
-					"g": 0.232688426971436,
-					"r": 0.30859375,
+					"b": 0.025000000372529,
+					"g": 0.0450000017881393,
+					"r": 0.0900000035762787,
 					"type": "Color"
 				},
-				"c_gap_str": 0.95,
-				"c_hue_ramp": {
-					"interpolation": 1,
-					"points": [
-						{
-							"a": 1.0,
-							"b": 0.0799999982118607,
-							"g": 0.119999997317791,
-							"pos": 0.0,
-							"r": 0.449999988079071
-						},
-						{
-							"a": 1.0,
-							"b": 0.140000000596046,
-							"g": 0.300000011920929,
-							"pos": 0.5,
-							"r": 0.699999988079071
-						},
-						{
-							"a": 1.0,
-							"b": 0.280000001192093,
-							"g": 0.5,
-							"pos": 1.0,
-							"r": 0.860000014305115
-						}
-					],
-					"type": "Gradient"
-				},
-				"c_hue_str": 0.5,
-				"c_outline_col": {
-					"a": 1.0,
-					"b": 0.0500000007450581,
-					"g": 0.0799999982118607,
-					"r": 0.200000002980232,
-					"type": "Color"
-				},
-				"c_outline_str": 0.23,
-				"c_plank_var": 0.45,
-				"c_wood_ramp": {
+				"group_3__gap_str": 0.85,
+				"group_3__hue_ramp": {
 					"interpolation": 1,
 					"points": [
 						{
 							"a": 1.0,
 							"b": 0.0900000035762787,
-							"g": 0.129999995231628,
+							"g": 0.180000007152557,
 							"pos": 0.0,
-							"r": 0.340000003576279
+							"r": 0.5
 						},
 						{
 							"a": 1.0,
 							"b": 0.159999996423721,
-							"g": 0.270000010728836,
-							"pos": 0.45,
-							"r": 0.620000004768372
+							"g": 0.449999988079071,
+							"pos": 0.5,
+							"r": 0.860000014305115
 						},
 						{
 							"a": 1.0,
-							"b": 0.239999994635582,
-							"g": 0.419999986886978,
-							"pos": 0.83,
-							"r": 0.819999992847443
+							"b": 0.319999992847443,
+							"g": 0.720000028610229,
+							"pos": 1.0,
+							"r": 0.959999978542328
 						}
 					],
 					"type": "Gradient"
 				},
-				"g_paint": 20.0,
-				"g_scale": 6.0,
-				"g_softness": 1.2,
-				"h_fibre": 0.5,
-				"h_fine": 0.0,
-				"h_soft": 0.0,
-				"h_wobble": 0.06,
-				"l_bevel": 0.06,
-				"l_columns": 4.0,
-				"l_mortar": 0.02,
-				"l_offset": 0.5,
-				"l_round": 0.02,
-				"l_rows": 8.0,
-				"l_shade": 0.63,
-				"m_angle": 135.0,
-				"m_crev_g": 0.25,
-				"m_crev_w": 2.0,
-				"m_edge_soft": 0.31,
-				"m_edge_thr": 0.93,
-				"m_gap_thr": 0.08,
-				"r_rough": 0.8,
-				"sec_colour": 0,
-				"sec_grit": 0,
-				"sec_height": 0,
-				"sec_layout": 0,
-				"sec_rough": 0,
-				"sec_shade": 0
+				"group_3__hue_str": 0.5,
+				"group_3__outline_col": {
+					"a": 1.0,
+					"b": 0.0599999986588955,
+					"g": 0.100000001490116,
+					"r": 0.219999998807907,
+					"type": "Color"
+				},
+				"group_3__outline_str": 0.23,
+				"group_3__plank_var": 0.45,
+				"group_3__wood_ramp": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.0799999982118607,
+							"g": 0.140000000596046,
+							"pos": 0.0,
+							"r": 0.300000011920929
+						},
+						{
+							"a": 1.0,
+							"b": 0.170000001788139,
+							"g": 0.379999995231628,
+							"pos": 0.45,
+							"r": 0.720000028610229
+						},
+						{
+							"a": 1.0,
+							"b": 0.300000011920929,
+							"g": 0.620000004768372,
+							"pos": 0.83,
+							"r": 0.949999988079071
+						}
+					],
+					"type": "Gradient"
+				},
+				"group_4__rough": 0.8,
+				"sec_fibres": 0,
+				"sec_group_0": 0,
+				"sec_group_1": 0,
+				"sec_group_2": 0,
+				"sec_group_3": 0,
+				"sec_group_4": 0
 			},
 			"seed_int": 0,
 			"type": "remote",
 			"widgets": [
 				{
 					"column": true,
-					"label": "Layout",
-					"name": "sec_layout",
+					"label": "Tile Layout",
+					"name": "sec_group_0",
 					"type": "section"
 				},
 				{
 					"label": "Rows",
 					"linked_widgets": [
 						{
-							"node": "layout",
+							"node": "group_0",
 							"widget": "rows"
 						}
 					],
 					"longdesc": "Rows of planks per tile",
-					"name": "l_rows",
+					"name": "group_0__rows",
 					"shortdesc": "Rows",
 					"type": "linked_control"
 				},
@@ -320,12 +321,12 @@
 					"label": "Columns",
 					"linked_widgets": [
 						{
-							"node": "layout",
+							"node": "group_0",
 							"widget": "columns"
 						}
 					],
 					"longdesc": "Planks per row",
-					"name": "l_columns",
+					"name": "group_0__columns",
 					"shortdesc": "Columns",
 					"type": "linked_control"
 				},
@@ -333,12 +334,12 @@
 					"label": "Bevel",
 					"linked_widgets": [
 						{
-							"node": "layout",
+							"node": "group_0",
 							"widget": "bevel"
 						}
 					],
 					"longdesc": "Width of the rounded plank edge",
-					"name": "l_bevel",
+					"name": "group_0__bevel",
 					"shortdesc": "Bevel",
 					"type": "linked_control"
 				},
@@ -346,12 +347,12 @@
 					"label": "Rounding",
 					"linked_widgets": [
 						{
-							"node": "layout",
+							"node": "group_0",
 							"widget": "round"
 						}
 					],
 					"longdesc": "Corner rounding",
-					"name": "l_round",
+					"name": "group_0__round",
 					"shortdesc": "Rounding",
 					"type": "linked_control"
 				},
@@ -359,12 +360,12 @@
 					"label": "Gap width",
 					"linked_widgets": [
 						{
-							"node": "layout",
+							"node": "group_0",
 							"widget": "mortar"
 						}
 					],
 					"longdesc": "Width of the gaps between planks",
-					"name": "l_mortar",
+					"name": "group_0__mortar",
 					"shortdesc": "Gap width",
 					"type": "linked_control"
 				},
@@ -372,12 +373,12 @@
 					"label": "Row offset",
 					"linked_widgets": [
 						{
-							"node": "layout",
+							"node": "group_0",
 							"widget": "offset"
 						}
 					],
 					"longdesc": "Shift of each row (0.5 = half a plank)",
-					"name": "l_offset",
+					"name": "group_0__offset",
 					"shortdesc": "Row offset",
 					"type": "linked_control"
 				},
@@ -385,30 +386,87 @@
 					"label": "Edge shading",
 					"linked_widgets": [
 						{
-							"node": "layout",
+							"node": "group_0",
 							"widget": "shade"
 						}
 					],
 					"longdesc": "How strongly each plank is puffed up towards its middle",
-					"name": "l_shade",
+					"name": "group_0__shade",
 					"shortdesc": "Edge shading",
 					"type": "linked_control"
 				},
 				{
-					"label": "Height",
-					"name": "sec_height",
+					"label": "Noise Wood Fibres v1",
+					"name": "sec_fibres",
+					"type": "section"
+				},
+				{
+					"label": "Knot bend",
+					"linked_widgets": [
+						{
+							"node": "fibres",
+							"widget": "knot_bend"
+						}
+					],
+					"longdesc": "How strongly the fibres curl around knots",
+					"name": "fibres__knot_bend",
+					"shortdesc": "Knot bend",
+					"type": "linked_control"
+				},
+				{
+					"label": "Knots",
+					"linked_widgets": [
+						{
+							"node": "fibres",
+							"widget": "knot_count"
+						}
+					],
+					"longdesc": "Number of knot blobs per tile",
+					"name": "fibres__knot_count",
+					"shortdesc": "Knots",
+					"type": "linked_control"
+				},
+				{
+					"label": "Fibre length",
+					"linked_widgets": [
+						{
+							"node": "fibres",
+							"widget": "fibre_length"
+						}
+					],
+					"longdesc": "Lower = longer fibres",
+					"name": "fibres__fibre_length",
+					"shortdesc": "Fibre length",
+					"type": "linked_control"
+				},
+				{
+					"label": "Fibre density",
+					"linked_widgets": [
+						{
+							"node": "fibres",
+							"widget": "fibre_density"
+						}
+					],
+					"longdesc": "Fibres per tile across their width",
+					"name": "fibres__fibre_density",
+					"shortdesc": "Fibre density",
+					"type": "linked_control"
+				},
+				{
+					"label": "Height Build",
+					"name": "sec_group_1",
 					"type": "section"
 				},
 				{
 					"label": "Detail amount",
 					"linked_widgets": [
 						{
-							"node": "height",
+							"node": "group_1",
 							"widget": "fibre"
 						}
 					],
 					"longdesc": "How strongly the fibres and knots shape the height",
-					"name": "h_fibre",
+					"name": "group_1__fibre",
 					"shortdesc": "Detail amount",
 					"type": "linked_control"
 				},
@@ -416,12 +474,12 @@
 					"label": "Soft streaks",
 					"linked_widgets": [
 						{
-							"node": "height",
+							"node": "group_1",
 							"widget": "soft"
 						}
 					],
 					"longdesc": "Broad soft streaks across the planks",
-					"name": "h_soft",
+					"name": "group_1__soft",
 					"shortdesc": "Soft streaks",
 					"type": "linked_control"
 				},
@@ -429,12 +487,12 @@
 					"label": "Fine streaks",
 					"linked_widgets": [
 						{
-							"node": "height",
+							"node": "group_1",
 							"widget": "fine"
 						}
 					],
 					"longdesc": "Very fine grain",
-					"name": "h_fine",
+					"name": "group_1__fine",
 					"shortdesc": "Fine streaks",
 					"type": "linked_control"
 				},
@@ -442,237 +500,31 @@
 					"label": "Wobble",
 					"linked_widgets": [
 						{
-							"node": "height",
+							"node": "group_1",
 							"widget": "wobble"
 						}
 					],
 					"longdesc": "How much the whole height wobbles (hand-made look)",
-					"name": "h_wobble",
+					"name": "group_1__wobble",
 					"shortdesc": "Wobble",
 					"type": "linked_control"
 				},
 				{
-					"label": "Grit",
-					"name": "sec_grit",
-					"type": "section"
-				},
-				{
-					"label": "Grit scale",
-					"linked_widgets": [
-						{
-							"node": "grit",
-							"widget": "scale"
-						}
-					],
-					"longdesc": "Size of the grit blobs (whole numbers keep it tileable)",
-					"name": "g_scale",
-					"shortdesc": "Grit scale",
-					"type": "linked_control"
-				},
-				{
-					"label": "Painterly",
-					"linked_widgets": [
-						{
-							"node": "grit",
-							"widget": "paint"
-						}
-					],
-					"longdesc": "Smoothing size of the paint filter",
-					"name": "g_paint",
-					"shortdesc": "Painterly",
-					"type": "linked_control"
-				},
-				{
-					"label": "Softness",
-					"linked_widgets": [
-						{
-							"node": "grit",
-							"widget": "softness"
-						}
-					],
-					"longdesc": "Blur after the paint filter: higher = softer, less sharp edges in the surface detail",
-					"name": "g_softness",
-					"shortdesc": "Softness",
-					"type": "linked_control"
-				},
-				{
 					"column": true,
-					"label": "Colour",
-					"name": "sec_colour",
-					"type": "section"
-				},
-				{
-					"label": "Wood ramp",
-					"linked_widgets": [
-						{
-							"node": "colour",
-							"widget": "wood_ramp"
-						}
-					],
-					"longdesc": "Colours from the height (gaps to ridges)",
-					"name": "c_wood_ramp",
-					"shortdesc": "Wood ramp",
-					"type": "linked_control"
-				},
-				{
-					"label": "Hue ramp",
-					"linked_widgets": [
-						{
-							"node": "colour",
-							"widget": "hue_ramp"
-						}
-					],
-					"longdesc": "Hue shift along the fibres",
-					"name": "c_hue_ramp",
-					"shortdesc": "Hue ramp",
-					"type": "linked_control"
-				},
-				{
-					"label": "Hue strength",
-					"linked_widgets": [
-						{
-							"node": "colour",
-							"widget": "hue_str"
-						}
-					],
-					"longdesc": "How much the fibre hue ramp shows",
-					"name": "c_hue_str",
-					"shortdesc": "Hue strength",
-					"type": "linked_control"
-				},
-				{
-					"label": "Tile variety",
-					"linked_widgets": [
-						{
-							"node": "colour",
-							"widget": "plank_var"
-						}
-					],
-					"longdesc": "Brightness difference between planks",
-					"name": "c_plank_var",
-					"shortdesc": "Tile variety",
-					"type": "linked_control"
-				},
-				{
-					"label": "Edge ramp",
-					"linked_widgets": [
-						{
-							"node": "colour",
-							"widget": "edge_ramp"
-						}
-					],
-					"longdesc": "Colours of the lit edges",
-					"name": "c_edge_ramp",
-					"shortdesc": "Edge ramp",
-					"type": "linked_control"
-				},
-				{
-					"label": "Edge strength",
-					"linked_widgets": [
-						{
-							"node": "colour",
-							"widget": "edge_str"
-						}
-					],
-					"longdesc": "Opacity of the edge glow",
-					"name": "c_edge_str",
-					"shortdesc": "Edge strength",
-					"type": "linked_control"
-				},
-				{
-					"label": "Outline col.",
-					"linked_widgets": [
-						{
-							"node": "colour",
-							"widget": "outline_col"
-						}
-					],
-					"longdesc": "Colour of the outline on the unlit edges",
-					"name": "c_outline_col",
-					"shortdesc": "Outline col.",
-					"type": "linked_control"
-				},
-				{
-					"label": "Outline str.",
-					"linked_widgets": [
-						{
-							"node": "colour",
-							"widget": "outline_str"
-						}
-					],
-					"longdesc": "Opacity of the outline",
-					"name": "c_outline_str",
-					"shortdesc": "Outline str.",
-					"type": "linked_control"
-				},
-				{
-					"label": "Crevice col.",
-					"linked_widgets": [
-						{
-							"node": "colour",
-							"widget": "crev_col"
-						}
-					],
-					"longdesc": "Colour of the crevice darkening",
-					"name": "c_crev_col",
-					"shortdesc": "Crevice col.",
-					"type": "linked_control"
-				},
-				{
-					"label": "Crevice str.",
-					"linked_widgets": [
-						{
-							"node": "colour",
-							"widget": "crev_str"
-						}
-					],
-					"longdesc": "Opacity of the crevice darkening",
-					"name": "c_crev_str",
-					"shortdesc": "Crevice str.",
-					"type": "linked_control"
-				},
-				{
-					"label": "Gap colour",
-					"linked_widgets": [
-						{
-							"node": "colour",
-							"widget": "gap_col"
-						}
-					],
-					"longdesc": "Colour in the deepest gaps",
-					"name": "c_gap_col",
-					"shortdesc": "Gap colour",
-					"type": "linked_control"
-				},
-				{
-					"label": "Gap darkness",
-					"linked_widgets": [
-						{
-							"node": "colour",
-							"widget": "gap_str"
-						}
-					],
-					"longdesc": "Opacity of the gap colour",
-					"name": "c_gap_str",
-					"shortdesc": "Gap darkness",
-					"type": "linked_control"
-				},
-				{
-					"column": true,
-					"label": "Shading masks",
-					"name": "sec_shade",
+					"label": "Shading Masks",
+					"name": "sec_group_2",
 					"type": "section"
 				},
 				{
 					"label": "Light angle",
 					"linked_widgets": [
 						{
-							"node": "masks",
+							"node": "group_2",
 							"widget": "angle"
 						}
 					],
 					"longdesc": "Direction of the painted light (degrees)",
-					"name": "m_angle",
+					"name": "group_2__angle",
 					"shortdesc": "Light angle",
 					"type": "linked_control"
 				},
@@ -680,12 +532,12 @@
 					"label": "Edge thresh",
 					"linked_widgets": [
 						{
-							"node": "masks",
+							"node": "group_2",
 							"widget": "edge_thr"
 						}
 					],
 					"longdesc": "Curvature above which an edge glows",
-					"name": "m_edge_thr",
+					"name": "group_2__edge_thr",
 					"shortdesc": "Edge thresh",
 					"type": "linked_control"
 				},
@@ -693,12 +545,12 @@
 					"label": "Edge softness",
 					"linked_widgets": [
 						{
-							"node": "masks",
+							"node": "group_2",
 							"widget": "edge_soft"
 						}
 					],
 					"longdesc": "Width of the transition",
-					"name": "m_edge_soft",
+					"name": "group_2__edge_soft",
 					"shortdesc": "Edge softness",
 					"type": "linked_control"
 				},
@@ -706,12 +558,12 @@
 					"label": "Crevice width",
 					"linked_widgets": [
 						{
-							"node": "masks",
+							"node": "group_2",
 							"widget": "crev_w"
 						}
 					],
 					"longdesc": "Blur of the cavity map: wider = darkening reaches further from a recess",
-					"name": "m_crev_w",
+					"name": "group_2__crev_w",
 					"shortdesc": "Crevice width",
 					"type": "linked_control"
 				},
@@ -719,12 +571,12 @@
 					"label": "Crevice divisor",
 					"linked_widgets": [
 						{
-							"node": "masks",
+							"node": "group_2",
 							"widget": "crev_g"
 						}
 					],
 					"longdesc": "Lower = stronger crevice mask",
-					"name": "m_crev_g",
+					"name": "group_2__crev_g",
 					"shortdesc": "Crevice divisor",
 					"type": "linked_control"
 				},
@@ -732,34 +584,694 @@
 					"label": "Gap thresh",
 					"linked_widgets": [
 						{
-							"node": "masks",
+							"node": "group_2",
 							"widget": "gap_thr"
 						}
 					],
 					"longdesc": "Height below which a point counts as gap",
-					"name": "m_gap_thr",
+					"name": "group_2__gap_thr",
 					"shortdesc": "Gap thresh",
 					"type": "linked_control"
 				},
 				{
-					"label": "Roughness",
-					"name": "sec_rough",
+					"label": "Surface Maps",
+					"name": "sec_group_4",
 					"type": "section"
 				},
 				{
 					"label": "Roughness",
 					"linked_widgets": [
 						{
-							"node": "maps",
+							"node": "group_4",
 							"widget": "rough"
 						}
 					],
 					"longdesc": "Roughness value (0 = glossy, 1 = matte)",
-					"name": "r_rough",
+					"name": "group_4__rough",
 					"shortdesc": "Roughness",
+					"type": "linked_control"
+				},
+				{
+					"label": "Painted Colour",
+					"name": "sec_group_3",
+					"type": "section"
+				},
+				{
+					"label": "Wood ramp",
+					"linked_widgets": [
+						{
+							"node": "group_3",
+							"widget": "wood_ramp"
+						}
+					],
+					"longdesc": "Colours from the height (gaps to ridges)",
+					"name": "group_3__wood_ramp",
+					"shortdesc": "Wood ramp",
+					"type": "linked_control"
+				},
+				{
+					"label": "Hue ramp",
+					"linked_widgets": [
+						{
+							"node": "group_3",
+							"widget": "hue_ramp"
+						}
+					],
+					"longdesc": "Hue shift along the fibres",
+					"name": "group_3__hue_ramp",
+					"shortdesc": "Hue ramp",
+					"type": "linked_control"
+				},
+				{
+					"label": "Hue strength",
+					"linked_widgets": [
+						{
+							"node": "group_3",
+							"widget": "hue_str"
+						}
+					],
+					"longdesc": "How much the fibre hue ramp shows",
+					"name": "group_3__hue_str",
+					"shortdesc": "Hue strength",
+					"type": "linked_control"
+				},
+				{
+					"label": "Tile variety",
+					"linked_widgets": [
+						{
+							"node": "group_3",
+							"widget": "plank_var"
+						}
+					],
+					"longdesc": "Brightness difference between planks",
+					"name": "group_3__plank_var",
+					"shortdesc": "Tile variety",
+					"type": "linked_control"
+				},
+				{
+					"label": "Edge ramp",
+					"linked_widgets": [
+						{
+							"node": "group_3",
+							"widget": "edge_ramp"
+						}
+					],
+					"longdesc": "Colours of the lit edges",
+					"name": "group_3__edge_ramp",
+					"shortdesc": "Edge ramp",
+					"type": "linked_control"
+				},
+				{
+					"label": "Edge strength",
+					"linked_widgets": [
+						{
+							"node": "group_3",
+							"widget": "edge_str"
+						}
+					],
+					"longdesc": "Opacity of the edge glow",
+					"name": "group_3__edge_str",
+					"shortdesc": "Edge strength",
+					"type": "linked_control"
+				},
+				{
+					"label": "Outline col.",
+					"linked_widgets": [
+						{
+							"node": "group_3",
+							"widget": "outline_col"
+						}
+					],
+					"longdesc": "Colour of the outline on the unlit edges",
+					"name": "group_3__outline_col",
+					"shortdesc": "Outline col.",
+					"type": "linked_control"
+				},
+				{
+					"label": "Outline str.",
+					"linked_widgets": [
+						{
+							"node": "group_3",
+							"widget": "outline_str"
+						}
+					],
+					"longdesc": "Opacity of the outline",
+					"name": "group_3__outline_str",
+					"shortdesc": "Outline str.",
+					"type": "linked_control"
+				},
+				{
+					"label": "Crevice col.",
+					"linked_widgets": [
+						{
+							"node": "group_3",
+							"widget": "crev_col"
+						}
+					],
+					"longdesc": "Colour of the crevice darkening",
+					"name": "group_3__crev_col",
+					"shortdesc": "Crevice col.",
+					"type": "linked_control"
+				},
+				{
+					"label": "Crevice str.",
+					"linked_widgets": [
+						{
+							"node": "group_3",
+							"widget": "crev_str"
+						}
+					],
+					"longdesc": "Opacity of the crevice darkening",
+					"name": "group_3__crev_str",
+					"shortdesc": "Crevice str.",
+					"type": "linked_control"
+				},
+				{
+					"label": "Gap colour",
+					"linked_widgets": [
+						{
+							"node": "group_3",
+							"widget": "gap_col"
+						}
+					],
+					"longdesc": "Colour in the deepest gaps",
+					"name": "group_3__gap_col",
+					"shortdesc": "Gap colour",
+					"type": "linked_control"
+				},
+				{
+					"label": "Gap darkness",
+					"linked_widgets": [
+						{
+							"node": "group_3",
+							"widget": "gap_str"
+						}
+					],
+					"longdesc": "Opacity of the gap colour",
+					"name": "group_3__gap_str",
+					"shortdesc": "Gap darkness",
 					"type": "linked_control"
 				}
 			]
+		},
+		{
+			"connections": [
+				{
+					"from": "wavelet",
+					"from_port": 0,
+					"to": "fibre_mix",
+					"to_port": 0
+				},
+				{
+					"from": "streaks",
+					"from_port": 0,
+					"to": "fibre_mix",
+					"to_port": 1
+				},
+				{
+					"from": "fibre_mix",
+					"from_port": 0,
+					"to": "fibre_tones",
+					"to_port": 0
+				},
+				{
+					"from": "knot_shape",
+					"from_port": 0,
+					"to": "knot_scatter",
+					"to_port": 0
+				},
+				{
+					"from": "knot_mask",
+					"from_port": 0,
+					"to": "knot_scatter",
+					"to_port": 1
+				},
+				{
+					"from": "knot_scatter",
+					"from_port": 0,
+					"to": "knot_blur",
+					"to_port": 0
+				},
+				{
+					"from": "fibre_tones",
+					"from_port": 0,
+					"to": "knot_bend",
+					"to_port": 0
+				},
+				{
+					"from": "knot_blur",
+					"from_port": 0,
+					"to": "knot_bend",
+					"to_port": 1
+				},
+				{
+					"from": "knot_bend",
+					"from_port": 0,
+					"to": "fibre_soft",
+					"to_port": 0
+				},
+				{
+					"from": "fibre_soft",
+					"from_port": 0,
+					"to": "wander",
+					"to_port": 0
+				},
+				{
+					"from": "wander_noise",
+					"from_port": 0,
+					"to": "wander",
+					"to_port": 1
+				},
+				{
+					"from": "wander",
+					"from_port": 0,
+					"to": "plank_offset",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "plank_offset",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "plank_offset",
+					"to_port": 2
+				},
+				{
+					"from": "plank_offset",
+					"from_port": 0,
+					"to": "knot_blur_2",
+					"to_port": 0
+				},
+				{
+					"from": "knot_blur_2",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Noise Wood Fibres v1",
+			"longdesc": "Fine lengthwise wood fibres with knots: a screen of wavelet and stretched noise, bent around soft blobs (the knots) and offset per plank so neighbours differ. Technique from the CC0 community material stylized_plank_5. Multiply it into a plank height map.",
+			"name": "fibres",
+			"node_position": {
+				"x": 260.0,
+				"y": 0.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260.0,
+						"y": 0.0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "A random grey per plank (Fill to Random Gray of the plank fill)",
+							"name": "port0",
+							"shortdesc": "Plank random",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 2106.36376953125,
+						"y": -5.45454597473145
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Fibre and knot pattern",
+							"name": "out0",
+							"shortdesc": "Fibres",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0.0,
+						"y": -300.0
+					},
+					"parameters": {
+						"fibre_density": 146.0,
+						"fibre_length": 4.0,
+						"knot_bend": 0.18,
+						"knot_count": 4.0
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Knot bend",
+							"linked_widgets": [
+								{
+									"node": "knot_bend",
+									"widget": "amount"
+								}
+							],
+							"longdesc": "How strongly the fibres curl around knots",
+							"name": "knot_bend",
+							"shortdesc": "Knot bend",
+							"type": "linked_control"
+						},
+						{
+							"label": "Knots",
+							"linked_widgets": [
+								{
+									"node": "rg_knot_count",
+									"widget": "iterations"
+								},
+								{
+									"node": "knot_scatter",
+									"widget": "count"
+								}
+							],
+							"longdesc": "Number of knot blobs per tile",
+							"name": "knot_count",
+							"shortdesc": "Knots",
+							"type": "linked_control"
+						},
+						{
+							"label": "Fibre length",
+							"linked_widgets": [
+								{
+									"node": "streaks",
+									"widget": "scale_x"
+								}
+							],
+							"longdesc": "Lower = longer fibres",
+							"name": "fibre_length",
+							"shortdesc": "Fibre length",
+							"type": "linked_control"
+						},
+						{
+							"label": "Fibre density",
+							"linked_widgets": [
+								{
+									"node": "streaks",
+									"widget": "scale_y"
+								}
+							],
+							"longdesc": "Fibres per tile across their width",
+							"name": "fibre_density",
+							"shortdesc": "Fibre density",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "wavelet",
+					"node_position": {
+						"x": 0.0,
+						"y": -300.0
+					},
+					"parameters": {
+						"frequency": 2.0,
+						"iterations": 2.0,
+						"offset": 0.0,
+						"persistence": 0.5,
+						"scale_x": 1.0,
+						"scale_y": 11.0,
+						"type": 1.0
+					},
+					"seed": -300.0,
+					"type": "wavelet_noise2"
+				},
+				{
+					"name": "streaks",
+					"node_position": {
+						"x": 0.0,
+						"y": -150.0
+					},
+					"parameters": {
+						"interpolation": 1.0,
+						"scale_x": 4.0,
+						"scale_y": 146.0,
+						"smoothness": 1.0
+					},
+					"seed": -150.0,
+					"type": "noise_anisotropic"
+				},
+				{
+					"generic_size": 1,
+					"name": "fibre_mix",
+					"node_position": {
+						"x": 260.0,
+						"y": -75.0
+					},
+					"parameters": {
+						"amount1": 1.0,
+						"blend_type1": 3.0
+					},
+					"seed": -39735.0,
+					"type": "blend2"
+				},
+				{
+					"name": "fibre_tones",
+					"node_position": {
+						"x": 520.0,
+						"y": -75.0
+					},
+					"parameters": {
+						"in_max": {
+							"a": 1.0,
+							"b": 1.0,
+							"g": 1.0,
+							"r": 1.0,
+							"type": "Color"
+						},
+						"in_mid": {
+							"a": 0.5,
+							"b": 0.5,
+							"g": 0.5,
+							"r": 0.5,
+							"type": "Color"
+						},
+						"in_min": {
+							"a": 0.0,
+							"b": 0.0,
+							"g": 0.0,
+							"r": 0.0,
+							"type": "Color"
+						},
+						"out_max": {
+							"a": 1.0,
+							"b": 0.841174125671387,
+							"g": 0.841174125671387,
+							"r": 0.841174125671387,
+							"type": "Color"
+						},
+						"out_min": {
+							"a": 0.0,
+							"b": 0.0,
+							"g": 0.0,
+							"r": 0.0,
+							"type": "Color"
+						}
+					},
+					"seed": -14003.0,
+					"type": "tones"
+				},
+				{
+					"name": "knot_shape",
+					"node_position": {
+						"x": 0.0,
+						"y": 0.0
+					},
+					"parameters": {
+						"edge": 0.1,
+						"radius": 0.6,
+						"shape": 0.0,
+						"sides": 11.0
+					},
+					"seed_int": 0,
+					"type": "shape"
+				},
+				{
+					"name": "knot_mask",
+					"node_position": {
+						"x": 0.0,
+						"y": 150.0
+					},
+					"parameters": {
+						"folds": 0.0,
+						"iterations": 5.0,
+						"noise": 0.0,
+						"offset": 0.0,
+						"persistence": 0.5,
+						"scale_x": 2.0,
+						"scale_y": 2.0
+					},
+					"seed": 150.0,
+					"type": "fbm3"
+				},
+				{
+					"name": "knot_scatter",
+					"node_position": {
+						"x": 260.0,
+						"y": 75.0
+					},
+					"parameters": {
+						"count": 4.0,
+						"inputs": 0.0,
+						"rotate": 138.4,
+						"scale": 0.0,
+						"scale_x": 0.14,
+						"scale_y": 0.12,
+						"value": 0.0,
+						"variations": false
+					},
+					"seed": 39735.0,
+					"type": "splatter"
+				},
+				{
+					"name": "knot_blur",
+					"node_position": {
+						"x": 511.818176269531,
+						"y": 112.272727966309
+					},
+					"parameters": {
+						"param0": 11.0,
+						"param1": 50.0,
+						"param2": 0.0,
+						"param3": true
+					},
+					"seed": 14003.0,
+					"type": "gaussian_blur"
+				},
+				{
+					"generic_size": 1,
+					"name": "knot_bend",
+					"node_position": {
+						"x": 780.0,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount": 0.18,
+						"eps": 0.1,
+						"mode": 0.0
+					},
+					"seed": 53876.0,
+					"type": "warp"
+				},
+				{
+					"name": "fibre_soft",
+					"node_position": {
+						"x": 1040.0,
+						"y": 0.0
+					},
+					"parameters": {
+						"param0": 11.0,
+						"param1": 0.1,
+						"param2": 0.0,
+						"param3": true
+					},
+					"seed": 28144.0,
+					"type": "gaussian_blur"
+				},
+				{
+					"name": "wander_noise",
+					"node_position": {
+						"x": 0.0,
+						"y": 300.0
+					},
+					"parameters": {
+						"folds": 0.0,
+						"iterations": 4.0,
+						"noise": 1.0,
+						"offset": 0.0,
+						"persistence": 0.39,
+						"scale_x": 6.0,
+						"scale_y": 11.0
+					},
+					"seed": 300.0,
+					"type": "fbm3"
+				},
+				{
+					"generic_size": 1,
+					"name": "wander",
+					"node_position": {
+						"x": 1300.90905761719,
+						"y": 0.0
+					},
+					"parameters": {
+						"amount": 0.02,
+						"eps": 0.1,
+						"mode": 0.0
+					},
+					"seed": 2412.0,
+					"type": "warp"
+				},
+				{
+					"generic_size": 1,
+					"name": "plank_offset",
+					"node_position": {
+						"x": 1560.0,
+						"y": -0.909090995788574
+					},
+					"parameters": {
+						"mode": 2.0,
+						"rotate": 0.0,
+						"scale_x": 1.0,
+						"scale_y": 1.0,
+						"translate_x": -0.334238946437836,
+						"translate_y": 0.258899748325348
+					},
+					"seed": 42216.0,
+					"type": "transform2"
+				},
+				{
+					"name": "knot_blur_2",
+					"node_position": {
+						"x": 1805.49475097656,
+						"y": -3.67653131484985
+					},
+					"parameters": {
+						"param0": 11.0,
+						"param1": 7.0,
+						"param2": 0.0,
+						"param3": true
+					},
+					"seed": 14003.0,
+					"type": "gaussian_blur"
+				},
+				{
+					"name": "rg_knot_count",
+					"node_position": {
+						"x": 0,
+						"y": 1280
+					},
+					"parameters": {
+						"iterations": 4.0
+					},
+					"seed_int": 0,
+					"type": "bricks_uneven"
+				}
+			],
+			"parameters": {
+				"fibre_density": 146.0,
+				"fibre_length": 4.0,
+				"knot_bend": 0.18,
+				"knot_count": 4.0
+			},
+			"scroll_offset": {
+				"x": -369.248626708984,
+				"y": -666.932739257813
+			},
+			"seed_int": 3390626560,
+			"shortdesc": "Noise Wood Fibres v1",
+			"type": "graph"
 		},
 		{
 			"connections": [
@@ -802,10 +1314,10 @@
 			],
 			"label": "Tile Layout",
 			"longdesc": "The plank pattern: how many planks, their size, bevel and gaps. Outputs the plank height and a random value per plank.",
-			"name": "layout",
+			"name": "group_0",
 			"node_position": {
-				"x": 0,
-				"y": 0
+				"x": 0.0,
+				"y": 0.0
 			},
 			"nodes": [
 				{
@@ -850,13 +1362,13 @@
 						"y": -300
 					},
 					"parameters": {
-						"bevel": 0.06,
-						"columns": 4.0,
-						"mortar": 0.02,
+						"bevel": 0.05,
+						"columns": 2.0,
+						"mortar": 0.012,
 						"offset": 0.5,
-						"round": 0.02,
-						"rows": 8.0,
-						"shade": 0.63
+						"round": 0.05,
+						"rows": 6.0,
+						"shade": 0.72
 					},
 					"seed_int": 0,
 					"type": "remote",
@@ -969,15 +1481,15 @@
 						"y": 0.0
 					},
 					"parameters": {
-						"bevel": 0.06,
-						"columns": 4.0,
+						"bevel": 0.05,
+						"columns": 2.0,
 						"corner": 0.0,
-						"mortar": 0.02,
+						"mortar": 0.012,
 						"pattern": 0.0,
 						"repeat": 1.0,
-						"round": 0.02,
+						"round": 0.05,
 						"row_offset": 0.5,
-						"rows": 8.0
+						"rows": 6.0
 					},
 					"seed_int": 0,
 					"type": "bricks3"
@@ -1026,7 +1538,7 @@
 						"y": 315.997955322266
 					},
 					"parameters": {
-						"amount1": 0.63,
+						"amount1": 0.72,
 						"blend_type1": 2.0
 					},
 					"seed": -13934.0,
@@ -1051,7 +1563,7 @@
 						"y": 880
 					},
 					"parameters": {
-						"iterations": 4.0
+						"iterations": 2.0
 					},
 					"seed_int": 0,
 					"type": "bricks_uneven"
@@ -1063,20 +1575,20 @@
 						"y": 920
 					},
 					"parameters": {
-						"width": 0.02
+						"width": 0.012
 					},
 					"seed_int": 0,
 					"type": "mwf_mix_smooth"
 				}
 			],
 			"parameters": {
-				"bevel": 0.06,
-				"columns": 4.0,
-				"mortar": 0.02,
+				"bevel": 0.05,
+				"columns": 2.0,
+				"mortar": 0.012,
 				"offset": 0.5,
-				"round": 0.02,
-				"rows": 8.0,
-				"shade": 0.63
+				"round": 0.05,
+				"rows": 6.0,
+				"shade": 0.72
 			},
 			"scroll_offset": {
 				"x": 0,
@@ -1205,10 +1717,10 @@
 			],
 			"label": "Height Build",
 			"longdesc": "Builds the final height: fibres and knots multiplied into the plank height, soft streaks, a gentle wobble. Also outputs a clean copy of the plank profile without fibres.",
-			"name": "height",
+			"name": "group_1",
 			"node_position": {
-				"x": 300,
-				"y": 0
+				"x": 520.0,
+				"y": 0.0
 			},
 			"nodes": [
 				{
@@ -1266,10 +1778,10 @@
 						"y": -300
 					},
 					"parameters": {
-						"fibre": 0.5,
-						"fine": 0.0,
-						"soft": 0.0,
-						"wobble": 0.06
+						"fibre": 0.35,
+						"fine": 0.02,
+						"soft": 0.22,
+						"wobble": 0.08
 					},
 					"seed_int": 0,
 					"type": "remote",
@@ -1336,7 +1848,7 @@
 						"y": 150.826446533203
 					},
 					"parameters": {
-						"amount1": 0.5,
+						"amount1": 0.35,
 						"blend_type1": 2.0
 					},
 					"seed": 53876.0,
@@ -1410,7 +1922,7 @@
 						"y": 149.94066590070713
 					},
 					"parameters": {
-						"amount1": 0.0,
+						"amount1": 0.22,
 						"blend_type1": 0.0
 					},
 					"seed": 2412.0,
@@ -1439,7 +1951,7 @@
 						"y": 226.1411056518553
 					},
 					"parameters": {
-						"amount1": 0.0,
+						"amount1": 0.02,
 						"blend_type1": 0.0
 					},
 					"seed": 42216.0,
@@ -1471,7 +1983,7 @@
 						"y": 556.14111328125
 					},
 					"parameters": {
-						"amount": 0.06,
+						"amount": 0.08,
 						"eps": 0.005,
 						"mode": 0.0
 					},
@@ -1528,10 +2040,10 @@
 				}
 			],
 			"parameters": {
-				"fibre": 0.5,
-				"fine": 0.0,
-				"soft": 0.0,
-				"wobble": 0.06
+				"fibre": 0.35,
+				"fine": 0.02,
+				"soft": 0.22,
+				"wobble": 0.08
 			},
 			"scroll_offset": {
 				"x": 0,
@@ -1642,10 +2154,10 @@
 			],
 			"label": "Shading Masks",
 			"longdesc": "Masks from the height for the painted lighting: lit edges, the outline on the unlit edges, crevices and gaps. No colours here.",
-			"name": "masks",
+			"name": "group_2",
 			"node_position": {
-				"x": 600,
-				"y": -200
+				"x": 780.0,
+				"y": -75.0
 			},
 			"nodes": [
 				{
@@ -1717,10 +2229,10 @@
 					"parameters": {
 						"angle": 135.0,
 						"crev_g": 0.25,
-						"crev_w": 2.0,
+						"crev_w": 6.0,
 						"edge_soft": 0.31,
 						"edge_thr": 0.93,
-						"gap_thr": 0.08
+						"gap_thr": 0.14
 					},
 					"seed_int": 0,
 					"type": "remote",
@@ -1869,7 +2381,7 @@
 					},
 					"parameters": {
 						"param0": 9.0,
-						"param1": 2.0,
+						"param1": 6.0,
 						"param2": 0.0,
 						"param3": true
 					},
@@ -1947,7 +2459,7 @@
 					},
 					"parameters": {
 						"invert": true,
-						"value": 0.08,
+						"value": 0.14,
 						"width": 0.3
 					},
 					"seed": 4782.0,
@@ -1972,10 +2484,10 @@
 			"parameters": {
 				"angle": 135.0,
 				"crev_g": 0.25,
-				"crev_w": 2.0,
+				"crev_w": 6.0,
 				"edge_soft": 0.31,
 				"edge_thr": 0.93,
-				"gap_thr": 0.08
+				"gap_thr": 0.14
 			},
 			"scroll_offset": {
 				"x": 0,
@@ -2122,10 +2634,10 @@
 			],
 			"label": "Painted Colour",
 			"longdesc": "ALL the colours in one place: the wood ramp, the fibre hue ramp, the edge glow, the outline, the crevice and the gap colours, with their strengths.",
-			"name": "colour",
+			"name": "group_3",
 			"node_position": {
-				"x": 900,
-				"y": -200
+				"x": 1040.0,
+				"y": 0.0
 			},
 			"nodes": [
 				{
@@ -2209,9 +2721,9 @@
 					"parameters": {
 						"crev_col": {
 							"a": 1.0,
-							"b": 0.394134521484375,
-							"g": 0.403146743774414,
-							"r": 0.41015625,
+							"b": 0.0399999991059303,
+							"g": 0.0700000002980232,
+							"r": 0.140000000596046,
 							"type": "Color"
 						},
 						"crev_str": 0.8,
@@ -2227,8 +2739,8 @@
 								},
 								{
 									"a": 1.0,
-									"b": 0.550000011920929,
-									"g": 0.779999971389771,
+									"b": 0.490000009536743,
+									"g": 0.810000002384186,
 									"pos": 1.0,
 									"r": 1.0
 								}
@@ -2238,35 +2750,35 @@
 						"edge_str": 0.11,
 						"gap_col": {
 							"a": 1.0,
-							"b": 0.15911865234375,
-							"g": 0.232688426971436,
-							"r": 0.30859375,
+							"b": 0.025000000372529,
+							"g": 0.0450000017881393,
+							"r": 0.0900000035762787,
 							"type": "Color"
 						},
-						"gap_str": 0.95,
+						"gap_str": 0.85,
 						"hue_ramp": {
 							"interpolation": 1,
 							"points": [
 								{
 									"a": 1.0,
-									"b": 0.0799999982118607,
-									"g": 0.119999997317791,
+									"b": 0.0900000035762787,
+									"g": 0.180000007152557,
 									"pos": 0.0,
-									"r": 0.449999988079071
+									"r": 0.5
 								},
 								{
 									"a": 1.0,
-									"b": 0.140000000596046,
-									"g": 0.300000011920929,
+									"b": 0.159999996423721,
+									"g": 0.449999988079071,
 									"pos": 0.5,
-									"r": 0.699999988079071
+									"r": 0.860000014305115
 								},
 								{
 									"a": 1.0,
-									"b": 0.280000001192093,
-									"g": 0.5,
+									"b": 0.319999992847443,
+									"g": 0.720000028610229,
 									"pos": 1.0,
-									"r": 0.860000014305115
+									"r": 0.959999978542328
 								}
 							],
 							"type": "Gradient"
@@ -2274,9 +2786,9 @@
 						"hue_str": 0.5,
 						"outline_col": {
 							"a": 1.0,
-							"b": 0.0500000007450581,
-							"g": 0.0799999982118607,
-							"r": 0.200000002980232,
+							"b": 0.0599999986588955,
+							"g": 0.100000001490116,
+							"r": 0.219999998807907,
 							"type": "Color"
 						},
 						"outline_str": 0.23,
@@ -2286,24 +2798,24 @@
 							"points": [
 								{
 									"a": 1.0,
-									"b": 0.0900000035762787,
-									"g": 0.129999995231628,
+									"b": 0.0799999982118607,
+									"g": 0.140000000596046,
 									"pos": 0.0,
-									"r": 0.340000003576279
+									"r": 0.300000011920929
 								},
 								{
 									"a": 1.0,
-									"b": 0.159999996423721,
-									"g": 0.270000010728836,
+									"b": 0.170000001788139,
+									"g": 0.379999995231628,
 									"pos": 0.45,
-									"r": 0.620000004768372
+									"r": 0.720000028610229
 								},
 								{
 									"a": 1.0,
-									"b": 0.239999994635582,
-									"g": 0.419999986886978,
+									"b": 0.300000011920929,
+									"g": 0.620000004768372,
 									"pos": 0.83,
-									"r": 0.819999992847443
+									"r": 0.949999988079071
 								}
 							],
 							"type": "Gradient"
@@ -2514,24 +3026,24 @@
 							"points": [
 								{
 									"a": 1.0,
-									"b": 0.0900000035762787,
-									"g": 0.129999995231628,
+									"b": 0.0799999982118607,
+									"g": 0.140000000596046,
 									"pos": 0.0,
-									"r": 0.340000003576279
+									"r": 0.300000011920929
 								},
 								{
 									"a": 1.0,
-									"b": 0.159999996423721,
-									"g": 0.270000010728836,
+									"b": 0.170000001788139,
+									"g": 0.379999995231628,
 									"pos": 0.45,
-									"r": 0.620000004768372
+									"r": 0.720000028610229
 								},
 								{
 									"a": 1.0,
-									"b": 0.239999994635582,
-									"g": 0.419999986886978,
+									"b": 0.300000011920929,
+									"g": 0.620000004768372,
 									"pos": 0.83,
-									"r": 0.819999992847443
+									"r": 0.949999988079071
 								}
 							],
 							"type": "Gradient"
@@ -2570,24 +3082,24 @@
 							"points": [
 								{
 									"a": 1.0,
-									"b": 0.0799999982118607,
-									"g": 0.119999997317791,
+									"b": 0.0900000035762787,
+									"g": 0.180000007152557,
 									"pos": 0.0,
-									"r": 0.449999988079071
+									"r": 0.5
 								},
 								{
 									"a": 1.0,
-									"b": 0.140000000596046,
-									"g": 0.300000011920929,
+									"b": 0.159999996423721,
+									"g": 0.449999988079071,
 									"pos": 0.5,
-									"r": 0.699999988079071
+									"r": 0.860000014305115
 								},
 								{
 									"a": 1.0,
-									"b": 0.280000001192093,
-									"g": 0.5,
+									"b": 0.319999992847443,
+									"g": 0.720000028610229,
 									"pos": 1.0,
-									"r": 0.860000014305115
+									"r": 0.959999978542328
 								}
 							],
 							"type": "Gradient"
@@ -2629,8 +3141,8 @@
 								},
 								{
 									"a": 1.0,
-									"b": 0.550000011920929,
-									"g": 0.779999971389771,
+									"b": 0.490000009536743,
+									"g": 0.810000002384186,
 									"pos": 1.0,
 									"r": 1.0
 								}
@@ -2664,9 +3176,9 @@
 					"parameters": {
 						"color": {
 							"a": 1.0,
-							"b": 0.0500000007450581,
-							"g": 0.0799999982118607,
-							"r": 0.200000002980232,
+							"b": 0.0599999986588955,
+							"g": 0.100000001490116,
+							"r": 0.219999998807907,
 							"type": "Color"
 						}
 					},
@@ -2696,9 +3208,9 @@
 					"parameters": {
 						"color": {
 							"a": 1.0,
-							"b": 0.394134521484375,
-							"g": 0.403146743774414,
-							"r": 0.41015625,
+							"b": 0.0399999991059303,
+							"g": 0.0700000002980232,
+							"r": 0.140000000596046,
 							"type": "Color"
 						}
 					},
@@ -2728,9 +3240,9 @@
 					"parameters": {
 						"color": {
 							"a": 1.0,
-							"b": 0.15911865234375,
-							"g": 0.232688426971436,
-							"r": 0.30859375,
+							"b": 0.025000000372529,
+							"g": 0.0450000017881393,
+							"r": 0.0900000035762787,
 							"type": "Color"
 						}
 					},
@@ -2745,7 +3257,7 @@
 						"y": 2022.9161987304713
 					},
 					"parameters": {
-						"amount1": 0.95,
+						"amount1": 0.85,
 						"blend_type1": 0.0
 					},
 					"seed": 46626.0,
@@ -2755,9 +3267,9 @@
 			"parameters": {
 				"crev_col": {
 					"a": 1.0,
-					"b": 0.394134521484375,
-					"g": 0.403146743774414,
-					"r": 0.41015625,
+					"b": 0.0399999991059303,
+					"g": 0.0700000002980232,
+					"r": 0.140000000596046,
 					"type": "Color"
 				},
 				"crev_str": 0.8,
@@ -2773,8 +3285,8 @@
 						},
 						{
 							"a": 1.0,
-							"b": 0.550000011920929,
-							"g": 0.779999971389771,
+							"b": 0.490000009536743,
+							"g": 0.810000002384186,
 							"pos": 1.0,
 							"r": 1.0
 						}
@@ -2784,35 +3296,35 @@
 				"edge_str": 0.11,
 				"gap_col": {
 					"a": 1.0,
-					"b": 0.15911865234375,
-					"g": 0.232688426971436,
-					"r": 0.30859375,
+					"b": 0.025000000372529,
+					"g": 0.0450000017881393,
+					"r": 0.0900000035762787,
 					"type": "Color"
 				},
-				"gap_str": 0.95,
+				"gap_str": 0.85,
 				"hue_ramp": {
 					"interpolation": 1,
 					"points": [
 						{
 							"a": 1.0,
-							"b": 0.0799999982118607,
-							"g": 0.119999997317791,
+							"b": 0.0900000035762787,
+							"g": 0.180000007152557,
 							"pos": 0.0,
-							"r": 0.449999988079071
+							"r": 0.5
 						},
 						{
 							"a": 1.0,
-							"b": 0.140000000596046,
-							"g": 0.300000011920929,
+							"b": 0.159999996423721,
+							"g": 0.449999988079071,
 							"pos": 0.5,
-							"r": 0.699999988079071
+							"r": 0.860000014305115
 						},
 						{
 							"a": 1.0,
-							"b": 0.280000001192093,
-							"g": 0.5,
+							"b": 0.319999992847443,
+							"g": 0.720000028610229,
 							"pos": 1.0,
-							"r": 0.860000014305115
+							"r": 0.959999978542328
 						}
 					],
 					"type": "Gradient"
@@ -2820,9 +3332,9 @@
 				"hue_str": 0.5,
 				"outline_col": {
 					"a": 1.0,
-					"b": 0.0500000007450581,
-					"g": 0.0799999982118607,
-					"r": 0.200000002980232,
+					"b": 0.0599999986588955,
+					"g": 0.100000001490116,
+					"r": 0.219999998807907,
 					"type": "Color"
 				},
 				"outline_str": 0.23,
@@ -2832,24 +3344,24 @@
 					"points": [
 						{
 							"a": 1.0,
-							"b": 0.0900000035762787,
-							"g": 0.129999995231628,
+							"b": 0.0799999982118607,
+							"g": 0.140000000596046,
 							"pos": 0.0,
-							"r": 0.340000003576279
+							"r": 0.300000011920929
 						},
 						{
 							"a": 1.0,
-							"b": 0.159999996423721,
-							"g": 0.270000010728836,
+							"b": 0.170000001788139,
+							"g": 0.379999995231628,
 							"pos": 0.45,
-							"r": 0.620000004768372
+							"r": 0.720000028610229
 						},
 						{
 							"a": 1.0,
-							"b": 0.239999994635582,
-							"g": 0.419999986886978,
+							"b": 0.300000011920929,
+							"g": 0.620000004768372,
 							"pos": 0.83,
-							"r": 0.819999992847443
+							"r": 0.949999988079071
 						}
 					],
 					"type": "Gradient"
@@ -2916,10 +3428,10 @@
 			],
 			"label": "Surface Maps",
 			"longdesc": "The normal map from the final height and a flat roughness. Optional Normal smoothing (off by default, so existing materials look the same): blurs the height (about 3 px) before the normal is made, so sharp creases stop giving hard highlights. Off skips computing the blur.",
-			"name": "maps",
+			"name": "group_4",
 			"node_position": {
-				"x": 600,
-				"y": 250
+				"x": 784.958679199219,
+				"y": 139.462799072266
 			},
 			"nodes": [
 				{
@@ -2973,9 +3485,9 @@
 					"parameters": {
 						"normal": 1.0,
 						"rough": 0.8,
-						"sec_smooth": 0.0,
+						"sec_smooth": 0,
 						"smooth": 0.5,
-						"smooth_on": 0
+						"smooth_on": false
 					},
 					"seed_int": 0,
 					"type": "remote",
@@ -3067,7 +3579,6 @@
 						"param2": 0,
 						"param3": true
 					},
-					"seed": -75.0,
 					"type": "gaussian_blur"
 				},
 				{
@@ -3081,7 +3592,6 @@
 						"amount1": 0.5,
 						"blend_type1": 0
 					},
-					"seed": 39804.0,
 					"type": "blend2"
 				},
 				{
@@ -3120,7 +3630,7 @@
 					"parameters": {
 						"choices": 2,
 						"outputs": 1,
-						"source": 0
+						"source": false
 					},
 					"seed_int": 0,
 					"type": "switch"
@@ -3129,9 +3639,9 @@
 			"parameters": {
 				"normal": 1.0,
 				"rough": 0.8,
-				"sec_smooth": 0.0,
+				"sec_smooth": 0,
 				"smooth": 0.5,
-				"smooth_on": 0
+				"smooth_on": false
 			},
 			"scroll_offset": {
 				"x": 0,
@@ -3142,231 +3652,10 @@
 			"type": "graph"
 		},
 		{
-			"connections": [
-				{
-					"from": "grit_noise",
-					"from_port": 0,
-					"to": "paint",
-					"to_port": 0
-				},
-				{
-					"from": "paint",
-					"from_port": 0,
-					"to": "soften",
-					"to_port": 0
-				},
-				{
-					"from": "soften",
-					"from_port": 0,
-					"to": "tile_offset",
-					"to_port": 0
-				},
-				{
-					"from": "gen_inputs",
-					"from_port": 0,
-					"to": "tile_offset",
-					"to_port": 1
-				},
-				{
-					"from": "gen_inputs",
-					"from_port": 0,
-					"to": "tile_offset",
-					"to_port": 2
-				},
-				{
-					"from": "tile_offset",
-					"from_port": 0,
-					"to": "gen_outputs",
-					"to_port": 0
-				}
-			],
-			"label": "Noise Stone Grit v1",
-			"longdesc": "Painterly stone/brick grit: soft fractal noise smoothed into paint-like blobs, offset per tile so neighbours differ. Technique from the CC0 community material np_stylized_brick_01. Use as the surface detail of a brick or stone height.",
-			"name": "grit",
-			"node_position": {
-				"x": 0,
-				"y": 300
-			},
-			"nodes": [
-				{
-					"name": "gen_inputs",
-					"node_position": {
-						"x": -260,
-						"y": 0
-					},
-					"parameters": {},
-					"ports": [
-						{
-							"longdesc": "A random grey per brick (Fill to Random Gray of the brick fill)",
-							"name": "port0",
-							"shortdesc": "Tile random",
-							"type": "f"
-						}
-					],
-					"seed_int": 0,
-					"type": "ios"
-				},
-				{
-					"name": "gen_outputs",
-					"node_position": {
-						"x": 1040,
-						"y": 0
-					},
-					"parameters": {},
-					"ports": [
-						{
-							"longdesc": "Grit pattern",
-							"name": "out0",
-							"shortdesc": "Grit",
-							"type": "rgba"
-						}
-					],
-					"seed_int": 0,
-					"type": "ios"
-				},
-				{
-					"name": "gen_parameters",
-					"node_position": {
-						"x": 0,
-						"y": -300
-					},
-					"parameters": {
-						"paint": 20.0,
-						"scale": 6.0,
-						"softness": 1.2
-					},
-					"seed_int": 0,
-					"type": "remote",
-					"widgets": [
-						{
-							"label": "Grit scale",
-							"linked_widgets": [
-								{
-									"node": "grit_noise",
-									"widget": "scale_x"
-								},
-								{
-									"node": "grit_noise",
-									"widget": "scale_y"
-								}
-							],
-							"longdesc": "Size of the grit blobs (whole numbers keep it tileable)",
-							"name": "scale",
-							"shortdesc": "Grit scale",
-							"type": "linked_control"
-						},
-						{
-							"label": "Painterly",
-							"linked_widgets": [
-								{
-									"node": "paint",
-									"widget": "size"
-								}
-							],
-							"longdesc": "Smoothing size of the paint filter",
-							"name": "paint",
-							"shortdesc": "Painterly",
-							"type": "linked_control"
-						},
-						{
-							"label": "Softness",
-							"linked_widgets": [
-								{
-									"node": "soften",
-									"widget": "param1"
-								}
-							],
-							"longdesc": "Blur after the paint filter: higher = softer, less sharp edges in the surface detail",
-							"name": "softness",
-							"shortdesc": "Softness",
-							"type": "linked_control"
-						}
-					]
-				},
-				{
-					"name": "grit_noise",
-					"node_position": {
-						"x": 0,
-						"y": 0.0
-					},
-					"parameters": {
-						"folds": 0,
-						"iterations": 5,
-						"noise": 1,
-						"offset": 0,
-						"persistence": 0.5,
-						"scale_x": 6.0,
-						"scale_y": 6.0
-					},
-					"seed_int": 0,
-					"type": "fbm3"
-				},
-				{
-					"name": "paint",
-					"node_position": {
-						"x": 260,
-						"y": 0.0
-					},
-					"parameters": {
-						"buffer": 1,
-						"resolution": 10,
-						"size": 20.0
-					},
-					"seed": 39804.0,
-					"type": "classic_kuwahara"
-				},
-				{
-					"name": "soften",
-					"node_position": {
-						"x": 520,
-						"y": 0.0
-					},
-					"parameters": {
-						"param0": 9,
-						"param1": 1.2,
-						"param2": 0,
-						"param3": true
-					},
-					"seed": 14072.0,
-					"type": "gaussian_blur"
-				},
-				{
-					"generic_size": 1,
-					"name": "tile_offset",
-					"node_position": {
-						"x": 780,
-						"y": 0.0
-					},
-					"parameters": {
-						"mode": 1,
-						"rotate": 0,
-						"scale_x": 1,
-						"scale_y": 1,
-						"translate_x": 0.64,
-						"translate_y": 0.22
-					},
-					"seed": 14072.0,
-					"type": "transform2"
-				}
-			],
-			"parameters": {
-				"paint": 20.0,
-				"scale": 6.0,
-				"softness": 1.2
-			},
-			"scroll_offset": {
-				"x": 0,
-				"y": 0
-			},
-			"seed_int": 0,
-			"shortdesc": "Noise Stone Grit v1",
-			"type": "graph"
-		},
-		{
 			"name": "one",
 			"node_position": {
-				"x": 900,
-				"y": 300
+				"x": 0,
+				"y": -300
 			},
 			"parameters": {},
 			"seed_int": 0,
@@ -3392,15 +3681,36 @@
 		}
 	],
 	"parameters": {
-		"c_crev_col": {
+		"fibres__fibre_density": 146.0,
+		"fibres__fibre_length": 4.0,
+		"fibres__knot_bend": 0.18,
+		"fibres__knot_count": 4.0,
+		"group_0__bevel": 0.05,
+		"group_0__columns": 2.0,
+		"group_0__mortar": 0.012,
+		"group_0__offset": 0.5,
+		"group_0__round": 0.05,
+		"group_0__rows": 6.0,
+		"group_0__shade": 0.72,
+		"group_1__fibre": 0.35,
+		"group_1__fine": 0.02,
+		"group_1__soft": 0.22,
+		"group_1__wobble": 0.08,
+		"group_2__angle": 135.0,
+		"group_2__crev_g": 0.25,
+		"group_2__crev_w": 6.0,
+		"group_2__edge_soft": 0.31,
+		"group_2__edge_thr": 0.93,
+		"group_2__gap_thr": 0.14,
+		"group_3__crev_col": {
 			"a": 1.0,
-			"b": 0.394134521484375,
-			"g": 0.403146743774414,
-			"r": 0.41015625,
+			"b": 0.0399999991059303,
+			"g": 0.0700000002980232,
+			"r": 0.140000000596046,
 			"type": "Color"
 		},
-		"c_crev_str": 0.8,
-		"c_edge_ramp": {
+		"group_3__crev_str": 0.8,
+		"group_3__edge_ramp": {
 			"interpolation": 1,
 			"points": [
 				{
@@ -3412,120 +3722,100 @@
 				},
 				{
 					"a": 1.0,
-					"b": 0.550000011920929,
-					"g": 0.779999971389771,
+					"b": 0.490000009536743,
+					"g": 0.810000002384186,
 					"pos": 1.0,
 					"r": 1.0
 				}
 			],
 			"type": "Gradient"
 		},
-		"c_edge_str": 0.11,
-		"c_gap_col": {
+		"group_3__edge_str": 0.11,
+		"group_3__gap_col": {
 			"a": 1.0,
-			"b": 0.15911865234375,
-			"g": 0.232688426971436,
-			"r": 0.30859375,
+			"b": 0.025000000372529,
+			"g": 0.0450000017881393,
+			"r": 0.0900000035762787,
 			"type": "Color"
 		},
-		"c_gap_str": 0.95,
-		"c_hue_ramp": {
-			"interpolation": 1,
-			"points": [
-				{
-					"a": 1.0,
-					"b": 0.0799999982118607,
-					"g": 0.119999997317791,
-					"pos": 0.0,
-					"r": 0.449999988079071
-				},
-				{
-					"a": 1.0,
-					"b": 0.140000000596046,
-					"g": 0.300000011920929,
-					"pos": 0.5,
-					"r": 0.699999988079071
-				},
-				{
-					"a": 1.0,
-					"b": 0.280000001192093,
-					"g": 0.5,
-					"pos": 1.0,
-					"r": 0.860000014305115
-				}
-			],
-			"type": "Gradient"
-		},
-		"c_hue_str": 0.5,
-		"c_outline_col": {
-			"a": 1.0,
-			"b": 0.0500000007450581,
-			"g": 0.0799999982118607,
-			"r": 0.200000002980232,
-			"type": "Color"
-		},
-		"c_outline_str": 0.23,
-		"c_plank_var": 0.45,
-		"c_wood_ramp": {
+		"group_3__gap_str": 0.85,
+		"group_3__hue_ramp": {
 			"interpolation": 1,
 			"points": [
 				{
 					"a": 1.0,
 					"b": 0.0900000035762787,
-					"g": 0.129999995231628,
+					"g": 0.180000007152557,
 					"pos": 0.0,
-					"r": 0.340000003576279
+					"r": 0.5
 				},
 				{
 					"a": 1.0,
 					"b": 0.159999996423721,
-					"g": 0.270000010728836,
-					"pos": 0.45,
-					"r": 0.620000004768372
+					"g": 0.449999988079071,
+					"pos": 0.5,
+					"r": 0.860000014305115
 				},
 				{
 					"a": 1.0,
-					"b": 0.239999994635582,
-					"g": 0.419999986886978,
-					"pos": 0.83,
-					"r": 0.819999992847443
+					"b": 0.319999992847443,
+					"g": 0.720000028610229,
+					"pos": 1.0,
+					"r": 0.959999978542328
 				}
 			],
 			"type": "Gradient"
 		},
-		"g_paint": 20.0,
-		"g_scale": 6.0,
-		"g_softness": 1.2,
-		"h_fibre": 0.5,
-		"h_fine": 0.0,
-		"h_soft": 0.0,
-		"h_wobble": 0.06,
-		"l_bevel": 0.06,
-		"l_columns": 4.0,
-		"l_mortar": 0.02,
-		"l_offset": 0.5,
-		"l_round": 0.02,
-		"l_rows": 8.0,
-		"l_shade": 0.63,
-		"m_angle": 135.0,
-		"m_crev_g": 0.25,
-		"m_crev_w": 2.0,
-		"m_edge_soft": 0.31,
-		"m_edge_thr": 0.93,
-		"m_gap_thr": 0.08,
-		"r_rough": 0.8,
-		"sec_colour": 0,
-		"sec_grit": 0,
-		"sec_height": 0,
-		"sec_layout": 0,
-		"sec_rough": 0,
-		"sec_shade": 0
+		"group_3__hue_str": 0.5,
+		"group_3__outline_col": {
+			"a": 1.0,
+			"b": 0.0599999986588955,
+			"g": 0.100000001490116,
+			"r": 0.219999998807907,
+			"type": "Color"
+		},
+		"group_3__outline_str": 0.23,
+		"group_3__plank_var": 0.45,
+		"group_3__wood_ramp": {
+			"interpolation": 1,
+			"points": [
+				{
+					"a": 1.0,
+					"b": 0.0799999982118607,
+					"g": 0.140000000596046,
+					"pos": 0.0,
+					"r": 0.300000011920929
+				},
+				{
+					"a": 1.0,
+					"b": 0.170000001788139,
+					"g": 0.379999995231628,
+					"pos": 0.45,
+					"r": 0.720000028610229
+				},
+				{
+					"a": 1.0,
+					"b": 0.300000011920929,
+					"g": 0.620000004768372,
+					"pos": 0.83,
+					"r": 0.949999988079071
+				}
+			],
+			"type": "Gradient"
+		},
+		"group_4__rough": 0.8,
+		"sec_fibres": 0,
+		"sec_group_0": 0,
+		"sec_group_1": 0,
+		"sec_group_2": 0,
+		"sec_group_3": 0,
+		"sec_group_4": 0
 	},
 	"scroll_offset": {
 		"x": 0,
 		"y": 0
 	},
 	"seed_int": 0,
-	"shortdesc": "Clay Brick Layer",
+	"shortdesc": "Plank Layer",
 	"type": "graph"
 }

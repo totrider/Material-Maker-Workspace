@@ -53,10 +53,34 @@
 			"from_port": 3,
 			"to": "gen_outputs",
 			"to_port": 3
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 4,
+			"to": "export",
+			"to_port": 4
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 5,
+			"to": "export",
+			"to_port": 5
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 4,
+			"to": "gen_outputs",
+			"to_port": 4
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 5,
+			"to": "gen_outputs",
+			"to_port": 5
 		}
 	],
 	"label": "Surface Finish",
-	"longdesc": "The end of every material: makes the normal map from the finished height (with optional smoothing across all layers) and writes the export files (Color, NormalGL, Roughness, and Opacity when connected). Inputs are Height, Colour, Roughness, Opacity, the outputs of a layer or of Lay Over. Outputs are Colour, Normal, Roughness, Opacity, ready for the Material node (Albedo, Normal, Roughness). More export maps (metallic, emission, ambient occlusion) can be added here later.",
+	"longdesc": "The end of every material: makes the normal map from the finished height (with optional smoothing across all layers) and writes the export files (Color, NormalGL, Roughness, and Opacity when connected). Inputs are Height, Colour, Roughness, Opacity (the outputs of a layer or of Lay Over) and optionally Metallic and Emission. Outputs are Colour, Normal, Roughness, Opacity, Metallic, Emission, ready for the Material node. Further export maps (ambient occlusion and so on) can be added here later.",
 	"name": "surface_finish_v1",
 	"node_position": {
 		"x": 0,
@@ -94,6 +118,18 @@
 					"name": "port3",
 					"shortdesc": "Opacity",
 					"type": "f"
+				},
+				{
+					"longdesc": "Metallic map (0 = not metal); leave unconnected if the surface has none",
+					"name": "port4",
+					"shortdesc": "Metallic",
+					"type": "f"
+				},
+				{
+					"longdesc": "Emission colour; leave unconnected if the surface has none",
+					"name": "port5",
+					"shortdesc": "Emission",
+					"type": "rgb"
 				}
 			],
 			"seed_int": 0,
@@ -130,6 +166,18 @@
 					"name": "out3",
 					"shortdesc": "Opacity",
 					"type": "f"
+				},
+				{
+					"longdesc": "Metallic, unchanged",
+					"name": "out4",
+					"shortdesc": "Metallic",
+					"type": "f"
+				},
+				{
+					"longdesc": "Emission, unchanged",
+					"name": "out5",
+					"shortdesc": "Emission",
+					"type": "rgb"
 				}
 			],
 			"seed_int": 0,

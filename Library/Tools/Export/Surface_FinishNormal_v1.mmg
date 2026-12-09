@@ -1,0 +1,486 @@
+{
+	"connections": [
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "export",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "export",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 3,
+			"to": "export",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 2,
+			"to": "export",
+			"to_port": 3
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 4,
+			"to": "export",
+			"to_port": 4
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 5,
+			"to": "export",
+			"to_port": 5
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "gen_outputs",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 2,
+			"to": "gen_outputs",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 3,
+			"to": "gen_outputs",
+			"to_port": 3
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 4,
+			"to": "gen_outputs",
+			"to_port": 4
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 5,
+			"to": "gen_outputs",
+			"to_port": 5
+		}
+	],
+	"label": "Surface Finish Normal",
+	"longdesc": "The end of a material that makes its own normal map (glass, for example): writes the export files (Color, NormalGL, Roughness, Opacity, and Metallic or Emission when connected) and passes everything on to the Material node. Like Surface Finish, but the normal comes in as a map instead of being made from a height.",
+	"name": "surface_finish_normal_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -300,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Finished colour",
+					"name": "port0",
+					"shortdesc": "Colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Transparency map: white where the surface is opaque",
+					"name": "port1",
+					"shortdesc": "Opacity",
+					"type": "f"
+				},
+				{
+					"longdesc": "Roughness",
+					"name": "port2",
+					"shortdesc": "Roughness",
+					"type": "f"
+				},
+				{
+					"longdesc": "Normal map (the surface makes its own normal, there is no height to derive it from)",
+					"name": "port3",
+					"shortdesc": "Normal",
+					"type": "rgb"
+				},
+				{
+					"longdesc": "Metallic map; leave unconnected if none",
+					"name": "port4",
+					"shortdesc": "Metallic",
+					"type": "f"
+				},
+				{
+					"longdesc": "Emission colour; leave unconnected if none",
+					"name": "port5",
+					"shortdesc": "Emission",
+					"type": "rgb"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 900,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "Colour, unchanged",
+					"name": "out0",
+					"shortdesc": "Colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Opacity, unchanged",
+					"name": "out1",
+					"shortdesc": "Opacity",
+					"type": "f"
+				},
+				{
+					"longdesc": "Roughness, unchanged",
+					"name": "out2",
+					"shortdesc": "Roughness",
+					"type": "f"
+				},
+				{
+					"longdesc": "Normal, unchanged",
+					"name": "out3",
+					"shortdesc": "Normal",
+					"type": "rgb"
+				},
+				{
+					"longdesc": "Metallic, unchanged",
+					"name": "out4",
+					"shortdesc": "Metallic",
+					"type": "f"
+				},
+				{
+					"longdesc": "Emission, unchanged",
+					"name": "out5",
+					"shortdesc": "Emission",
+					"type": "rgb"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 300,
+				"y": -300
+			},
+			"parameters": {
+				"sec_export": 0,
+				"size": 9
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"column": true,
+					"label": "Export",
+					"name": "sec_export",
+					"type": "section"
+				},
+				{
+					"label": "Size",
+					"linked_widgets": [
+						{
+							"node": "export",
+							"widget": "size"
+						}
+					],
+					"longdesc": "Size of the exported files",
+					"name": "size",
+					"shortdesc": "Size",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "export_color",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "export_opacity",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 2,
+					"to": "normal_to_opengl",
+					"to_port": 0
+				},
+				{
+					"from": "normal_to_opengl",
+					"from_port": 0,
+					"to": "export_normal",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 3,
+					"to": "export_roughness",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 4,
+					"to": "export_metallic",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 5,
+					"to": "export_emission",
+					"to_port": 0
+				}
+			],
+			"label": "Export Standard",
+			"longdesc": "Export_Standard_v1. One PNG per connected input, unconnected write nothing: _Color (opaque), _Opacity (its own map, only when connected; mm_bake_opacity can optionally fold it into Color's alpha), _NormalGL (OpenGL Y+), _Roughness, _Metallic, _Emission. Named after the saved project. File > Export with any target.",
+			"name": "export",
+			"node_position": {
+				"x": 500,
+				"y": 0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Colour (albedo)",
+							"name": "port0",
+							"shortdesc": "colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Optional opacity, exported as its own _Opacity map",
+							"name": "port1",
+							"shortdesc": "opacity",
+							"type": "f"
+						},
+						{
+							"longdesc": "Normal map straight from the Normal map node",
+							"name": "port2",
+							"shortdesc": "normal",
+							"type": "rgb"
+						},
+						{
+							"longdesc": "Roughness",
+							"name": "port3",
+							"shortdesc": "roughness",
+							"type": "f"
+						},
+						{
+							"longdesc": "Optional metallic",
+							"name": "port4",
+							"shortdesc": "metallic",
+							"type": "f"
+						},
+						{
+							"longdesc": "Optional emission",
+							"name": "port5",
+							"shortdesc": "emission",
+							"type": "rgb"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 520,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"size": 9
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Size",
+							"linked_widgets": [
+								{
+									"node": "export_color",
+									"widget": "size"
+								},
+								{
+									"node": "export_opacity",
+									"widget": "size"
+								},
+								{
+									"node": "export_normal",
+									"widget": "size"
+								},
+								{
+									"node": "export_roughness",
+									"widget": "size"
+								},
+								{
+									"node": "export_metallic",
+									"widget": "size"
+								},
+								{
+									"node": "export_emission",
+									"widget": "size"
+								}
+							],
+							"longdesc": "Size of every exported map (512x512 by default)",
+							"name": "size",
+							"shortdesc": "Size",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "export_color",
+					"node_position": {
+						"x": 0,
+						"y": -375.0
+					},
+					"parameters": {
+						"format": 0,
+						"size": 9,
+						"suffix": "$project_Color"
+					},
+					"type": "export"
+				},
+				{
+					"name": "export_opacity",
+					"node_position": {
+						"x": 0,
+						"y": -225.0
+					},
+					"parameters": {
+						"format": 0,
+						"size": 9,
+						"suffix": "$project_Opacity"
+					},
+					"type": "export"
+				},
+				{
+					"name": "normal_to_opengl",
+					"node_position": {
+						"x": 0,
+						"y": -75.0
+					},
+					"parameters": {
+						"op": 0
+					},
+					"type": "normal_map_convert"
+				},
+				{
+					"name": "export_normal",
+					"node_position": {
+						"x": 260,
+						"y": 0.0
+					},
+					"parameters": {
+						"format": 0,
+						"size": 9,
+						"suffix": "$project_NormalGL"
+					},
+					"type": "export"
+				},
+				{
+					"name": "export_roughness",
+					"node_position": {
+						"x": 0,
+						"y": 75.0
+					},
+					"parameters": {
+						"format": 0,
+						"size": 9,
+						"suffix": "$project_Roughness"
+					},
+					"type": "export"
+				},
+				{
+					"name": "export_metallic",
+					"node_position": {
+						"x": 0,
+						"y": 225.0
+					},
+					"parameters": {
+						"format": 0,
+						"size": 9,
+						"suffix": "$project_Metallic"
+					},
+					"type": "export"
+				},
+				{
+					"name": "export_emission",
+					"node_position": {
+						"x": 0,
+						"y": 375.0
+					},
+					"parameters": {
+						"format": 0,
+						"size": 9,
+						"suffix": "$project_Emission"
+					},
+					"type": "export"
+				}
+			],
+			"parameters": {
+				"size": 9
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Export Standard",
+			"type": "graph"
+		}
+	],
+	"parameters": {
+		"sec_export": 0,
+		"size": 9
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Surface Finish Normal",
+	"type": "graph"
+}
