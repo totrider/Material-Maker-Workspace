@@ -104,7 +104,7 @@
 		}
 	],
 	"label": "Lay Over",
-	"longdesc": "Lays one finished material on top of another by its opacity, for things that sit on a surface (vines on a wall, cables, roots). Each material is height + colour + roughness; the top one also brings its opacity. Out come the blended height (make the normal map from it, so the top material stands on the base's relief), colour and roughness. Everything specific to either material (tints, highlights, grain) must be done before this part, so it cannot affect the other one. The top material bridges the base's gaps up to Seat level and can cast a soft contact shadow on the base. Optional Top smoothing softens the top material's relief only.",
+	"longdesc": "Lays one finished material on top of another by its opacity, for things that sit on a surface (vines on a wall, cables, roots). Each material is height + colour + roughness; the top one also brings its opacity. Out come the blended height (make the normal map from it, so the top material stands on the base's relief), colour and roughness. Everything specific to either material (tints, highlights, grain) must be done before this part, so it cannot affect the other one. The top material bridges the base's gaps up to Seat level and can cast a soft contact shadow on the base (with an optional colour and sideways offset, for a lit-from-one-side look). Optional Top smoothing softens the top material's relief only.",
 	"name": "blend_layover_v1",
 	"node_position": {
 		"x": 0,
@@ -208,6 +208,15 @@
 				"sec_layer": 0,
 				"sec_tsmooth": 0,
 				"shadow": 0.5,
+				"shadowc": {
+					"a": 1.0,
+					"b": 0.0,
+					"g": 0.0,
+					"r": 0.0,
+					"type": "Color"
+				},
+				"shx": 0.0,
+				"shy": 0.0,
 				"spread": 6.0,
 				"tsmooth": 0.5,
 				"tsmooth_on": false
@@ -271,6 +280,45 @@
 					"longdesc": "Darkening of the base right around the top material (0 = off)",
 					"name": "shadow",
 					"shortdesc": "Contact shadow",
+					"type": "linked_control"
+				},
+				{
+					"label": "Shadow colour",
+					"linked_widgets": [
+						{
+							"node": "lay",
+							"widget": "shadowc"
+						}
+					],
+					"longdesc": "Colour the base turns toward inside the contact shadow (black = plain darkening, a dark green or brown tints it)",
+					"name": "shadowc",
+					"shortdesc": "Shadow colour",
+					"type": "linked_control"
+				},
+				{
+					"label": "Shadow offset X",
+					"linked_widgets": [
+						{
+							"node": "lay",
+							"widget": "shx"
+						}
+					],
+					"longdesc": "Moves the contact shadow sideways as if lit from one side (0 = centred on the top material; fraction of the texture width)",
+					"name": "shx",
+					"shortdesc": "Shadow offset X",
+					"type": "linked_control"
+				},
+				{
+					"label": "Shadow offset Y",
+					"linked_widgets": [
+						{
+							"node": "lay",
+							"widget": "shy"
+						}
+					],
+					"longdesc": "Moves the contact shadow up or down as if lit from one side (0 = centred on the top material; fraction of the texture height)",
+					"name": "shy",
+					"shortdesc": "Shadow offset Y",
 					"type": "linked_control"
 				},
 				{
@@ -359,11 +407,25 @@
 				"bridge": 1.0,
 				"lift": 1.0,
 				"seat": 0.9,
-				"shadow": 0.5
+				"sec_layer": 0,
+				"sec_tsmooth": 0,
+				"shadow": 0.5,
+				"shadowc": {
+					"a": 1.0,
+					"b": 0.0,
+					"g": 0.0,
+					"r": 0.0,
+					"type": "Color"
+				},
+				"shx": 0.0,
+				"shy": 0.0,
+				"spread": 6.0,
+				"tsmooth": 0.5,
+				"tsmooth_on": false
 			},
 			"seed_int": 0,
 			"shader_model": {
-				"code": "float $(name_uv)_o = clamp($to($uv), 0.0, 1.0);\nfloat $(name_uv)_hb = $hb($uv);\nfloat $(name_uv)_sh = clamp($bl($uv) * 1.6, 0.0, 1.0) * (1.0 - $(name_uv)_o);",
+				"code": "float $(name_uv)_o = clamp($to($uv), 0.0, 1.0);\nfloat $(name_uv)_hb = $hb($uv);\nfloat $(name_uv)_sh = clamp($bl($uv - vec2($shx, $shy)) * 1.6, 0.0, 1.0) * (1.0 - $(name_uv)_o);",
 				"global": "",
 				"inputs": [
 					{
@@ -443,7 +505,7 @@
 					},
 					{
 						"longdesc": "Blended colour",
-						"rgba": "vec4(mix($cb($uv).rgb * (1.0 - 0.6 * $shadow * $(name_uv)_sh), $ct($uv).rgb, $(name_uv)_o), 1.0)",
+						"rgba": "vec4(mix(mix($cb($uv).rgb, $shadowc.rgb, 0.6 * $shadow * $(name_uv)_sh), $ct($uv).rgb, $(name_uv)_o), 1.0)",
 						"shortdesc": "Colour",
 						"type": "rgba"
 					},
@@ -502,6 +564,44 @@
 						"shortdesc": "Contact shadow",
 						"step": 0.01,
 						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": {
+							"a": 1.0,
+							"b": 0.0,
+							"g": 0.0,
+							"r": 0.0
+						},
+						"label": "Shadow colour",
+						"longdesc": "Colour the base turns toward inside the contact shadow (black = plain darkening, a dark green or brown tints it)",
+						"name": "shadowc",
+						"shortdesc": "Shadow colour",
+						"type": "color"
+					},
+					{
+						"control": "None",
+						"default": 0.0,
+						"label": "Shadow offset X",
+						"longdesc": "Moves the contact shadow sideways as if lit from one side (0 = centred on the top material; fraction of the texture width)",
+						"max": 0.1,
+						"min": -0.1,
+						"name": "shx",
+						"shortdesc": "Shadow offset X",
+						"step": 0.001,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.0,
+						"label": "Shadow offset Y",
+						"longdesc": "Moves the contact shadow up or down as if lit from one side (0 = centred on the top material; fraction of the texture height)",
+						"max": 0.1,
+						"min": -0.1,
+						"name": "shy",
+						"shortdesc": "Shadow offset Y",
+						"step": 0.001,
+						"type": "float"
 					}
 				],
 				"shortdesc": "Lay Over"
@@ -557,6 +657,15 @@
 		"sec_layer": 0,
 		"sec_tsmooth": 0,
 		"shadow": 0.5,
+		"shadowc": {
+			"a": 1.0,
+			"b": 0.0,
+			"g": 0.0,
+			"r": 0.0,
+			"type": "Color"
+		},
+		"shx": 0.0,
+		"shy": 0.0,
 		"spread": 6.0,
 		"tsmooth": 0.5,
 		"tsmooth_on": false
