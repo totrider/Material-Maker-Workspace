@@ -55,6 +55,18 @@
 			"to_port": 8
 		},
 		{
+			"from": "gen_inputs",
+			"from_port": 9,
+			"to": "stamper",
+			"to_port": 9
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 10,
+			"to": "stamper",
+			"to_port": 10
+		},
+		{
 			"from": "stamper",
 			"from_port": 0,
 			"to": "gen_outputs",
@@ -146,6 +158,18 @@
 				{
 					"longdesc": "",
 					"name": "port8",
+					"shortdesc": "Placement 5th",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "",
+					"name": "port9",
+					"shortdesc": "Placement 6th",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "",
+					"name": "port10",
 					"shortdesc": "Placement shadow",
 					"type": "rgba"
 				}
@@ -249,7 +273,7 @@
 			},
 			"seed_int": 0,
 			"shader_model": {
-				"code": "\nvec4 $(name_uv)_S = $ps($uv);\nfloat $(name_uv)_cs = $(name_uv)_S.z > 0.5 ? clamp($lfo($ps($uv).xy), 0.0, 1.0) : 0.0;\nvec3 $(name_uv)_col = vec3(0.0); float $(name_uv)_h = 0.0; float $(name_uv)_r = 0.5; float $(name_uv)_o = 0.0;\n{\n\tvec4 P = $pd($uv);\n\tfloat c = P.z > 0.5 ? clamp($lfo($pd($uv).xy), 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pd($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pd($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pd($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pc($uv);\n\tfloat c = P.z > 0.5 ? clamp($lfo($pc($uv).xy), 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pc($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pc($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pc($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pb($uv);\n\tfloat c = P.z > 0.5 ? clamp($lfo($pb($uv).xy), 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pb($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pb($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pb($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pa($uv);\n\tfloat c = P.z > 0.5 ? clamp($lfo($pa($uv).xy), 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pa($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pa($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pa($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n",
+				"code": "\nvec4 $(name_uv)_S = $ps($uv);\nfloat $(name_uv)_cs = $(name_uv)_S.z > 0.5 ? clamp($lfo($ps($uv).xy), 0.0, 1.0) : 0.0;\nvec3 $(name_uv)_col = vec3(0.0); float $(name_uv)_h = 0.0; float $(name_uv)_r = 0.5; float $(name_uv)_o = 0.0;\n{\n\tvec4 P = $pf($uv);\n\tfloat c = P.z > 0.5 ? clamp($lfo($pf($uv).xy), 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pf($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pf($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pf($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pe($uv);\n\tfloat c = P.z > 0.5 ? clamp($lfo($pe($uv).xy), 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pe($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pe($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pe($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pd($uv);\n\tfloat c = P.z > 0.5 ? clamp($lfo($pd($uv).xy), 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pd($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pd($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pd($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pc($uv);\n\tfloat c = P.z > 0.5 ? clamp($lfo($pc($uv).xy), 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pc($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pc($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pc($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pb($uv);\n\tfloat c = P.z > 0.5 ? clamp($lfo($pb($uv).xy), 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pb($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pb($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pb($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pa($uv);\n\tfloat c = P.z > 0.5 ? clamp($lfo($pa($uv).xy), 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pa($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pa($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pa($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n",
 				"global": "",
 				"inputs": [
 					{
@@ -314,6 +338,22 @@
 						"longdesc": "Placement 4th",
 						"name": "pd",
 						"shortdesc": "Placement 4th",
+						"type": "rgba"
+					},
+					{
+						"default": "vec4(0.0)",
+						"label": "Placement 5th",
+						"longdesc": "Placement 5th",
+						"name": "pe",
+						"shortdesc": "Placement 5th",
+						"type": "rgba"
+					},
+					{
+						"default": "vec4(0.0)",
+						"label": "Placement 6th",
+						"longdesc": "Placement 6th",
+						"name": "pf",
+						"shortdesc": "Placement 6th",
 						"type": "rgba"
 					},
 					{
