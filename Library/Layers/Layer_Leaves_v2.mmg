@@ -270,7 +270,6 @@
 				"lbr": 0.6,
 				"lcon": 0.6,
 				"ldens": 0.7,
-				"ldir": 0.0,
 				"ledge": 0.7,
 				"lfollow": 0.35,
 				"lift": 0.5,
@@ -278,13 +277,8 @@
 				"lorder": 1.0,
 				"lreg": 0.9,
 				"lseed": 0.0,
-				"lshang": 45.0,
-				"lshlen": 0.12,
-				"lsize": 0.12,
-				"lspread": 40.0,
 				"lstart": 0.12,
 				"ltop": 0.6,
-				"lvar": 0.25,
 				"lwidth": 0.3,
 				"lyoung": 0.6,
 				"mamp": 0.5,
@@ -410,6 +404,10 @@
 						{
 							"node": "leaves",
 							"widget": "szvar"
+						},
+						{
+							"node": "vsettings",
+							"widget": "lvar"
 						}
 					],
 					"longdesc": "How much leaf sizes differ",
@@ -563,6 +561,10 @@
 						{
 							"node": "leaves",
 							"widget": "ang"
+						},
+						{
+							"node": "vsettings",
+							"widget": "ldir"
 						}
 					],
 					"longdesc": "Direction the leaf tips point (only matters when Direction spread is below 1)",
@@ -576,6 +578,10 @@
 						{
 							"node": "leaves",
 							"widget": "spr"
+						},
+						{
+							"node": "vsettings",
+							"widget": "lspread"
 						}
 					],
 					"longdesc": "1 = leaves point every which way (litter), 0 = all point the same way (hanging leaves)",
@@ -730,6 +736,10 @@
 						{
 							"node": "leaves",
 							"widget": "s0"
+						},
+						{
+							"node": "vsettings",
+							"widget": "lsize"
 						}
 					],
 					"longdesc": "Leaf length as a share of the texture width (independent of Count)",
@@ -1204,6 +1214,10 @@
 						{
 							"node": "leaves",
 							"widget": "shang"
+						},
+						{
+							"node": "vsettings",
+							"widget": "lshang"
 						}
 					],
 					"longdesc": "Direction the shadows are thrown (the light comes from the opposite side)",
@@ -1217,6 +1231,10 @@
 						{
 							"node": "leaves",
 							"widget": "shlen"
+						},
+						{
+							"node": "vsettings",
+							"widget": "lshlen"
 						}
 					],
 					"longdesc": "How far upper leaves throw their shadow on the ones below",
@@ -1401,32 +1419,6 @@
 					"type": "linked_control"
 				},
 				{
-					"label": "Leaf length",
-					"linked_widgets": [
-						{
-							"node": "vsettings",
-							"widget": "lsize"
-						}
-					],
-					"longdesc": "Leaf length as a share of the texture height for an old-growth leaf; young ones are smaller. Above 0.15 the sheet gets magnified and blurs.",
-					"name": "lsize",
-					"shortdesc": "Leaf length",
-					"type": "linked_control"
-				},
-				{
-					"label": "Size variation",
-					"linked_widgets": [
-						{
-							"node": "vsettings",
-							"widget": "lvar"
-						}
-					],
-					"longdesc": "How much leaf sizes differ",
-					"name": "lvar",
-					"shortdesc": "Size variation",
-					"type": "linked_control"
-				},
-				{
 					"label": "Starts at",
 					"linked_widgets": [
 						{
@@ -1450,32 +1442,6 @@
 					"longdesc": "0 = leaves on the main vines too, 1 = only on offshoots and finer stems",
 					"name": "llvl",
 					"shortdesc": "First level with leaves",
-					"type": "linked_control"
-				},
-				{
-					"label": "Leaf direction",
-					"linked_widgets": [
-						{
-							"node": "vsettings",
-							"widget": "ldir"
-						}
-					],
-					"longdesc": "The direction leaves point, in degrees (0 = straight down, like scales). Independent of which way the stem grows.",
-					"name": "ldir",
-					"shortdesc": "Leaf direction",
-					"type": "linked_control"
-				},
-				{
-					"label": "Direction spread",
-					"linked_widgets": [
-						{
-							"node": "vsettings",
-							"widget": "lspread"
-						}
-					],
-					"longdesc": "How far each leaf's direction varies at random (degrees either side)",
-					"name": "lspread",
-					"shortdesc": "Direction spread",
 					"type": "linked_control"
 				},
 				{
@@ -1580,32 +1546,6 @@
 					"longdesc": "Leaves on thicker stems are bigger",
 					"name": "lwidth",
 					"shortdesc": "Bigger on thick stems",
-					"type": "linked_control"
-				},
-				{
-					"label": "Shadow direction",
-					"linked_widgets": [
-						{
-							"node": "vsettings",
-							"widget": "lshang"
-						}
-					],
-					"longdesc": "Direction the leaf shadows fall",
-					"name": "lshang",
-					"shortdesc": "Shadow direction",
-					"type": "linked_control"
-				},
-				{
-					"label": "Shadow length",
-					"linked_widgets": [
-						{
-							"node": "vsettings",
-							"widget": "lshlen"
-						}
-					],
-					"longdesc": "How far leaf shadows fall onto the leaves below",
-					"name": "lshlen",
-					"shortdesc": "Shadow length",
 					"type": "linked_control"
 				}
 			]
@@ -2806,11 +2746,11 @@
 				"lseed": 0.0,
 				"lshang": 45.0,
 				"lshlen": 0.12,
-				"lsize": 0.12,
-				"lspread": 40.0,
+				"lsize": 0.2,
+				"lspread": 1.0,
 				"lstart": 0.12,
 				"ltop": 0.6,
-				"lvar": 0.25,
+				"lvar": 0.35,
 				"lwidth": 0.3,
 				"lyoung": 0.6,
 				"sheet": 0.0
@@ -2826,13 +2766,13 @@
 				"outputs": [
 					{
 						"longdesc": "Leaf settings for a Vine Layer (connect all four)",
-						"rgba": "vec4($sheet, $ldens, $lsize, $lvar)",
+						"rgba": "vec4($sheet, $ldens, $lsize, $lvar * 0.6)",
 						"shortdesc": "Vine settings 1",
 						"type": "rgba"
 					},
 					{
 						"longdesc": "Leaf settings for a Vine Layer",
-						"rgba": "vec4($lstart, $llvl, $ldir, $lspread)",
+						"rgba": "vec4($lstart, $llvl, $ldir, $lspread * 180.0)",
 						"shortdesc": "Vine settings 2",
 						"type": "rgba"
 					},
@@ -3200,7 +3140,6 @@
 		"lbr": 0.6,
 		"lcon": 0.6,
 		"ldens": 0.7,
-		"ldir": 0.0,
 		"ledge": 0.7,
 		"lfollow": 0.35,
 		"lift": 0.5,
@@ -3208,13 +3147,8 @@
 		"lorder": 1.0,
 		"lreg": 0.9,
 		"lseed": 0.0,
-		"lshang": 45.0,
-		"lshlen": 0.12,
-		"lsize": 0.12,
-		"lspread": 40.0,
 		"lstart": 0.12,
 		"ltop": 0.6,
-		"lvar": 0.25,
 		"lwidth": 0.3,
 		"lyoung": 0.6,
 		"mamp": 0.5,
