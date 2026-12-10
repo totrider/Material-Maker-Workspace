@@ -23,6 +23,30 @@
 			"from_port": 3,
 			"to": "gen_outputs",
 			"to_port": 3
+		},
+		{
+			"from": "leaves",
+			"from_port": 4,
+			"to": "gen_outputs",
+			"to_port": 4
+		},
+		{
+			"from": "leaves",
+			"from_port": 5,
+			"to": "gen_outputs",
+			"to_port": 5
+		},
+		{
+			"from": "leaves",
+			"from_port": 6,
+			"to": "gen_outputs",
+			"to_port": 6
+		},
+		{
+			"from": "leaves",
+			"from_port": 7,
+			"to": "gen_outputs",
+			"to_port": 7
 		}
 	],
 	"label": "Leaves Layer v2",
@@ -75,6 +99,30 @@
 					"name": "out3",
 					"shortdesc": "Opacity",
 					"type": "f"
+				},
+				{
+					"longdesc": "Leaf settings for a Vine Layer: connect all four to its inputs (needs Leaf sheet on)",
+					"name": "out4",
+					"shortdesc": "Vine settings 1",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Leaf settings for a Vine Layer: connect all four to its inputs (needs Leaf sheet on)",
+					"name": "out5",
+					"shortdesc": "Vine settings 2",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Leaf settings for a Vine Layer: connect all four to its inputs (needs Leaf sheet on)",
+					"name": "out6",
+					"shortdesc": "Vine settings 3",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Leaf settings for a Vine Layer: connect all four to its inputs (needs Leaf sheet on)",
+					"name": "out7",
+					"shortdesc": "Vine settings 4",
+					"type": "rgba"
 				}
 			],
 			"seed_int": 0,
@@ -184,8 +232,21 @@
 				"jit": 0.9,
 				"lbr": 0.6,
 				"lcon": 0.6,
+				"ldens": 0.7,
+				"ldir": 0.0,
 				"ledge": 0.7,
+				"lfollow": 0.35,
 				"lift": 0.5,
+				"llvl": 0.0,
+				"lorder": 1.0,
+				"lshang": 45.0,
+				"lshlen": 0.12,
+				"lsize": 0.12,
+				"lspread": 40.0,
+				"lstart": 0.12,
+				"lvar": 0.25,
+				"lwidth": 0.3,
+				"lyoung": 0.6,
 				"mamp": 0.5,
 				"margin": 0.0,
 				"mcnt": 12.0,
@@ -213,6 +274,8 @@
 				"sec_colour": 0,
 				"sec_front_layer": 0,
 				"sec_leaf_shape": 0,
+				"sec_leaf_sheet_(for_vines)": 0,
+				"sec_leaves_on_vines": 0,
 				"sec_light_and_shadow": 0,
 				"sec_middle_layer": 0,
 				"sec_painterly": 0,
@@ -520,6 +583,38 @@
 					"type": "linked_control"
 				},
 				{
+					"label": "Fill gaps",
+					"linked_widgets": [
+						{
+							"node": "leaves",
+							"widget": "fill"
+						}
+					],
+					"longdesc": "Fills any bare spot with a dark under-layer so the result has no holes (opacity 1 everywhere). Off = leaves only, gaps are transparent.",
+					"name": "fill",
+					"shortdesc": "Fill gaps",
+					"type": "linked_control"
+				},
+				{
+					"column": true,
+					"label": "Leaf sheet (for vines)",
+					"name": "sec_leaf_sheet_(for_vines)",
+					"type": "section"
+				},
+				{
+					"label": "Leaf sheet (for vines)",
+					"linked_widgets": [
+						{
+							"node": "leaves",
+							"widget": "sheet"
+						}
+					],
+					"longdesc": "Makes a fixed sheet of 4 x 4 single, upright, non-overlapping leaves: four variants across and four growth stages from young (top row) to old (bottom row) for a vine layer to stamp along its stems (connect this layer to the vine layer's leaf inputs). Size, size variation, count, scatter, direction and fill settings are ignored; the stalk is forced on.",
+					"name": "sheet",
+					"shortdesc": "Leaf sheet (for vines)",
+					"type": "linked_control"
+				},
+				{
 					"label": "Young leaf edges softer",
 					"linked_widgets": [
 						{
@@ -546,29 +641,177 @@
 					"type": "linked_control"
 				},
 				{
-					"label": "Leaf sheet (for vines)",
+					"label": "Leaves on vines",
+					"name": "sec_leaves_on_vines",
+					"type": "section"
+				},
+				{
+					"label": "Leaves per stem",
 					"linked_widgets": [
 						{
 							"node": "leaves",
-							"widget": "sheet"
+							"widget": "ldens"
 						}
 					],
-					"longdesc": "Makes a fixed sheet of 4 x 4 single, upright, non-overlapping leaves: four variants across and four growth stages from young (top row) to old (bottom row) for a vine layer to stamp along its stems (connect this layer to the vine layer's leaf inputs). Size, size variation, count, scatter, direction and fill settings are ignored; the stalk is forced on.",
-					"name": "sheet",
-					"shortdesc": "Leaf sheet (for vines)",
+					"longdesc": "How many leaves along a stem: leaves per 0.1 of stem length",
+					"name": "ldens",
+					"shortdesc": "Leaves per stem",
 					"type": "linked_control"
 				},
 				{
-					"label": "Fill gaps",
+					"label": "Leaf length",
 					"linked_widgets": [
 						{
 							"node": "leaves",
-							"widget": "fill"
+							"widget": "lsize"
 						}
 					],
-					"longdesc": "Fills any bare spot with a dark under-layer so the result has no holes (opacity 1 everywhere). Off = leaves only, gaps are transparent.",
-					"name": "fill",
-					"shortdesc": "Fill gaps",
+					"longdesc": "Leaf length as a share of the texture height for an old-growth leaf; young ones are smaller. Above 0.15 the sheet gets magnified and blurs.",
+					"name": "lsize",
+					"shortdesc": "Leaf length",
+					"type": "linked_control"
+				},
+				{
+					"label": "Size variation",
+					"linked_widgets": [
+						{
+							"node": "leaves",
+							"widget": "lvar"
+						}
+					],
+					"longdesc": "How much leaf sizes differ",
+					"name": "lvar",
+					"shortdesc": "Size variation",
+					"type": "linked_control"
+				},
+				{
+					"label": "Starts at",
+					"linked_widgets": [
+						{
+							"node": "leaves",
+							"widget": "lstart"
+						}
+					],
+					"longdesc": "How far along a stem the first leaf is (0 = at the root)",
+					"name": "lstart",
+					"shortdesc": "Starts at",
+					"type": "linked_control"
+				},
+				{
+					"label": "First level with leaves",
+					"linked_widgets": [
+						{
+							"node": "leaves",
+							"widget": "llvl"
+						}
+					],
+					"longdesc": "0 = leaves on the main vines too, 1 = only on offshoots and finer stems",
+					"name": "llvl",
+					"shortdesc": "First level with leaves",
+					"type": "linked_control"
+				},
+				{
+					"label": "Leaf direction",
+					"linked_widgets": [
+						{
+							"node": "leaves",
+							"widget": "ldir"
+						}
+					],
+					"longdesc": "The direction leaves point, in degrees (0 = straight down, like scales). Independent of which way the stem grows.",
+					"name": "ldir",
+					"shortdesc": "Leaf direction",
+					"type": "linked_control"
+				},
+				{
+					"label": "Direction spread",
+					"linked_widgets": [
+						{
+							"node": "leaves",
+							"widget": "lspread"
+						}
+					],
+					"longdesc": "How far each leaf's direction varies at random (degrees either side)",
+					"name": "lspread",
+					"shortdesc": "Direction spread",
+					"type": "linked_control"
+				},
+				{
+					"label": "Follow the stem",
+					"linked_widgets": [
+						{
+							"node": "leaves",
+							"widget": "lfollow"
+						}
+					],
+					"longdesc": "0 = every leaf points the Leaf direction, 1 = leaves point along the growth direction of their stem",
+					"name": "lfollow",
+					"shortdesc": "Follow the stem",
+					"type": "linked_control"
+				},
+				{
+					"label": "Older leaves on top",
+					"linked_widgets": [
+						{
+							"node": "leaves",
+							"widget": "lorder"
+						}
+					],
+					"longdesc": "Younger growth is covered by older leaves (1), or leaves stack at random (0)",
+					"name": "lorder",
+					"shortdesc": "Older leaves on top",
+					"type": "linked_control"
+				},
+				{
+					"label": "Young leaves smaller",
+					"linked_widgets": [
+						{
+							"node": "leaves",
+							"widget": "lyoung"
+						}
+					],
+					"longdesc": "Leaves on young growth (stem tips, thin offshoots) are smaller. Their brightness and edges follow the growth stage rows of the leaf sheet.",
+					"name": "lyoung",
+					"shortdesc": "Young leaves smaller",
+					"type": "linked_control"
+				},
+				{
+					"label": "Bigger on thick stems",
+					"linked_widgets": [
+						{
+							"node": "leaves",
+							"widget": "lwidth"
+						}
+					],
+					"longdesc": "Leaves on thicker stems are bigger",
+					"name": "lwidth",
+					"shortdesc": "Bigger on thick stems",
+					"type": "linked_control"
+				},
+				{
+					"label": "Shadow direction",
+					"linked_widgets": [
+						{
+							"node": "leaves",
+							"widget": "lshang"
+						}
+					],
+					"longdesc": "Direction the leaf shadows fall",
+					"name": "lshang",
+					"shortdesc": "Shadow direction",
+					"type": "linked_control"
+				},
+				{
+					"label": "Shadow length",
+					"linked_widgets": [
+						{
+							"node": "leaves",
+							"widget": "lshlen"
+						}
+					],
+					"longdesc": "How far leaf shadows fall onto the leaves below",
+					"name": "lshlen",
+					"shortdesc": "Shadow length",
 					"type": "linked_control"
 				},
 				{
@@ -1375,8 +1618,21 @@
 				"jit": 0.9,
 				"lbr": 0.6,
 				"lcon": 0.6,
+				"ldens": 0.7,
+				"ldir": 0.0,
 				"ledge": 0.7,
+				"lfollow": 0.35,
 				"lift": 0.5,
+				"llvl": 0.0,
+				"lorder": 1.0,
+				"lshang": 45.0,
+				"lshlen": 0.12,
+				"lsize": 0.12,
+				"lspread": 40.0,
+				"lstart": 0.12,
+				"lvar": 0.25,
+				"lwidth": 0.3,
+				"lyoung": 0.6,
 				"mamp": 0.5,
 				"margin": 0.0,
 				"mcnt": 12.0,
@@ -1451,6 +1707,30 @@
 						"longdesc": "Leaf coverage",
 						"shortdesc": "Opacity",
 						"type": "f"
+					},
+					{
+						"longdesc": "Leaf settings for a Vine Layer (connect all four)",
+						"rgba": "vec4($sheet ? 1.0 : 0.0, $ldens, $lsize, $lvar)",
+						"shortdesc": "Vine settings 1",
+						"type": "rgba"
+					},
+					{
+						"longdesc": "Leaf settings for a Vine Layer",
+						"rgba": "vec4($lstart, $llvl, $ldir, $lspread)",
+						"shortdesc": "Vine settings 2",
+						"type": "rgba"
+					},
+					{
+						"longdesc": "Leaf settings for a Vine Layer",
+						"rgba": "vec4($lfollow, $lorder, $lyoung, $lwidth)",
+						"shortdesc": "Vine settings 3",
+						"type": "rgba"
+					},
+					{
+						"longdesc": "Leaf settings for a Vine Layer",
+						"rgba": "vec4($lshang, $lshlen, 0.0, 0.0)",
+						"shortdesc": "Vine settings 4",
+						"type": "rgba"
 					}
 				],
 				"parameters": [
@@ -1760,6 +2040,22 @@
 						"type": "float"
 					},
 					{
+						"default": false,
+						"label": "Fill gaps",
+						"longdesc": "Fills any bare spot with a dark under-layer so the result has no holes (opacity 1 everywhere). Off = leaves only, gaps are transparent.",
+						"name": "fill",
+						"shortdesc": "Fill gaps",
+						"type": "boolean"
+					},
+					{
+						"default": false,
+						"label": "Leaf sheet (for vines)",
+						"longdesc": "Makes a fixed sheet of 4 x 4 single, upright, non-overlapping leaves: four variants across and four growth stages from young (top row) to old (bottom row) for a vine layer to stamp along its stems (connect this layer to the vine layer's leaf inputs). Size, size variation, count, scatter, direction and fill settings are ignored; the stalk is forced on.",
+						"name": "sheet",
+						"shortdesc": "Leaf sheet (for vines)",
+						"type": "boolean"
+					},
+					{
 						"control": "None",
 						"default": 0.7,
 						"label": "Young leaf edges softer",
@@ -1784,20 +2080,160 @@
 						"type": "float"
 					},
 					{
-						"default": false,
-						"label": "Leaf sheet (for vines)",
-						"longdesc": "Makes a fixed sheet of 4 x 4 single, upright, non-overlapping leaves: four variants across and four growth stages from young (top row) to old (bottom row) for a vine layer to stamp along its stems (connect this layer to the vine layer's leaf inputs). Size, size variation, count, scatter, direction and fill settings are ignored; the stalk is forced on.",
-						"name": "sheet",
-						"shortdesc": "Leaf sheet (for vines)",
-						"type": "boolean"
+						"control": "None",
+						"default": 0.7,
+						"label": "Leaves per stem",
+						"longdesc": "How many leaves along a stem: leaves per 0.1 of stem length",
+						"max": 2.0,
+						"min": 0.1,
+						"name": "ldens",
+						"shortdesc": "Leaves per stem",
+						"step": 0.01,
+						"type": "float"
 					},
 					{
-						"default": false,
-						"label": "Fill gaps",
-						"longdesc": "Fills any bare spot with a dark under-layer so the result has no holes (opacity 1 everywhere). Off = leaves only, gaps are transparent.",
-						"name": "fill",
-						"shortdesc": "Fill gaps",
-						"type": "boolean"
+						"control": "None",
+						"default": 0.12,
+						"label": "Leaf length",
+						"longdesc": "Leaf length as a share of the texture height for an old-growth leaf; young ones are smaller. Above 0.15 the sheet gets magnified and blurs.",
+						"max": 0.25,
+						"min": 0.03,
+						"name": "lsize",
+						"shortdesc": "Leaf length",
+						"step": 0.005,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.25,
+						"label": "Size variation",
+						"longdesc": "How much leaf sizes differ",
+						"max": 0.5,
+						"min": 0.0,
+						"name": "lvar",
+						"shortdesc": "Size variation",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.12,
+						"label": "Starts at",
+						"longdesc": "How far along a stem the first leaf is (0 = at the root)",
+						"max": 0.9,
+						"min": 0.0,
+						"name": "lstart",
+						"shortdesc": "Starts at",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.0,
+						"label": "First level with leaves",
+						"longdesc": "0 = leaves on the main vines too, 1 = only on offshoots and finer stems",
+						"max": 3.0,
+						"min": 0.0,
+						"name": "llvl",
+						"shortdesc": "First level with leaves",
+						"step": 1.0,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.0,
+						"label": "Leaf direction",
+						"longdesc": "The direction leaves point, in degrees (0 = straight down, like scales). Independent of which way the stem grows.",
+						"max": 180.0,
+						"min": -180.0,
+						"name": "ldir",
+						"shortdesc": "Leaf direction",
+						"step": 1.0,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 40.0,
+						"label": "Direction spread",
+						"longdesc": "How far each leaf's direction varies at random (degrees either side)",
+						"max": 180.0,
+						"min": 0.0,
+						"name": "lspread",
+						"shortdesc": "Direction spread",
+						"step": 1.0,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.35,
+						"label": "Follow the stem",
+						"longdesc": "0 = every leaf points the Leaf direction, 1 = leaves point along the growth direction of their stem",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "lfollow",
+						"shortdesc": "Follow the stem",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 1.0,
+						"label": "Older leaves on top",
+						"longdesc": "Younger growth is covered by older leaves (1), or leaves stack at random (0)",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "lorder",
+						"shortdesc": "Older leaves on top",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.6,
+						"label": "Young leaves smaller",
+						"longdesc": "Leaves on young growth (stem tips, thin offshoots) are smaller. Their brightness and edges follow the growth stage rows of the leaf sheet.",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "lyoung",
+						"shortdesc": "Young leaves smaller",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.3,
+						"label": "Bigger on thick stems",
+						"longdesc": "Leaves on thicker stems are bigger",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "lwidth",
+						"shortdesc": "Bigger on thick stems",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 45.0,
+						"label": "Shadow direction",
+						"longdesc": "Direction the leaf shadows fall",
+						"max": 360.0,
+						"min": 0.0,
+						"name": "lshang",
+						"shortdesc": "Shadow direction",
+						"step": 1.0,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.12,
+						"label": "Shadow length",
+						"longdesc": "How far leaf shadows fall onto the leaves below",
+						"max": 0.5,
+						"min": 0.0,
+						"name": "lshlen",
+						"shortdesc": "Shadow length",
+						"step": 0.01,
+						"type": "float"
 					},
 					{
 						"control": "None",
@@ -2533,8 +2969,21 @@
 		"jit": 0.9,
 		"lbr": 0.6,
 		"lcon": 0.6,
+		"ldens": 0.7,
+		"ldir": 0.0,
 		"ledge": 0.7,
+		"lfollow": 0.35,
 		"lift": 0.5,
+		"llvl": 0.0,
+		"lorder": 1.0,
+		"lshang": 45.0,
+		"lshlen": 0.12,
+		"lsize": 0.12,
+		"lspread": 40.0,
+		"lstart": 0.12,
+		"lvar": 0.25,
+		"lwidth": 0.3,
+		"lyoung": 0.6,
 		"mamp": 0.5,
 		"margin": 0.0,
 		"mcnt": 12.0,
@@ -2562,6 +3011,8 @@
 		"sec_colour": 0,
 		"sec_front_layer": 0,
 		"sec_leaf_shape": 0,
+		"sec_leaf_sheet_(for_vines)": 0,
+		"sec_leaves_on_vines": 0,
 		"sec_light_and_shadow": 0,
 		"sec_middle_layer": 0,
 		"sec_painterly": 0,
