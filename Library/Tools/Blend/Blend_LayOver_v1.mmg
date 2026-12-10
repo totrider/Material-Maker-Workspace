@@ -336,6 +336,7 @@
 			"parameters": {
 				"bridge": 1.0,
 				"enabled": true,
+				"front": 0.0,
 				"lift": 1.0,
 				"seat": 0.9,
 				"sec_layer": 0,
@@ -429,6 +430,19 @@
 					"longdesc": "How much the top material bridges the gaps of the base instead of following them (0 = follows every groove, 1 = fully bridged)",
 					"name": "bridge",
 					"shortdesc": "Bridging",
+					"type": "linked_control"
+				},
+				{
+					"label": "Layer in front",
+					"linked_widgets": [
+						{
+							"node": "lay",
+							"widget": "front"
+						}
+					],
+					"longdesc": "0 = the top material is built onto the base and carries its relief (vines on a wall). 1 = it is a separate object in front: where it covers, the base relief is ignored and only its own height counts (leaves hanging in front of vines).",
+					"name": "front",
+					"shortdesc": "Layer in front",
 					"type": "linked_control"
 				},
 				{
@@ -568,6 +582,7 @@
 			"parameters": {
 				"bridge": 1.0,
 				"enabled": true,
+				"front": 0.0,
 				"lift": 1.0,
 				"seat": 0.9,
 				"sec_layer": 0,
@@ -701,7 +716,7 @@
 				"name": "Lay Over",
 				"outputs": [
 					{
-						"f": "mix($(name_uv)_hb, max($(name_uv)_hb, $seat), $(name_uv)_o * $bridge) + $lift * $ht($uv) * $(name_uv)_o",
+						"f": "mix(mix($(name_uv)_hb, max($(name_uv)_hb, $seat), $(name_uv)_o * $bridge) + $lift * $ht($uv) * $(name_uv)_o, $seat + $lift * $ht($uv), $(name_uv)_o * $front)",
 						"longdesc": "Blended height: the base, with the top material standing on it",
 						"shortdesc": "Height",
 						"type": "f"
@@ -823,6 +838,18 @@
 						"shortdesc": "Shadow offset Y",
 						"step": 0.001,
 						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.0,
+						"label": "Layer in front",
+						"longdesc": "0 = the top material is built onto the base and carries its relief (vines on a wall). 1 = it is a separate object in front: where it covers, the base relief is ignored and only its own height counts (leaves hanging in front of vines).",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "front",
+						"shortdesc": "Layer in front",
+						"step": 0.01,
+						"type": "float"
 					}
 				],
 				"shortdesc": "Lay Over"
@@ -888,6 +915,7 @@
 	"parameters": {
 		"bridge": 1.0,
 		"enabled": true,
+		"front": 0.0,
 		"lift": 1.0,
 		"seat": 0.9,
 		"sec_layer": 0,
