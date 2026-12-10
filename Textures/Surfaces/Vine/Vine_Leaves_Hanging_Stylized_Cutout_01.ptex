@@ -142,38 +142,38 @@
 					"to_port": 3
 				},
 				{
-					"from": "leaves",
-					"from_port": 4,
+					"from": "vsettings",
+					"from_port": 0,
 					"to": "gen_outputs",
 					"to_port": 4
 				},
 				{
-					"from": "leaves",
-					"from_port": 5,
+					"from": "vsettings",
+					"from_port": 1,
 					"to": "gen_outputs",
 					"to_port": 5
 				},
 				{
-					"from": "leaves",
-					"from_port": 6,
+					"from": "vsettings",
+					"from_port": 2,
 					"to": "gen_outputs",
 					"to_port": 6
 				},
 				{
-					"from": "leaves",
-					"from_port": 7,
+					"from": "vsettings",
+					"from_port": 3,
 					"to": "gen_outputs",
 					"to_port": 7
 				},
 				{
 					"from": "leaves",
-					"from_port": 8,
+					"from_port": 4,
 					"to": "gen_outputs",
 					"to_port": 8
 				},
 				{
 					"from": "leaves",
-					"from_port": 9,
+					"from_port": 5,
 					"to": "gen_outputs",
 					"to_port": 9
 				}
@@ -1448,6 +1448,10 @@
 								{
 									"node": "leaves",
 									"widget": "sheet"
+								},
+								{
+									"node": "vsettings",
+									"widget": "sheet"
 								}
 							],
 							"longdesc": "1 = make a fixed sheet of 4 x 4 single leaves for a Vine Layer (four variants across, growth stages down); 0 = normal scatter. A slider rather than a switch so changing it does not recompile the shaders. Details: Makes a fixed sheet of 4 x 4 single, upright, non-overlapping leaves: four variants across and four growth stages from young (top row) to old (bottom row) for a vine layer to stamp along its stems (connect this layer to the vine layer's leaf inputs). Size, size variation, count, scatter, direction a",
@@ -1490,7 +1494,7 @@
 							"label": "Leaves per stem",
 							"linked_widgets": [
 								{
-									"node": "leaves",
+									"node": "vsettings",
 									"widget": "ldens"
 								}
 							],
@@ -1503,7 +1507,7 @@
 							"label": "Leaf length",
 							"linked_widgets": [
 								{
-									"node": "leaves",
+									"node": "vsettings",
 									"widget": "lsize"
 								}
 							],
@@ -1516,7 +1520,7 @@
 							"label": "Size variation",
 							"linked_widgets": [
 								{
-									"node": "leaves",
+									"node": "vsettings",
 									"widget": "lvar"
 								}
 							],
@@ -1529,7 +1533,7 @@
 							"label": "Starts at",
 							"linked_widgets": [
 								{
-									"node": "leaves",
+									"node": "vsettings",
 									"widget": "lstart"
 								}
 							],
@@ -1542,7 +1546,7 @@
 							"label": "First level with leaves",
 							"linked_widgets": [
 								{
-									"node": "leaves",
+									"node": "vsettings",
 									"widget": "llvl"
 								}
 							],
@@ -1555,7 +1559,7 @@
 							"label": "Leaf direction",
 							"linked_widgets": [
 								{
-									"node": "leaves",
+									"node": "vsettings",
 									"widget": "ldir"
 								}
 							],
@@ -1568,7 +1572,7 @@
 							"label": "Direction spread",
 							"linked_widgets": [
 								{
-									"node": "leaves",
+									"node": "vsettings",
 									"widget": "lspread"
 								}
 							],
@@ -1581,7 +1585,7 @@
 							"label": "Follow the stem",
 							"linked_widgets": [
 								{
-									"node": "leaves",
+									"node": "vsettings",
 									"widget": "lfollow"
 								}
 							],
@@ -1594,7 +1598,7 @@
 							"label": "Higher leaves in front",
 							"linked_widgets": [
 								{
-									"node": "leaves",
+									"node": "vsettings",
 									"widget": "ltop"
 								}
 							],
@@ -1607,7 +1611,7 @@
 							"label": "Placement seed",
 							"linked_widgets": [
 								{
-									"node": "leaves",
+									"node": "vsettings",
 									"widget": "lseed"
 								}
 							],
@@ -1620,7 +1624,7 @@
 							"label": "Older leaves on top",
 							"linked_widgets": [
 								{
-									"node": "leaves",
+									"node": "vsettings",
 									"widget": "lorder"
 								}
 							],
@@ -1633,7 +1637,7 @@
 							"label": "Young leaves smaller",
 							"linked_widgets": [
 								{
-									"node": "leaves",
+									"node": "vsettings",
 									"widget": "lyoung"
 								}
 							],
@@ -1646,7 +1650,7 @@
 							"label": "Bigger on thick stems",
 							"linked_widgets": [
 								{
-									"node": "leaves",
+									"node": "vsettings",
 									"widget": "lwidth"
 								}
 							],
@@ -1659,7 +1663,7 @@
 							"label": "Shadow direction",
 							"linked_widgets": [
 								{
-									"node": "leaves",
+									"node": "vsettings",
 									"widget": "lshang"
 								}
 							],
@@ -1672,7 +1676,7 @@
 							"label": "Shadow length",
 							"linked_widgets": [
 								{
-									"node": "leaves",
+									"node": "vsettings",
 									"widget": "lshlen"
 								}
 							],
@@ -1787,23 +1791,8 @@
 						"jit": 0.9,
 						"lbr": 0.6,
 						"lcon": 0.6,
-						"ldens": 0.7,
-						"ldir": 0.0,
 						"ledge": 0.7,
-						"lfollow": 0.35,
 						"lift": 0.5,
-						"llvl": 0.0,
-						"lorder": 1.0,
-						"lseed": 0.0,
-						"lshang": 45.0,
-						"lshlen": 0.12,
-						"lsize": 0.12,
-						"lspread": 40.0,
-						"lstart": 0.12,
-						"ltop": 0.6,
-						"lvar": 0.25,
-						"lwidth": 0.3,
-						"lyoung": 0.6,
 						"mamp": 0.5,
 						"margin": 0.0,
 						"mcnt": 12.0,
@@ -1878,30 +1867,6 @@
 								"longdesc": "Leaf coverage",
 								"shortdesc": "Opacity",
 								"type": "f"
-							},
-							{
-								"longdesc": "Leaf settings for a Vine Layer (connect all four)",
-								"rgba": "vec4($sheet, $ldens, $lsize, $lvar)",
-								"shortdesc": "Vine settings 1",
-								"type": "rgba"
-							},
-							{
-								"longdesc": "Leaf settings for a Vine Layer",
-								"rgba": "vec4($lstart, $llvl, $ldir, $lspread)",
-								"shortdesc": "Vine settings 2",
-								"type": "rgba"
-							},
-							{
-								"longdesc": "Leaf settings for a Vine Layer",
-								"rgba": "vec4($lfollow, $lorder, $lyoung, $lwidth)",
-								"shortdesc": "Vine settings 3",
-								"type": "rgba"
-							},
-							{
-								"longdesc": "Leaf settings for a Vine Layer",
-								"rgba": "vec4($lshang, $lshlen, $lseed, $ltop)",
-								"shortdesc": "Vine settings 4",
-								"type": "rgba"
 							},
 							{
 								"longdesc": "Colour (rgb) and opacity (alpha) in one output, for a Vine Layer with Leaves",
@@ -2895,6 +2860,82 @@
 								"shortdesc": "Young leaves brighter",
 								"step": 0.01,
 								"type": "float"
+							}
+						],
+						"shortdesc": "Leaf Scatter"
+					},
+					"type": "shader"
+				},
+				{
+					"name": "vsettings",
+					"node_position": {
+						"x": 0,
+						"y": 300
+					},
+					"parameters": {
+						"ldens": 0.7,
+						"ldir": 0.0,
+						"lfollow": 0.35,
+						"llvl": 0.0,
+						"lorder": 1.0,
+						"lseed": 0.0,
+						"lshang": 45.0,
+						"lshlen": 0.12,
+						"lsize": 0.12,
+						"lspread": 40.0,
+						"lstart": 0.12,
+						"ltop": 0.6,
+						"lvar": 0.25,
+						"lwidth": 0.3,
+						"lyoung": 0.6,
+						"sheet": 1.0
+					},
+					"seed_int": 0,
+					"shader_model": {
+						"code": "",
+						"global": "",
+						"inputs": [],
+						"instance": "",
+						"longdesc": "Leaf placement settings packed for a Vine Layer.",
+						"name": "Vine Settings",
+						"outputs": [
+							{
+								"longdesc": "Leaf settings for a Vine Layer (connect all four)",
+								"rgba": "vec4($sheet, $ldens, $lsize, $lvar)",
+								"shortdesc": "Vine settings 1",
+								"type": "rgba"
+							},
+							{
+								"longdesc": "Leaf settings for a Vine Layer",
+								"rgba": "vec4($lstart, $llvl, $ldir, $lspread)",
+								"shortdesc": "Vine settings 2",
+								"type": "rgba"
+							},
+							{
+								"longdesc": "Leaf settings for a Vine Layer",
+								"rgba": "vec4($lfollow, $lorder, $lyoung, $lwidth)",
+								"shortdesc": "Vine settings 3",
+								"type": "rgba"
+							},
+							{
+								"longdesc": "Leaf settings for a Vine Layer",
+								"rgba": "vec4($lshang, $lshlen, $lseed, $ltop)",
+								"shortdesc": "Vine settings 4",
+								"type": "rgba"
+							}
+						],
+						"parameters": [
+							{
+								"control": "None",
+								"default": 0.0,
+								"label": "Leaf sheet",
+								"longdesc": "1 = make a fixed sheet of 4 x 4 single leaves for a Vine Layer (four variants across, growth stages down); 0 = normal scatter. A slider rather than a switch so changing it does not recompile the shaders. Details: Makes a fixed sheet of 4 x 4 single, upright, non-overlapping leaves: four variants across and four growth stages from young (top row) to old (bottom row) for a vine layer to stamp along its stems (connect this layer to the vine layer's leaf inputs). Size, size variation, count, scatter, direction a",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "sheet",
+								"shortdesc": "Leaf sheet",
+								"step": 1.0,
+								"type": "float"
 							},
 							{
 								"control": "None",
@@ -3077,7 +3118,7 @@
 								"type": "float"
 							}
 						],
-						"shortdesc": "Leaf Scatter"
+						"shortdesc": "Vine Settings"
 					},
 					"type": "shader"
 				}
@@ -10306,7 +10347,7 @@
 							},
 							"seed_int": 0,
 							"shader_model": {
-								"code": "\nvec4 $(name_uv)_S = $ps($uv);\nfloat $(name_uv)_cs = $(name_uv)_S.z > 0.0 ? clamp($lfa($ps($uv).xy).a, 0.0, 1.0) : 0.0;\nvec3 $(name_uv)_col = vec3(0.0); float $(name_uv)_h = 0.0; float $(name_uv)_r = 0.5; float $(name_uv)_o = 0.0;\n{\n\tvec4 P = $pf($uv);\n\tfloat c = P.z > 0.0 ? clamp((clamp($lfa($pf($uv).xy).a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfa($pf($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfb($pf($uv).xy).x + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfb($pf($uv).xy).y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pe($uv);\n\tfloat c = P.z > 0.0 ? clamp((clamp($lfa($pe($uv).xy).a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfa($pe($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfb($pe($uv).xy).x + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfb($pe($uv).xy).y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pd($uv);\n\tfloat c = P.z > 0.0 ? clamp((clamp($lfa($pd($uv).xy).a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfa($pd($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfb($pd($uv).xy).x + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfb($pd($uv).xy).y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pc($uv);\n\tfloat c = P.z > 0.0 ? clamp((clamp($lfa($pc($uv).xy).a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfa($pc($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfb($pc($uv).xy).x + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfb($pc($uv).xy).y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pb($uv);\n\tfloat c = P.z > 0.0 ? clamp((clamp($lfa($pb($uv).xy).a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfa($pb($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfb($pb($uv).xy).x + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfb($pb($uv).xy).y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pa($uv);\n\tfloat c = P.z > 0.0 ? clamp((clamp($lfa($pa($uv).xy).a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfa($pa($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfb($pa($uv).xy).x + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfb($pa($uv).xy).y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pf($uv);\n\tfloat ly = (fract($pf($uv).y * 4.0) - 0.5) * 0.25;\n\t float c = (P.z > 0.0 && ly < -0.068) ? clamp((clamp($lfa($pf($uv).xy).a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfa($pf($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfb($pf($uv).xy).x + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfb($pf($uv).xy).y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pe($uv);\n\tfloat ly = (fract($pe($uv).y * 4.0) - 0.5) * 0.25;\n\t float c = (P.z > 0.0 && ly < -0.068) ? clamp((clamp($lfa($pe($uv).xy).a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfa($pe($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfb($pe($uv).xy).x + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfb($pe($uv).xy).y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pd($uv);\n\tfloat ly = (fract($pd($uv).y * 4.0) - 0.5) * 0.25;\n\t float c = (P.z > 0.0 && ly < -0.068) ? clamp((clamp($lfa($pd($uv).xy).a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfa($pd($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfb($pd($uv).xy).x + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfb($pd($uv).xy).y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pc($uv);\n\tfloat ly = (fract($pc($uv).y * 4.0) - 0.5) * 0.25;\n\t float c = (P.z > 0.0 && ly < -0.068) ? clamp((clamp($lfa($pc($uv).xy).a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfa($pc($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfb($pc($uv).xy).x + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfb($pc($uv).xy).y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pb($uv);\n\tfloat ly = (fract($pb($uv).y * 4.0) - 0.5) * 0.25;\n\t float c = (P.z > 0.0 && ly < -0.068) ? clamp((clamp($lfa($pb($uv).xy).a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfa($pb($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfb($pb($uv).xy).x + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfb($pb($uv).xy).y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pa($uv);\n\tfloat ly = (fract($pa($uv).y * 4.0) - 0.5) * 0.25;\n\t float c = (P.z > 0.0 && ly < -0.068) ? clamp((clamp($lfa($pa($uv).xy).a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfa($pa($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfb($pa($uv).xy).x + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfb($pa($uv).xy).y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n",
+								"code": "\nvec4 $(name_uv)_S = $ps($uv);\nfloat $(name_uv)_cs = $(name_uv)_S.z > 0.0 ? clamp($lfa($ps($uv).xy).a, 0.0, 1.0) : 0.0;\nvec3 $(name_uv)_col = vec3(0.0); float $(name_uv)_h = 0.0; float $(name_uv)_r = 0.5; float $(name_uv)_o = 0.0;\n{\n\tvec4 P = $pf($uv);\n\tvec4 sa = P.z > 0.0 ? $lfa($pf($uv).xy) : vec4(0.0);\n\tfloat c = clamp((clamp(sa.a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0);\n\tif (c > 0.002) {\n\t\tvec4 sb = $lfb($pf($uv).xy);\n\t\tvec3 col = sa.rgb * mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, sb.x + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, sb.y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pe($uv);\n\tvec4 sa = P.z > 0.0 ? $lfa($pe($uv).xy) : vec4(0.0);\n\tfloat c = clamp((clamp(sa.a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0);\n\tif (c > 0.002) {\n\t\tvec4 sb = $lfb($pe($uv).xy);\n\t\tvec3 col = sa.rgb * mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, sb.x + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, sb.y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pd($uv);\n\tvec4 sa = P.z > 0.0 ? $lfa($pd($uv).xy) : vec4(0.0);\n\tfloat c = clamp((clamp(sa.a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0);\n\tif (c > 0.002) {\n\t\tvec4 sb = $lfb($pd($uv).xy);\n\t\tvec3 col = sa.rgb * mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, sb.x + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, sb.y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pc($uv);\n\tvec4 sa = P.z > 0.0 ? $lfa($pc($uv).xy) : vec4(0.0);\n\tfloat c = clamp((clamp(sa.a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0);\n\tif (c > 0.002) {\n\t\tvec4 sb = $lfb($pc($uv).xy);\n\t\tvec3 col = sa.rgb * mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, sb.x + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, sb.y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pb($uv);\n\tvec4 sa = P.z > 0.0 ? $lfa($pb($uv).xy) : vec4(0.0);\n\tfloat c = clamp((clamp(sa.a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0);\n\tif (c > 0.002) {\n\t\tvec4 sb = $lfb($pb($uv).xy);\n\t\tvec3 col = sa.rgb * mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, sb.x + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, sb.y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pa($uv);\n\tvec4 sa = P.z > 0.0 ? $lfa($pa($uv).xy) : vec4(0.0);\n\tfloat c = clamp((clamp(sa.a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0);\n\tif (c > 0.002) {\n\t\tvec4 sb = $lfb($pa($uv).xy);\n\t\tvec3 col = sa.rgb * mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, sb.x + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, sb.y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n",
 								"global": "",
 								"inputs": [
 									{

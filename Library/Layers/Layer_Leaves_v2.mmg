@@ -25,38 +25,38 @@
 			"to_port": 3
 		},
 		{
-			"from": "leaves",
-			"from_port": 4,
+			"from": "vsettings",
+			"from_port": 0,
 			"to": "gen_outputs",
 			"to_port": 4
 		},
 		{
-			"from": "leaves",
-			"from_port": 5,
+			"from": "vsettings",
+			"from_port": 1,
 			"to": "gen_outputs",
 			"to_port": 5
 		},
 		{
-			"from": "leaves",
-			"from_port": 6,
+			"from": "vsettings",
+			"from_port": 2,
 			"to": "gen_outputs",
 			"to_port": 6
 		},
 		{
-			"from": "leaves",
-			"from_port": 7,
+			"from": "vsettings",
+			"from_port": 3,
 			"to": "gen_outputs",
 			"to_port": 7
 		},
 		{
 			"from": "leaves",
-			"from_port": 8,
+			"from_port": 4,
 			"to": "gen_outputs",
 			"to_port": 8
 		},
 		{
 			"from": "leaves",
-			"from_port": 9,
+			"from_port": 5,
 			"to": "gen_outputs",
 			"to_port": 9
 		}
@@ -1331,6 +1331,10 @@
 						{
 							"node": "leaves",
 							"widget": "sheet"
+						},
+						{
+							"node": "vsettings",
+							"widget": "sheet"
 						}
 					],
 					"longdesc": "1 = make a fixed sheet of 4 x 4 single leaves for a Vine Layer (four variants across, growth stages down); 0 = normal scatter. A slider rather than a switch so changing it does not recompile the shaders. Details: Makes a fixed sheet of 4 x 4 single, upright, non-overlapping leaves: four variants across and four growth stages from young (top row) to old (bottom row) for a vine layer to stamp along its stems (connect this layer to the vine layer's leaf inputs). Size, size variation, count, scatter, direction a",
@@ -1373,7 +1377,7 @@
 					"label": "Leaves per stem",
 					"linked_widgets": [
 						{
-							"node": "leaves",
+							"node": "vsettings",
 							"widget": "ldens"
 						}
 					],
@@ -1386,7 +1390,7 @@
 					"label": "Leaf length",
 					"linked_widgets": [
 						{
-							"node": "leaves",
+							"node": "vsettings",
 							"widget": "lsize"
 						}
 					],
@@ -1399,7 +1403,7 @@
 					"label": "Size variation",
 					"linked_widgets": [
 						{
-							"node": "leaves",
+							"node": "vsettings",
 							"widget": "lvar"
 						}
 					],
@@ -1412,7 +1416,7 @@
 					"label": "Starts at",
 					"linked_widgets": [
 						{
-							"node": "leaves",
+							"node": "vsettings",
 							"widget": "lstart"
 						}
 					],
@@ -1425,7 +1429,7 @@
 					"label": "First level with leaves",
 					"linked_widgets": [
 						{
-							"node": "leaves",
+							"node": "vsettings",
 							"widget": "llvl"
 						}
 					],
@@ -1438,7 +1442,7 @@
 					"label": "Leaf direction",
 					"linked_widgets": [
 						{
-							"node": "leaves",
+							"node": "vsettings",
 							"widget": "ldir"
 						}
 					],
@@ -1451,7 +1455,7 @@
 					"label": "Direction spread",
 					"linked_widgets": [
 						{
-							"node": "leaves",
+							"node": "vsettings",
 							"widget": "lspread"
 						}
 					],
@@ -1464,7 +1468,7 @@
 					"label": "Follow the stem",
 					"linked_widgets": [
 						{
-							"node": "leaves",
+							"node": "vsettings",
 							"widget": "lfollow"
 						}
 					],
@@ -1477,7 +1481,7 @@
 					"label": "Higher leaves in front",
 					"linked_widgets": [
 						{
-							"node": "leaves",
+							"node": "vsettings",
 							"widget": "ltop"
 						}
 					],
@@ -1490,7 +1494,7 @@
 					"label": "Placement seed",
 					"linked_widgets": [
 						{
-							"node": "leaves",
+							"node": "vsettings",
 							"widget": "lseed"
 						}
 					],
@@ -1503,7 +1507,7 @@
 					"label": "Older leaves on top",
 					"linked_widgets": [
 						{
-							"node": "leaves",
+							"node": "vsettings",
 							"widget": "lorder"
 						}
 					],
@@ -1516,7 +1520,7 @@
 					"label": "Young leaves smaller",
 					"linked_widgets": [
 						{
-							"node": "leaves",
+							"node": "vsettings",
 							"widget": "lyoung"
 						}
 					],
@@ -1529,7 +1533,7 @@
 					"label": "Bigger on thick stems",
 					"linked_widgets": [
 						{
-							"node": "leaves",
+							"node": "vsettings",
 							"widget": "lwidth"
 						}
 					],
@@ -1542,7 +1546,7 @@
 					"label": "Shadow direction",
 					"linked_widgets": [
 						{
-							"node": "leaves",
+							"node": "vsettings",
 							"widget": "lshang"
 						}
 					],
@@ -1555,7 +1559,7 @@
 					"label": "Shadow length",
 					"linked_widgets": [
 						{
-							"node": "leaves",
+							"node": "vsettings",
 							"widget": "lshlen"
 						}
 					],
@@ -1670,23 +1674,8 @@
 				"jit": 0.9,
 				"lbr": 0.6,
 				"lcon": 0.6,
-				"ldens": 0.7,
-				"ldir": 0.0,
 				"ledge": 0.7,
-				"lfollow": 0.35,
 				"lift": 0.5,
-				"llvl": 0.0,
-				"lorder": 1.0,
-				"lseed": 0.0,
-				"lshang": 45.0,
-				"lshlen": 0.12,
-				"lsize": 0.12,
-				"lspread": 40.0,
-				"lstart": 0.12,
-				"ltop": 0.6,
-				"lvar": 0.25,
-				"lwidth": 0.3,
-				"lyoung": 0.6,
 				"mamp": 0.5,
 				"margin": 0.0,
 				"mcnt": 12.0,
@@ -1761,30 +1750,6 @@
 						"longdesc": "Leaf coverage",
 						"shortdesc": "Opacity",
 						"type": "f"
-					},
-					{
-						"longdesc": "Leaf settings for a Vine Layer (connect all four)",
-						"rgba": "vec4($sheet, $ldens, $lsize, $lvar)",
-						"shortdesc": "Vine settings 1",
-						"type": "rgba"
-					},
-					{
-						"longdesc": "Leaf settings for a Vine Layer",
-						"rgba": "vec4($lstart, $llvl, $ldir, $lspread)",
-						"shortdesc": "Vine settings 2",
-						"type": "rgba"
-					},
-					{
-						"longdesc": "Leaf settings for a Vine Layer",
-						"rgba": "vec4($lfollow, $lorder, $lyoung, $lwidth)",
-						"shortdesc": "Vine settings 3",
-						"type": "rgba"
-					},
-					{
-						"longdesc": "Leaf settings for a Vine Layer",
-						"rgba": "vec4($lshang, $lshlen, $lseed, $ltop)",
-						"shortdesc": "Vine settings 4",
-						"type": "rgba"
 					},
 					{
 						"longdesc": "Colour (rgb) and opacity (alpha) in one output, for a Vine Layer with Leaves",
@@ -2778,6 +2743,82 @@
 						"shortdesc": "Young leaves brighter",
 						"step": 0.01,
 						"type": "float"
+					}
+				],
+				"shortdesc": "Leaf Scatter"
+			},
+			"type": "shader"
+		},
+		{
+			"name": "vsettings",
+			"node_position": {
+				"x": 0,
+				"y": 300
+			},
+			"parameters": {
+				"ldens": 0.7,
+				"ldir": 0.0,
+				"lfollow": 0.35,
+				"llvl": 0.0,
+				"lorder": 1.0,
+				"lseed": 0.0,
+				"lshang": 45.0,
+				"lshlen": 0.12,
+				"lsize": 0.12,
+				"lspread": 40.0,
+				"lstart": 0.12,
+				"ltop": 0.6,
+				"lvar": 0.25,
+				"lwidth": 0.3,
+				"lyoung": 0.6,
+				"sheet": 0.0
+			},
+			"seed_int": 0,
+			"shader_model": {
+				"code": "",
+				"global": "",
+				"inputs": [],
+				"instance": "",
+				"longdesc": "Leaf placement settings packed for a Vine Layer.",
+				"name": "Vine Settings",
+				"outputs": [
+					{
+						"longdesc": "Leaf settings for a Vine Layer (connect all four)",
+						"rgba": "vec4($sheet, $ldens, $lsize, $lvar)",
+						"shortdesc": "Vine settings 1",
+						"type": "rgba"
+					},
+					{
+						"longdesc": "Leaf settings for a Vine Layer",
+						"rgba": "vec4($lstart, $llvl, $ldir, $lspread)",
+						"shortdesc": "Vine settings 2",
+						"type": "rgba"
+					},
+					{
+						"longdesc": "Leaf settings for a Vine Layer",
+						"rgba": "vec4($lfollow, $lorder, $lyoung, $lwidth)",
+						"shortdesc": "Vine settings 3",
+						"type": "rgba"
+					},
+					{
+						"longdesc": "Leaf settings for a Vine Layer",
+						"rgba": "vec4($lshang, $lshlen, $lseed, $ltop)",
+						"shortdesc": "Vine settings 4",
+						"type": "rgba"
+					}
+				],
+				"parameters": [
+					{
+						"control": "None",
+						"default": 0.0,
+						"label": "Leaf sheet",
+						"longdesc": "1 = make a fixed sheet of 4 x 4 single leaves for a Vine Layer (four variants across, growth stages down); 0 = normal scatter. A slider rather than a switch so changing it does not recompile the shaders. Details: Makes a fixed sheet of 4 x 4 single, upright, non-overlapping leaves: four variants across and four growth stages from young (top row) to old (bottom row) for a vine layer to stamp along its stems (connect this layer to the vine layer's leaf inputs). Size, size variation, count, scatter, direction a",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "sheet",
+						"shortdesc": "Leaf sheet",
+						"step": 1.0,
+						"type": "float"
 					},
 					{
 						"control": "None",
@@ -2960,7 +3001,7 @@
 						"type": "float"
 					}
 				],
-				"shortdesc": "Leaf Scatter"
+				"shortdesc": "Vine Settings"
 			},
 			"type": "shader"
 		}
