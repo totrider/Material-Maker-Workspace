@@ -43,6 +43,18 @@
 			"to_port": 6
 		},
 		{
+			"from": "gen_inputs",
+			"from_port": 7,
+			"to": "stamper",
+			"to_port": 7
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 8,
+			"to": "stamper",
+			"to_port": 8
+		},
+		{
 			"from": "stamper",
 			"from_port": 0,
 			"to": "gen_outputs",
@@ -122,6 +134,18 @@
 				{
 					"longdesc": "",
 					"name": "port6",
+					"shortdesc": "Placement 3rd",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "",
+					"name": "port7",
+					"shortdesc": "Placement 4th",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "",
+					"name": "port8",
 					"shortdesc": "Placement shadow",
 					"type": "rgba"
 				}
@@ -225,7 +249,7 @@
 			},
 			"seed_int": 0,
 			"shader_model": {
-				"code": "\nvec4 $(name_uv)_A = $pa($uv); vec4 $(name_uv)_B = $pb($uv); vec4 $(name_uv)_S = $ps($uv);\nfloat $(name_uv)_ca = $(name_uv)_A.z > 0.5 ? clamp($lfo($pa($uv).xy), 0.0, 1.0) : 0.0;\nfloat $(name_uv)_cb = $(name_uv)_B.z > 0.5 ? clamp($lfo($pb($uv).xy), 0.0, 1.0) : 0.0;\nfloat $(name_uv)_cs = $(name_uv)_S.z > 0.5 ? clamp($lfo($ps($uv).xy), 0.0, 1.0) : 0.0;\nvec3 $(name_uv)_colA = $(name_uv)_ca > 0.002 ? $lfc($pa($uv).xy).rgb : vec3(0.0);\nvec3 $(name_uv)_colB = $(name_uv)_cb > 0.002 ? $lfc($pb($uv).xy).rgb : vec3(0.0);\n$(name_uv)_colB *= mix(1.0, 0.45, $(name_uv)_cs * (1.0 - $(name_uv)_ca) * $shstr * ($(name_uv)_S.w > $(name_uv)_B.w ? 1.0 : 0.0));\n$(name_uv)_colA *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > $(name_uv)_A.w ? 1.0 : 0.0));\nfloat $(name_uv)_hA = $(name_uv)_ca > 0.002 ? $lfh($pa($uv).xy) + $step * $(name_uv)_A.w : 0.0;\nfloat $(name_uv)_hB = $(name_uv)_cb > 0.002 ? $lfh($pb($uv).xy) + $step * $(name_uv)_B.w : 0.0;\nfloat $(name_uv)_rA = $(name_uv)_ca > 0.002 ? $lfr($pa($uv).xy) : 0.5;\nfloat $(name_uv)_rB = $(name_uv)_cb > 0.002 ? $lfr($pb($uv).xy) : 0.5;\nfloat $(name_uv)_wa = $(name_uv)_ca; float $(name_uv)_wb = $(name_uv)_cb * (1.0 - $(name_uv)_ca);\nfloat $(name_uv)_o = $(name_uv)_wa + $(name_uv)_wb;\nfloat $(name_uv)_iw = 1.0 / max($(name_uv)_o, 0.0001);\n",
+				"code": "\nvec4 $(name_uv)_S = $ps($uv);\nfloat $(name_uv)_cs = $(name_uv)_S.z > 0.5 ? clamp($lfo($ps($uv).xy), 0.0, 1.0) : 0.0;\nvec3 $(name_uv)_col = vec3(0.0); float $(name_uv)_h = 0.0; float $(name_uv)_r = 0.5; float $(name_uv)_o = 0.0;\n{\n\tvec4 P = $pd($uv);\n\tfloat c = P.z > 0.5 ? clamp($lfo($pd($uv).xy), 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pd($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pd($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pd($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pc($uv);\n\tfloat c = P.z > 0.5 ? clamp($lfo($pc($uv).xy), 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pc($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pc($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pc($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pb($uv);\n\tfloat c = P.z > 0.5 ? clamp($lfo($pb($uv).xy), 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pb($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pb($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pb($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pa($uv);\n\tfloat c = P.z > 0.5 ? clamp($lfo($pa($uv).xy), 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pa($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pa($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pa($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n",
 				"global": "",
 				"inputs": [
 					{
@@ -278,6 +302,22 @@
 					},
 					{
 						"default": "vec4(0.0)",
+						"label": "Placement 3rd",
+						"longdesc": "Placement 3rd",
+						"name": "pc",
+						"shortdesc": "Placement 3rd",
+						"type": "rgba"
+					},
+					{
+						"default": "vec4(0.0)",
+						"label": "Placement 4th",
+						"longdesc": "Placement 4th",
+						"name": "pd",
+						"shortdesc": "Placement 4th",
+						"type": "rgba"
+					},
+					{
+						"default": "vec4(0.0)",
 						"label": "Placement shadow",
 						"longdesc": "Placement shadow",
 						"name": "ps",
@@ -290,19 +330,19 @@
 				"name": "Leaf Stamper",
 				"outputs": [
 					{
-						"f": "($(name_uv)_hA * $(name_uv)_wa + $(name_uv)_hB * $(name_uv)_wb) * $(name_uv)_iw",
+						"f": "$(name_uv)_h",
 						"longdesc": "Leaf height",
 						"shortdesc": "Height",
 						"type": "f"
 					},
 					{
 						"longdesc": "Leaf colour",
-						"rgba": "vec4(($(name_uv)_colA * $(name_uv)_wa + $(name_uv)_colB * $(name_uv)_wb) * $(name_uv)_iw, 1.0)",
+						"rgba": "vec4($(name_uv)_col, 1.0)",
 						"shortdesc": "Colour",
 						"type": "rgba"
 					},
 					{
-						"f": "($(name_uv)_rA * $(name_uv)_wa + $(name_uv)_rB * $(name_uv)_wb) * $(name_uv)_iw",
+						"f": "$(name_uv)_r",
 						"longdesc": "Leaf roughness",
 						"shortdesc": "Roughness",
 						"type": "f"
