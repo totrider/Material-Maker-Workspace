@@ -147,48 +147,24 @@
 		{
 			"from": "lay_over",
 			"from_port": 0,
-			"to": "out_buf0",
+			"to": "gen_outputs",
 			"to_port": 0
 		},
 		{
 			"from": "lay_over",
 			"from_port": 1,
-			"to": "out_buf1",
-			"to_port": 0
-		},
-		{
-			"from": "lay_over",
-			"from_port": 2,
-			"to": "out_buf2",
-			"to_port": 0
-		},
-		{
-			"from": "lay_over",
-			"from_port": 5,
-			"to": "out_buf3",
-			"to_port": 0
-		},
-		{
-			"from": "out_buf0",
-			"from_port": 0,
-			"to": "gen_outputs",
-			"to_port": 0
-		},
-		{
-			"from": "out_buf1",
-			"from_port": 0,
 			"to": "gen_outputs",
 			"to_port": 1
 		},
 		{
-			"from": "out_buf2",
-			"from_port": 0,
+			"from": "lay_over",
+			"from_port": 2,
 			"to": "gen_outputs",
 			"to_port": 2
 		},
 		{
-			"from": "out_buf3",
-			"from_port": 0,
+			"from": "lay_over",
+			"from_port": 5,
 			"to": "gen_outputs",
 			"to_port": 3
 		}
@@ -424,7 +400,7 @@
 				"drift": 0.78,
 				"edgein": 5.0,
 				"edgeout": 2.2,
-				"follow": 0.5,
+				"follow": 0.0,
 				"gdepth": 0.16,
 				"gscale": 0.88,
 				"gstretch": 2.9,
@@ -1483,6 +1459,7 @@
 					"type": "linked_control"
 				},
 				{
+					"default": 0.0,
 					"label": "Leaf follows vine",
 					"linked_widgets": [
 						{
@@ -7032,7 +7009,7 @@
 					"parameters": {
 						"edgein": 5.0,
 						"edgeout": 2.2,
-						"follow": 0.5,
+						"follow": 0.0,
 						"seat": 1.0,
 						"sec_st": 0,
 						"shstr": 0.5,
@@ -7087,6 +7064,7 @@
 							"type": "linked_control"
 						},
 						{
+							"default": 0.0,
 							"label": "Leaf follows vine",
 							"linked_widgets": [
 								{
@@ -7136,7 +7114,7 @@
 					"parameters": {
 						"edgein": 5.0,
 						"edgeout": 2.2,
-						"follow": 0.5,
+						"follow": 0.0,
 						"seat": 1.0,
 						"shstr": 0.5,
 						"step": 0.12
@@ -7303,7 +7281,7 @@
 							},
 							{
 								"control": "None",
-								"default": 0.5,
+								"default": 0.0,
 								"label": "Leaf follows vine",
 								"longdesc": "0 = leaves are flat plates above the vine, 1 = leaves lie over the vine and follow its bulge softly (using a blurred copy of the vine height)",
 								"max": 1.0,
@@ -7346,7 +7324,7 @@
 			"parameters": {
 				"edgein": 5.0,
 				"edgeout": 2.2,
-				"follow": 0.5,
+				"follow": 0.0,
 				"seat": 1.0,
 				"sec_st": 0,
 				"shstr": 0.5,
@@ -8318,62 +8296,6 @@
 			},
 			"seed_int": 0,
 			"type": "gaussian_blur"
-		},
-		{
-			"name": "out_buf0",
-			"node_position": {
-				"x": 1300,
-				"y": 0
-			},
-			"parameters": {
-				"f32": true,
-				"lod": 0,
-				"size": 10
-			},
-			"seed_int": 0,
-			"type": "buffer"
-		},
-		{
-			"name": "out_buf1",
-			"node_position": {
-				"x": 1300,
-				"y": 120
-			},
-			"parameters": {
-				"f32": true,
-				"lod": 0,
-				"size": 10
-			},
-			"seed_int": 0,
-			"type": "buffer"
-		},
-		{
-			"name": "out_buf2",
-			"node_position": {
-				"x": 1300,
-				"y": 240
-			},
-			"parameters": {
-				"f32": true,
-				"lod": 0,
-				"size": 10
-			},
-			"seed_int": 0,
-			"type": "buffer"
-		},
-		{
-			"name": "out_buf3",
-			"node_position": {
-				"x": 1300,
-				"y": 360
-			},
-			"parameters": {
-				"f32": true,
-				"lod": 0,
-				"size": 10
-			},
-			"seed_int": 0,
-			"type": "buffer"
 		}
 	],
 	"parameters": {
@@ -8509,7 +8431,7 @@
 		"drift": 0.78,
 		"edgein": 5.0,
 		"edgeout": 2.2,
-		"follow": 0.5,
+		"follow": 0.0,
 		"gdepth": 0.16,
 		"gscale": 0.88,
 		"gstretch": 2.9,

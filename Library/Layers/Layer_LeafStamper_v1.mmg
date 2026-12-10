@@ -222,7 +222,7 @@
 			"parameters": {
 				"edgein": 5.0,
 				"edgeout": 2.2,
-				"follow": 0.5,
+				"follow": 0.0,
 				"seat": 1.0,
 				"sec_st": 0,
 				"shstr": 0.5,
@@ -277,6 +277,7 @@
 					"type": "linked_control"
 				},
 				{
+					"default": 0.0,
 					"label": "Leaf follows vine",
 					"linked_widgets": [
 						{
@@ -326,7 +327,7 @@
 			"parameters": {
 				"edgein": 5.0,
 				"edgeout": 2.2,
-				"follow": 0.5,
+				"follow": 0.0,
 				"seat": 1.0,
 				"shstr": 0.5,
 				"step": 0.12
@@ -493,7 +494,7 @@
 					},
 					{
 						"control": "None",
-						"default": 0.5,
+						"default": 0.0,
 						"label": "Leaf follows vine",
 						"longdesc": "0 = leaves are flat plates above the vine, 1 = leaves lie over the vine and follow its bulge softly (using a blurred copy of the vine height)",
 						"max": 1.0,
@@ -536,7 +537,7 @@
 	"parameters": {
 		"edgein": 5.0,
 		"edgeout": 2.2,
-		"follow": 0.5,
+		"follow": 0.0,
 		"seat": 1.0,
 		"sec_st": 0,
 		"shstr": 0.5,
