@@ -3407,6 +3407,12 @@
 					"to_port": 11
 				},
 				{
+					"from": "vine_layer",
+					"from_port": 0,
+					"to": "stamper",
+					"to_port": 9
+				},
+				{
 					"from": "stamper",
 					"from_port": 0,
 					"to": "lay_over",
@@ -3699,7 +3705,6 @@
 						"len": 0.75,
 						"lenvar": 0.41,
 						"levels": 3.0,
-						"lift": 1.0,
 						"m_angle": 135.0,
 						"m_crev_g": 0.25,
 						"m_crev_w": 6.0,
@@ -4758,23 +4763,14 @@
 							"type": "linked_control"
 						},
 						{
-							"label": "Layer height",
-							"linked_widgets": [
-								{
-									"node": "lay_over",
-									"widget": "lift"
-								}
-							],
-							"longdesc": "How far the top material stands out from the base in the blended height (1 = its own height unchanged, 0 = flat on the base)",
-							"name": "lift",
-							"shortdesc": "Layer height",
-							"type": "linked_control"
-						},
-						{
 							"label": "Seat level",
 							"linked_widgets": [
 								{
 									"node": "lay_over",
+									"widget": "seat"
+								},
+								{
+									"node": "stamper",
 									"widget": "seat"
 								}
 							],
@@ -10123,6 +10119,12 @@
 							"to_port": 8
 						},
 						{
+							"from": "gen_inputs",
+							"from_port": 9,
+							"to": "stamper",
+							"to_port": 9
+						},
+						{
 							"from": "stamper",
 							"from_port": 0,
 							"to": "gen_outputs",
@@ -10216,6 +10218,12 @@
 									"name": "port8",
 									"shortdesc": "Placement shadow",
 									"type": "rgba"
+								},
+								{
+									"longdesc": "",
+									"name": "port9",
+									"shortdesc": "Vine height",
+									"type": "f"
 								}
 							],
 							"seed_int": 0,
@@ -10266,6 +10274,7 @@
 							"parameters": {
 								"edgein": 5.0,
 								"edgeout": 2.2,
+								"seat": 1.0,
 								"sec_st": 0.0,
 								"shstr": 0.5,
 								"step": 0.12
@@ -10319,6 +10328,19 @@
 									"type": "linked_control"
 								},
 								{
+									"label": "Seat level",
+									"linked_widgets": [
+										{
+											"node": "stamper",
+											"widget": "seat"
+										}
+									],
+									"longdesc": "Must match Lay Over's seat level (the wrapper links them): lets stalks follow the vine surface",
+									"name": "seat",
+									"shortdesc": "Seat level",
+									"type": "linked_control"
+								},
+								{
 									"label": "Leaf step",
 									"linked_widgets": [
 										{
@@ -10342,12 +10364,13 @@
 							"parameters": {
 								"edgein": 5.0,
 								"edgeout": 2.2,
+								"seat": 1.0,
 								"shstr": 0.5,
 								"step": 0.12
 							},
 							"seed_int": 0,
 							"shader_model": {
-								"code": "\nvec4 $(name_uv)_S = $ps($uv);\nfloat $(name_uv)_cs = $(name_uv)_S.z > 0.0 ? clamp($lfa($ps($uv).xy).a, 0.0, 1.0) : 0.0;\nvec3 $(name_uv)_col = vec3(0.0); float $(name_uv)_h = 0.0; float $(name_uv)_r = 0.5; float $(name_uv)_o = 0.0;\n{\n\tvec4 P = $pf($uv);\n\tvec4 sa = P.z > 0.0 ? $lfa($pf($uv).xy) : vec4(0.0);\n\tfloat c = clamp((clamp(sa.a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0);\n\tif (c > 0.002) {\n\t\tvec4 sb = $lfb($pf($uv).xy);\n\t\tvec3 col = sa.rgb * mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, sb.x + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, sb.y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pe($uv);\n\tvec4 sa = P.z > 0.0 ? $lfa($pe($uv).xy) : vec4(0.0);\n\tfloat c = clamp((clamp(sa.a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0);\n\tif (c > 0.002) {\n\t\tvec4 sb = $lfb($pe($uv).xy);\n\t\tvec3 col = sa.rgb * mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, sb.x + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, sb.y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pd($uv);\n\tvec4 sa = P.z > 0.0 ? $lfa($pd($uv).xy) : vec4(0.0);\n\tfloat c = clamp((clamp(sa.a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0);\n\tif (c > 0.002) {\n\t\tvec4 sb = $lfb($pd($uv).xy);\n\t\tvec3 col = sa.rgb * mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, sb.x + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, sb.y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pc($uv);\n\tvec4 sa = P.z > 0.0 ? $lfa($pc($uv).xy) : vec4(0.0);\n\tfloat c = clamp((clamp(sa.a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0);\n\tif (c > 0.002) {\n\t\tvec4 sb = $lfb($pc($uv).xy);\n\t\tvec3 col = sa.rgb * mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, sb.x + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, sb.y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pb($uv);\n\tvec4 sa = P.z > 0.0 ? $lfa($pb($uv).xy) : vec4(0.0);\n\tfloat c = clamp((clamp(sa.a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0);\n\tif (c > 0.002) {\n\t\tvec4 sb = $lfb($pb($uv).xy);\n\t\tvec3 col = sa.rgb * mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, sb.x + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, sb.y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pa($uv);\n\tvec4 sa = P.z > 0.0 ? $lfa($pa($uv).xy) : vec4(0.0);\n\tfloat c = clamp((clamp(sa.a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0);\n\tif (c > 0.002) {\n\t\tvec4 sb = $lfb($pa($uv).xy);\n\t\tvec3 col = sa.rgb * mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, sb.x + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, sb.y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n",
+								"code": "\nvec4 $(name_uv)_S = $ps($uv);\nfloat $(name_uv)_cs = $(name_uv)_S.z > 0.0 ? clamp($lfa($ps($uv).xy).a, 0.0, 1.0) : 0.0;\nfloat $(name_uv)_hb = $hb($uv) - $seat;\nvec3 $(name_uv)_col = vec3(0.0); float $(name_uv)_h = 0.0; float $(name_uv)_r = 0.5; float $(name_uv)_o = 0.0;\n{\n\tvec4 P = $pf($uv);\n\tvec4 sa = P.z > 0.0 ? $lfa($pf($uv).xy) : vec4(0.0);\n\tfloat c = clamp((clamp(sa.a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0);\n\tif (c > 0.002) {\n\t\tvec4 sb = $lfb($pf($uv).xy);\n\t\tvec3 col = sa.rgb * mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\tfloat ly = (fract($pf($uv).y * 4.0) - 0.5) * 0.25;\n\t\tfloat st = 1.0 - smoothstep(-0.080, -0.062, ly);\n\t\tfloat hh = mix(sb.x + $step * P.w, ($(name_uv)_o > 0.05 ? max($(name_uv)_h, $(name_uv)_hb) : $(name_uv)_hb) + 0.03, st);\n\t\t$(name_uv)_h = mix($(name_uv)_h, hh, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, sb.y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pe($uv);\n\tvec4 sa = P.z > 0.0 ? $lfa($pe($uv).xy) : vec4(0.0);\n\tfloat c = clamp((clamp(sa.a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0);\n\tif (c > 0.002) {\n\t\tvec4 sb = $lfb($pe($uv).xy);\n\t\tvec3 col = sa.rgb * mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\tfloat ly = (fract($pe($uv).y * 4.0) - 0.5) * 0.25;\n\t\tfloat st = 1.0 - smoothstep(-0.080, -0.062, ly);\n\t\tfloat hh = mix(sb.x + $step * P.w, ($(name_uv)_o > 0.05 ? max($(name_uv)_h, $(name_uv)_hb) : $(name_uv)_hb) + 0.03, st);\n\t\t$(name_uv)_h = mix($(name_uv)_h, hh, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, sb.y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pd($uv);\n\tvec4 sa = P.z > 0.0 ? $lfa($pd($uv).xy) : vec4(0.0);\n\tfloat c = clamp((clamp(sa.a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0);\n\tif (c > 0.002) {\n\t\tvec4 sb = $lfb($pd($uv).xy);\n\t\tvec3 col = sa.rgb * mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\tfloat ly = (fract($pd($uv).y * 4.0) - 0.5) * 0.25;\n\t\tfloat st = 1.0 - smoothstep(-0.080, -0.062, ly);\n\t\tfloat hh = mix(sb.x + $step * P.w, ($(name_uv)_o > 0.05 ? max($(name_uv)_h, $(name_uv)_hb) : $(name_uv)_hb) + 0.03, st);\n\t\t$(name_uv)_h = mix($(name_uv)_h, hh, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, sb.y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pc($uv);\n\tvec4 sa = P.z > 0.0 ? $lfa($pc($uv).xy) : vec4(0.0);\n\tfloat c = clamp((clamp(sa.a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0);\n\tif (c > 0.002) {\n\t\tvec4 sb = $lfb($pc($uv).xy);\n\t\tvec3 col = sa.rgb * mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\tfloat ly = (fract($pc($uv).y * 4.0) - 0.5) * 0.25;\n\t\tfloat st = 1.0 - smoothstep(-0.080, -0.062, ly);\n\t\tfloat hh = mix(sb.x + $step * P.w, ($(name_uv)_o > 0.05 ? max($(name_uv)_h, $(name_uv)_hb) : $(name_uv)_hb) + 0.03, st);\n\t\t$(name_uv)_h = mix($(name_uv)_h, hh, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, sb.y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pb($uv);\n\tvec4 sa = P.z > 0.0 ? $lfa($pb($uv).xy) : vec4(0.0);\n\tfloat c = clamp((clamp(sa.a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0);\n\tif (c > 0.002) {\n\t\tvec4 sb = $lfb($pb($uv).xy);\n\t\tvec3 col = sa.rgb * mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\tfloat ly = (fract($pb($uv).y * 4.0) - 0.5) * 0.25;\n\t\tfloat st = 1.0 - smoothstep(-0.080, -0.062, ly);\n\t\tfloat hh = mix(sb.x + $step * P.w, ($(name_uv)_o > 0.05 ? max($(name_uv)_h, $(name_uv)_hb) : $(name_uv)_hb) + 0.03, st);\n\t\t$(name_uv)_h = mix($(name_uv)_h, hh, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, sb.y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pa($uv);\n\tvec4 sa = P.z > 0.0 ? $lfa($pa($uv).xy) : vec4(0.0);\n\tfloat c = clamp((clamp(sa.a, 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0);\n\tif (c > 0.002) {\n\t\tvec4 sb = $lfb($pa($uv).xy);\n\t\tvec3 col = sa.rgb * mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\tfloat ly = (fract($pa($uv).y * 4.0) - 0.5) * 0.25;\n\t\tfloat st = 1.0 - smoothstep(-0.080, -0.062, ly);\n\t\tfloat hh = mix(sb.x + $step * P.w, ($(name_uv)_o > 0.05 ? max($(name_uv)_h, $(name_uv)_hb) : $(name_uv)_hb) + 0.03, st);\n\t\t$(name_uv)_h = mix($(name_uv)_h, hh, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, sb.y, c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n",
 								"global": "",
 								"inputs": [
 									{
@@ -10421,6 +10444,14 @@
 										"name": "ps",
 										"shortdesc": "Placement shadow",
 										"type": "rgba"
+									},
+									{
+										"default": "0.0",
+										"label": "Vine height",
+										"longdesc": "Vine height",
+										"name": "hb",
+										"shortdesc": "Vine height",
+										"type": "f"
 									}
 								],
 								"instance": "",
@@ -10491,6 +10522,18 @@
 									},
 									{
 										"control": "None",
+										"default": 1.0,
+										"label": "Seat level",
+										"longdesc": "Must match Lay Over's seat level (the wrapper links them): lets stalks follow the vine surface",
+										"max": 1.5,
+										"min": 0.5,
+										"name": "seat",
+										"shortdesc": "Seat level",
+										"step": 0.01,
+										"type": "float"
+									},
+									{
+										"control": "None",
 										"default": 0.12,
 										"label": "Leaf step",
 										"longdesc": "Height difference between stacked leaves",
@@ -10510,6 +10553,7 @@
 					"parameters": {
 						"edgein": 5.0,
 						"edgeout": 2.2,
+						"seat": 1.0,
 						"sec_st": 0.0,
 						"shstr": 0.5,
 						"step": 0.12
@@ -11613,7 +11657,6 @@
 				"len": 0.75,
 				"lenvar": 0.41,
 				"levels": 3.0,
-				"lift": 1.0,
 				"m_angle": 135.0,
 				"m_crev_g": 0.25,
 				"m_crev_w": 6.0,
