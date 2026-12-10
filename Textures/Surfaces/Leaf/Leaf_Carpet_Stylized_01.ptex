@@ -1,0 +1,2725 @@
+{
+	"connections": [
+		{
+			"from": "leaves_layer",
+			"from_port": 0,
+			"to": "finish",
+			"to_port": 0
+		},
+		{
+			"from": "leaves_layer",
+			"from_port": 1,
+			"to": "finish",
+			"to_port": 1
+		},
+		{
+			"from": "leaves_layer",
+			"from_port": 2,
+			"to": "finish",
+			"to_port": 2
+		},
+		{
+			"from": "finish",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 0
+		},
+		{
+			"from": "finish",
+			"from_port": 1,
+			"to": "Material",
+			"to_port": 4
+		},
+		{
+			"from": "finish",
+			"from_port": 2,
+			"to": "Material",
+			"to_port": 2
+		}
+	],
+	"label": "Graph",
+	"longdesc": "",
+	"name": "Vine_Test_01",
+	"node_position": {
+		"x": 0.0,
+		"y": 0.0
+	},
+	"nodes": [
+		{
+			"export_paths": {},
+			"name": "Material",
+			"node_position": {
+				"x": 2314.7080078125,
+				"y": 257.193023681641
+			},
+			"parameters": {
+				"albedo_color": {
+					"a": 1.0,
+					"b": 1.0,
+					"g": 1.0,
+					"r": 1.0,
+					"type": "Color"
+				},
+				"ao": 1.0,
+				"depth_scale": 0.0,
+				"emission_energy": 0.0,
+				"flags_transparent": false,
+				"metallic": 0.0,
+				"normal": 1.0,
+				"roughness": 1.0,
+				"size": 9.0,
+				"sss": 0.0
+			},
+			"seed": 53752.0,
+			"type": "material"
+		},
+		{
+			"connections": [
+				{
+					"from": "leaves",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "leaves",
+					"from_port": 1,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "leaves",
+					"from_port": 2,
+					"to": "gen_outputs",
+					"to_port": 2
+				},
+				{
+					"from": "leaves",
+					"from_port": 3,
+					"to": "gen_outputs",
+					"to_port": 3
+				}
+			],
+			"label": "Leaves Layer",
+			"longdesc": "Leaves as one layer, to be laid over a ground with Lay Over, or used alone as a leaf carpet (Fill gaps). Custom GLSL: leaves of six shapes (ovate, round, narrow, heart, oak, maple) scattered in three depth layers, each with its own density, count and size; every leaf has a midrib, side veins, lit and shaded halves, a darker edge and its own tone, and upper leaves throw shadows on the ones below. Outputs Height, Colour, Roughness and Opacity (leaf coverage). Change the node seed for another arrangement.",
+			"name": "leaves_layer",
+			"node_position": {
+				"x": 744.628051757813,
+				"y": 199.0
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -260,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 400,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Height of the surface",
+							"name": "out0",
+							"shortdesc": "Height",
+							"type": "f"
+						},
+						{
+							"longdesc": "Finished colour",
+							"name": "out1",
+							"shortdesc": "Colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Roughness",
+							"name": "out2",
+							"shortdesc": "Roughness",
+							"type": "f"
+						},
+						{
+							"longdesc": "Leaf coverage: white where a leaf is, black in the gaps (white everywhere with Fill gaps)",
+							"name": "out3",
+							"shortdesc": "Opacity",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 0,
+						"y": -300
+					},
+					"parameters": {
+						"altamt": 0.8,
+						"altsh": 0.12,
+						"ang": 0.0,
+						"asp": 0.55,
+						"calt": {
+							"a": 1.0,
+							"b": 0.14,
+							"g": 0.62,
+							"r": 0.96,
+							"type": "Color"
+						},
+						"cdark": {
+							"a": 1.0,
+							"b": 0.15,
+							"g": 0.31,
+							"r": 0.1,
+							"type": "Color"
+						},
+						"clight": {
+							"a": 1.0,
+							"b": 0.29,
+							"g": 0.89,
+							"r": 0.74,
+							"type": "Color"
+						},
+						"cmid": {
+							"a": 1.0,
+							"b": 0.16,
+							"g": 0.58,
+							"r": 0.3,
+							"type": "Color"
+						},
+						"cstalk": {
+							"a": 1.0,
+							"b": 0.22,
+							"g": 0.58,
+							"r": 0.52,
+							"type": "Color"
+						},
+						"cunder": {
+							"a": 1.0,
+							"b": 0.3,
+							"g": 0.7,
+							"r": 0.58,
+							"type": "Color"
+						},
+						"curl": 0.35,
+						"cvein": {
+							"a": 1.0,
+							"b": 0.38,
+							"g": 0.92,
+							"r": 0.8,
+							"type": "Color"
+						},
+						"d0": 1.0,
+						"d1": 0.8,
+						"d2": 0.5,
+						"edge": 0.5,
+						"fill": true,
+						"fold": 0.4,
+						"irr": 0.6,
+						"jit": 0.9,
+						"lcon": 0.6,
+						"lift": 0.5,
+						"mid": 0.8,
+						"midw": 0.14,
+						"mixs": 0.0,
+						"n0": 7.0,
+						"n1": 9.0,
+						"n2": 12.0,
+						"patch": 0.0,
+						"psc": 4.0,
+						"relief": 0.5,
+						"rough": 0.7,
+						"s0": 1.7,
+						"s1": 1.6,
+						"s2": 1.5,
+						"sec_back_layer": 0,
+						"sec_colour": 0,
+						"sec_front_layer": 0,
+						"sec_leaf_shape": 0,
+						"sec_light_and_shadow": 0,
+						"sec_middle_layer": 0,
+						"sec_placement": 0,
+						"sec_stalk": 0,
+						"sec_surface": 0,
+						"sec_veins": 0,
+						"serr": 0.0,
+						"shang": 45.0,
+						"shape1": 0,
+						"shape2": 3,
+						"shlen": 0.5,
+						"shstr": 0.6,
+						"split": 0.6,
+						"spr": 1.0,
+						"stalk": true,
+						"stl": 0.22,
+						"szvar": 0.35,
+						"tvar": 0.5,
+						"under": 0.15,
+						"veins": 0.5,
+						"vn": 6.0
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"column": true,
+							"label": "Leaf shape",
+							"name": "sec_leaf_shape",
+							"type": "section"
+						},
+						{
+							"label": "Leaf",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "shape1"
+								}
+							],
+							"longdesc": "Main leaf shape: ovate, round, narrow, heart (ivy), oak (wavy lobes) or maple (five pointed lobes)",
+							"name": "shape1",
+							"shortdesc": "Leaf",
+							"type": "linked_control"
+						},
+						{
+							"label": "Second leaf",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "shape2"
+								}
+							],
+							"longdesc": "Shape of the leaves picked by Share of second leaf",
+							"name": "shape2",
+							"shortdesc": "Second leaf",
+							"type": "linked_control"
+						},
+						{
+							"label": "Share of second leaf",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "mixs"
+								}
+							],
+							"longdesc": "Fraction of the leaves that use the second shape (0 = all the main shape)",
+							"name": "mixs",
+							"shortdesc": "Share of second leaf",
+							"type": "linked_control"
+						},
+						{
+							"label": "Width",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "asp"
+								}
+							],
+							"longdesc": "Leaf width relative to its length",
+							"name": "asp",
+							"shortdesc": "Width",
+							"type": "linked_control"
+						},
+						{
+							"label": "Size variation",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "szvar"
+								}
+							],
+							"longdesc": "How much leaf sizes differ",
+							"name": "szvar",
+							"shortdesc": "Size variation",
+							"type": "linked_control"
+						},
+						{
+							"label": "Curl",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "curl"
+								}
+							],
+							"longdesc": "Leaves bend sideways along their length, each its own way",
+							"name": "curl",
+							"shortdesc": "Curl",
+							"type": "linked_control"
+						},
+						{
+							"label": "Irregularity",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "irr"
+								}
+							],
+							"longdesc": "Natural, uneven outlines: wobbly edges and a bigger side on one half of each leaf (0 = perfectly symmetric and clean)",
+							"name": "irr",
+							"shortdesc": "Irregularity",
+							"type": "linked_control"
+						},
+						{
+							"label": "Serration",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "serr"
+								}
+							],
+							"longdesc": "Toothed leaf edge",
+							"name": "serr",
+							"shortdesc": "Serration",
+							"type": "linked_control"
+						},
+						{
+							"label": "Fold",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "fold"
+								}
+							],
+							"longdesc": "0 = rounded dome, 1 = a leaf folded along its midrib (two flat halves with a sharp ridge)",
+							"name": "fold",
+							"shortdesc": "Fold",
+							"type": "linked_control"
+						},
+						{
+							"label": "Stalk",
+							"name": "sec_stalk",
+							"type": "section"
+						},
+						{
+							"label": "Enabled",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "stalk"
+								}
+							],
+							"longdesc": "Adds a stalk (petiole) to every leaf, joined to the leaf base. Off = bare, rounded leaves.",
+							"name": "stalk",
+							"shortdesc": "Enabled",
+							"type": "linked_control"
+						},
+						{
+							"label": "Stalk length",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "stl"
+								}
+							],
+							"longdesc": "Stalk length relative to the leaf length",
+							"name": "stl",
+							"shortdesc": "Stalk length",
+							"type": "linked_control"
+						},
+						{
+							"label": "Stalk colour",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "cstalk"
+								}
+							],
+							"longdesc": "Colour of the stalk",
+							"name": "cstalk",
+							"shortdesc": "Stalk colour",
+							"type": "linked_control"
+						},
+						{
+							"label": "Placement",
+							"name": "sec_placement",
+							"type": "section"
+						},
+						{
+							"label": "Scatter",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "jit"
+								}
+							],
+							"longdesc": "Random position of each leaf inside its grid cell (0 = a regular grid)",
+							"name": "jit",
+							"shortdesc": "Scatter",
+							"type": "linked_control"
+						},
+						{
+							"label": "Direction",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "ang"
+								}
+							],
+							"longdesc": "Direction the leaf tips point (only matters when Direction spread is below 1)",
+							"name": "ang",
+							"shortdesc": "Direction",
+							"type": "linked_control"
+						},
+						{
+							"label": "Direction spread",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "spr"
+								}
+							],
+							"longdesc": "1 = leaves point every which way (litter), 0 = all point the same way (hanging leaves)",
+							"name": "spr",
+							"shortdesc": "Direction spread",
+							"type": "linked_control"
+						},
+						{
+							"label": "Patchiness",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "patch"
+								}
+							],
+							"longdesc": "Large-scale patches: bare spots and thick spots (0 = even)",
+							"name": "patch",
+							"shortdesc": "Patchiness",
+							"type": "linked_control"
+						},
+						{
+							"label": "Patch scale",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "psc"
+								}
+							],
+							"longdesc": "Number of patches across the texture",
+							"name": "psc",
+							"shortdesc": "Patch scale",
+							"type": "linked_control"
+						},
+						{
+							"label": "Fill gaps",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "fill"
+								}
+							],
+							"longdesc": "Fills any bare spot with a dark under-layer so the result has no holes (opacity 1 everywhere). Off = leaves only, gaps are transparent.",
+							"name": "fill",
+							"shortdesc": "Fill gaps",
+							"type": "linked_control"
+						},
+						{
+							"column": true,
+							"label": "Back layer",
+							"name": "sec_back_layer",
+							"type": "section"
+						},
+						{
+							"label": "Density",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "d0"
+								}
+							],
+							"longdesc": "Share of grid cells that hold a leaf (0 = layer off)",
+							"name": "d0",
+							"shortdesc": "Density",
+							"type": "linked_control"
+						},
+						{
+							"label": "Count",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "n0"
+								}
+							],
+							"longdesc": "Grid cells across and down (more = smaller leaves, more of them)",
+							"name": "n0",
+							"shortdesc": "Count",
+							"type": "linked_control"
+						},
+						{
+							"label": "Size",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "s0"
+								}
+							],
+							"longdesc": "Leaf length in grid cells",
+							"name": "s0",
+							"shortdesc": "Size",
+							"type": "linked_control"
+						},
+						{
+							"label": "Middle layer",
+							"name": "sec_middle_layer",
+							"type": "section"
+						},
+						{
+							"label": "Density",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "d1"
+								}
+							],
+							"longdesc": "Share of grid cells that hold a leaf (0 = layer off)",
+							"name": "d1",
+							"shortdesc": "Density",
+							"type": "linked_control"
+						},
+						{
+							"label": "Count",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "n1"
+								}
+							],
+							"longdesc": "Grid cells across and down",
+							"name": "n1",
+							"shortdesc": "Count",
+							"type": "linked_control"
+						},
+						{
+							"label": "Size",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "s1"
+								}
+							],
+							"longdesc": "Leaf length in grid cells",
+							"name": "s1",
+							"shortdesc": "Size",
+							"type": "linked_control"
+						},
+						{
+							"label": "Front layer",
+							"name": "sec_front_layer",
+							"type": "section"
+						},
+						{
+							"label": "Density",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "d2"
+								}
+							],
+							"longdesc": "Share of grid cells that hold a leaf (0 = layer off)",
+							"name": "d2",
+							"shortdesc": "Density",
+							"type": "linked_control"
+						},
+						{
+							"label": "Count",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "n2"
+								}
+							],
+							"longdesc": "Grid cells across and down",
+							"name": "n2",
+							"shortdesc": "Count",
+							"type": "linked_control"
+						},
+						{
+							"label": "Size",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "s2"
+								}
+							],
+							"longdesc": "Leaf length in grid cells",
+							"name": "s2",
+							"shortdesc": "Size",
+							"type": "linked_control"
+						},
+						{
+							"column": true,
+							"label": "Colour",
+							"name": "sec_colour",
+							"type": "section"
+						},
+						{
+							"label": "Dark",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "cdark"
+								}
+							],
+							"longdesc": "Leaf colour in the shade and on the back layer",
+							"name": "cdark",
+							"shortdesc": "Dark",
+							"type": "linked_control"
+						},
+						{
+							"label": "Mid",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "cmid"
+								}
+							],
+							"longdesc": "Main leaf colour",
+							"name": "cmid",
+							"shortdesc": "Mid",
+							"type": "linked_control"
+						},
+						{
+							"label": "Light",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "clight"
+								}
+							],
+							"longdesc": "Leaf colour in the light and on the front layer",
+							"name": "clight",
+							"shortdesc": "Light",
+							"type": "linked_control"
+						},
+						{
+							"label": "Variation colour",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "calt"
+								}
+							],
+							"longdesc": "Colour of the odd leaf (yellowing, autumn)",
+							"name": "calt",
+							"shortdesc": "Variation colour",
+							"type": "linked_control"
+						},
+						{
+							"label": "Share of variation colour",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "altsh"
+								}
+							],
+							"longdesc": "Fraction of leaves that take the variation colour",
+							"name": "altsh",
+							"shortdesc": "Share of variation colour",
+							"type": "linked_control"
+						},
+						{
+							"label": "Variation strength",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "altamt"
+								}
+							],
+							"longdesc": "How far those leaves move to the variation colour",
+							"name": "altamt",
+							"shortdesc": "Variation strength",
+							"type": "linked_control"
+						},
+						{
+							"label": "Share of undersides",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "under"
+								}
+							],
+							"longdesc": "Fraction of leaves seen from the underside: paler and yellower, stronger veins, light and shade swapped",
+							"name": "under",
+							"shortdesc": "Share of undersides",
+							"type": "linked_control"
+						},
+						{
+							"label": "Underside colour",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "cunder"
+								}
+							],
+							"longdesc": "Colour of leaves seen from underneath",
+							"name": "cunder",
+							"shortdesc": "Underside colour",
+							"type": "linked_control"
+						},
+						{
+							"label": "Tone variation",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "tvar"
+								}
+							],
+							"longdesc": "Random lighter and darker leaves",
+							"name": "tvar",
+							"shortdesc": "Tone variation",
+							"type": "linked_control"
+						},
+						{
+							"label": "Layer contrast",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "lcon"
+								}
+							],
+							"longdesc": "Back leaves darker, front leaves lighter",
+							"name": "lcon",
+							"shortdesc": "Layer contrast",
+							"type": "linked_control"
+						},
+						{
+							"label": "Lit and shaded halves",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "split"
+								}
+							],
+							"longdesc": "Painted light on one half of each leaf and shade on the other",
+							"name": "split",
+							"shortdesc": "Lit and shaded halves",
+							"type": "linked_control"
+						},
+						{
+							"label": "Edge darkening",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "edge"
+								}
+							],
+							"longdesc": "Darker outline along the leaf edge",
+							"name": "edge",
+							"shortdesc": "Edge darkening",
+							"type": "linked_control"
+						},
+						{
+							"label": "Veins",
+							"name": "sec_veins",
+							"type": "section"
+						},
+						{
+							"label": "Vein colour",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "cvein"
+								}
+							],
+							"longdesc": "Colour of the midrib and the side veins",
+							"name": "cvein",
+							"shortdesc": "Vein colour",
+							"type": "linked_control"
+						},
+						{
+							"label": "Midrib",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "mid"
+								}
+							],
+							"longdesc": "Strength of the midrib line (0 = none)",
+							"name": "mid",
+							"shortdesc": "Midrib",
+							"type": "linked_control"
+						},
+						{
+							"label": "Midrib width",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "midw"
+								}
+							],
+							"longdesc": "Width of the midrib",
+							"name": "midw",
+							"shortdesc": "Midrib width",
+							"type": "linked_control"
+						},
+						{
+							"label": "Side veins",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "veins"
+								}
+							],
+							"longdesc": "Strength of the side veins (0 = none)",
+							"name": "veins",
+							"shortdesc": "Side veins",
+							"type": "linked_control"
+						},
+						{
+							"label": "Vein count",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "vn"
+								}
+							],
+							"longdesc": "Side veins along a leaf",
+							"name": "vn",
+							"shortdesc": "Vein count",
+							"type": "linked_control"
+						},
+						{
+							"column": true,
+							"label": "Light and shadow",
+							"name": "sec_light_and_shadow",
+							"type": "section"
+						},
+						{
+							"label": "Shadow direction",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "shang"
+								}
+							],
+							"longdesc": "Direction the shadows are thrown (the light comes from the opposite side)",
+							"name": "shang",
+							"shortdesc": "Shadow direction",
+							"type": "linked_control"
+						},
+						{
+							"label": "Shadow length",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "shlen"
+								}
+							],
+							"longdesc": "How far upper leaves throw their shadow on the ones below",
+							"name": "shlen",
+							"shortdesc": "Shadow length",
+							"type": "linked_control"
+						},
+						{
+							"label": "Shadow strength",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "shstr"
+								}
+							],
+							"longdesc": "How dark the shadow is",
+							"name": "shstr",
+							"shortdesc": "Shadow strength",
+							"type": "linked_control"
+						},
+						{
+							"label": "Surface",
+							"name": "sec_surface",
+							"type": "section"
+						},
+						{
+							"label": "Leaf relief",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "relief"
+								}
+							],
+							"longdesc": "How much each leaf is domed or folded in the height (normal map)",
+							"name": "relief",
+							"shortdesc": "Leaf relief",
+							"type": "linked_control"
+						},
+						{
+							"label": "Layer step",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "lift"
+								}
+							],
+							"longdesc": "Height step between the layers and between leaves of one layer",
+							"name": "lift",
+							"shortdesc": "Layer step",
+							"type": "linked_control"
+						},
+						{
+							"label": "Roughness",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "rough"
+								}
+							],
+							"longdesc": "Base roughness (the lit leaf tops are a little glossier)",
+							"name": "rough",
+							"shortdesc": "Roughness",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "leaves",
+					"node_position": {
+						"x": 0,
+						"y": 0
+					},
+					"parameters": {
+						"altamt": 0.8,
+						"altsh": 0.12,
+						"ang": 0.0,
+						"asp": 0.55,
+						"calt": {
+							"a": 1.0,
+							"b": 0.14,
+							"g": 0.62,
+							"r": 0.96,
+							"type": "Color"
+						},
+						"cdark": {
+							"a": 1.0,
+							"b": 0.15,
+							"g": 0.31,
+							"r": 0.1,
+							"type": "Color"
+						},
+						"clight": {
+							"a": 1.0,
+							"b": 0.29,
+							"g": 0.89,
+							"r": 0.74,
+							"type": "Color"
+						},
+						"cmid": {
+							"a": 1.0,
+							"b": 0.16,
+							"g": 0.58,
+							"r": 0.3,
+							"type": "Color"
+						},
+						"cstalk": {
+							"a": 1.0,
+							"b": 0.22,
+							"g": 0.58,
+							"r": 0.52,
+							"type": "Color"
+						},
+						"cunder": {
+							"a": 1.0,
+							"b": 0.3,
+							"g": 0.7,
+							"r": 0.58,
+							"type": "Color"
+						},
+						"curl": 0.35,
+						"cvein": {
+							"a": 1.0,
+							"b": 0.38,
+							"g": 0.92,
+							"r": 0.8,
+							"type": "Color"
+						},
+						"d0": 1.0,
+						"d1": 0.8,
+						"d2": 0.5,
+						"edge": 0.5,
+						"fill": true,
+						"fold": 0.4,
+						"irr": 0.6,
+						"jit": 0.9,
+						"lcon": 0.6,
+						"lift": 0.5,
+						"mid": 0.8,
+						"midw": 0.14,
+						"mixs": 0.0,
+						"n0": 7.0,
+						"n1": 9.0,
+						"n2": 12.0,
+						"patch": 0.0,
+						"psc": 4.0,
+						"relief": 0.5,
+						"rough": 0.7,
+						"s0": 1.7,
+						"s1": 1.6,
+						"s2": 1.5,
+						"serr": 0.0,
+						"shang": 45.0,
+						"shape1": 0,
+						"shape2": 3,
+						"shlen": 0.5,
+						"shstr": 0.6,
+						"split": 0.6,
+						"spr": 1.0,
+						"stalk": true,
+						"stl": 0.22,
+						"szvar": 0.35,
+						"tvar": 0.5,
+						"under": 0.15,
+						"veins": 0.5,
+						"vn": 6.0
+					},
+					"seed_int": 0,
+					"shader_model": {
+						"code": "\ng_seed = $seed;\ng_n0 = $n0; g_n1 = $n1; g_n2 = $n2; g_s0 = $s0; g_s1 = $s1; g_s2 = $s2; g_d0 = $d0; g_d1 = $d1; g_d2 = $d2;\ng_shape1 = $shape1; g_shape2 = $shape2; g_mixs = $mixs; g_asp = $asp; g_szvar = $szvar; g_curl = $curl; g_serr = $serr; g_fold = $fold;\ng_jit = $jit; g_ang = $ang; g_spr = $spr; g_patch = $patch; g_psc = $psc; g_fill = $fill ? 1.0 : 0.0;\ng_cdark = $cdark.rgb; g_cmid = $cmid.rgb; g_clight = $clight.rgb; g_calt = $calt.rgb; g_cvein = $cvein.rgb;\ng_altsh = $altsh; g_altamt = $altamt; g_tvar = $tvar; g_lcon = $lcon; g_split = $split; g_edge = $edge;\ng_under = $under; g_cunder = $cunder.rgb; g_irr = $irr; g_stalk = $stalk ? 1.0 : 0.0; g_stl = $stl; g_cstalk = $cstalk.rgb;\ng_veins = $veins; g_vn = $vn; g_mid = $mid; g_midw = $midw;\ng_shstr = $shstr; g_relief = $relief; g_lift = $lift; g_rough = $rough;\nvec2 $(name_uv)_sd = vec2(cos(radians($shang)), sin(radians($shang)));\ng_lv = -$(name_uv)_sd;\nLfH $(name_uv)_a = lf_scan($uv);\nfloat $(name_uv)_sh = 0.0;\nif ($shstr > 0.001 && $shlen > 0.001) {\n\tLfH $(name_uv)_b = lf_scan($uv - $(name_uv)_sd * $shlen * 0.05);\n\t$(name_uv)_sh = ($(name_uv)_b.key > $(name_uv)_a.key + 0.0001) ? 1.0 : 0.0;\n}\nlf_shade($(name_uv)_a, $(name_uv)_sh);\nvec3 $(name_uv)_c = g_ocol; float $(name_uv)_h = g_oh; float $(name_uv)_r = g_orough; float $(name_uv)_o = g_oop;\n",
+						"global": "\nstruct LfH { float key; float L; float u; float yn; float m; float len; float tone; float alt; vec2 nn; float st; float stk; float flip; };\nfloat g_seed;\nfloat g_n0; float g_n1; float g_n2; float g_s0; float g_s1; float g_s2; float g_d0; float g_d1; float g_d2;\nfloat g_shape1; float g_shape2; float g_mixs; float g_asp; float g_szvar; float g_curl; float g_serr; float g_fold;\nfloat g_jit; float g_ang; float g_spr; float g_patch; float g_psc; float g_fill;\nvec3 g_cdark; vec3 g_cmid; vec3 g_clight; vec3 g_calt; vec3 g_cvein;\nfloat g_altsh; float g_altamt; float g_tvar; float g_lcon; float g_split; float g_edge;\nfloat g_irr; float g_p1; float g_p2; float g_p3; float g_p4; float g_p5;\nfloat g_stalk; float g_stl; vec3 g_cstalk; float g_under; vec3 g_cunder;\nfloat g_veins; float g_vn; float g_mid; float g_midw;\nfloat g_shstr; float g_relief; float g_lift; float g_rough;\nvec2 g_lv;\nvec3 g_ocol; float g_oh; float g_orough; float g_oop;\n\nfloat lf_hh(vec3 c, float s) {\n\treturn fract(sin(dot(c, vec3(127.1, 311.7, 74.7)) + s * 19.19 + g_seed * 3.7) * 43758.5453123);\n}\nfloat lf_vn(vec2 p, float per) {\n\tvec2 i = floor(p); vec2 f = fract(p);\n\tf = f * f * (3.0 - 2.0 * f);\n\tfloat a = lf_hh(vec3(mod(i, per), 5.0), 0.0);\n\tfloat b = lf_hh(vec3(mod(i + vec2(1.0, 0.0), per), 5.0), 0.0);\n\tfloat c = lf_hh(vec3(mod(i + vec2(0.0, 1.0), per), 5.0), 0.0);\n\tfloat d = lf_hh(vec3(mod(i + vec2(1.0, 1.0), per), 5.0), 0.0);\n\treturn mix(mix(a, b, f.x), mix(c, d, f.x), f.y);\n}\nfloat lf_prof(float u, float a, float b) {\n\tfloat us = a / (a + b);\n\tfloat mx = pow(us, a) * pow(1.0 - us, b);\n\treturn pow(max(u, 0.0), a) * pow(max(1.0 - u, 0.0), b) / mx;\n}\nfloat lf_lobe(float at, float c, float w, float amp) {\n\treturn amp * pow(max(1.0 - abs(at - c) / w, 0.0), 1.6);\n}\n// inside metric: 0 at the edge, 1 on the midrib, negative outside\nfloat lf_shape(float sh, float u, float y, float len, out float yn) {\n\tfloat hwb = len * 0.5 * g_asp;\n\tyn = 0.0;\n\tif (sh > 2.5 && (sh < 3.5 || sh > 4.5)) {\n\t\tbool ivy = sh < 3.5;\n\t\tfloat k = max(g_asp, 0.2) * (ivy ? 1.8 : 1.7);\n\t\tfloat xp = (u - 0.40) * len;\n\t\tfloat yp = y / k;\n\t\tfloat r = length(vec2(xp, yp));\n\t\tfloat at = abs(atan(yp, xp));\n\t\tfloat fl = ivy ? 0.42 : 0.14;\n\t\tfloat lb = lf_lobe(at, 0.0, 1.05, 1.0);\n\t\tlb = max(lb, lf_lobe(at, ivy ? 1.05 : 1.2, ivy ? 1.05 : 1.2, ivy ? 0.82 : 0.68));\n\t\tlb = max(lb, lf_lobe(at, ivy ? 2.30 : 2.4, 1.1, ivy ? 0.6 : 0.4));\n\t\tfloat R = fl + (1.0 - fl) * lb;\n\t\tfloat sd = (yp >= 0.0) ? 1.0 : -1.0;\n\t\tR *= 1.0 + g_irr * smoothstep(0.0, 0.35, at) * smoothstep(0.0, 0.35, 3.1416 - at) * (0.15 * (0.5 * sin(at * 6.0 + g_p1 + sd * g_p2 * 3.0) + 0.5 * sin(at * 11.0 + g_p3 + sd * g_p4 * 3.0)) + 0.4 * (g_p5 - 0.5) * sd * smoothstep(0.2, 1.0, at));\n\t\tR *= len * 0.60;\n\t\tR *= 1.0 - g_serr * 0.10 * abs(fract(at * 7.0) - 0.5) * 2.0;\n\t\tyn = y / max(len * 0.5 * g_asp * 1.5, 0.00001);\n\t\treturn 1.0 - r / R;\n\t}\n\tif (u <= 0.0 || u >= 1.0) return -1.0;\n\tfloat w = 1.0; float wm = 1.0;\n\tif (sh < 0.5) { w = lf_prof(u, 0.6, 0.8); }\n\telse if (sh < 1.5) { w = lf_prof(u, 0.5, 0.45); wm = 1.12; }\n\telse if (sh < 2.5) { w = lf_prof(u, 0.75, 1.0); wm = 0.7; }\n\telse { w = lf_prof(u, 0.85, 0.75) * (0.42 + 0.58 * pow(abs(sin(3.14159 * (u * 3.5 + 0.35))), 0.4)); wm = 1.15; }\n\tfloat sd2 = (y >= 0.0) ? 1.0 : -1.0;\n\tfloat wob = 0.5 * sin(u * 8.0 + g_p1 + sd2 * g_p2 * 3.0) + 0.5 * sin(u * 17.0 + g_p3 + sd2 * g_p4 * 3.0);\n\tw *= max(1.0 + g_irr * (0.17 * wob + 0.4 * (g_p5 - 0.5) * sd2), 0.1);\n\tfloat tooth = abs(fract(u * 13.0) - 0.5) * 2.0;\n\tw *= 1.0 - g_serr * 0.22 * tooth;\n\tfloat hw = hwb * wm * w;\n\tyn = y / max(hwb * wm, 0.00001);\n\treturn 1.0 - abs(y) / max(hw, 0.00001);\n}\nfloat lf_stalk(float u, float y, float len) {\n\tif (u < -g_stl || u > 1.0) return -1.0;\n\tfloat hm = g_midw * len * 0.5 * g_asp * (1.0 - 0.6 * clamp(u, 0.0, 1.0));\n\tfloat hw = hm;\n\tif (u < 0.0) {\n\t\tfloat t = clamp(-u / max(g_stl, 0.01), 0.0, 1.0);\n\t\thw = mix(hm, len * (0.019 + 0.012 * t), clamp(-u / 0.10, 0.0, 1.0));\n\t}\n\treturn 1.0 - abs(y) / max(hw, 0.00001);\n}\nvec3 lf_spine(float u, float stk) {\n\treturn mix(g_cstalk, g_cvein, smoothstep(0.0, 0.75, u)) * (0.85 + 0.2 * clamp(stk, 0.0, 1.0));\n}\nvoid lf_layer(vec2 p, float L, float cnt, float size, float den, inout LfH best) {\n\tif (den <= 0.001) return;\n\tfloat N = floor(cnt + 0.5);\n\tvec2 pc = floor(p * N);\n\tfloat per = floor(g_psc + 0.5);\n\tfor (int j = -2; j <= 2; j++) {\n\t\tfor (int i = -2; i <= 2; i++) {\n\t\t\tvec2 cell = pc + vec2(float(i), float(j));\n\t\t\tvec3 hk = vec3(mod(cell, N), L + 1.0);\n\t\t\tfloat h7 = lf_hh(hk, 8.0);\n\t\t\tfloat key = L + h7 * 0.95;\n\t\t\tif (key <= best.key) continue;\n\t\t\tfloat h0 = lf_hh(hk, 1.0);\n\t\t\tfloat dl = den;\n\t\t\tif (g_patch > 0.001) dl = clamp(den + g_patch * (lf_vn(cell / N * per, per) - 0.5) * 2.0, 0.0, 1.0);\n\t\t\tif (h0 > dl) continue;\n\t\t\tfloat h1 = lf_hh(hk, 2.0); float h2 = lf_hh(hk, 3.0); float h3 = lf_hh(hk, 4.0);\n\t\t\tfloat h4 = lf_hh(hk, 5.0); float h5 = lf_hh(hk, 6.0); float h6 = lf_hh(hk, 7.0);\n\t\t\tfloat h8 = lf_hh(hk, 9.0); float h9 = lf_hh(hk, 10.0);\n\t\t\tvec2 cen = (cell + 0.5 + (vec2(h1, h2) - 0.5) * g_jit) / N;\n\t\t\tvec2 d = p - cen;\n\t\t\tfloat len = size / N * (1.0 + (h4 - 0.5) * g_szvar * 1.2);\n\t\t\tfloat a = radians(g_ang) + (h3 - 0.5) * g_spr * 6.2832;\n\t\t\tvec2 t = vec2(sin(a), cos(a));\n\t\t\tvec2 nn = vec2(t.y, -t.x);\n\t\t\tfloat x = dot(d, t); float y = dot(d, nn);\n\t\t\tfloat u = x / len + 0.5;\n\t\t\ty -= (h5 * 2.0 - 1.0) * g_curl * len * (u - 0.5) * (u - 0.5) * 1.6;\n\t\t\tfloat sh = (h6 < g_mixs) ? g_shape2 : g_shape1;\n\t\t\tg_p1 = lf_hh(hk, 11.0) * 6.2832; g_p2 = lf_hh(hk, 12.0) * 6.2832; g_p3 = lf_hh(hk, 13.0) * 6.2832; g_p4 = lf_hh(hk, 14.0) * 6.2832; g_p5 = lf_hh(hk, 15.0);\n\t\t\tfloat yn;\n\t\t\tfloat m = lf_shape(sh, u, y, len, yn);\n\t\t\tfloat stf = 0.0; float stk = 0.0;\n\t\t\tif (g_stalk > 0.5) stk = max(lf_stalk(u, y, len), 0.0);\n\t\t\tif (m <= 0.0) {\n\t\t\t\tif (stk <= 0.0 || u > 0.34) continue;\n\t\t\t\tm = stk; stf = 1.0;\n\t\t\t}\n\t\t\tbest.key = key; best.L = L; best.u = u; best.yn = yn; best.m = m; best.len = len;\n\t\t\tbest.tone = h8; best.alt = h9; best.nn = nn; best.st = stf; best.stk = stk; best.flip = (lf_hh(hk, 16.0) < g_under) ? 1.0 : 0.0;\n\t\t}\n\t}\n}\nLfH lf_scan(vec2 p) {\n\tLfH b;\n\tb.key = -1.0; b.L = 0.0; b.u = 0.0; b.yn = 0.0; b.m = 0.0; b.len = 0.1; b.tone = 0.5; b.alt = 1.0; b.nn = vec2(0.0, 1.0); b.st = 0.0; b.stk = 0.0; b.flip = 0.0;\n\tlf_layer(p, 0.0, g_n0, g_s0, g_d0, b);\n\tlf_layer(p, 1.0, g_n1, g_s1, g_d1, b);\n\tlf_layer(p, 2.0, g_n2, g_s2, g_d2, b);\n\treturn b;\n}\nvoid lf_shade(LfH a, float sh) {\n\tfloat shk = sh * g_shstr;\n\tvec3 shc = vec3(0.50, 0.66, 0.62);\n\tif (a.key < 0.0) {\n\t\tg_ocol = g_cdark * 0.5 * mix(vec3(1.0), shc, shk);\n\t\tg_oh = 0.0; g_orough = g_rough; g_oop = g_fill;\n\t\treturn;\n\t}\n\tfloat mm = clamp(a.m, 0.0, 1.0);\n\tif (a.st > 0.5) {\n\t\tg_ocol = lf_spine(a.u, mm) * mix(vec3(1.0), shc, shk);\n\t\tg_oh = clamp(0.05 + g_lift * 0.25 * a.key + g_relief * 0.07 * sqrt(mm), 0.0, 1.0);\n\t\tg_orough = g_rough;\n\t\tg_oop = (g_fill > 0.5) ? 1.0 : smoothstep(0.0, 0.35, a.m);\n\t\treturn;\n\t}\n\tfloat hl = mix(pow(mm, 0.55), mm, g_fold);\n\tg_oh = clamp(0.05 + g_lift * 0.25 * a.key + g_relief * 0.18 * hl, 0.0, 1.0);\n\tfloat side = smoothstep(-0.10, 0.10, a.yn) * 2.0 - 1.0;\n\tfloat facing = dot(a.nn, g_lv);\n\tfloat lit = 0.5 + 0.5 * side * clamp(facing * 2.5, -1.0, 1.0);\n\tif (a.flip > 0.5) lit = 1.0 - lit;\n\tfloat t = 0.5 + g_lcon * (a.L / 2.0 - 0.5) * 0.9 + (a.tone - 0.5) * g_tvar * 0.7 + (a.u - 0.5) * 0.10;\n\tt += (lit - 0.5) * g_split * 0.7;\n\tt = clamp(t, 0.0, 1.0);\n\tvec3 col = (t < 0.5) ? mix(g_cdark, g_cmid, t * 2.0) : mix(g_cmid, g_clight, (t - 0.5) * 2.0);\n\tif (a.alt < g_altsh) col = mix(col, g_calt * (0.5 + 0.7 * t), g_altamt);\n\tif (a.flip > 0.5) col = mix(col, g_cunder * (0.55 + 0.9 * t), 0.85);\n\tfloat vb = 1.0 + 0.8 * a.flip;\n\tfloat sv = a.u * g_vn - abs(a.yn) * g_vn * 0.28;\n\tfloat vl = smoothstep(0.35, 0.46, abs(fract(sv) - 0.5)) * smoothstep(0.03, 0.15, a.m) * smoothstep(0.05, 0.15, a.u);\n\tcol = mix(col, g_cvein, vl * g_veins * 0.55 * vb);\n\tfloat rw = g_midw * (1.0 - 0.6 * a.u);\n\tfloat rib = (1.0 - smoothstep(rw * 0.5, rw, abs(a.yn))) * smoothstep(0.0, 0.08, a.u);\n\tcol = mix(col, g_cvein, ((g_stalk < 0.5) ? rib : 0.0) * g_mid * 0.85 * min(vb, 1.2));\n\tcol *= 1.0 - g_edge * 0.35 * (1.0 - smoothstep(0.0, 0.12, a.m));\n\tfloat sp = smoothstep(0.0, 0.35, a.stk);\n\tfloat swt = sp * mix(1.0, g_mid * 0.85, smoothstep(0.1, 0.75, a.u));\n\tcol = mix(col, lf_spine(a.u, a.stk), swt);\n\tg_oh = clamp(g_oh + 0.05 * sp * (1.0 - smoothstep(0.1, 0.75, a.u)), 0.0, 1.0);\n\tcol *= mix(vec3(1.0), shc, shk);\n\tg_ocol = col;\n\tg_orough = clamp(g_rough - 0.2 * smoothstep(0.55, 1.0, t) + (a.tone - 0.5) * 0.1, 0.0, 1.0);\n\tg_oop = (g_fill > 0.5) ? 1.0 : smoothstep(0.0, 0.08, a.m);\n}\n",
+						"inputs": [],
+						"instance": "",
+						"longdesc": "Leaves scattered in three depth layers.",
+						"name": "Leaf Scatter",
+						"outputs": [
+							{
+								"f": "$(name_uv)_h",
+								"longdesc": "Leaf height",
+								"shortdesc": "Height",
+								"type": "f"
+							},
+							{
+								"longdesc": "Leaf colour",
+								"rgba": "vec4($(name_uv)_c, 1.0)",
+								"shortdesc": "Colour",
+								"type": "rgba"
+							},
+							{
+								"f": "$(name_uv)_r",
+								"longdesc": "Roughness",
+								"shortdesc": "Roughness",
+								"type": "f"
+							},
+							{
+								"f": "$(name_uv)_o",
+								"longdesc": "Leaf coverage",
+								"shortdesc": "Opacity",
+								"type": "f"
+							}
+						],
+						"parameters": [
+							{
+								"default": 0,
+								"label": "Leaf",
+								"longdesc": "Main leaf shape: ovate, round, narrow, heart (ivy), oak (wavy lobes) or maple (five pointed lobes)",
+								"name": "shape1",
+								"shortdesc": "Leaf",
+								"type": "enum",
+								"values": [
+									{
+										"name": "Ovate",
+										"value": "0.0"
+									},
+									{
+										"name": "Round",
+										"value": "1.0"
+									},
+									{
+										"name": "Narrow",
+										"value": "2.0"
+									},
+									{
+										"name": "Heart (ivy)",
+										"value": "3.0"
+									},
+									{
+										"name": "Oak",
+										"value": "4.0"
+									},
+									{
+										"name": "Maple",
+										"value": "5.0"
+									}
+								]
+							},
+							{
+								"default": 3,
+								"label": "Second leaf",
+								"longdesc": "Shape of the leaves picked by Share of second leaf",
+								"name": "shape2",
+								"shortdesc": "Second leaf",
+								"type": "enum",
+								"values": [
+									{
+										"name": "Ovate",
+										"value": "0.0"
+									},
+									{
+										"name": "Round",
+										"value": "1.0"
+									},
+									{
+										"name": "Narrow",
+										"value": "2.0"
+									},
+									{
+										"name": "Heart (ivy)",
+										"value": "3.0"
+									},
+									{
+										"name": "Oak",
+										"value": "4.0"
+									},
+									{
+										"name": "Maple",
+										"value": "5.0"
+									}
+								]
+							},
+							{
+								"control": "None",
+								"default": 0.0,
+								"label": "Share of second leaf",
+								"longdesc": "Fraction of the leaves that use the second shape (0 = all the main shape)",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "mixs",
+								"shortdesc": "Share of second leaf",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.55,
+								"label": "Width",
+								"longdesc": "Leaf width relative to its length",
+								"max": 1.0,
+								"min": 0.25,
+								"name": "asp",
+								"shortdesc": "Width",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.35,
+								"label": "Size variation",
+								"longdesc": "How much leaf sizes differ",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "szvar",
+								"shortdesc": "Size variation",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.35,
+								"label": "Curl",
+								"longdesc": "Leaves bend sideways along their length, each its own way",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "curl",
+								"shortdesc": "Curl",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.6,
+								"label": "Irregularity",
+								"longdesc": "Natural, uneven outlines: wobbly edges and a bigger side on one half of each leaf (0 = perfectly symmetric and clean)",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "irr",
+								"shortdesc": "Irregularity",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.0,
+								"label": "Serration",
+								"longdesc": "Toothed leaf edge",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "serr",
+								"shortdesc": "Serration",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.4,
+								"label": "Fold",
+								"longdesc": "0 = rounded dome, 1 = a leaf folded along its midrib (two flat halves with a sharp ridge)",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "fold",
+								"shortdesc": "Fold",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"default": true,
+								"label": "Enabled",
+								"longdesc": "Adds a stalk (petiole) to every leaf, joined to the leaf base. Off = bare, rounded leaves.",
+								"name": "stalk",
+								"shortdesc": "Enabled",
+								"type": "boolean"
+							},
+							{
+								"control": "None",
+								"default": 0.22,
+								"label": "Stalk length",
+								"longdesc": "Stalk length relative to the leaf length",
+								"max": 0.5,
+								"min": 0.05,
+								"name": "stl",
+								"shortdesc": "Stalk length",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": {
+									"a": 1.0,
+									"b": 0.3,
+									"g": 0.74,
+									"r": 0.64
+								},
+								"label": "Stalk colour",
+								"longdesc": "Colour of the stalk",
+								"name": "cstalk",
+								"shortdesc": "Stalk colour",
+								"type": "color"
+							},
+							{
+								"control": "None",
+								"default": 0.9,
+								"label": "Scatter",
+								"longdesc": "Random position of each leaf inside its grid cell (0 = a regular grid)",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "jit",
+								"shortdesc": "Scatter",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.0,
+								"label": "Direction",
+								"longdesc": "Direction the leaf tips point (only matters when Direction spread is below 1)",
+								"max": 360.0,
+								"min": 0.0,
+								"name": "ang",
+								"shortdesc": "Direction",
+								"step": 1.0,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 1.0,
+								"label": "Direction spread",
+								"longdesc": "1 = leaves point every which way (litter), 0 = all point the same way (hanging leaves)",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "spr",
+								"shortdesc": "Direction spread",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.0,
+								"label": "Patchiness",
+								"longdesc": "Large-scale patches: bare spots and thick spots (0 = even)",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "patch",
+								"shortdesc": "Patchiness",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 4.0,
+								"label": "Patch scale",
+								"longdesc": "Number of patches across the texture",
+								"max": 8.0,
+								"min": 2.0,
+								"name": "psc",
+								"shortdesc": "Patch scale",
+								"step": 1.0,
+								"type": "float"
+							},
+							{
+								"default": false,
+								"label": "Fill gaps",
+								"longdesc": "Fills any bare spot with a dark under-layer so the result has no holes (opacity 1 everywhere). Off = leaves only, gaps are transparent.",
+								"name": "fill",
+								"shortdesc": "Fill gaps",
+								"type": "boolean"
+							},
+							{
+								"control": "None",
+								"default": 1.0,
+								"label": "Density",
+								"longdesc": "Share of grid cells that hold a leaf (0 = layer off)",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "d0",
+								"shortdesc": "Density",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 7.0,
+								"label": "Count",
+								"longdesc": "Grid cells across and down (more = smaller leaves, more of them)",
+								"max": 16.0,
+								"min": 3.0,
+								"name": "n0",
+								"shortdesc": "Count",
+								"step": 1.0,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 1.7,
+								"label": "Size",
+								"longdesc": "Leaf length in grid cells",
+								"max": 2.2,
+								"min": 0.6,
+								"name": "s0",
+								"shortdesc": "Size",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.8,
+								"label": "Density",
+								"longdesc": "Share of grid cells that hold a leaf (0 = layer off)",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "d1",
+								"shortdesc": "Density",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 9.0,
+								"label": "Count",
+								"longdesc": "Grid cells across and down",
+								"max": 16.0,
+								"min": 3.0,
+								"name": "n1",
+								"shortdesc": "Count",
+								"step": 1.0,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 1.6,
+								"label": "Size",
+								"longdesc": "Leaf length in grid cells",
+								"max": 2.2,
+								"min": 0.6,
+								"name": "s1",
+								"shortdesc": "Size",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.5,
+								"label": "Density",
+								"longdesc": "Share of grid cells that hold a leaf (0 = layer off)",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "d2",
+								"shortdesc": "Density",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 12.0,
+								"label": "Count",
+								"longdesc": "Grid cells across and down",
+								"max": 16.0,
+								"min": 3.0,
+								"name": "n2",
+								"shortdesc": "Count",
+								"step": 1.0,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 1.5,
+								"label": "Size",
+								"longdesc": "Leaf length in grid cells",
+								"max": 2.2,
+								"min": 0.6,
+								"name": "s2",
+								"shortdesc": "Size",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": {
+									"a": 1.0,
+									"b": 0.15,
+									"g": 0.31,
+									"r": 0.1
+								},
+								"label": "Dark",
+								"longdesc": "Leaf colour in the shade and on the back layer",
+								"name": "cdark",
+								"shortdesc": "Dark",
+								"type": "color"
+							},
+							{
+								"control": "None",
+								"default": {
+									"a": 1.0,
+									"b": 0.16,
+									"g": 0.58,
+									"r": 0.3
+								},
+								"label": "Mid",
+								"longdesc": "Main leaf colour",
+								"name": "cmid",
+								"shortdesc": "Mid",
+								"type": "color"
+							},
+							{
+								"control": "None",
+								"default": {
+									"a": 1.0,
+									"b": 0.29,
+									"g": 0.89,
+									"r": 0.74
+								},
+								"label": "Light",
+								"longdesc": "Leaf colour in the light and on the front layer",
+								"name": "clight",
+								"shortdesc": "Light",
+								"type": "color"
+							},
+							{
+								"control": "None",
+								"default": {
+									"a": 1.0,
+									"b": 0.14,
+									"g": 0.62,
+									"r": 0.96
+								},
+								"label": "Variation colour",
+								"longdesc": "Colour of the odd leaf (yellowing, autumn)",
+								"name": "calt",
+								"shortdesc": "Variation colour",
+								"type": "color"
+							},
+							{
+								"control": "None",
+								"default": 0.12,
+								"label": "Share of variation colour",
+								"longdesc": "Fraction of leaves that take the variation colour",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "altsh",
+								"shortdesc": "Share of variation colour",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.8,
+								"label": "Variation strength",
+								"longdesc": "How far those leaves move to the variation colour",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "altamt",
+								"shortdesc": "Variation strength",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.15,
+								"label": "Share of undersides",
+								"longdesc": "Fraction of leaves seen from the underside: paler and yellower, stronger veins, light and shade swapped",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "under",
+								"shortdesc": "Share of undersides",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": {
+									"a": 1.0,
+									"b": 0.3,
+									"g": 0.7,
+									"r": 0.58
+								},
+								"label": "Underside colour",
+								"longdesc": "Colour of leaves seen from underneath",
+								"name": "cunder",
+								"shortdesc": "Underside colour",
+								"type": "color"
+							},
+							{
+								"control": "None",
+								"default": 0.5,
+								"label": "Tone variation",
+								"longdesc": "Random lighter and darker leaves",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "tvar",
+								"shortdesc": "Tone variation",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.6,
+								"label": "Layer contrast",
+								"longdesc": "Back leaves darker, front leaves lighter",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "lcon",
+								"shortdesc": "Layer contrast",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.6,
+								"label": "Lit and shaded halves",
+								"longdesc": "Painted light on one half of each leaf and shade on the other",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "split",
+								"shortdesc": "Lit and shaded halves",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.5,
+								"label": "Edge darkening",
+								"longdesc": "Darker outline along the leaf edge",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "edge",
+								"shortdesc": "Edge darkening",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": {
+									"a": 1.0,
+									"b": 0.38,
+									"g": 0.92,
+									"r": 0.8
+								},
+								"label": "Vein colour",
+								"longdesc": "Colour of the midrib and the side veins",
+								"name": "cvein",
+								"shortdesc": "Vein colour",
+								"type": "color"
+							},
+							{
+								"control": "None",
+								"default": 0.8,
+								"label": "Midrib",
+								"longdesc": "Strength of the midrib line (0 = none)",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "mid",
+								"shortdesc": "Midrib",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.14,
+								"label": "Midrib width",
+								"longdesc": "Width of the midrib",
+								"max": 0.4,
+								"min": 0.04,
+								"name": "midw",
+								"shortdesc": "Midrib width",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.5,
+								"label": "Side veins",
+								"longdesc": "Strength of the side veins (0 = none)",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "veins",
+								"shortdesc": "Side veins",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 6.0,
+								"label": "Vein count",
+								"longdesc": "Side veins along a leaf",
+								"max": 12.0,
+								"min": 3.0,
+								"name": "vn",
+								"shortdesc": "Vein count",
+								"step": 1.0,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 45.0,
+								"label": "Shadow direction",
+								"longdesc": "Direction the shadows are thrown (the light comes from the opposite side)",
+								"max": 360.0,
+								"min": 0.0,
+								"name": "shang",
+								"shortdesc": "Shadow direction",
+								"step": 1.0,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.5,
+								"label": "Shadow length",
+								"longdesc": "How far upper leaves throw their shadow on the ones below",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "shlen",
+								"shortdesc": "Shadow length",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.6,
+								"label": "Shadow strength",
+								"longdesc": "How dark the shadow is",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "shstr",
+								"shortdesc": "Shadow strength",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.5,
+								"label": "Leaf relief",
+								"longdesc": "How much each leaf is domed or folded in the height (normal map)",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "relief",
+								"shortdesc": "Leaf relief",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.5,
+								"label": "Layer step",
+								"longdesc": "Height step between the layers and between leaves of one layer",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "lift",
+								"shortdesc": "Layer step",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.7,
+								"label": "Roughness",
+								"longdesc": "Base roughness (the lit leaf tops are a little glossier)",
+								"max": 1.0,
+								"min": 0.2,
+								"name": "rough",
+								"shortdesc": "Roughness",
+								"step": 0.01,
+								"type": "float"
+							}
+						],
+						"shortdesc": "Leaf Scatter"
+					},
+					"type": "shader"
+				}
+			],
+			"parameters": {
+				"altamt": 0.8,
+				"altsh": 0.12,
+				"ang": 0.0,
+				"asp": 0.55,
+				"calt": {
+					"a": 1.0,
+					"b": 0.14,
+					"g": 0.62,
+					"r": 0.96,
+					"type": "Color"
+				},
+				"cdark": {
+					"a": 1.0,
+					"b": 0.15,
+					"g": 0.31,
+					"r": 0.1,
+					"type": "Color"
+				},
+				"clight": {
+					"a": 1.0,
+					"b": 0.29,
+					"g": 0.89,
+					"r": 0.74,
+					"type": "Color"
+				},
+				"cmid": {
+					"a": 1.0,
+					"b": 0.16,
+					"g": 0.58,
+					"r": 0.3,
+					"type": "Color"
+				},
+				"cstalk": {
+					"a": 1.0,
+					"b": 0.22,
+					"g": 0.58,
+					"r": 0.52,
+					"type": "Color"
+				},
+				"cunder": {
+					"a": 1.0,
+					"b": 0.3,
+					"g": 0.7,
+					"r": 0.58,
+					"type": "Color"
+				},
+				"curl": 0.35,
+				"cvein": {
+					"a": 1.0,
+					"b": 0.38,
+					"g": 0.92,
+					"r": 0.8,
+					"type": "Color"
+				},
+				"d0": 1.0,
+				"d1": 0.8,
+				"d2": 0.5,
+				"edge": 0.5,
+				"fill": true,
+				"fold": 0.4,
+				"irr": 0.6,
+				"jit": 0.9,
+				"lcon": 0.6,
+				"lift": 0.5,
+				"mid": 0.8,
+				"midw": 0.14,
+				"mixs": 0.0,
+				"n0": 7.0,
+				"n1": 9.0,
+				"n2": 12.0,
+				"patch": 0.0,
+				"psc": 4.0,
+				"relief": 0.5,
+				"rough": 0.7,
+				"s0": 1.7,
+				"s1": 1.6,
+				"s2": 1.5,
+				"sec_back_layer": 0,
+				"sec_colour": 0,
+				"sec_front_layer": 0,
+				"sec_leaf_shape": 0,
+				"sec_light_and_shadow": 0,
+				"sec_middle_layer": 0,
+				"sec_placement": 0,
+				"sec_stalk": 0,
+				"sec_surface": 0,
+				"sec_veins": 0,
+				"serr": 0.0,
+				"shang": 45.0,
+				"shape1": 0,
+				"shape2": 3,
+				"shlen": 0.5,
+				"shstr": 0.6,
+				"split": 0.6,
+				"spr": 1.0,
+				"stalk": true,
+				"stl": 0.22,
+				"szvar": 0.35,
+				"tvar": 0.5,
+				"under": 0.15,
+				"veins": 0.5,
+				"vn": 6.0
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Leaves Layer",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "maps",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "export",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 3,
+					"to": "export",
+					"to_port": 1
+				},
+				{
+					"from": "maps",
+					"from_port": 0,
+					"to": "export",
+					"to_port": 2
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 2,
+					"to": "export",
+					"to_port": 3
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "maps",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 2,
+					"to": "gen_outputs",
+					"to_port": 2
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 3,
+					"to": "gen_outputs",
+					"to_port": 3
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 4,
+					"to": "export",
+					"to_port": 4
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 5,
+					"to": "export",
+					"to_port": 5
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 4,
+					"to": "gen_outputs",
+					"to_port": 4
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 5,
+					"to": "gen_outputs",
+					"to_port": 5
+				}
+			],
+			"label": "Surface Finish",
+			"longdesc": "The end of every material: makes the normal map from the finished height (with optional smoothing across all layers) and writes the export files (Color, NormalGL, Roughness, and Opacity when connected). Inputs are Height, Colour, Roughness, Opacity (the outputs of a layer or of Lay Over) and optionally Metallic and Emission. Outputs are Colour, Normal, Roughness, Opacity, Metallic, Emission, ready for the Material node. Further export maps (ambient occlusion and so on) can be added here later.",
+			"name": "finish",
+			"node_position": {
+				"x": 2239.978515625,
+				"y": 618.515747070313
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -300,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Height of the finished surface: the normal map is made from it",
+							"name": "port0",
+							"shortdesc": "Height",
+							"type": "f"
+						},
+						{
+							"longdesc": "Finished colour",
+							"name": "port1",
+							"shortdesc": "Colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Finished roughness",
+							"name": "port2",
+							"shortdesc": "Roughness",
+							"type": "f"
+						},
+						{
+							"longdesc": "Cutout opacity; leave unconnected for an opaque surface",
+							"name": "port3",
+							"shortdesc": "Opacity",
+							"type": "f"
+						},
+						{
+							"longdesc": "Metallic map (0 = not metal); leave unconnected if the surface has none",
+							"name": "port4",
+							"shortdesc": "Metallic",
+							"type": "f"
+						},
+						{
+							"longdesc": "Emission colour; leave unconnected if the surface has none",
+							"name": "port5",
+							"shortdesc": "Emission",
+							"type": "rgb"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 1100,
+						"y": 0
+					},
+					"parameters": {},
+					"ports": [
+						{
+							"longdesc": "Colour, unchanged: to the Material node's Albedo",
+							"name": "out0",
+							"shortdesc": "Colour",
+							"type": "rgba"
+						},
+						{
+							"longdesc": "Normal map made from the height: to the Material node's Normal",
+							"name": "out1",
+							"shortdesc": "Normal",
+							"type": "rgb"
+						},
+						{
+							"longdesc": "Roughness, unchanged",
+							"name": "out2",
+							"shortdesc": "Roughness",
+							"type": "f"
+						},
+						{
+							"longdesc": "Opacity, unchanged",
+							"name": "out3",
+							"shortdesc": "Opacity",
+							"type": "f"
+						},
+						{
+							"longdesc": "Metallic, unchanged",
+							"name": "out4",
+							"shortdesc": "Metallic",
+							"type": "f"
+						},
+						{
+							"longdesc": "Emission, unchanged",
+							"name": "out5",
+							"shortdesc": "Emission",
+							"type": "rgb"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 300,
+						"y": -400
+					},
+					"parameters": {
+						"normal": 1.0,
+						"sec_export": 0,
+						"sec_normal": 0,
+						"sec_smooth": 0,
+						"size": 9.0,
+						"smooth": 0.25,
+						"smooth_on": 1.0
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"column": true,
+							"label": "Normal map",
+							"name": "sec_normal",
+							"type": "section"
+						},
+						{
+							"label": "Normal strength",
+							"linked_widgets": [
+								{
+									"node": "maps",
+									"widget": "normal"
+								}
+							],
+							"longdesc": "Strength of the normal map made from the height",
+							"name": "normal",
+							"shortdesc": "Normal strength",
+							"type": "linked_control"
+						},
+						{
+							"label": "Normal smoothing",
+							"name": "sec_smooth",
+							"type": "section"
+						},
+						{
+							"label": "Enabled",
+							"linked_widgets": [
+								{
+									"node": "maps",
+									"widget": "smooth_on"
+								}
+							],
+							"longdesc": "Turns smoothing of the normal map on or off",
+							"name": "smooth_on",
+							"shortdesc": "Enabled",
+							"type": "linked_control"
+						},
+						{
+							"label": "Smoothing",
+							"linked_widgets": [
+								{
+									"node": "maps",
+									"widget": "smooth"
+								}
+							],
+							"longdesc": "How much the height is smoothed before the normal map is made; it smooths across all layers",
+							"name": "smooth",
+							"shortdesc": "Smoothing",
+							"type": "linked_control"
+						},
+						{
+							"label": "Export",
+							"name": "sec_export",
+							"type": "section"
+						},
+						{
+							"label": "Size",
+							"linked_widgets": [
+								{
+									"node": "export",
+									"widget": "size"
+								}
+							],
+							"longdesc": "Size of the exported files",
+							"name": "size",
+							"shortdesc": "Size",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "smooth_blur",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "smooth_mix",
+							"to_port": 0
+						},
+						{
+							"from": "smooth_blur",
+							"from_port": 0,
+							"to": "smooth_mix",
+							"to_port": 1
+						},
+						{
+							"from": "normals",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "rough",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 1
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "smooth_sw",
+							"to_port": 0
+						},
+						{
+							"from": "smooth_mix",
+							"from_port": 0,
+							"to": "smooth_sw",
+							"to_port": 1
+						},
+						{
+							"from": "smooth_sw",
+							"from_port": 0,
+							"to": "normals",
+							"to_port": 0
+						}
+					],
+					"label": "Surface Maps",
+					"longdesc": "The normal map from the final height and a flat roughness. Optional Normal smoothing (off by default, so existing materials look the same): blurs the height (about 3 px) before the normal is made, so sharp creases stop giving hard highlights. Off skips computing the blur.",
+					"name": "maps",
+					"node_position": {
+						"x": 300,
+						"y": -100
+					},
+					"nodes": [
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -260.0,
+								"y": 0.0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "",
+									"name": "port0",
+									"shortdesc": "Final height",
+									"type": "rgba"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 780.0,
+								"y": 0.0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "",
+									"name": "out0",
+									"shortdesc": "Normal map",
+									"type": "rgb"
+								},
+								{
+									"longdesc": "",
+									"name": "out1",
+									"shortdesc": "Roughness",
+									"type": "f"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 0.0,
+								"y": -300.0
+							},
+							"parameters": {
+								"normal": 1.0,
+								"rough": 0.8,
+								"sec_smooth": 0.0,
+								"smooth": 0.25,
+								"smooth_on": 1.0
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Normal str.",
+									"linked_widgets": [
+										{
+											"node": "normals",
+											"widget": "strength"
+										}
+									],
+									"longdesc": "Strength of the normal map",
+									"name": "normal",
+									"shortdesc": "Normal str.",
+									"type": "linked_control"
+								},
+								{
+									"label": "Roughness",
+									"linked_widgets": [
+										{
+											"node": "rough",
+											"widget": "color"
+										}
+									],
+									"longdesc": "Roughness value (0 = glossy, 1 = matte)",
+									"name": "rough",
+									"shortdesc": "Roughness",
+									"type": "linked_control"
+								},
+								{
+									"label": "Normal smoothing",
+									"name": "sec_smooth",
+									"type": "section"
+								},
+								{
+									"configurations": {
+										"False": [
+											{
+												"node": "smooth_sw",
+												"value": 0.0,
+												"widget": "source"
+											}
+										],
+										"True": [
+											{
+												"node": "smooth_sw",
+												"value": 1.0,
+												"widget": "source"
+											}
+										]
+									},
+									"label": "Enabled",
+									"linked_widgets": [
+										{
+											"node": "smooth_sw",
+											"widget": "source"
+										}
+									],
+									"longdesc": "Turns the normal smoothing on or off; its setting keeps its value. Off also skips computing the blur.",
+									"name": "smooth_on",
+									"shortdesc": "Enabled",
+									"type": "config_control"
+								},
+								{
+									"label": "Smoothing",
+									"linked_widgets": [
+										{
+											"node": "smooth_mix",
+											"widget": "amount1"
+										}
+									],
+									"longdesc": "How much the height is blurred before the normal is made (0 = none, 1 = fully blurred). Applies to the whole material.",
+									"name": "smooth",
+									"shortdesc": "Smoothing",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "smooth_blur",
+							"node_position": {
+								"x": 0.0,
+								"y": -75.0
+							},
+							"parameters": {
+								"param0": 9.0,
+								"param1": 3.0,
+								"param2": 0.0,
+								"param3": true
+							},
+							"seed": -75.0,
+							"type": "gaussian_blur"
+						},
+						{
+							"generic_size": 1,
+							"name": "smooth_mix",
+							"node_position": {
+								"x": 260.0,
+								"y": 0.0
+							},
+							"parameters": {
+								"amount1": 0.25,
+								"blend_type1": 0.0
+							},
+							"seed": 39804.0,
+							"type": "blend2"
+						},
+						{
+							"name": "normals",
+							"node_position": {
+								"x": 520.0,
+								"y": 0.0
+							},
+							"parameters": {
+								"buffer": 1.0,
+								"param2": 0.0,
+								"size": 9.0,
+								"strength": 1.0
+							},
+							"seed": 14072.0,
+							"type": "normal_map2"
+						},
+						{
+							"name": "rough",
+							"node_position": {
+								"x": 0.0,
+								"y": 75.0
+							},
+							"parameters": {
+								"color": 0.8
+							},
+							"seed": 75.0,
+							"type": "uniform_greyscale"
+						},
+						{
+							"name": "smooth_sw",
+							"node_position": {
+								"x": 520.0,
+								"y": 0.0
+							},
+							"parameters": {
+								"choices": 2.0,
+								"outputs": 1.0,
+								"source": 1.0
+							},
+							"seed_int": 0,
+							"type": "switch"
+						}
+					],
+					"parameters": {
+						"normal": 1.0,
+						"rough": 0.8,
+						"sec_smooth": 0.0,
+						"smooth": 0.25,
+						"smooth_on": 1.0
+					},
+					"seed_int": 0,
+					"shortdesc": "Surface Maps",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "export_color",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 1,
+							"to": "export_opacity",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 2,
+							"to": "normal_to_opengl",
+							"to_port": 0
+						},
+						{
+							"from": "normal_to_opengl",
+							"from_port": 0,
+							"to": "export_normal",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 3,
+							"to": "export_roughness",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 4,
+							"to": "export_metallic",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 5,
+							"to": "export_emission",
+							"to_port": 0
+						}
+					],
+					"label": "Export Standard",
+					"longdesc": "Export_Standard_v1. One PNG per connected input, unconnected write nothing: _Color (opaque), _Opacity (its own map, only when connected; mm_bake_opacity can optionally fold it into Color's alpha), _NormalGL (OpenGL Y+), _Roughness, _Metallic, _Emission. Named after the saved project. File > Export with any target.",
+					"name": "export",
+					"node_position": {
+						"x": 700,
+						"y": 100
+					},
+					"nodes": [
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -260.0,
+								"y": 0.0
+							},
+							"parameters": {},
+							"ports": [
+								{
+									"longdesc": "Colour (albedo)",
+									"name": "port0",
+									"shortdesc": "colour",
+									"type": "rgba"
+								},
+								{
+									"longdesc": "Optional opacity, exported as its own _Opacity map",
+									"name": "port1",
+									"shortdesc": "opacity",
+									"type": "f"
+								},
+								{
+									"longdesc": "Normal map straight from the Normal map node",
+									"name": "port2",
+									"shortdesc": "normal",
+									"type": "rgb"
+								},
+								{
+									"longdesc": "Roughness",
+									"name": "port3",
+									"shortdesc": "roughness",
+									"type": "f"
+								},
+								{
+									"longdesc": "Optional metallic",
+									"name": "port4",
+									"shortdesc": "metallic",
+									"type": "f"
+								},
+								{
+									"longdesc": "Optional emission",
+									"name": "port5",
+									"shortdesc": "emission",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 520.0,
+								"y": 0.0
+							},
+							"parameters": {},
+							"ports": [],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 0.0,
+								"y": -300.0
+							},
+							"parameters": {
+								"size": 9.0
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Size",
+									"linked_widgets": [
+										{
+											"node": "export_color",
+											"widget": "size"
+										},
+										{
+											"node": "export_opacity",
+											"widget": "size"
+										},
+										{
+											"node": "export_normal",
+											"widget": "size"
+										},
+										{
+											"node": "export_roughness",
+											"widget": "size"
+										},
+										{
+											"node": "export_metallic",
+											"widget": "size"
+										},
+										{
+											"node": "export_emission",
+											"widget": "size"
+										}
+									],
+									"longdesc": "Size of every exported map (512x512 by default)",
+									"name": "size",
+									"shortdesc": "Size",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "export_color",
+							"node_position": {
+								"x": 0.0,
+								"y": -375.0
+							},
+							"parameters": {
+								"custom_height": 0,
+								"custom_width": 0,
+								"format": 0.0,
+								"size": 9.0,
+								"suffix": "$project_Color"
+							},
+							"seed": -375.0,
+							"type": "export"
+						},
+						{
+							"name": "export_opacity",
+							"node_position": {
+								"x": 0.0,
+								"y": -225.0
+							},
+							"parameters": {
+								"custom_height": 0,
+								"custom_width": 0,
+								"format": 0.0,
+								"size": 9.0,
+								"suffix": "$project_Opacity"
+							},
+							"seed": -225.0,
+							"type": "export"
+						},
+						{
+							"name": "normal_to_opengl",
+							"node_position": {
+								"x": 0.0,
+								"y": -75.0
+							},
+							"parameters": {
+								"op": 0.0
+							},
+							"seed": -75.0,
+							"type": "normal_map_convert"
+						},
+						{
+							"name": "export_normal",
+							"node_position": {
+								"x": 260.0,
+								"y": 0.0
+							},
+							"parameters": {
+								"custom_height": 0,
+								"custom_width": 0,
+								"format": 0.0,
+								"size": 9.0,
+								"suffix": "$project_NormalGL"
+							},
+							"seed": 39804.0,
+							"type": "export"
+						},
+						{
+							"name": "export_roughness",
+							"node_position": {
+								"x": 0.0,
+								"y": 75.0
+							},
+							"parameters": {
+								"custom_height": 0,
+								"custom_width": 0,
+								"format": 0.0,
+								"size": 9.0,
+								"suffix": "$project_Roughness"
+							},
+							"seed": 75.0,
+							"type": "export"
+						},
+						{
+							"name": "export_metallic",
+							"node_position": {
+								"x": 0.0,
+								"y": 225.0
+							},
+							"parameters": {
+								"custom_height": 0,
+								"custom_width": 0,
+								"format": 0.0,
+								"size": 9.0,
+								"suffix": "$project_Metallic"
+							},
+							"seed": 225.0,
+							"type": "export"
+						},
+						{
+							"name": "export_emission",
+							"node_position": {
+								"x": 0.0,
+								"y": 375.0
+							},
+							"parameters": {
+								"custom_height": 0,
+								"custom_width": 0,
+								"format": 0.0,
+								"size": 9.0,
+								"suffix": "$project_Emission"
+							},
+							"seed": 375.0,
+							"type": "export"
+						}
+					],
+					"parameters": {
+						"size": 9.0
+					},
+					"seed_int": 0,
+					"shortdesc": "Export Standard",
+					"type": "graph"
+				}
+			],
+			"parameters": {
+				"normal": 1.0,
+				"sec_export": 0,
+				"sec_normal": 0,
+				"sec_smooth": 0,
+				"size": 9.0,
+				"smooth": 0.25,
+				"smooth_on": 1.0
+			},
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "Surface Finish",
+			"type": "graph"
+		}
+	],
+	"parameters": {},
+	"seed_int": 0,
+	"shortdesc": "",
+	"type": "graph"
+}
