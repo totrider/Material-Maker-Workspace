@@ -1,0 +1,360 @@
+{
+	"connections": [
+		{
+			"from": "gen_inputs",
+			"from_port": 0,
+			"to": "stamper",
+			"to_port": 0
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 1,
+			"to": "stamper",
+			"to_port": 1
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 2,
+			"to": "stamper",
+			"to_port": 2
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 3,
+			"to": "stamper",
+			"to_port": 3
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 4,
+			"to": "stamper",
+			"to_port": 4
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 5,
+			"to": "stamper",
+			"to_port": 5
+		},
+		{
+			"from": "gen_inputs",
+			"from_port": 6,
+			"to": "stamper",
+			"to_port": 6
+		},
+		{
+			"from": "stamper",
+			"from_port": 0,
+			"to": "gen_outputs",
+			"to_port": 0
+		},
+		{
+			"from": "stamper",
+			"from_port": 1,
+			"to": "gen_outputs",
+			"to_port": 1
+		},
+		{
+			"from": "stamper",
+			"from_port": 2,
+			"to": "gen_outputs",
+			"to_port": 2
+		},
+		{
+			"from": "stamper",
+			"from_port": 3,
+			"to": "gen_outputs",
+			"to_port": 3
+		}
+	],
+	"label": "Leaf Stamper",
+	"longdesc": "Stamps leaves from a leaf sheet (a Leaves Layer with Leaf sheet switched on) at the places a Vine Layer worked out (its three placement outputs, with Leaf placement switched on). Outputs a leaf layer (Height, Colour, Roughness, Opacity) to lay over the vines with Lay Over (Layer in front).",
+	"name": "layer_leaf_stamper_v1",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"name": "gen_inputs",
+			"node_position": {
+				"x": -300,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "",
+					"name": "port0",
+					"shortdesc": "Sheet height",
+					"type": "f"
+				},
+				{
+					"longdesc": "",
+					"name": "port1",
+					"shortdesc": "Sheet colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "",
+					"name": "port2",
+					"shortdesc": "Sheet roughness",
+					"type": "f"
+				},
+				{
+					"longdesc": "",
+					"name": "port3",
+					"shortdesc": "Sheet opacity",
+					"type": "f"
+				},
+				{
+					"longdesc": "",
+					"name": "port4",
+					"shortdesc": "Placement top",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "",
+					"name": "port5",
+					"shortdesc": "Placement under",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "",
+					"name": "port6",
+					"shortdesc": "Placement shadow",
+					"type": "rgba"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_outputs",
+			"node_position": {
+				"x": 400,
+				"y": 0
+			},
+			"parameters": {},
+			"ports": [
+				{
+					"longdesc": "",
+					"name": "out0",
+					"shortdesc": "Height",
+					"type": "f"
+				},
+				{
+					"longdesc": "",
+					"name": "out1",
+					"shortdesc": "Colour",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "",
+					"name": "out2",
+					"shortdesc": "Roughness",
+					"type": "f"
+				},
+				{
+					"longdesc": "",
+					"name": "out3",
+					"shortdesc": "Opacity",
+					"type": "f"
+				}
+			],
+			"seed_int": 0,
+			"type": "ios"
+		},
+		{
+			"name": "gen_parameters",
+			"node_position": {
+				"x": 0,
+				"y": -300
+			},
+			"parameters": {
+				"sec_st": 0,
+				"shstr": 0.5,
+				"step": 0.12
+			},
+			"seed_int": 0,
+			"type": "remote",
+			"widgets": [
+				{
+					"column": true,
+					"label": "Leaf Stamper",
+					"name": "sec_st",
+					"type": "section"
+				},
+				{
+					"label": "Shadow strength",
+					"linked_widgets": [
+						{
+							"node": "stamper",
+							"widget": "shstr"
+						}
+					],
+					"longdesc": "How dark the shadows of upper leaves are on the leaves below",
+					"name": "shstr",
+					"shortdesc": "Shadow strength",
+					"type": "linked_control"
+				},
+				{
+					"label": "Leaf step",
+					"linked_widgets": [
+						{
+							"node": "stamper",
+							"widget": "step"
+						}
+					],
+					"longdesc": "Height difference between stacked leaves",
+					"name": "step",
+					"shortdesc": "Leaf step",
+					"type": "linked_control"
+				}
+			]
+		},
+		{
+			"name": "stamper",
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"parameters": {
+				"shstr": 0.5,
+				"step": 0.12
+			},
+			"seed_int": 0,
+			"shader_model": {
+				"code": "\nvec4 $(name_uv)_A = $pa($uv); vec4 $(name_uv)_B = $pb($uv); vec4 $(name_uv)_S = $ps($uv);\nfloat $(name_uv)_ca = $(name_uv)_A.z > 0.5 ? clamp($lfo($pa($uv).xy), 0.0, 1.0) : 0.0;\nfloat $(name_uv)_cb = $(name_uv)_B.z > 0.5 ? clamp($lfo($pb($uv).xy), 0.0, 1.0) : 0.0;\nfloat $(name_uv)_cs = $(name_uv)_S.z > 0.5 ? clamp($lfo($ps($uv).xy), 0.0, 1.0) : 0.0;\nvec3 $(name_uv)_colA = $(name_uv)_ca > 0.002 ? $lfc($pa($uv).xy).rgb : vec3(0.0);\nvec3 $(name_uv)_colB = $(name_uv)_cb > 0.002 ? $lfc($pb($uv).xy).rgb : vec3(0.0);\n$(name_uv)_colB *= mix(1.0, 0.45, $(name_uv)_cs * (1.0 - $(name_uv)_ca) * $shstr * ($(name_uv)_S.w > $(name_uv)_B.w ? 1.0 : 0.0));\n$(name_uv)_colA *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > $(name_uv)_A.w ? 1.0 : 0.0));\nfloat $(name_uv)_hA = $(name_uv)_ca > 0.002 ? $lfh($pa($uv).xy) + $step * $(name_uv)_A.w : 0.0;\nfloat $(name_uv)_hB = $(name_uv)_cb > 0.002 ? $lfh($pb($uv).xy) + $step * $(name_uv)_B.w : 0.0;\nfloat $(name_uv)_rA = $(name_uv)_ca > 0.002 ? $lfr($pa($uv).xy) : 0.5;\nfloat $(name_uv)_rB = $(name_uv)_cb > 0.002 ? $lfr($pb($uv).xy) : 0.5;\nfloat $(name_uv)_wa = $(name_uv)_ca; float $(name_uv)_wb = $(name_uv)_cb * (1.0 - $(name_uv)_ca);\nfloat $(name_uv)_o = $(name_uv)_wa + $(name_uv)_wb;\nfloat $(name_uv)_iw = 1.0 / max($(name_uv)_o, 0.0001);\n",
+				"global": "",
+				"inputs": [
+					{
+						"default": "0.0",
+						"label": "Sheet height",
+						"longdesc": "Sheet height",
+						"name": "lfh",
+						"shortdesc": "Sheet height",
+						"type": "f"
+					},
+					{
+						"default": "vec4(0.0)",
+						"label": "Sheet colour",
+						"longdesc": "Sheet colour",
+						"name": "lfc",
+						"shortdesc": "Sheet colour",
+						"type": "rgba"
+					},
+					{
+						"default": "0.5",
+						"label": "Sheet roughness",
+						"longdesc": "Sheet roughness",
+						"name": "lfr",
+						"shortdesc": "Sheet roughness",
+						"type": "f"
+					},
+					{
+						"default": "0.0",
+						"label": "Sheet opacity",
+						"longdesc": "Sheet opacity",
+						"name": "lfo",
+						"shortdesc": "Sheet opacity",
+						"type": "f"
+					},
+					{
+						"default": "vec4(0.0)",
+						"label": "Placement top",
+						"longdesc": "Placement top",
+						"name": "pa",
+						"shortdesc": "Placement top",
+						"type": "rgba"
+					},
+					{
+						"default": "vec4(0.0)",
+						"label": "Placement under",
+						"longdesc": "Placement under",
+						"name": "pb",
+						"shortdesc": "Placement under",
+						"type": "rgba"
+					},
+					{
+						"default": "vec4(0.0)",
+						"label": "Placement shadow",
+						"longdesc": "Placement shadow",
+						"name": "ps",
+						"shortdesc": "Placement shadow",
+						"type": "rgba"
+					}
+				],
+				"instance": "",
+				"longdesc": "Stamps leaves from a leaf sheet at the places a vine layer worked out.",
+				"name": "Leaf Stamper",
+				"outputs": [
+					{
+						"f": "($(name_uv)_hA * $(name_uv)_wa + $(name_uv)_hB * $(name_uv)_wb) * $(name_uv)_iw",
+						"longdesc": "Leaf height",
+						"shortdesc": "Height",
+						"type": "f"
+					},
+					{
+						"longdesc": "Leaf colour",
+						"rgba": "vec4(($(name_uv)_colA * $(name_uv)_wa + $(name_uv)_colB * $(name_uv)_wb) * $(name_uv)_iw, 1.0)",
+						"shortdesc": "Colour",
+						"type": "rgba"
+					},
+					{
+						"f": "($(name_uv)_rA * $(name_uv)_wa + $(name_uv)_rB * $(name_uv)_wb) * $(name_uv)_iw",
+						"longdesc": "Leaf roughness",
+						"shortdesc": "Roughness",
+						"type": "f"
+					},
+					{
+						"f": "$(name_uv)_o",
+						"longdesc": "Leaf coverage",
+						"shortdesc": "Opacity",
+						"type": "f"
+					}
+				],
+				"parameters": [
+					{
+						"control": "None",
+						"default": 0.5,
+						"label": "Shadow strength",
+						"longdesc": "How dark the shadows of upper leaves are on the leaves below",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "shstr",
+						"shortdesc": "Shadow strength",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.12,
+						"label": "Leaf step",
+						"longdesc": "Height difference between stacked leaves",
+						"max": 0.4,
+						"min": 0.0,
+						"name": "step",
+						"shortdesc": "Leaf step",
+						"step": 0.01,
+						"type": "float"
+					}
+				],
+				"shortdesc": "Leaf Stamper"
+			},
+			"type": "shader"
+		}
+	],
+	"parameters": {
+		"sec_st": 0,
+		"shstr": 0.5,
+		"step": 0.12
+	},
+	"scroll_offset": {
+		"x": 0,
+		"y": 0
+	},
+	"seed_int": 0,
+	"shortdesc": "Leaf Stamper",
+	"type": "graph"
+}
