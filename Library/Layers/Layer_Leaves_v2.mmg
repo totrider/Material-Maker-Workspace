@@ -47,6 +47,18 @@
 			"from_port": 7,
 			"to": "gen_outputs",
 			"to_port": 7
+		},
+		{
+			"from": "leaves",
+			"from_port": 8,
+			"to": "gen_outputs",
+			"to_port": 8
+		},
+		{
+			"from": "leaves",
+			"from_port": 9,
+			"to": "gen_outputs",
+			"to_port": 9
 		}
 	],
 	"label": "Leaves Layer v2",
@@ -122,6 +134,18 @@
 					"longdesc": "Leaf settings for a Vine Layer: connect all four to its inputs (needs Leaf sheet on)",
 					"name": "out7",
 					"shortdesc": "Vine settings 4",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Colour and opacity packed: connect to a Vine Layer with Leaves (needs Leaf sheet 1)",
+					"name": "out8",
+					"shortdesc": "Sheet 1",
+					"type": "rgba"
+				},
+				{
+					"longdesc": "Height and roughness packed: connect to a Vine Layer with Leaves",
+					"name": "out9",
+					"shortdesc": "Sheet 2",
 					"type": "rgba"
 				}
 			],
@@ -1760,6 +1784,18 @@
 						"longdesc": "Leaf settings for a Vine Layer",
 						"rgba": "vec4($lshang, $lshlen, $lseed, $ltop)",
 						"shortdesc": "Vine settings 4",
+						"type": "rgba"
+					},
+					{
+						"longdesc": "Colour (rgb) and opacity (alpha) in one output, for a Vine Layer with Leaves",
+						"rgba": "vec4($(name_uv)_c, $(name_uv)_o)",
+						"shortdesc": "Sheet 1",
+						"type": "rgba"
+					},
+					{
+						"longdesc": "Height (red) and roughness (green) in one output, for a Vine Layer with Leaves",
+						"rgba": "vec4($(name_uv)_h, $(name_uv)_r, 0.0, 1.0)",
+						"shortdesc": "Sheet 2",
 						"type": "rgba"
 					}
 				],
