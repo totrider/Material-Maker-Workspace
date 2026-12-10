@@ -412,17 +412,19 @@
 				"h_strength": 1.0,
 				"h_val": 1.125,
 				"jit": 0.8,
-				"lang": 55.0,
 				"ldens": 0.7,
+				"ldir": 0.0,
 				"len": 0.75,
 				"lenvar": 0.41,
 				"levels": 3.0,
-				"lhang": 0.4,
+				"lfollow": 0.35,
 				"llvl": 0.0,
 				"lon": false,
+				"lorder": 1.0,
 				"lshang": 45.0,
 				"lshlen": 0.12,
 				"lsize": 0.12,
+				"lspread": 40.0,
 				"lstart": 0.12,
 				"lvar": 0.25,
 				"lwidth": 0.3,
@@ -1510,29 +1512,55 @@
 					"type": "linked_control"
 				},
 				{
-					"label": "Angle from stem",
+					"label": "Leaf direction",
 					"linked_widgets": [
 						{
 							"node": "vines",
-							"widget": "lang"
+							"widget": "ldir"
 						}
 					],
-					"longdesc": "How far each leaf turns away from the stem direction",
-					"name": "lang",
-					"shortdesc": "Angle from stem",
+					"longdesc": "The direction leaves point, in degrees (0 = straight down, like scales). Independent of which way the stem grows.",
+					"name": "ldir",
+					"shortdesc": "Leaf direction",
 					"type": "linked_control"
 				},
 				{
-					"label": "Hang down",
+					"label": "Direction spread",
 					"linked_widgets": [
 						{
 							"node": "vines",
-							"widget": "lhang"
+							"widget": "lspread"
 						}
 					],
-					"longdesc": "Pull leaves towards hanging straight down",
-					"name": "lhang",
-					"shortdesc": "Hang down",
+					"longdesc": "How far each leaf's direction varies at random (degrees either side)",
+					"name": "lspread",
+					"shortdesc": "Direction spread",
+					"type": "linked_control"
+				},
+				{
+					"label": "Follow the stem",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "lfollow"
+						}
+					],
+					"longdesc": "0 = every leaf points the Leaf direction, 1 = leaves point along the growth direction of their stem",
+					"name": "lfollow",
+					"shortdesc": "Follow the stem",
+					"type": "linked_control"
+				},
+				{
+					"label": "Older leaves on top",
+					"linked_widgets": [
+						{
+							"node": "vines",
+							"widget": "lorder"
+						}
+					],
+					"longdesc": "Younger growth is covered by older leaves (1), or leaves stack at random (0)",
+					"name": "lorder",
+					"shortdesc": "Older leaves on top",
 					"type": "linked_control"
 				},
 				{
@@ -1844,17 +1872,19 @@
 						"gscale": 0.88,
 						"gstretch": 2.9,
 						"jit": 0.8,
-						"lang": 55.0,
 						"ldens": 0.7,
+						"ldir": 0.0,
 						"len": 0.75,
 						"lenvar": 0.41,
 						"levels": 3.0,
-						"lhang": 0.4,
+						"lfollow": 0.35,
 						"llvl": 0.0,
 						"lon": false,
+						"lorder": 1.0,
 						"lshang": 45.0,
 						"lshlen": 0.12,
 						"lsize": 0.12,
+						"lspread": 40.0,
 						"lstart": 0.12,
 						"lvar": 0.25,
 						"lwidth": 0.3,
@@ -2444,29 +2474,55 @@
 							"type": "linked_control"
 						},
 						{
-							"label": "Angle from stem",
+							"label": "Leaf direction",
 							"linked_widgets": [
 								{
 									"node": "vines",
-									"widget": "lang"
+									"widget": "ldir"
 								}
 							],
-							"longdesc": "How far each leaf turns away from the stem direction",
-							"name": "lang",
-							"shortdesc": "Angle from stem",
+							"longdesc": "The direction leaves point, in degrees (0 = straight down, like scales). Independent of which way the stem grows.",
+							"name": "ldir",
+							"shortdesc": "Leaf direction",
 							"type": "linked_control"
 						},
 						{
-							"label": "Hang down",
+							"label": "Direction spread",
 							"linked_widgets": [
 								{
 									"node": "vines",
-									"widget": "lhang"
+									"widget": "lspread"
 								}
 							],
-							"longdesc": "Pull leaves towards hanging straight down",
-							"name": "lhang",
-							"shortdesc": "Hang down",
+							"longdesc": "How far each leaf's direction varies at random (degrees either side)",
+							"name": "lspread",
+							"shortdesc": "Direction spread",
+							"type": "linked_control"
+						},
+						{
+							"label": "Follow the stem",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "lfollow"
+								}
+							],
+							"longdesc": "0 = every leaf points the Leaf direction, 1 = leaves point along the growth direction of their stem",
+							"name": "lfollow",
+							"shortdesc": "Follow the stem",
+							"type": "linked_control"
+						},
+						{
+							"label": "Older leaves on top",
+							"linked_widgets": [
+								{
+									"node": "vines",
+									"widget": "lorder"
+								}
+							],
+							"longdesc": "Younger growth is covered by older leaves (1), or leaves stack at random (0)",
+							"name": "lorder",
+							"shortdesc": "Older leaves on top",
 							"type": "linked_control"
 						},
 						{
@@ -2564,17 +2620,19 @@
 						"gscale": 0.88,
 						"gstretch": 2.9,
 						"jit": 0.8,
-						"lang": 55.0,
 						"ldens": 0.7,
+						"ldir": 0.0,
 						"len": 0.75,
 						"lenvar": 0.41,
 						"levels": 3.0,
-						"lhang": 0.4,
+						"lfollow": 0.35,
 						"llvl": 0.0,
 						"lon": false,
+						"lorder": 1.0,
 						"lshang": 45.0,
 						"lshlen": 0.12,
 						"lsize": 0.12,
+						"lspread": 40.0,
 						"lstart": 0.12,
 						"lvar": 0.25,
 						"lwidth": 0.3,
@@ -2590,8 +2648,8 @@
 					},
 					"seed_int": 0,
 					"shader_model": {
-						"code": "float $(name_uv)_c = 0.0; float $(name_uv)_a = 0.0; float $(name_uv)_g = 0.0; float $(name_uv)_gs = 0.0; float $(name_uv)_r = 0.0; vec4 $(name_uv)_v = vn_eval($uv, $count, $tilev, $len, $lenvar, $thick, $taper, $wvar, $wvfreq, $gscale, $gstretch, $jit, $wob, $wfreq, $drift, $dfreq, $levels, $bcount, $bfall, $blen, $bthick, $bangle, $bshort, $bfan, $bangfall, $bmin, $shadow, $crise, $bstart, $bend, $bclump, $bvar, $bdroop, $bwob, $blend, $seed); $(name_uv)_c = cC; $(name_uv)_a = cAge; $(name_uv)_g = cGr; $(name_uv)_gs = cGs; $(name_uv)_r = cRise;\n\nlg_ldens = $ldens; lg_lsize = $lsize; lg_lvar = $lvar; lg_lstart = $lstart; lg_lang = $lang; lg_lhang = $lhang; lg_lyoung = $lyoung; lg_lwidth = $lwidth; lg_llvl = $llvl;\nlg_lmax = $lsize * (1.0 + 2.0 * $lvar) * 1.25 * (1.2 + 0.22);\nvec4 $(name_uv)_pa = vec4(0.0); vec4 $(name_uv)_pb = vec4(0.0); vec4 $(name_uv)_pc = vec4(0.0); vec4 $(name_uv)_pd = vec4(0.0); vec4 $(name_uv)_pe = vec4(0.0); vec4 $(name_uv)_pf = vec4(0.0); vec4 $(name_uv)_ps = vec4(0.0);\nlg_shoff = vec2(cos(radians($lshang)), sin(radians($lshang))) * $lshlen * 0.05;\nif ($lon) {\n\tvl_gather($uv, $count, $tilev, $len, $lenvar, $thick, $taper, $wvfreq, $jit, $wob, $wfreq, $drift, $dfreq, $levels, $bcount, $bfall, $blen);\n\t$(name_uv)_pa = vl_arr[0]; $(name_uv)_pb = vl_arr[1]; $(name_uv)_pc = vl_arr[2]; $(name_uv)_pd = vl_arr[3]; $(name_uv)_pe = vl_arr[4]; $(name_uv)_pf = vl_arr[5]; $(name_uv)_ps = vl_s;\n}\n",
-						"global": "\nstruct VnP { vec2 o; float h0; float len; float w0; float tap; float a1; float a2; float f1; float f2; float p1; float p2; float p3; float p4; float drp; float rmp; float tile; float sa; float sb; vec2 q; float par; float pw; float draw; float lv; float ag0; float fw; float nseg; float key; };\nVnP g_L[96]; int g_cnt;\nfloat cAge; float cA; float cH; float cC; float cId; float cSide;\nfloat cGr; float cGs; float cRise; float g_gscale; float g_gstretch; float g_wvar; float g_wvfreq; float g_tile; float g_wref; float g_mrg; float g_ext; float g_K; float g_px; float g_km; float g_seed;\nfloat g_wob; float g_wfreq; float g_drift; float g_dfreq; float g_taper;\nfloat g_levels; float g_bcount; float g_bfall; float g_blen; float g_bthick; float g_bangle;\nfloat g_shadow; float g_bshort; float g_bfan; float g_bangfall; float g_bmin;\nfloat g_bstart; float g_bend; float g_bclump; float g_bvar; float g_bdroop; float g_bwob;\n\nfloat vn_hash(float k, float salt, float seed) {\n\treturn fract(sin(k * 127.1 + salt * 311.7 + seed * 74.7) * 43758.5453123);\n}\n// value noise; x repeats every perx cells when perx > 0\nfloat vn_gh(vec2 c, float perx, float salt) {\n\tif (perx > 0.5) c.x = mod(c.x, perx);\n\treturn fract(sin(dot(vec3(c, salt), vec3(127.1, 311.7, 74.7))) * 43758.5453123);\n}\nfloat vn_gn(vec2 p, float perx, float salt) {\n\tvec2 i = floor(p); vec2 f = fract(p);\n\tf = f * f * (3.0 - 2.0 * f);\n\treturn mix(mix(vn_gh(i, perx, salt), vn_gh(i + vec2(1.0, 0.0), perx, salt), f.x),\n\t\tmix(vn_gh(i + vec2(0.0, 1.0), perx, salt), vn_gh(i + vec2(1.0, 1.0), perx, salt), f.x), f.y);\n}\nfloat vn_h(float id, float prop) { return vn_hash(g_km, id * 12.0 + prop, g_seed); }\n\nvec2 vn_pos(VnP P, float s) {\n\tfloat h = P.h0 * (1.0 - P.drp * pow(max(s, 0.0), 1.6));\n\tvec2 dr = vec2(sin(h), cos(h));\n\tvec2 nn = vec2(cos(h), -sin(h));\n\tfloat rp = P.rmp > 0.5 ? smoothstep(0.0, 0.3, s) : 1.0;\n\tfloat off = P.a1 * (0.8 * sin(P.f1 * 6.2832 * s + P.p1) + 0.2 * sin(P.f1 * 12.5664 * s + P.p2))\n\t\t+ P.a2 * (0.8 * sin(P.f2 * 6.2832 * s + P.p3) + 0.2 * sin(P.f2 * 12.5664 * s + P.p4));\n\treturn P.o + P.len * s * dr + nn * off * rp;\n}\nfloat vn_w(VnP P, float s) {\n\tfloat n = 0.6 * sin(P.fw * 6.2832 * s + P.p2 * 1.7) + 0.4 * sin(P.fw * 12.5664 * s + P.p4 * 2.3);\n\tfloat v = 1.0 + g_wvar * 0.45 * n * (P.rmp > 0.5 ? smoothstep(0.0, 0.2, s) : 1.0);\n\treturn max(P.w0 * (1.0 - P.tap * pow(max(s, 0.0), 1.5)) * v, max(min(P.w0, g_bmin), 0.001));\n}\n\n// returns (normalised signed distance, width, position along path, side); dv = vector from the centreline to p\nvec4 vn_dist(VnP P, vec2 p, out vec2 dvo) {\n\tvec2 prev = vn_pos(P, P.sa);\n\tfloat best = 1e3; float bw = 0.001; float bside = 0.5; float snear = 0.0;\n\tvec2 bdv = vec2(0.0);\n\tfloat ns = P.nseg > 0.5 ? P.nseg : clamp(ceil(P.len * (P.sb - P.sa) * 100.0), 8.0, 108.0);\n\tfor (int j = 1; j <= 112; j++) {\n\t\tif (float(j) > ns) break;\n\t\tfloat sj = mix(P.sa, P.sb, float(j) / ns);\n\t\tvec2 cur = vn_pos(P, sj);\n\t\tvec2 ab = cur - prev;\n\t\tvec2 ap = p - prev;\n\t\tfloat hr = dot(ap, ab) / max(dot(ab, ab), 1e-8);\n\t\tif (j == 1 && P.par >= 0.0 && hr < 0.0) { prev = cur; continue; }\n\t\tfloat hh = clamp(hr, 0.0, 1.0);\n\t\tvec2 dv = ap - ab * hh;\n\t\tfloat d = length(dv);\n\t\tfloat sp = mix(P.sa, P.sb, (float(j - 1) + hh) / ns);\n\t\tfloat w = vn_w(P, sp);\n\t\tfloat sd = (d - w) / w;\n\t\tif (sd < best) {\n\t\t\tbest = sd; bw = w; snear = sp; bdv = dv;\n\t\t\tbside = clamp(0.5 + 0.5 * dot(dv, vec2(ab.y, -ab.x)) / max(length(ab), 1e-6) / w, 0.0, 1.0);\n\t\t}\n\t\tprev = cur;\n\t}\n\tdvo = bdv;\n\treturn vec4(best, bw, snear, bside);\n}\n\nfloat vn_sc(float pid, float id, float i, float n) {\n\tfloat jj = vn_h(id, 0.0) - 0.5;\n\t// each parent shifts its row of offshoots, so neighbours do not line up in bands\n\tfloat ph = pid < 0.5 ? fract(g_km * 0.618034 + vn_hash(1.0, 2.0, g_seed)) : vn_hash(g_km + 37.0, pid * 12.0 + 1.0, g_seed);\n\tfloat u = pid < 0.5 && g_tile > 0.5 ? fract((i + ph + jj * 0.5) / n) : clamp((i + 0.5 + (ph - 0.5) * 0.6 + jj * 0.4) / n, 0.0, 1.0);\n\tfloat c = vn_h(pid, 10.0) + jj * 0.15;\n\tu = clamp(mix(u, c, g_bclump * 0.9), 0.0, 1.0);\n\treturn mix(g_bstart, g_bend, u);\n}\n// offshoots alternate sides along their parent; clumping makes the side random\nfloat vn_side(float pid, float id, float i) {\n\tfloat r = vn_h(id, 1.0);\n\tif (r < g_bclump) return fract(r * 7.31) > 0.5 ? 1.0 : -1.0;\n\tfloat st = pid < 0.5 ? g_km : floor(vn_hash(g_km + 37.0, pid * 12.0 + 2.0, g_seed) * 2.0);\n\treturn mod(i + st, 2.0) < 0.5 ? 1.0 : -1.0;\n}\n\nVnP vn_child(VnP par, float parIdx, float id, float sc, float lvl, float dir) {\n\tfloat r1 = vn_h(id, 1.0); float r2 = vn_h(id, 2.0); float r3 = vn_h(id, 3.0);\n\tfloat r4 = vn_h(id, 4.0); float r5 = vn_h(id, 5.0); float r6 = vn_h(id, 6.0);\n\tfloat age = 1.0 - g_bvar * r3;\n\tfloat base = par.len * g_blen * (0.6 + 0.8 * r4) * age;\n\tfloat scmax = min(g_bend, par.tile > 0.5 ? 1.0 : (1.0 - 0.05 / max(base, 0.05)) / max(g_bshort, 0.01));\n\tscmax = max(scmax, g_bstart + 0.02);\n\tif (scmax < g_bend) sc = g_bstart + (sc - g_bstart) * (scmax - g_bstart) / max(g_bend - g_bstart, 0.001);\n\tVnP c;\n\tc.o = vn_pos(par, sc);\n\tvec2 t = vn_pos(par, min(sc + 0.02, 1.0)) - vn_pos(par, max(sc - 0.02, 0.0));\n\tc.h0 = clamp(atan(t.x, t.y) + dir * (0.4 + 1.3 * g_bangle * pow(g_bangfall, lvl - 1.0) * mix(0.85, r2 * 1.3, g_bfan)), -2.4, 2.4);\n\tc.len = clamp(base * mix(1.0 - g_bshort * sc, 1.0, par.tile), 0.05, 1.0);\n\tfloat wp = vn_w(par, sc);\n\tc.w0 = min(wp * 0.8, max(wp * g_bthick * age * (0.8 + 0.2 * r5), g_bmin));\n\tc.tap = g_taper;\n\tc.a1 = g_wob * g_bwob * 0.05 * c.len;\n\tc.a2 = g_drift * g_bwob * 0.16 * c.len;\n\tc.f1 = max(0.4, g_wfreq * c.len / 0.75) * (0.8 + 0.4 * r6);\n\tc.f2 = max(0.3, g_dfreq * c.len / 0.75) * (0.7 + 0.6 * r6);\n\tc.p1 = vn_h(id, 7.0) * 6.2832; c.p2 = vn_h(id, 8.0) * 6.2832;\n\tc.p3 = vn_h(id, 9.0) * 6.2832; c.p4 = vn_h(id, 11.0) * 6.2832;\n\tc.drp = g_bdroop; c.rmp = 1.0; c.tile = 0.0; c.sa = 0.0; c.sb = 1.0;\n\tc.nseg = 0.0; c.key = vn_hash(g_km + 91.0, id * 12.0 + 5.0, g_seed); c.q = par.q; c.par = parIdx; c.pw = wp; c.draw = 1.0; c.lv = lvl; c.fw = max(1.0, g_wvfreq * c.len) * (0.8 + 0.4 * r6); c.ag0 = 0.9 * par.ag0 * (par.tile > 0.5 ? 1.0 : 1.0 - clamp(sc, 0.0, 1.0));\n\treturn c;\n}\nfloat vn_reach(float len, float lvl) {\n\tfloat cr = g_blen * 1.4;\n\tfloat r = 1.0;\n\tif (g_levels > lvl) { r = 1.0 + cr * (g_levels > lvl + 1.0 ? 1.0 + cr : 1.0); }\n\treturn len * 1.2 * r + 0.03;\n}\nfloat vn_n(float id, float mult, float cap) {\n\treturn min(floor(g_bcount * mult + vn_h(id, 11.0)), cap);\n}\nfloat vn_push(VnP P) {\n\tif (g_cnt >= 96) return -1.0;\n\tg_L[g_cnt] = P;\n\tg_cnt++;\n\treturn float(g_cnt - 1);\n}\n\nvec4 vn_eval(vec2 uv, float N, bool tilev, float len, float lenvar, float thick, float taper, float wvar, float wvfreq, float gscale, float gstretch, float jit,\n\t\tfloat wob, float wfreq, float drift, float dfreq,\n\t\tfloat levels, float bcount, float bfall, float blen, float bthick, float bangle,\n\t\tfloat bshort, float bfan, float bangfall, float bmin, float shadow, float crise, float bstart, float bend, float bclump, float bvar, float bdroop, float bwob, float blend, float seed) {\n\tg_seed = seed; g_wob = wob; g_wfreq = wfreq; g_drift = drift; g_dfreq = dfreq; g_taper = taper;\n\tg_levels = levels; g_bcount = bcount; g_bfall = bfall; g_blen = blen; g_bthick = bthick; g_bangle = bangle;\n\tg_bshort = bshort; g_bfan = bfan; g_bangfall = bangfall; g_bmin = bmin; g_shadow = shadow; g_bstart = bstart; g_bend = bend; g_bclump = bclump; g_bvar = bvar; g_bdroop = bdroop; g_bwob = bwob;\n\tg_wvar = wvar; g_wvfreq = wvfreq; g_gscale = gscale; g_gstretch = gstretch;\n\tg_tile = tilev ? 1.0 : 0.0;\n\tg_wref = thick * 0.03;\n\tg_K = 0.05 + 0.5 * blend;\n\tg_px = 1.0 / 512.0;\n\t// a path still matters this far from its centreline: the path on top climbs over it from 3.5 widths away\n\tg_mrg = 0.02 + 4.5 * g_wref * (1.0 + 0.45 * wvar);\n\tg_ext = 0.02 + 9.5 * g_wref * (1.0 + 0.45 * wvar);\n\tcA = 0.0; cH = 0.0; cC = 0.0; cId = 0.0; cSide = 0.5;\n\tg_cnt = 0; cAge = 0.0; cGr = 0.5; cGs = 0.0; cRise = 0.0;\n\tfloat x = uv.x;\n\tfloat Lmax = tilev ? 1.0 : min(len * (1.0 + lenvar), 1.0);\n\tfloat cr = blen * 1.4;\n\tfloat sub = levels >= 1.0 && bcount > 0.0 ? Lmax * 1.2 * cr * (levels >= 2.0 ? 1.0 + cr * (levels >= 3.0 ? 1.0 + cr : 1.0) : 1.0) : 0.0;\n\tfloat xr = (wob * 0.05 + drift * 0.16) * Lmax * 1.1 + sub + 0.03;\n\tint nw = tilev ? 3 : 1;\n\t// ---- gather the paths that can reach this pixel ----\n\tfor (int mi = 0; mi < 16; mi++) {\n\t\tif (float(mi) >= N) break;\n\t\tfor (int cc = -2; cc <= 2; cc++) {\n\t\t\tfloat k = float(mi) + float(cc) * N;\n\t\t\tg_km = float(mi);\n\t\t\tfloat xs = (k + 0.5 + (vn_h(0.0, 0.0) - 0.5) * jit) / N;\n\t\t\tfor (int wi = 0; wi < 3; wi++) {\n\t\t\t\tif (wi >= nw) break;\n\t\t\t\tint wr = wi == 2 ? -1 : wi;\n\t\t\t\tvec2 p = vec2(x, uv.y + float(wr));\n\t\t\t\tif (abs(p.x - xs) > xr) continue;\n\t\t\t\tfloat L = tilev ? 1.0 : clamp(len * (1.0 + (vn_h(0.0, 1.0) - 0.5) * 2.0 * lenvar), 0.04, 1.0);\n\t\t\t\tif (p.y > L + sub) continue;\n\t\t\t\tVnP M;\n\t\t\t\tM.o = vec2(xs, 0.0); M.h0 = 0.0; M.len = L;\n\t\t\t\tM.w0 = thick * 0.03; M.tap = tilev ? 0.0 : taper;\n\t\t\t\tM.a1 = wob * 0.05 * L; M.a2 = drift * 0.16 * L;\n\t\t\t\tM.f1 = tilev ? max(1.0, floor(wfreq + 0.5)) : wfreq;\n\t\t\t\tM.f2 = tilev ? max(1.0, floor(dfreq + 0.5)) : dfreq;\n\t\t\t\tM.p1 = vn_h(0.0, 2.0) * 6.2832; M.p2 = vn_h(0.0, 3.0) * 6.2832;\n\t\t\t\tM.p3 = vn_h(0.0, 4.0) * 6.2832; M.p4 = vn_h(0.0, 5.0) * 6.2832;\n\t\t\t\tM.drp = 0.0; M.rmp = 0.0; M.tile = tilev ? 1.0 : 0.0;\n\t\t\t\tM.sa = tilev ? -0.06 : 0.0; M.sb = tilev ? 1.06 : 1.0;\n\t\t\t\t// the wrapped copies only serve the offshoots that cross the top or bottom edge: a stub that reaches as far past the edge as an offshoot's joint with it can\n\t\t\t\t// (every tiling vine is cut into steps of exactly 0.01, so the full vine and its stubs have the same surface)\n\t\t\t\tM.nseg = tilev ? 112.0 : 0.0;\n\t\t\t\tif (wr == 1) { M.sa = 0.85; M.nseg = ceil((0.15 + g_ext) * 100.0); M.sb = M.sa + M.nseg * 0.01; }\n\t\t\t\tif (wr == -1) { float nb = ceil(g_ext * 100.0); M.sa = -nb * 0.01; M.sb = 0.15; M.nseg = nb + 15.0; }\n\t\t\t\t// one random number per vine, the same in every repeat of the texture (decides which of two equal vines lies on top, and the Strand random)\n\t\t\t\tM.key = vn_hash(g_km + 91.0, 5.0, g_seed);\n\t\t\t\tM.lv = 0.0; M.fw = tilev ? max(1.0, floor(wvfreq + 0.5)) : wvfreq * L; M.ag0 = 1.0; M.q = p; M.par = -1.0; M.pw = 0.0; M.draw = wr != 0 ? 0.0 : 1.0;\n\t\t\t\tfloat i0 = abs(p.x - xs) <= (wob * 0.05 + drift * 0.16) * L * 1.1 + g_mrg && (wr == 0 || (p.y >= M.sa - g_mrg && p.y <= M.sb + g_mrg)) ? vn_push(M) : -1.0;\n\t\t\t\tif (levels < 1.0 || bcount <= 0.0) continue;\n\t\t\t\tfloat n1 = vn_n(0.0, 1.0, 5.0);\n\t\t\t\tfor (int i = 0; i < 5; i++) {\n\t\t\t\t\tif (float(i) >= n1) break;\n\t\t\t\t\tfloat id1 = 1.0 + float(i);\n\t\t\t\t\tVnP C1 = vn_child(M, i0, id1, vn_sc(0.0, id1, float(i), n1), 1.0, vn_side(0.0, id1, float(i)));\n\t\t\t\t\tif (length(p - C1.o) > vn_reach(C1.len, 1.0)) continue;\n\t\t\t\t\tfloat i1 = length(p - C1.o) <= C1.len * 1.05 + g_mrg ? vn_push(C1) : -1.0;\n\t\t\t\t\tif (levels < 2.0) continue;\n\t\t\t\t\tfloat n2 = vn_n(id1, bfall, 3.0);\n\t\t\t\t\tfor (int j = 0; j < 3; j++) {\n\t\t\t\t\t\tif (float(j) >= n2) break;\n\t\t\t\t\t\tfloat id2 = 10.0 + float(i) * 3.0 + float(j);\n\t\t\t\t\t\tVnP C2 = vn_child(C1, i1, id2, vn_sc(id1, id2, float(j), n2), 2.0, vn_side(id1, id2, float(j)));\n\t\t\t\t\t\tif (length(p - C2.o) > vn_reach(C2.len, 2.0)) continue;\n\t\t\t\t\t\tfloat i2 = length(p - C2.o) <= C2.len * 1.05 + g_mrg ? vn_push(C2) : -1.0;\n\t\t\t\t\t\tif (levels < 3.0) continue;\n\t\t\t\t\t\tfloat n3 = vn_n(id2, bfall * bfall, 2.0);\n\t\t\t\t\t\tfor (int m = 0; m < 2; m++) {\n\t\t\t\t\t\t\tif (float(m) >= n3) break;\n\t\t\t\t\t\t\tfloat id3 = 30.0 + (float(i) * 3.0 + float(j)) * 2.0 + float(m);\n\t\t\t\t\t\t\tVnP C3 = vn_child(C2, i2, id3, vn_sc(id2, id3, float(m), n3), 3.0, vn_side(id2, id3, float(m)));\n\t\t\t\t\t\t\tif (length(p - C3.o) > vn_reach(C3.len, 3.0)) continue;\n\t\t\t\t\t\t\tif (length(p - C3.o) <= C3.len * 1.05 + g_mrg) vn_push(C3);\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\t// ---- distances of every gathered path at its pixel ----\n\tvec4 R[96]; vec2 DV[96]; float zz[96]; float dn[96];\n\tfor (int i = 0; i < 96; i++) {\n\t\tif (i >= g_cnt) break;\n\t\tR[i] = vn_dist(g_L[i], g_L[i].q, DV[i]);\n\t\tzz[i] = -g_L[i].w0 + g_L[i].key * 0.00001;\n\t\tdn[i] = 0.0;\n\t}\n\t// ---- composite from the thickest (lowest) to the thinnest (on top) ----\n\tfor (int pass = 0; pass < 96; pass++) {\n\t\tif (pass >= g_cnt) break;\n\t\tint j = -1; float zbest = 1e9;\n\t\tfor (int i = 0; i < 96; i++) {\n\t\t\tif (i >= g_cnt) break;\n\t\t\tif (dn[i] < 0.5 && zz[i] < zbest) { zbest = zz[i]; j = i; }\n\t\t}\n\t\tif (j < 0) break;\n\t\tdn[j] = 1.0;\n\t\tVnP P = g_L[j];\n\t\tfloat best = R[j].x; float bw = R[j].y; float snear = R[j].z; float bside = R[j].w;\n\t\tfloat rnd = fract(P.key * 7.31 + 0.37);\n\t\tfloat e = exp(-min(best, 8.0) / g_K);\n\t\tfloat ec = e;\n\t\tfloat wsum = e * bw;\n\t\tfloat jw = 0.0; float psdn = 1e3; float pw = P.pw; float inP = 0.0;\n\t\tbool hasP = P.par >= 0.0;\n\t\tif (hasP) {\n\t\t\tint pi = int(P.par);\n\t\t\tpsdn = R[pi].x;\n\t\t\tjw = 1.0 - smoothstep(1.2 * pw, 3.5 * pw, snear * P.len);\n\t\t\tfloat e2 = jw * exp(-min(psdn, 8.0) / g_K);\n\t\t\te += e2; wsum += e2 * R[pi].y;\n\t\t\tinP = 1.0 - smoothstep(-0.3, 0.3, psdn);\n\t\t}\n\t\tfloat wd = max(wsum / e, 0.001);\n\t\tfloat sdn = -g_K * log(e);\n\t\tfloat mn = hasP && jw > 0.0 ? min(best, mix(1e3, psdn, jw)) : best;\n\t\tif (hasP) sdn = mn - (mn - sdn) * smoothstep(-0.6, 0.1, mn);\n\t\tfloat dOut = sdn * wd;\n\t\tfloat la = (dOut > 2.0 * wd + 0.02 || P.draw < 0.5) ? 0.0 : 1.0 - smoothstep(-g_px, g_px, dOut);\n\t\t// joined to its parent, an offshoot's outline includes the parent; away from the joint only the offshoot's own shape may be drawn,\n\t\t// or it would repaint its parent wherever something else lies on it\n\t\tif (hasP && la > 0.0) {\n\t\t\tfloat own = 1.0 - smoothstep(-g_px, g_px, best * bw);\n\t\t\tfloat nearJ = 1.0 - smoothstep(4.0 * pw, 6.0 * pw, length(P.q - P.o));\n\t\t\tla = min(la, max(own, nearJ));\n\t\t}\n\t\tfloat lq = clamp(1.0 + sdn, 0.0, 1.0);\n\t\tfloat lh = sqrt(1.0 - lq * lq);\n\t\tfloat inA = max(jw, inP * (1.0 - smoothstep(3.0 * pw, 8.0 * pw, snear * P.len)));\n\t\t// how high the paths underneath are along this path's own centreline\n\t\tfloat E = 0.0; float Er = 0.0; float Et = 0.0;\n\t\tif (la > 0.0 && inA < 0.99) {\n\t\t\tvec2 cpt = P.q - DV[j];\n\t\t\tfor (int k = 0; k < 96; k++) {\n\t\t\t\tif (k >= g_cnt) break;\n\t\t\t\tif (dn[k] < 0.5 || k == j) continue;\n\t\t\t\tvec2 dvk;\n\t\t\t\tvec4 rk = vn_dist(g_L[k], cpt + (g_L[k].q - P.q), dvk);\n\t\t\t\tfloat hk = 0.75 * smoothstep(2.5, -1.0, rk.x);\n\t\t\t\thk *= rk.y / g_wref;\n\t\t\t\tfloat hr2 = smoothstep(1.0, -0.3, rk.x);\n\t\t\t\t// the real height of that path under this path's centreline\n\t\t\t\tfloat qk = clamp(1.0 + rk.x, 0.0, 1.0); float ht = sqrt(1.0 - qk * qk) * rk.y / g_wref;\n\t\t\t\t// its own parent (also the parent's repeat past the top or bottom edge) is not climbed near the joint\n\t\t\t\tif (hasP && g_L[k].lv == g_L[int(P.par)].lv && distance(g_L[k].o, g_L[int(P.par)].o) < 0.00001) { float pa = smoothstep(2.0 * pw, 6.0 * pw, snear * P.len); hk *= pa; hr2 *= pa; ht *= pa; }\n\t\t\t\tE = max(E, hk); Er = max(Er, hr2); Et = max(Et, ht);\n\t\t\t}\n\t\t}\n\t\t// heights are in proportion to thickness: a thin offshoot is lower than its thick parent\n\t\tfloat sc = wd / g_wref;\n\t\tfloat hU = lh * sc;\n\t\tfloat lowH = cH;\n\t\t// the path on top is a round tube riding on a smooth ramp (the height of what lies under its centreline), so the\n\t\t// path underneath cannot show through it as a second ridge; only its outer rim settles onto the surface below\n\t\tfloat Vtop = max(crise * E / 0.75 + lh * sc, lowH + 0.15 * sc * lh);\n\t\tfloat Hadd = mix(lowH, Vtop, smoothstep(0.0, 0.5, lh));\n\t\tcH = mix(lowH, mix(Hadd, max(lowH, hU), inA), la);\n\t\t// at a junction the offshoot only shows where its surface is above the parent's\n\t\tfloat visJ = smoothstep(-0.1, 0.1, (hU - lowH) / max(sc, 0.01));\n\t\tfloat wbd = 0.5 * wd + 0.001;\n\t\tfloat bt = 1.0 - smoothstep(0.0, wbd, max(dOut, 0.0));\n\t\tfloat band = cA * bt * bt * (1.0 - la) * (1.0 - inA) * (P.draw > 0.5 ? 1.0 : 0.0);\n\t\tfloat lowC = cC * (1.0 - 0.55 * g_shadow * band);\n\t\tcC = mix(lowC, mix(lh, mix(lowC, lh, visJ), inA), la);\n\t\tfloat laVis = la * mix(1.0, visJ * ec / e, inA);\n\t\tcRise = mix(cRise, Er, laVis);\n\t\tcAge = mix(cAge, P.ag0 * (P.tile > 0.5 ? 1.0 : 1.0 - clamp(snear, 0.0, 1.0)), laVis);\n\t\tif (laVis > 0.0) {\n\t\t\tfloat fa = 20.0 + 100.0 * g_gscale;\n\t\t\tfloat nx = max(4.0, floor(fa * P.len / 4.0 + 0.5) * 4.0);\n\t\t\tfloat per = P.tile > 0.5 ? 1.0 : 0.0;\n\t\t\tfloat gy = (bside - 0.5) * 2.0 * bw * fa * g_gstretch;\n\t\t\tfloat salt = rnd * 91.0;\n\t\t\tfloat gr = 0.6 * vn_gn(vec2(snear * nx, gy), per * nx, salt)\n\t\t\t\t+ 0.4 * vn_gn(vec2(snear * nx * 0.25, gy * 1.7 + 31.0), per * nx * 0.25, salt + 7.0);\n\t\t\tgr = clamp((gr - 0.5) * 1.8 + 0.5, 0.0, 1.0);\n\t\t\tcGr = mix(cGr, gr, laVis);\n\t\t\t// grain relief is in proportion to the path's thickness and fades towards its edges\n\t\t\tcGs = mix(cGs, sc * (0.35 + 0.65 * lh), laVis);\n\t\t}\n\t\tcId = mix(cId, rnd, laVis);\n\t\tcSide = mix(cSide, bside, laVis);\n\t\tcA = 1.0 - (1.0 - cA) * (1.0 - la);\n\t}\n\treturn vec4(cA, cH * cA, cId, cSide);\n}\n\n\nstruct VlC { float key; vec2 cen; vec2 t; float len; vec2 cell; float agek; float sd; };\nvec4 vl_arr[6]; vec4 vl_s; vec2 lg_shoff;\nfloat lg_ldens; float lg_lsize; float lg_lvar; float lg_lstart; float lg_lang; float lg_lhang; float lg_lyoung; float lg_lwidth; float lg_llvl; float lg_lmax;\nvec4 vl_stamp(VlC c, vec2 p) {\n\tfloat sc = c.len / 0.15;\n\tvec2 nn = vec2(c.t.y, -c.t.x);\n\tvec2 dd = p - c.cen;\n\tvec2 ds = vec2(dot(dd, nn) * c.sd, dot(dd, c.t)) / sc;\n\tfloat ok = (abs(ds.x) < 0.1 && ds.y > -0.115 && ds.y < 0.085) ? 1.0 : 0.0;\n\tvec2 q = (c.cell + 0.5) * 0.25 + ds;\n\treturn vec4(q, ok * sc, c.key / 2.95);\n}\nvoid vl_path(vec2 p, VnP P, float lvl) {\n\tif (lvl < lg_llvl - 0.5) return;\n\tfloat nl = min(floor(lg_ldens * 10.0 * P.len + vn_hash(P.key, 3.0, g_seed)), 24.0);\n\tif (nl < 1.0) return;\n\tfor (int k = 0; k < 24; k++) {\n\t\tif (float(k) >= nl) break;\n\t\tfloat kk = P.key * 97.0 + float(k);\n\t\tfloat rr = vn_hash(kk, 4.0, g_seed);\n\t\tfloat fr = (float(k) + 0.15 + 0.7 * rr) / nl;\n\t\tfloat s = P.tile > 0.5 ? fr : mix(lg_lstart, 0.97, fr);\n\t\tvec2 anc = vn_pos(P, s);\n\t\tif (length(p - anc) > lg_lmax) continue;\n\t\tVlC c;\n\t\tc.key = vn_hash(kk, 8.0, g_seed) * 2.95;\n\t\tc.sd = (mod(float(k) + floor(vn_hash(P.key, 5.0, g_seed) * 2.0), 2.0) < 0.5) ? 1.0 : -1.0;\n\t\tvec2 tg = vn_pos(P, min(s + 0.02, 1.0)) - vn_pos(P, max(s - 0.02, 0.0));\n\t\tfloat ang = atan(tg.x, tg.y) + c.sd * lg_lang * 0.017453 * (0.8 + 0.4 * vn_hash(kk, 6.0, g_seed));\n\t\tvec2 t = vec2(sin(ang), cos(ang));\n\t\tvec2 tm = mix(t, vec2(0.0, 1.0), lg_lhang);\n\t\tc.t = length(tm) > 0.05 ? normalize(tm) : t;\n\t\tc.agek = P.ag0 * (P.tile > 0.5 ? 1.0 : 1.0 - clamp(s, 0.0, 1.0));\n\t\tfloat wv = vn_w(P, s) / g_wref;\n\t\tc.len = lg_lsize * (1.0 + (vn_hash(kk, 9.0, g_seed) - 0.5) * lg_lvar * 2.0) * mix(1.0 - 0.75 * lg_lyoung, 1.0, smoothstep(0.0, 0.8, c.agek)) * mix(1.0, clamp(sqrt(wv), 0.35, 1.2), lg_lwidth);\n\t\tc.cen = anc + c.t * c.len * (0.5 + 0.22);\n\t\tfloat row = clamp(floor(c.agek * 3.0 + 0.5 + (vn_hash(kk, 11.0, g_seed) - 0.5) * 0.8), 0.0, 3.0);\n\t\tc.cell = vec2(floor(vn_hash(kk, 10.0, g_seed) * 4.0), row);\n\t\tvec4 sp = vl_stamp(c, p);\n\t\tif (sp.z > 0.0) {\n\t\t\tif (sp.w > vl_arr[5].w) {\n\t\t\t\tvl_arr[5] = sp;\n\t\t\t\tfor (int i = 5; i > 0; i--) {\n\t\t\t\t\tif (vl_arr[i].w > vl_arr[i - 1].w) { vec4 tmp = vl_arr[i]; vl_arr[i] = vl_arr[i - 1]; vl_arr[i - 1] = tmp; }\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tvec4 ss = vl_stamp(c, p - lg_shoff);\n\t\tif (ss.z > 0.0 && ss.w > vl_s.w) vl_s = ss;\n\t}\n}\nvoid vl_gather(vec2 uv, float N, bool tilev, float len, float lenvar, float thick, float taper, float wvfreq, float jit, float wob, float wfreq, float drift, float dfreq, float levels, float bcount, float bfall, float blen) {\n\tfor (int i = 0; i < 6; i++) { vl_arr[i] = vec4(0.0, 0.0, 0.0, -1.0); }\n\tvl_s = vl_arr[0];\n\tfloat x = uv.x;\n\tfloat Lmax = tilev ? 1.0 : min(len * (1.0 + lenvar), 1.0);\n\tfloat cr = blen * 1.4;\n\tfloat sub = levels >= 1.0 && bcount > 0.0 ? Lmax * 1.2 * cr * (levels >= 2.0 ? 1.0 + cr * (levels >= 3.0 ? 1.0 + cr : 1.0) : 1.0) : 0.0;\n\tfloat xr = (wob * 0.05 + drift * 0.16) * Lmax * 1.1 + sub + 0.03 + lg_lmax;\n\tint nw = tilev ? 3 : 1;\n\t// ---- gather the paths that can reach this pixel ----\n\tfor (int mi = 0; mi < 16; mi++) {\n\t\tif (float(mi) >= N) break;\n\t\tfor (int cc = -2; cc <= 2; cc++) {\n\t\t\tfloat k = float(mi) + float(cc) * N;\n\t\t\tg_km = float(mi);\n\t\t\tfloat xs = (k + 0.5 + (vn_h(0.0, 0.0) - 0.5) * jit) / N;\n\t\t\tfor (int wi = 0; wi < 3; wi++) {\n\t\t\t\tif (wi >= nw) break;\n\t\t\t\tint wr = wi == 2 ? -1 : wi;\n\t\t\t\tvec2 p = vec2(x, uv.y + float(wr));\n\t\t\t\tif (abs(p.x - xs) > xr) continue;\n\t\t\t\tfloat L = tilev ? 1.0 : clamp(len * (1.0 + (vn_h(0.0, 1.0) - 0.5) * 2.0 * lenvar), 0.04, 1.0);\n\t\t\t\tif (p.y > L + sub + lg_lmax) continue;\n\t\t\t\tVnP M;\n\t\t\t\tM.o = vec2(xs, 0.0); M.h0 = 0.0; M.len = L;\n\t\t\t\tM.w0 = thick * 0.03; M.tap = tilev ? 0.0 : taper;\n\t\t\t\tM.a1 = wob * 0.05 * L; M.a2 = drift * 0.16 * L;\n\t\t\t\tM.f1 = tilev ? max(1.0, floor(wfreq + 0.5)) : wfreq;\n\t\t\t\tM.f2 = tilev ? max(1.0, floor(dfreq + 0.5)) : dfreq;\n\t\t\t\tM.p1 = vn_h(0.0, 2.0) * 6.2832; M.p2 = vn_h(0.0, 3.0) * 6.2832;\n\t\t\t\tM.p3 = vn_h(0.0, 4.0) * 6.2832; M.p4 = vn_h(0.0, 5.0) * 6.2832;\n\t\t\t\tM.drp = 0.0; M.rmp = 0.0; M.tile = tilev ? 1.0 : 0.0;\n\t\t\t\tM.sa = tilev ? -0.06 : 0.0; M.sb = tilev ? 1.06 : 1.0;\n\t\t\t\t// the wrapped copies only serve the offshoots that cross the top or bottom edge: a stub that reaches as far past the edge as an offshoot's joint with it can\n\t\t\t\t// (every tiling vine is cut into steps of exactly 0.01, so the full vine and its stubs have the same surface)\n\t\t\t\tM.nseg = tilev ? 112.0 : 0.0;\n\t\t\t\tif (wr == 1) { M.sa = 0.85; M.nseg = ceil((0.15 + g_ext) * 100.0); M.sb = M.sa + M.nseg * 0.01; }\n\t\t\t\tif (wr == -1) { float nb = ceil(g_ext * 100.0); M.sa = -nb * 0.01; M.sb = 0.15; M.nseg = nb + 15.0; }\n\t\t\t\t// one random number per vine, the same in every repeat of the texture (decides which of two equal vines lies on top, and the Strand random)\n\t\t\t\tM.key = vn_hash(g_km + 91.0, 5.0, g_seed);\n\t\t\t\tM.lv = 0.0; M.fw = tilev ? max(1.0, floor(wvfreq + 0.5)) : wvfreq * L; M.ag0 = 1.0; M.q = p; M.par = -1.0; M.pw = 0.0; M.draw = wr != 0 ? 0.0 : 1.0;\n\t\t\t\tfloat i0 = -1.0; vl_path(p, M, 0.0);\n\t\t\t\tif (levels < 1.0 || bcount <= 0.0) continue;\n\t\t\t\tfloat n1 = vn_n(0.0, 1.0, 5.0);\n\t\t\t\tfor (int i = 0; i < 5; i++) {\n\t\t\t\t\tif (float(i) >= n1) break;\n\t\t\t\t\tfloat id1 = 1.0 + float(i);\n\t\t\t\t\tVnP C1 = vn_child(M, i0, id1, vn_sc(0.0, id1, float(i), n1), 1.0, vn_side(0.0, id1, float(i)));\n\t\t\t\t\tif (length(p - C1.o) > vn_reach(C1.len, 1.0) + lg_lmax) continue;\n\t\t\t\t\tfloat i1 = -1.0; vl_path(p, C1, 1.0);\n\t\t\t\t\tif (levels < 2.0) continue;\n\t\t\t\t\tfloat n2 = vn_n(id1, bfall, 3.0);\n\t\t\t\t\tfor (int j = 0; j < 3; j++) {\n\t\t\t\t\t\tif (float(j) >= n2) break;\n\t\t\t\t\t\tfloat id2 = 10.0 + float(i) * 3.0 + float(j);\n\t\t\t\t\t\tVnP C2 = vn_child(C1, i1, id2, vn_sc(id1, id2, float(j), n2), 2.0, vn_side(id1, id2, float(j)));\n\t\t\t\t\t\tif (length(p - C2.o) > vn_reach(C2.len, 2.0) + lg_lmax) continue;\n\t\t\t\t\t\tfloat i2 = -1.0; vl_path(p, C2, 2.0);\n\t\t\t\t\t\tif (levels < 3.0) continue;\n\t\t\t\t\t\tfloat n3 = vn_n(id2, bfall * bfall, 2.0);\n\t\t\t\t\t\tfor (int m = 0; m < 2; m++) {\n\t\t\t\t\t\t\tif (float(m) >= n3) break;\n\t\t\t\t\t\t\tfloat id3 = 30.0 + (float(i) * 3.0 + float(j)) * 2.0 + float(m);\n\t\t\t\t\t\t\tVnP C3 = vn_child(C2, i2, id3, vn_sc(id2, id3, float(m), n3), 3.0, vn_side(id2, id3, float(m)));\n\t\t\t\t\t\t\tif (length(p - C3.o) > vn_reach(C3.len, 3.0) + lg_lmax) continue;\n\t\t\t\t\t\t\tvl_path(p, C3, 3.0);\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}\n",
+						"code": "float $(name_uv)_c = 0.0; float $(name_uv)_a = 0.0; float $(name_uv)_g = 0.0; float $(name_uv)_gs = 0.0; float $(name_uv)_r = 0.0; vec4 $(name_uv)_v = vn_eval($uv, $count, $tilev, $len, $lenvar, $thick, $taper, $wvar, $wvfreq, $gscale, $gstretch, $jit, $wob, $wfreq, $drift, $dfreq, $levels, $bcount, $bfall, $blen, $bthick, $bangle, $bshort, $bfan, $bangfall, $bmin, $shadow, $crise, $bstart, $bend, $bclump, $bvar, $bdroop, $bwob, $blend, $seed); $(name_uv)_c = cC; $(name_uv)_a = cAge; $(name_uv)_g = cGr; $(name_uv)_gs = cGs; $(name_uv)_r = cRise;\n\nlg_ldens = $ldens; lg_lsize = $lsize; lg_lvar = $lvar; lg_lstart = $lstart; lg_ldir = $ldir; lg_lspread = $lspread; lg_lfollow = $lfollow; lg_lorder = $lorder; lg_lyoung = $lyoung; lg_lwidth = $lwidth; lg_llvl = $llvl;\nlg_lmax = $lsize * (1.0 + 2.0 * $lvar) * 1.25 * (1.2 + 0.22);\nvec4 $(name_uv)_pa = vec4(0.0); vec4 $(name_uv)_pb = vec4(0.0); vec4 $(name_uv)_pc = vec4(0.0); vec4 $(name_uv)_pd = vec4(0.0); vec4 $(name_uv)_pe = vec4(0.0); vec4 $(name_uv)_pf = vec4(0.0); vec4 $(name_uv)_ps = vec4(0.0);\nlg_shoff = vec2(cos(radians($lshang)), sin(radians($lshang))) * $lshlen * 0.05;\nif ($lon) {\n\tvl_gather($uv, $count, $tilev, $len, $lenvar, $thick, $taper, $wvfreq, $jit, $wob, $wfreq, $drift, $dfreq, $levels, $bcount, $bfall, $blen);\n\t$(name_uv)_pa = vl_arr[0]; $(name_uv)_pb = vl_arr[1]; $(name_uv)_pc = vl_arr[2]; $(name_uv)_pd = vl_arr[3]; $(name_uv)_pe = vl_arr[4]; $(name_uv)_pf = vl_arr[5]; $(name_uv)_ps = vl_s;\n}\n",
+						"global": "\nstruct VnP { vec2 o; float h0; float len; float w0; float tap; float a1; float a2; float f1; float f2; float p1; float p2; float p3; float p4; float drp; float rmp; float tile; float sa; float sb; vec2 q; float par; float pw; float draw; float lv; float ag0; float fw; float nseg; float key; };\nVnP g_L[96]; int g_cnt;\nfloat cAge; float cA; float cH; float cC; float cId; float cSide;\nfloat cGr; float cGs; float cRise; float g_gscale; float g_gstretch; float g_wvar; float g_wvfreq; float g_tile; float g_wref; float g_mrg; float g_ext; float g_K; float g_px; float g_km; float g_seed;\nfloat g_wob; float g_wfreq; float g_drift; float g_dfreq; float g_taper;\nfloat g_levels; float g_bcount; float g_bfall; float g_blen; float g_bthick; float g_bangle;\nfloat g_shadow; float g_bshort; float g_bfan; float g_bangfall; float g_bmin;\nfloat g_bstart; float g_bend; float g_bclump; float g_bvar; float g_bdroop; float g_bwob;\n\nfloat vn_hash(float k, float salt, float seed) {\n\treturn fract(sin(k * 127.1 + salt * 311.7 + seed * 74.7) * 43758.5453123);\n}\n// value noise; x repeats every perx cells when perx > 0\nfloat vn_gh(vec2 c, float perx, float salt) {\n\tif (perx > 0.5) c.x = mod(c.x, perx);\n\treturn fract(sin(dot(vec3(c, salt), vec3(127.1, 311.7, 74.7))) * 43758.5453123);\n}\nfloat vn_gn(vec2 p, float perx, float salt) {\n\tvec2 i = floor(p); vec2 f = fract(p);\n\tf = f * f * (3.0 - 2.0 * f);\n\treturn mix(mix(vn_gh(i, perx, salt), vn_gh(i + vec2(1.0, 0.0), perx, salt), f.x),\n\t\tmix(vn_gh(i + vec2(0.0, 1.0), perx, salt), vn_gh(i + vec2(1.0, 1.0), perx, salt), f.x), f.y);\n}\nfloat vn_h(float id, float prop) { return vn_hash(g_km, id * 12.0 + prop, g_seed); }\n\nvec2 vn_pos(VnP P, float s) {\n\tfloat h = P.h0 * (1.0 - P.drp * pow(max(s, 0.0), 1.6));\n\tvec2 dr = vec2(sin(h), cos(h));\n\tvec2 nn = vec2(cos(h), -sin(h));\n\tfloat rp = P.rmp > 0.5 ? smoothstep(0.0, 0.3, s) : 1.0;\n\tfloat off = P.a1 * (0.8 * sin(P.f1 * 6.2832 * s + P.p1) + 0.2 * sin(P.f1 * 12.5664 * s + P.p2))\n\t\t+ P.a2 * (0.8 * sin(P.f2 * 6.2832 * s + P.p3) + 0.2 * sin(P.f2 * 12.5664 * s + P.p4));\n\treturn P.o + P.len * s * dr + nn * off * rp;\n}\nfloat vn_w(VnP P, float s) {\n\tfloat n = 0.6 * sin(P.fw * 6.2832 * s + P.p2 * 1.7) + 0.4 * sin(P.fw * 12.5664 * s + P.p4 * 2.3);\n\tfloat v = 1.0 + g_wvar * 0.45 * n * (P.rmp > 0.5 ? smoothstep(0.0, 0.2, s) : 1.0);\n\treturn max(P.w0 * (1.0 - P.tap * pow(max(s, 0.0), 1.5)) * v, max(min(P.w0, g_bmin), 0.001));\n}\n\n// returns (normalised signed distance, width, position along path, side); dv = vector from the centreline to p\nvec4 vn_dist(VnP P, vec2 p, out vec2 dvo) {\n\tvec2 prev = vn_pos(P, P.sa);\n\tfloat best = 1e3; float bw = 0.001; float bside = 0.5; float snear = 0.0;\n\tvec2 bdv = vec2(0.0);\n\tfloat ns = P.nseg > 0.5 ? P.nseg : clamp(ceil(P.len * (P.sb - P.sa) * 100.0), 8.0, 108.0);\n\tfor (int j = 1; j <= 112; j++) {\n\t\tif (float(j) > ns) break;\n\t\tfloat sj = mix(P.sa, P.sb, float(j) / ns);\n\t\tvec2 cur = vn_pos(P, sj);\n\t\tvec2 ab = cur - prev;\n\t\tvec2 ap = p - prev;\n\t\tfloat hr = dot(ap, ab) / max(dot(ab, ab), 1e-8);\n\t\tif (j == 1 && P.par >= 0.0 && hr < 0.0) { prev = cur; continue; }\n\t\tfloat hh = clamp(hr, 0.0, 1.0);\n\t\tvec2 dv = ap - ab * hh;\n\t\tfloat d = length(dv);\n\t\tfloat sp = mix(P.sa, P.sb, (float(j - 1) + hh) / ns);\n\t\tfloat w = vn_w(P, sp);\n\t\tfloat sd = (d - w) / w;\n\t\tif (sd < best) {\n\t\t\tbest = sd; bw = w; snear = sp; bdv = dv;\n\t\t\tbside = clamp(0.5 + 0.5 * dot(dv, vec2(ab.y, -ab.x)) / max(length(ab), 1e-6) / w, 0.0, 1.0);\n\t\t}\n\t\tprev = cur;\n\t}\n\tdvo = bdv;\n\treturn vec4(best, bw, snear, bside);\n}\n\nfloat vn_sc(float pid, float id, float i, float n) {\n\tfloat jj = vn_h(id, 0.0) - 0.5;\n\t// each parent shifts its row of offshoots, so neighbours do not line up in bands\n\tfloat ph = pid < 0.5 ? fract(g_km * 0.618034 + vn_hash(1.0, 2.0, g_seed)) : vn_hash(g_km + 37.0, pid * 12.0 + 1.0, g_seed);\n\tfloat u = pid < 0.5 && g_tile > 0.5 ? fract((i + ph + jj * 0.5) / n) : clamp((i + 0.5 + (ph - 0.5) * 0.6 + jj * 0.4) / n, 0.0, 1.0);\n\tfloat c = vn_h(pid, 10.0) + jj * 0.15;\n\tu = clamp(mix(u, c, g_bclump * 0.9), 0.0, 1.0);\n\treturn mix(g_bstart, g_bend, u);\n}\n// offshoots alternate sides along their parent; clumping makes the side random\nfloat vn_side(float pid, float id, float i) {\n\tfloat r = vn_h(id, 1.0);\n\tif (r < g_bclump) return fract(r * 7.31) > 0.5 ? 1.0 : -1.0;\n\tfloat st = pid < 0.5 ? g_km : floor(vn_hash(g_km + 37.0, pid * 12.0 + 2.0, g_seed) * 2.0);\n\treturn mod(i + st, 2.0) < 0.5 ? 1.0 : -1.0;\n}\n\nVnP vn_child(VnP par, float parIdx, float id, float sc, float lvl, float dir) {\n\tfloat r1 = vn_h(id, 1.0); float r2 = vn_h(id, 2.0); float r3 = vn_h(id, 3.0);\n\tfloat r4 = vn_h(id, 4.0); float r5 = vn_h(id, 5.0); float r6 = vn_h(id, 6.0);\n\tfloat age = 1.0 - g_bvar * r3;\n\tfloat base = par.len * g_blen * (0.6 + 0.8 * r4) * age;\n\tfloat scmax = min(g_bend, par.tile > 0.5 ? 1.0 : (1.0 - 0.05 / max(base, 0.05)) / max(g_bshort, 0.01));\n\tscmax = max(scmax, g_bstart + 0.02);\n\tif (scmax < g_bend) sc = g_bstart + (sc - g_bstart) * (scmax - g_bstart) / max(g_bend - g_bstart, 0.001);\n\tVnP c;\n\tc.o = vn_pos(par, sc);\n\tvec2 t = vn_pos(par, min(sc + 0.02, 1.0)) - vn_pos(par, max(sc - 0.02, 0.0));\n\tc.h0 = clamp(atan(t.x, t.y) + dir * (0.4 + 1.3 * g_bangle * pow(g_bangfall, lvl - 1.0) * mix(0.85, r2 * 1.3, g_bfan)), -2.4, 2.4);\n\tc.len = clamp(base * mix(1.0 - g_bshort * sc, 1.0, par.tile), 0.05, 1.0);\n\tfloat wp = vn_w(par, sc);\n\tc.w0 = min(wp * 0.8, max(wp * g_bthick * age * (0.8 + 0.2 * r5), g_bmin));\n\tc.tap = g_taper;\n\tc.a1 = g_wob * g_bwob * 0.05 * c.len;\n\tc.a2 = g_drift * g_bwob * 0.16 * c.len;\n\tc.f1 = max(0.4, g_wfreq * c.len / 0.75) * (0.8 + 0.4 * r6);\n\tc.f2 = max(0.3, g_dfreq * c.len / 0.75) * (0.7 + 0.6 * r6);\n\tc.p1 = vn_h(id, 7.0) * 6.2832; c.p2 = vn_h(id, 8.0) * 6.2832;\n\tc.p3 = vn_h(id, 9.0) * 6.2832; c.p4 = vn_h(id, 11.0) * 6.2832;\n\tc.drp = g_bdroop; c.rmp = 1.0; c.tile = 0.0; c.sa = 0.0; c.sb = 1.0;\n\tc.nseg = 0.0; c.key = vn_hash(g_km + 91.0, id * 12.0 + 5.0, g_seed); c.q = par.q; c.par = parIdx; c.pw = wp; c.draw = 1.0; c.lv = lvl; c.fw = max(1.0, g_wvfreq * c.len) * (0.8 + 0.4 * r6); c.ag0 = 0.9 * par.ag0 * (par.tile > 0.5 ? 1.0 : 1.0 - clamp(sc, 0.0, 1.0));\n\treturn c;\n}\nfloat vn_reach(float len, float lvl) {\n\tfloat cr = g_blen * 1.4;\n\tfloat r = 1.0;\n\tif (g_levels > lvl) { r = 1.0 + cr * (g_levels > lvl + 1.0 ? 1.0 + cr : 1.0); }\n\treturn len * 1.2 * r + 0.03;\n}\nfloat vn_n(float id, float mult, float cap) {\n\treturn min(floor(g_bcount * mult + vn_h(id, 11.0)), cap);\n}\nfloat vn_push(VnP P) {\n\tif (g_cnt >= 96) return -1.0;\n\tg_L[g_cnt] = P;\n\tg_cnt++;\n\treturn float(g_cnt - 1);\n}\n\nvec4 vn_eval(vec2 uv, float N, bool tilev, float len, float lenvar, float thick, float taper, float wvar, float wvfreq, float gscale, float gstretch, float jit,\n\t\tfloat wob, float wfreq, float drift, float dfreq,\n\t\tfloat levels, float bcount, float bfall, float blen, float bthick, float bangle,\n\t\tfloat bshort, float bfan, float bangfall, float bmin, float shadow, float crise, float bstart, float bend, float bclump, float bvar, float bdroop, float bwob, float blend, float seed) {\n\tg_seed = seed; g_wob = wob; g_wfreq = wfreq; g_drift = drift; g_dfreq = dfreq; g_taper = taper;\n\tg_levels = levels; g_bcount = bcount; g_bfall = bfall; g_blen = blen; g_bthick = bthick; g_bangle = bangle;\n\tg_bshort = bshort; g_bfan = bfan; g_bangfall = bangfall; g_bmin = bmin; g_shadow = shadow; g_bstart = bstart; g_bend = bend; g_bclump = bclump; g_bvar = bvar; g_bdroop = bdroop; g_bwob = bwob;\n\tg_wvar = wvar; g_wvfreq = wvfreq; g_gscale = gscale; g_gstretch = gstretch;\n\tg_tile = tilev ? 1.0 : 0.0;\n\tg_wref = thick * 0.03;\n\tg_K = 0.05 + 0.5 * blend;\n\tg_px = 1.0 / 512.0;\n\t// a path still matters this far from its centreline: the path on top climbs over it from 3.5 widths away\n\tg_mrg = 0.02 + 4.5 * g_wref * (1.0 + 0.45 * wvar);\n\tg_ext = 0.02 + 9.5 * g_wref * (1.0 + 0.45 * wvar);\n\tcA = 0.0; cH = 0.0; cC = 0.0; cId = 0.0; cSide = 0.5;\n\tg_cnt = 0; cAge = 0.0; cGr = 0.5; cGs = 0.0; cRise = 0.0;\n\tfloat x = uv.x;\n\tfloat Lmax = tilev ? 1.0 : min(len * (1.0 + lenvar), 1.0);\n\tfloat cr = blen * 1.4;\n\tfloat sub = levels >= 1.0 && bcount > 0.0 ? Lmax * 1.2 * cr * (levels >= 2.0 ? 1.0 + cr * (levels >= 3.0 ? 1.0 + cr : 1.0) : 1.0) : 0.0;\n\tfloat xr = (wob * 0.05 + drift * 0.16) * Lmax * 1.1 + sub + 0.03;\n\tint nw = tilev ? 3 : 1;\n\t// ---- gather the paths that can reach this pixel ----\n\tfor (int mi = 0; mi < 16; mi++) {\n\t\tif (float(mi) >= N) break;\n\t\tfor (int cc = -2; cc <= 2; cc++) {\n\t\t\tfloat k = float(mi) + float(cc) * N;\n\t\t\tg_km = float(mi);\n\t\t\tfloat xs = (k + 0.5 + (vn_h(0.0, 0.0) - 0.5) * jit) / N;\n\t\t\tfor (int wi = 0; wi < 3; wi++) {\n\t\t\t\tif (wi >= nw) break;\n\t\t\t\tint wr = wi == 2 ? -1 : wi;\n\t\t\t\tvec2 p = vec2(x, uv.y + float(wr));\n\t\t\t\tif (abs(p.x - xs) > xr) continue;\n\t\t\t\tfloat L = tilev ? 1.0 : clamp(len * (1.0 + (vn_h(0.0, 1.0) - 0.5) * 2.0 * lenvar), 0.04, 1.0);\n\t\t\t\tif (p.y > L + sub) continue;\n\t\t\t\tVnP M;\n\t\t\t\tM.o = vec2(xs, 0.0); M.h0 = 0.0; M.len = L;\n\t\t\t\tM.w0 = thick * 0.03; M.tap = tilev ? 0.0 : taper;\n\t\t\t\tM.a1 = wob * 0.05 * L; M.a2 = drift * 0.16 * L;\n\t\t\t\tM.f1 = tilev ? max(1.0, floor(wfreq + 0.5)) : wfreq;\n\t\t\t\tM.f2 = tilev ? max(1.0, floor(dfreq + 0.5)) : dfreq;\n\t\t\t\tM.p1 = vn_h(0.0, 2.0) * 6.2832; M.p2 = vn_h(0.0, 3.0) * 6.2832;\n\t\t\t\tM.p3 = vn_h(0.0, 4.0) * 6.2832; M.p4 = vn_h(0.0, 5.0) * 6.2832;\n\t\t\t\tM.drp = 0.0; M.rmp = 0.0; M.tile = tilev ? 1.0 : 0.0;\n\t\t\t\tM.sa = tilev ? -0.06 : 0.0; M.sb = tilev ? 1.06 : 1.0;\n\t\t\t\t// the wrapped copies only serve the offshoots that cross the top or bottom edge: a stub that reaches as far past the edge as an offshoot's joint with it can\n\t\t\t\t// (every tiling vine is cut into steps of exactly 0.01, so the full vine and its stubs have the same surface)\n\t\t\t\tM.nseg = tilev ? 112.0 : 0.0;\n\t\t\t\tif (wr == 1) { M.sa = 0.85; M.nseg = ceil((0.15 + g_ext) * 100.0); M.sb = M.sa + M.nseg * 0.01; }\n\t\t\t\tif (wr == -1) { float nb = ceil(g_ext * 100.0); M.sa = -nb * 0.01; M.sb = 0.15; M.nseg = nb + 15.0; }\n\t\t\t\t// one random number per vine, the same in every repeat of the texture (decides which of two equal vines lies on top, and the Strand random)\n\t\t\t\tM.key = vn_hash(g_km + 91.0, 5.0, g_seed);\n\t\t\t\tM.lv = 0.0; M.fw = tilev ? max(1.0, floor(wvfreq + 0.5)) : wvfreq * L; M.ag0 = 1.0; M.q = p; M.par = -1.0; M.pw = 0.0; M.draw = wr != 0 ? 0.0 : 1.0;\n\t\t\t\tfloat i0 = abs(p.x - xs) <= (wob * 0.05 + drift * 0.16) * L * 1.1 + g_mrg && (wr == 0 || (p.y >= M.sa - g_mrg && p.y <= M.sb + g_mrg)) ? vn_push(M) : -1.0;\n\t\t\t\tif (levels < 1.0 || bcount <= 0.0) continue;\n\t\t\t\tfloat n1 = vn_n(0.0, 1.0, 5.0);\n\t\t\t\tfor (int i = 0; i < 5; i++) {\n\t\t\t\t\tif (float(i) >= n1) break;\n\t\t\t\t\tfloat id1 = 1.0 + float(i);\n\t\t\t\t\tVnP C1 = vn_child(M, i0, id1, vn_sc(0.0, id1, float(i), n1), 1.0, vn_side(0.0, id1, float(i)));\n\t\t\t\t\tif (length(p - C1.o) > vn_reach(C1.len, 1.0)) continue;\n\t\t\t\t\tfloat i1 = length(p - C1.o) <= C1.len * 1.05 + g_mrg ? vn_push(C1) : -1.0;\n\t\t\t\t\tif (levels < 2.0) continue;\n\t\t\t\t\tfloat n2 = vn_n(id1, bfall, 3.0);\n\t\t\t\t\tfor (int j = 0; j < 3; j++) {\n\t\t\t\t\t\tif (float(j) >= n2) break;\n\t\t\t\t\t\tfloat id2 = 10.0 + float(i) * 3.0 + float(j);\n\t\t\t\t\t\tVnP C2 = vn_child(C1, i1, id2, vn_sc(id1, id2, float(j), n2), 2.0, vn_side(id1, id2, float(j)));\n\t\t\t\t\t\tif (length(p - C2.o) > vn_reach(C2.len, 2.0)) continue;\n\t\t\t\t\t\tfloat i2 = length(p - C2.o) <= C2.len * 1.05 + g_mrg ? vn_push(C2) : -1.0;\n\t\t\t\t\t\tif (levels < 3.0) continue;\n\t\t\t\t\t\tfloat n3 = vn_n(id2, bfall * bfall, 2.0);\n\t\t\t\t\t\tfor (int m = 0; m < 2; m++) {\n\t\t\t\t\t\t\tif (float(m) >= n3) break;\n\t\t\t\t\t\t\tfloat id3 = 30.0 + (float(i) * 3.0 + float(j)) * 2.0 + float(m);\n\t\t\t\t\t\t\tVnP C3 = vn_child(C2, i2, id3, vn_sc(id2, id3, float(m), n3), 3.0, vn_side(id2, id3, float(m)));\n\t\t\t\t\t\t\tif (length(p - C3.o) > vn_reach(C3.len, 3.0)) continue;\n\t\t\t\t\t\t\tif (length(p - C3.o) <= C3.len * 1.05 + g_mrg) vn_push(C3);\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\t// ---- distances of every gathered path at its pixel ----\n\tvec4 R[96]; vec2 DV[96]; float zz[96]; float dn[96];\n\tfor (int i = 0; i < 96; i++) {\n\t\tif (i >= g_cnt) break;\n\t\tR[i] = vn_dist(g_L[i], g_L[i].q, DV[i]);\n\t\tzz[i] = -g_L[i].w0 + g_L[i].key * 0.00001;\n\t\tdn[i] = 0.0;\n\t}\n\t// ---- composite from the thickest (lowest) to the thinnest (on top) ----\n\tfor (int pass = 0; pass < 96; pass++) {\n\t\tif (pass >= g_cnt) break;\n\t\tint j = -1; float zbest = 1e9;\n\t\tfor (int i = 0; i < 96; i++) {\n\t\t\tif (i >= g_cnt) break;\n\t\t\tif (dn[i] < 0.5 && zz[i] < zbest) { zbest = zz[i]; j = i; }\n\t\t}\n\t\tif (j < 0) break;\n\t\tdn[j] = 1.0;\n\t\tVnP P = g_L[j];\n\t\tfloat best = R[j].x; float bw = R[j].y; float snear = R[j].z; float bside = R[j].w;\n\t\tfloat rnd = fract(P.key * 7.31 + 0.37);\n\t\tfloat e = exp(-min(best, 8.0) / g_K);\n\t\tfloat ec = e;\n\t\tfloat wsum = e * bw;\n\t\tfloat jw = 0.0; float psdn = 1e3; float pw = P.pw; float inP = 0.0;\n\t\tbool hasP = P.par >= 0.0;\n\t\tif (hasP) {\n\t\t\tint pi = int(P.par);\n\t\t\tpsdn = R[pi].x;\n\t\t\tjw = 1.0 - smoothstep(1.2 * pw, 3.5 * pw, snear * P.len);\n\t\t\tfloat e2 = jw * exp(-min(psdn, 8.0) / g_K);\n\t\t\te += e2; wsum += e2 * R[pi].y;\n\t\t\tinP = 1.0 - smoothstep(-0.3, 0.3, psdn);\n\t\t}\n\t\tfloat wd = max(wsum / e, 0.001);\n\t\tfloat sdn = -g_K * log(e);\n\t\tfloat mn = hasP && jw > 0.0 ? min(best, mix(1e3, psdn, jw)) : best;\n\t\tif (hasP) sdn = mn - (mn - sdn) * smoothstep(-0.6, 0.1, mn);\n\t\tfloat dOut = sdn * wd;\n\t\tfloat la = (dOut > 2.0 * wd + 0.02 || P.draw < 0.5) ? 0.0 : 1.0 - smoothstep(-g_px, g_px, dOut);\n\t\t// joined to its parent, an offshoot's outline includes the parent; away from the joint only the offshoot's own shape may be drawn,\n\t\t// or it would repaint its parent wherever something else lies on it\n\t\tif (hasP && la > 0.0) {\n\t\t\tfloat own = 1.0 - smoothstep(-g_px, g_px, best * bw);\n\t\t\tfloat nearJ = 1.0 - smoothstep(4.0 * pw, 6.0 * pw, length(P.q - P.o));\n\t\t\tla = min(la, max(own, nearJ));\n\t\t}\n\t\tfloat lq = clamp(1.0 + sdn, 0.0, 1.0);\n\t\tfloat lh = sqrt(1.0 - lq * lq);\n\t\tfloat inA = max(jw, inP * (1.0 - smoothstep(3.0 * pw, 8.0 * pw, snear * P.len)));\n\t\t// how high the paths underneath are along this path's own centreline\n\t\tfloat E = 0.0; float Er = 0.0; float Et = 0.0;\n\t\tif (la > 0.0 && inA < 0.99) {\n\t\t\tvec2 cpt = P.q - DV[j];\n\t\t\tfor (int k = 0; k < 96; k++) {\n\t\t\t\tif (k >= g_cnt) break;\n\t\t\t\tif (dn[k] < 0.5 || k == j) continue;\n\t\t\t\tvec2 dvk;\n\t\t\t\tvec4 rk = vn_dist(g_L[k], cpt + (g_L[k].q - P.q), dvk);\n\t\t\t\tfloat hk = 0.75 * smoothstep(2.5, -1.0, rk.x);\n\t\t\t\thk *= rk.y / g_wref;\n\t\t\t\tfloat hr2 = smoothstep(1.0, -0.3, rk.x);\n\t\t\t\t// the real height of that path under this path's centreline\n\t\t\t\tfloat qk = clamp(1.0 + rk.x, 0.0, 1.0); float ht = sqrt(1.0 - qk * qk) * rk.y / g_wref;\n\t\t\t\t// its own parent (also the parent's repeat past the top or bottom edge) is not climbed near the joint\n\t\t\t\tif (hasP && g_L[k].lv == g_L[int(P.par)].lv && distance(g_L[k].o, g_L[int(P.par)].o) < 0.00001) { float pa = smoothstep(2.0 * pw, 6.0 * pw, snear * P.len); hk *= pa; hr2 *= pa; ht *= pa; }\n\t\t\t\tE = max(E, hk); Er = max(Er, hr2); Et = max(Et, ht);\n\t\t\t}\n\t\t}\n\t\t// heights are in proportion to thickness: a thin offshoot is lower than its thick parent\n\t\tfloat sc = wd / g_wref;\n\t\tfloat hU = lh * sc;\n\t\tfloat lowH = cH;\n\t\t// the path on top is a round tube riding on a smooth ramp (the height of what lies under its centreline), so the\n\t\t// path underneath cannot show through it as a second ridge; only its outer rim settles onto the surface below\n\t\tfloat Vtop = max(crise * E / 0.75 + lh * sc, lowH + 0.15 * sc * lh);\n\t\tfloat Hadd = mix(lowH, Vtop, smoothstep(0.0, 0.5, lh));\n\t\tcH = mix(lowH, mix(Hadd, max(lowH, hU), inA), la);\n\t\t// at a junction the offshoot only shows where its surface is above the parent's\n\t\tfloat visJ = smoothstep(-0.1, 0.1, (hU - lowH) / max(sc, 0.01));\n\t\tfloat wbd = 0.5 * wd + 0.001;\n\t\tfloat bt = 1.0 - smoothstep(0.0, wbd, max(dOut, 0.0));\n\t\tfloat band = cA * bt * bt * (1.0 - la) * (1.0 - inA) * (P.draw > 0.5 ? 1.0 : 0.0);\n\t\tfloat lowC = cC * (1.0 - 0.55 * g_shadow * band);\n\t\tcC = mix(lowC, mix(lh, mix(lowC, lh, visJ), inA), la);\n\t\tfloat laVis = la * mix(1.0, visJ * ec / e, inA);\n\t\tcRise = mix(cRise, Er, laVis);\n\t\tcAge = mix(cAge, P.ag0 * (P.tile > 0.5 ? 1.0 : 1.0 - clamp(snear, 0.0, 1.0)), laVis);\n\t\tif (laVis > 0.0) {\n\t\t\tfloat fa = 20.0 + 100.0 * g_gscale;\n\t\t\tfloat nx = max(4.0, floor(fa * P.len / 4.0 + 0.5) * 4.0);\n\t\t\tfloat per = P.tile > 0.5 ? 1.0 : 0.0;\n\t\t\tfloat gy = (bside - 0.5) * 2.0 * bw * fa * g_gstretch;\n\t\t\tfloat salt = rnd * 91.0;\n\t\t\tfloat gr = 0.6 * vn_gn(vec2(snear * nx, gy), per * nx, salt)\n\t\t\t\t+ 0.4 * vn_gn(vec2(snear * nx * 0.25, gy * 1.7 + 31.0), per * nx * 0.25, salt + 7.0);\n\t\t\tgr = clamp((gr - 0.5) * 1.8 + 0.5, 0.0, 1.0);\n\t\t\tcGr = mix(cGr, gr, laVis);\n\t\t\t// grain relief is in proportion to the path's thickness and fades towards its edges\n\t\t\tcGs = mix(cGs, sc * (0.35 + 0.65 * lh), laVis);\n\t\t}\n\t\tcId = mix(cId, rnd, laVis);\n\t\tcSide = mix(cSide, bside, laVis);\n\t\tcA = 1.0 - (1.0 - cA) * (1.0 - la);\n\t}\n\treturn vec4(cA, cH * cA, cId, cSide);\n}\n\n\nstruct VlC { float key; vec2 cen; vec2 t; float len; vec2 cell; float agek; float sd; };\nvec4 vl_arr[6]; vec4 vl_s; vec2 lg_shoff;\nfloat lg_ldens; float lg_lsize; float lg_lvar; float lg_lstart; float lg_ldir; float lg_lspread; float lg_lfollow; float lg_lorder; float lg_lyoung; float lg_lwidth; float lg_llvl; float lg_lmax;\nvec4 vl_stamp(VlC c, vec2 p) {\n\tfloat sc = c.len / 0.15;\n\tvec2 nn = vec2(c.t.y, -c.t.x);\n\tvec2 dd = p - c.cen;\n\tvec2 ds = vec2(dot(dd, nn) * c.sd, dot(dd, c.t)) / sc;\n\tfloat ok = (abs(ds.x) < 0.1 && ds.y > -0.115 && ds.y < 0.085) ? 1.0 : 0.0;\n\tvec2 q = (c.cell + 0.5) * 0.25 + ds;\n\treturn vec4(q, ok * sc, c.key / 2.95);\n}\nvoid vl_path(vec2 p, VnP P, float lvl) {\n\tif (lvl < lg_llvl - 0.5) return;\n\tfloat nl = min(floor(lg_ldens * 10.0 * P.len + vn_hash(P.key, 3.0, g_seed)), 24.0);\n\tif (nl < 1.0) return;\n\tfor (int k = 0; k < 24; k++) {\n\t\tif (float(k) >= nl) break;\n\t\tfloat kk = P.key * 97.0 + float(k);\n\t\tfloat rr = vn_hash(kk, 4.0, g_seed);\n\t\tfloat fr = (float(k) + 0.15 + 0.7 * rr) / nl;\n\t\tfloat s = P.tile > 0.5 ? fr : mix(lg_lstart, 0.97, fr);\n\t\tvec2 anc = vn_pos(P, s);\n\t\tif (length(p - anc) > lg_lmax) continue;\n\t\tVlC c;\n\t\tc.key = vn_hash(kk, 8.0, g_seed) * 2.95;\n\t\tc.sd = (mod(float(k) + floor(vn_hash(P.key, 5.0, g_seed) * 2.0), 2.0) < 0.5) ? 1.0 : -1.0;\n\t\tvec2 tg = vn_pos(P, min(s + 0.02, 1.0)) - vn_pos(P, max(s - 0.02, 0.0));\n\t\tvec2 sdir = length(tg) > 1e-5 ? normalize(tg) : vec2(0.0, 1.0);\n\t\tfloat angF = radians(lg_ldir);\n\t\tvec2 tm = mix(vec2(sin(angF), cos(angF)), sdir, lg_lfollow);\n\t\tfloat a0 = length(tm) > 0.05 ? atan(tm.x, tm.y) : atan(sdir.x, sdir.y);\n\t\tfloat ang = a0 + (vn_hash(kk, 6.0, g_seed) - 0.5) * 2.0 * radians(lg_lspread);\n\t\tc.t = vec2(sin(ang), cos(ang));\n\t\tc.agek = P.ag0 * (P.tile > 0.5 ? 1.0 : 1.0 - clamp(s, 0.0, 1.0));\n\t\tc.key = mix(c.key, clamp(c.agek, 0.0, 1.0) * 2.0 + vn_hash(kk, 8.0, g_seed) * 0.95, lg_lorder);\n\t\tfloat wv = vn_w(P, s) / g_wref;\n\t\tc.len = lg_lsize * (1.0 + (vn_hash(kk, 9.0, g_seed) - 0.5) * lg_lvar * 2.0) * mix(1.0 - 0.75 * lg_lyoung, 1.0, smoothstep(0.0, 0.8, c.agek)) * mix(1.0, clamp(sqrt(wv), 0.35, 1.2), lg_lwidth);\n\t\tc.cen = anc + c.t * c.len * (0.5 + 0.22);\n\t\tfloat row = clamp(floor(c.agek * 3.0 + 0.5 + (vn_hash(kk, 11.0, g_seed) - 0.5) * 0.8), 0.0, 3.0);\n\t\tc.cell = vec2(floor(vn_hash(kk, 10.0, g_seed) * 4.0), row);\n\t\tvec4 sp = vl_stamp(c, p);\n\t\tif (sp.z > 0.0) {\n\t\t\tif (sp.w > vl_arr[5].w) {\n\t\t\t\tvl_arr[5] = sp;\n\t\t\t\tfor (int i = 5; i > 0; i--) {\n\t\t\t\t\tif (vl_arr[i].w > vl_arr[i - 1].w) { vec4 tmp = vl_arr[i]; vl_arr[i] = vl_arr[i - 1]; vl_arr[i - 1] = tmp; }\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tvec4 ss = vl_stamp(c, p - lg_shoff);\n\t\tif (ss.z > 0.0 && ss.w > vl_s.w) vl_s = ss;\n\t}\n}\nvoid vl_gather(vec2 uv, float N, bool tilev, float len, float lenvar, float thick, float taper, float wvfreq, float jit, float wob, float wfreq, float drift, float dfreq, float levels, float bcount, float bfall, float blen) {\n\tfor (int i = 0; i < 6; i++) { vl_arr[i] = vec4(0.0, 0.0, 0.0, -1.0); }\n\tvl_s = vl_arr[0];\n\tfloat x = uv.x;\n\tfloat Lmax = tilev ? 1.0 : min(len * (1.0 + lenvar), 1.0);\n\tfloat cr = blen * 1.4;\n\tfloat sub = levels >= 1.0 && bcount > 0.0 ? Lmax * 1.2 * cr * (levels >= 2.0 ? 1.0 + cr * (levels >= 3.0 ? 1.0 + cr : 1.0) : 1.0) : 0.0;\n\tfloat xr = (wob * 0.05 + drift * 0.16) * Lmax * 1.1 + sub + 0.03 + lg_lmax;\n\tint nw = tilev ? 3 : 1;\n\t// ---- gather the paths that can reach this pixel ----\n\tfor (int mi = 0; mi < 16; mi++) {\n\t\tif (float(mi) >= N) break;\n\t\tfor (int cc = -2; cc <= 2; cc++) {\n\t\t\tfloat k = float(mi) + float(cc) * N;\n\t\t\tg_km = float(mi);\n\t\t\tfloat xs = (k + 0.5 + (vn_h(0.0, 0.0) - 0.5) * jit) / N;\n\t\t\tfor (int wi = 0; wi < 3; wi++) {\n\t\t\t\tif (wi >= nw) break;\n\t\t\t\tint wr = wi == 2 ? -1 : wi;\n\t\t\t\tvec2 p = vec2(x, uv.y + float(wr));\n\t\t\t\tif (abs(p.x - xs) > xr) continue;\n\t\t\t\tfloat L = tilev ? 1.0 : clamp(len * (1.0 + (vn_h(0.0, 1.0) - 0.5) * 2.0 * lenvar), 0.04, 1.0);\n\t\t\t\tif (p.y > L + sub + lg_lmax) continue;\n\t\t\t\tVnP M;\n\t\t\t\tM.o = vec2(xs, 0.0); M.h0 = 0.0; M.len = L;\n\t\t\t\tM.w0 = thick * 0.03; M.tap = tilev ? 0.0 : taper;\n\t\t\t\tM.a1 = wob * 0.05 * L; M.a2 = drift * 0.16 * L;\n\t\t\t\tM.f1 = tilev ? max(1.0, floor(wfreq + 0.5)) : wfreq;\n\t\t\t\tM.f2 = tilev ? max(1.0, floor(dfreq + 0.5)) : dfreq;\n\t\t\t\tM.p1 = vn_h(0.0, 2.0) * 6.2832; M.p2 = vn_h(0.0, 3.0) * 6.2832;\n\t\t\t\tM.p3 = vn_h(0.0, 4.0) * 6.2832; M.p4 = vn_h(0.0, 5.0) * 6.2832;\n\t\t\t\tM.drp = 0.0; M.rmp = 0.0; M.tile = tilev ? 1.0 : 0.0;\n\t\t\t\tM.sa = tilev ? -0.06 : 0.0; M.sb = tilev ? 1.06 : 1.0;\n\t\t\t\t// the wrapped copies only serve the offshoots that cross the top or bottom edge: a stub that reaches as far past the edge as an offshoot's joint with it can\n\t\t\t\t// (every tiling vine is cut into steps of exactly 0.01, so the full vine and its stubs have the same surface)\n\t\t\t\tM.nseg = tilev ? 112.0 : 0.0;\n\t\t\t\tif (wr == 1) { M.sa = 0.85; M.nseg = ceil((0.15 + g_ext) * 100.0); M.sb = M.sa + M.nseg * 0.01; }\n\t\t\t\tif (wr == -1) { float nb = ceil(g_ext * 100.0); M.sa = -nb * 0.01; M.sb = 0.15; M.nseg = nb + 15.0; }\n\t\t\t\t// one random number per vine, the same in every repeat of the texture (decides which of two equal vines lies on top, and the Strand random)\n\t\t\t\tM.key = vn_hash(g_km + 91.0, 5.0, g_seed);\n\t\t\t\tM.lv = 0.0; M.fw = tilev ? max(1.0, floor(wvfreq + 0.5)) : wvfreq * L; M.ag0 = 1.0; M.q = p; M.par = -1.0; M.pw = 0.0; M.draw = wr != 0 ? 0.0 : 1.0;\n\t\t\t\tfloat i0 = -1.0; vl_path(p, M, 0.0);\n\t\t\t\tif (levels < 1.0 || bcount <= 0.0) continue;\n\t\t\t\tfloat n1 = vn_n(0.0, 1.0, 5.0);\n\t\t\t\tfor (int i = 0; i < 5; i++) {\n\t\t\t\t\tif (float(i) >= n1) break;\n\t\t\t\t\tfloat id1 = 1.0 + float(i);\n\t\t\t\t\tVnP C1 = vn_child(M, i0, id1, vn_sc(0.0, id1, float(i), n1), 1.0, vn_side(0.0, id1, float(i)));\n\t\t\t\t\tif (length(p - C1.o) > vn_reach(C1.len, 1.0) + lg_lmax) continue;\n\t\t\t\t\tfloat i1 = -1.0; vl_path(p, C1, 1.0);\n\t\t\t\t\tif (levels < 2.0) continue;\n\t\t\t\t\tfloat n2 = vn_n(id1, bfall, 3.0);\n\t\t\t\t\tfor (int j = 0; j < 3; j++) {\n\t\t\t\t\t\tif (float(j) >= n2) break;\n\t\t\t\t\t\tfloat id2 = 10.0 + float(i) * 3.0 + float(j);\n\t\t\t\t\t\tVnP C2 = vn_child(C1, i1, id2, vn_sc(id1, id2, float(j), n2), 2.0, vn_side(id1, id2, float(j)));\n\t\t\t\t\t\tif (length(p - C2.o) > vn_reach(C2.len, 2.0) + lg_lmax) continue;\n\t\t\t\t\t\tfloat i2 = -1.0; vl_path(p, C2, 2.0);\n\t\t\t\t\t\tif (levels < 3.0) continue;\n\t\t\t\t\t\tfloat n3 = vn_n(id2, bfall * bfall, 2.0);\n\t\t\t\t\t\tfor (int m = 0; m < 2; m++) {\n\t\t\t\t\t\t\tif (float(m) >= n3) break;\n\t\t\t\t\t\t\tfloat id3 = 30.0 + (float(i) * 3.0 + float(j)) * 2.0 + float(m);\n\t\t\t\t\t\t\tVnP C3 = vn_child(C2, i2, id3, vn_sc(id2, id3, float(m), n3), 3.0, vn_side(id2, id3, float(m)));\n\t\t\t\t\t\t\tif (length(p - C3.o) > vn_reach(C3.len, 3.0) + lg_lmax) continue;\n\t\t\t\t\t\t\tvl_path(p, C3, 3.0);\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}\n",
 						"inputs": [],
 						"instance": "",
 						"longdesc": "Hanging vines with cascading offshoots.",
@@ -3175,25 +3233,49 @@
 							},
 							{
 								"control": "None",
-								"default": 55.0,
-								"label": "Angle from stem",
-								"longdesc": "How far each leaf turns away from the stem direction",
-								"max": 120.0,
-								"min": 0.0,
-								"name": "lang",
-								"shortdesc": "Angle from stem",
+								"default": 0.0,
+								"label": "Leaf direction",
+								"longdesc": "The direction leaves point, in degrees (0 = straight down, like scales). Independent of which way the stem grows.",
+								"max": 180.0,
+								"min": -180.0,
+								"name": "ldir",
+								"shortdesc": "Leaf direction",
 								"step": 1.0,
 								"type": "float"
 							},
 							{
 								"control": "None",
-								"default": 0.4,
-								"label": "Hang down",
-								"longdesc": "Pull leaves towards hanging straight down",
+								"default": 40.0,
+								"label": "Direction spread",
+								"longdesc": "How far each leaf's direction varies at random (degrees either side)",
+								"max": 180.0,
+								"min": 0.0,
+								"name": "lspread",
+								"shortdesc": "Direction spread",
+								"step": 1.0,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.35,
+								"label": "Follow the stem",
+								"longdesc": "0 = every leaf points the Leaf direction, 1 = leaves point along the growth direction of their stem",
 								"max": 1.0,
 								"min": 0.0,
-								"name": "lhang",
-								"shortdesc": "Hang down",
+								"name": "lfollow",
+								"shortdesc": "Follow the stem",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 1.0,
+								"label": "Older leaves on top",
+								"longdesc": "Younger growth is covered by older leaves (1), or leaves stack at random (0)",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "lorder",
+								"shortdesc": "Older leaves on top",
 								"step": 0.01,
 								"type": "float"
 							},
@@ -3276,17 +3358,19 @@
 				"gscale": 0.88,
 				"gstretch": 2.9,
 				"jit": 0.8,
-				"lang": 55.0,
 				"ldens": 0.7,
+				"ldir": 0.0,
 				"len": 0.75,
 				"lenvar": 0.41,
 				"levels": 3.0,
-				"lhang": 0.4,
+				"lfollow": 0.35,
 				"llvl": 0.0,
 				"lon": false,
+				"lorder": 1.0,
 				"lshang": 45.0,
 				"lshlen": 0.12,
 				"lsize": 0.12,
+				"lspread": 40.0,
 				"lstart": 0.12,
 				"lvar": 0.25,
 				"lwidth": 0.3,
@@ -5637,17 +5721,19 @@
 		"h_strength": 1.0,
 		"h_val": 1.125,
 		"jit": 0.8,
-		"lang": 55.0,
 		"ldens": 0.7,
+		"ldir": 0.0,
 		"len": 0.75,
 		"lenvar": 0.41,
 		"levels": 3.0,
-		"lhang": 0.4,
+		"lfollow": 0.35,
 		"llvl": 0.0,
 		"lon": false,
+		"lorder": 1.0,
 		"lshang": 45.0,
 		"lshlen": 0.12,
 		"lsize": 0.12,
+		"lspread": 40.0,
 		"lstart": 0.12,
 		"lvar": 0.25,
 		"lwidth": 0.3,
