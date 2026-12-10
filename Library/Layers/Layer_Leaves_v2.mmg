@@ -266,6 +266,7 @@
 				"grad": 0.9,
 				"irr": 0.3,
 				"jit": 0.9,
+				"lalt": 40.0,
 				"lbr": 0.6,
 				"lcon": 0.6,
 				"ldens": 0.7,
@@ -275,6 +276,7 @@
 				"lift": 0.5,
 				"llvl": 0.0,
 				"lorder": 1.0,
+				"lreg": 0.9,
 				"lseed": 0.0,
 				"lshang": 45.0,
 				"lshlen": 0.12,
@@ -1474,6 +1476,32 @@
 					"longdesc": "How far each leaf's direction varies at random (degrees either side)",
 					"name": "lspread",
 					"shortdesc": "Direction spread",
+					"type": "linked_control"
+				},
+				{
+					"label": "Regular spacing",
+					"linked_widgets": [
+						{
+							"node": "vsettings",
+							"widget": "lreg"
+						}
+					],
+					"longdesc": "0 = leaves sit at random places along each vine, 1 = evenly spaced in a neat row",
+					"name": "lreg",
+					"shortdesc": "Regular spacing",
+					"type": "linked_control"
+				},
+				{
+					"label": "Alternate angle",
+					"linked_widgets": [
+						{
+							"node": "vsettings",
+							"widget": "lalt"
+						}
+					],
+					"longdesc": "Leaves alternate left and right of the vine, turned this many degrees away from its direction",
+					"name": "lalt",
+					"shortdesc": "Alternate angle",
 					"type": "linked_control"
 				},
 				{
@@ -2768,11 +2796,13 @@
 				"y": 300
 			},
 			"parameters": {
+				"lalt": 40.0,
 				"ldens": 0.7,
 				"ldir": 0.0,
 				"lfollow": 0.35,
 				"llvl": 0.0,
 				"lorder": 1.0,
+				"lreg": 0.9,
 				"lseed": 0.0,
 				"lshang": 45.0,
 				"lshlen": 0.12,
@@ -2808,7 +2838,7 @@
 					},
 					{
 						"longdesc": "Leaf settings for a Vine Layer",
-						"rgba": "vec4($lfollow, $lorder, $lyoung, $lwidth)",
+						"rgba": "vec4($lfollow + 2.0 * floor($lreg * 10.0 + 0.5), $lorder + 2.0 * floor($lalt / 5.0 + 0.5), $lyoung, $lwidth)",
 						"shortdesc": "Vine settings 3",
 						"type": "rgba"
 					},
@@ -3011,6 +3041,30 @@
 						"shortdesc": "Shadow length",
 						"step": 0.01,
 						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.5,
+						"label": "Regular spacing",
+						"longdesc": "0 = leaves sit at random places along each vine, 1 = evenly spaced in a neat row (in steps of 0.1)",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "lreg",
+						"shortdesc": "Regular spacing",
+						"step": 0.1,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 40.0,
+						"label": "Alternate angle",
+						"longdesc": "Leaves alternate left and right of the vine, turned this many degrees away from its direction (in steps of 5)",
+						"max": 90.0,
+						"min": 0.0,
+						"name": "lalt",
+						"shortdesc": "Alternate angle",
+						"step": 5.0,
+						"type": "float"
 					}
 				],
 				"shortdesc": "Vine Settings"
@@ -3142,6 +3196,7 @@
 		"grad": 0.9,
 		"irr": 0.3,
 		"jit": 0.9,
+		"lalt": 40.0,
 		"lbr": 0.6,
 		"lcon": 0.6,
 		"ldens": 0.7,
@@ -3151,6 +3206,7 @@
 		"lift": 0.5,
 		"llvl": 0.0,
 		"lorder": 1.0,
+		"lreg": 0.9,
 		"lseed": 0.0,
 		"lshang": 45.0,
 		"lshlen": 0.12,
