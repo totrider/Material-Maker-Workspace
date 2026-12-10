@@ -716,7 +716,7 @@
 				"name": "Lay Over",
 				"outputs": [
 					{
-						"f": "mix(mix($(name_uv)_hb, max($(name_uv)_hb, $seat), $(name_uv)_o * $bridge) + $lift * $ht($uv) * $(name_uv)_o, $seat + $lift * $ht($uv), $(name_uv)_o * $front)",
+						"f": "mix(mix($(name_uv)_hb, max($(name_uv)_hb, $seat), $(name_uv)_o * $bridge) + $lift * $ht($uv) * $(name_uv)_o, max($(name_uv)_hb, $seat) + $lift * $ht($uv), $(name_uv)_o * $front)",
 						"longdesc": "Blended height: the base, with the top material standing on it",
 						"shortdesc": "Height",
 						"type": "f"

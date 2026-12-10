@@ -239,11 +239,13 @@
 				"lift": 0.5,
 				"llvl": 0.0,
 				"lorder": 1.0,
+				"lseed": 0.0,
 				"lshang": 45.0,
 				"lshlen": 0.12,
 				"lsize": 0.12,
 				"lspread": 40.0,
 				"lstart": 0.12,
+				"ltop": 0.6,
 				"lvar": 0.25,
 				"lwidth": 0.3,
 				"lyoung": 0.6,
@@ -1448,6 +1450,32 @@
 					"type": "linked_control"
 				},
 				{
+					"label": "Higher leaves in front",
+					"linked_widgets": [
+						{
+							"node": "leaves",
+							"widget": "ltop"
+						}
+					],
+					"longdesc": "Leaves higher up the texture lie over the ones below them, like roof tiles, which builds a canopy",
+					"name": "ltop",
+					"shortdesc": "Higher leaves in front",
+					"type": "linked_control"
+				},
+				{
+					"label": "Placement seed",
+					"linked_widgets": [
+						{
+							"node": "leaves",
+							"widget": "lseed"
+						}
+					],
+					"longdesc": "Changes where leaves sit along the vines (and how they stack) without changing the vines or the leaf shapes",
+					"name": "lseed",
+					"shortdesc": "Placement seed",
+					"type": "linked_control"
+				},
+				{
 					"label": "Older leaves on top",
 					"linked_widgets": [
 						{
@@ -1625,11 +1653,13 @@
 				"lift": 0.5,
 				"llvl": 0.0,
 				"lorder": 1.0,
+				"lseed": 0.0,
 				"lshang": 45.0,
 				"lshlen": 0.12,
 				"lsize": 0.12,
 				"lspread": 40.0,
 				"lstart": 0.12,
+				"ltop": 0.6,
 				"lvar": 0.25,
 				"lwidth": 0.3,
 				"lyoung": 0.6,
@@ -1728,7 +1758,7 @@
 					},
 					{
 						"longdesc": "Leaf settings for a Vine Layer",
-						"rgba": "vec4($lshang, $lshlen, 0.0, 0.0)",
+						"rgba": "vec4($lshang, $lshlen, $lseed, $ltop)",
 						"shortdesc": "Vine settings 4",
 						"type": "rgba"
 					}
@@ -2811,6 +2841,30 @@
 					},
 					{
 						"control": "None",
+						"default": 0.6,
+						"label": "Higher leaves in front",
+						"longdesc": "Leaves higher up the texture lie over the ones below them, like roof tiles, which builds a canopy",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "ltop",
+						"shortdesc": "Higher leaves in front",
+						"step": 0.01,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 0.0,
+						"label": "Placement seed",
+						"longdesc": "Changes where leaves sit along the vines (and how they stack) without changing the vines or the leaf shapes",
+						"max": 1.0,
+						"min": 0.0,
+						"name": "lseed",
+						"shortdesc": "Placement seed",
+						"step": 0.001,
+						"type": "float"
+					},
+					{
+						"control": "None",
 						"default": 1.0,
 						"label": "Older leaves on top",
 						"longdesc": "Younger growth is covered by older leaves (1), or leaves stack at random (0)",
@@ -2980,11 +3034,13 @@
 		"lift": 0.5,
 		"llvl": 0.0,
 		"lorder": 1.0,
+		"lseed": 0.0,
 		"lshang": 45.0,
 		"lshlen": 0.12,
 		"lsize": 0.12,
 		"lspread": 40.0,
 		"lstart": 0.12,
+		"ltop": 0.6,
 		"lvar": 0.25,
 		"lwidth": 0.3,
 		"lyoung": 0.6,
