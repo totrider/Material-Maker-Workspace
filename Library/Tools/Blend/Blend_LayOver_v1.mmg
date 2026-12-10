@@ -440,7 +440,7 @@
 							"widget": "front"
 						}
 					],
-					"longdesc": "0 = the top material is built onto the base and carries its relief (vines on a wall). 1 = it is a separate object in front: where it covers, the base relief is ignored and only its own height counts (leaves hanging in front of vines). With a leaf height that follows its own parent (Vine Layer with Leaves) the layer is also hidden where the base is higher than the layer, so base parts that lie over its parent show over it.",
+					"longdesc": "0 = the top material is built onto the base and carries its relief (vines on a wall). 1 = it is a separate object in front: where it covers, the base relief is ignored and only its own height counts (leaves hanging in front of vines).",
 					"name": "front",
 					"shortdesc": "Layer in front",
 					"type": "linked_control"
@@ -603,7 +603,7 @@
 			},
 			"seed_int": 0,
 			"shader_model": {
-				"code": "float $(name_uv)_o = clamp($to($uv), 0.0, 1.0);\nfloat $(name_uv)_hb = $hb($uv);\n$(name_uv)_o *= mix(1.0, smoothstep(-0.03, 0.03, ($seat + $lift * $ht($uv)) - $(name_uv)_hb), $front);\nfloat $(name_uv)_sh = clamp($bl($uv - vec2($shx, $shy)) * 1.6, 0.0, 1.0) * (1.0 - $(name_uv)_o) * clamp($bo($uv), 0.0, 1.0);",
+				"code": "float $(name_uv)_o = clamp($to($uv), 0.0, 1.0);\nfloat $(name_uv)_hb = $hb($uv);\nfloat $(name_uv)_sh = clamp($bl($uv - vec2($shx, $shy)) * 1.6, 0.0, 1.0) * (1.0 - $(name_uv)_o) * clamp($bo($uv), 0.0, 1.0);",
 				"global": "",
 				"inputs": [
 					{
