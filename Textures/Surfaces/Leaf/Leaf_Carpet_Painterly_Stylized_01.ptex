@@ -111,8 +111,8 @@
 				{
 					"name": "gen_inputs",
 					"node_position": {
-						"x": -260.0,
-						"y": 0.0
+						"x": -260,
+						"y": 0
 					},
 					"parameters": {},
 					"ports": [],
@@ -122,8 +122,8 @@
 				{
 					"name": "gen_outputs",
 					"node_position": {
-						"x": 400.0,
-						"y": 0.0
+						"x": 400,
+						"y": 0
 					},
 					"parameters": {},
 					"ports": [
@@ -158,8 +158,8 @@
 				{
 					"name": "gen_parameters",
 					"node_position": {
-						"x": 0.0,
-						"y": -300.0
+						"x": 0,
+						"y": -300
 					},
 					"parameters": {
 						"altamt": 0.8,
@@ -269,25 +269,29 @@
 						"n2": 12.0,
 						"patch": 0.0,
 						"psc": 4.0,
+						"rdry": 0.4,
 						"relief": 0.5,
 						"rim": 0.31,
 						"rimw": 0.47,
 						"rough": 0.7,
+						"rund": 0.4,
+						"rvar": 0.4,
+						"rvs": 0.5,
 						"s0": 1.7,
 						"s1": 1.6,
 						"s2": 1.5,
-						"sec_back_layer": 0.0,
-						"sec_base_layer_(fill_gaps)": 0.0,
-						"sec_colour": 0.0,
-						"sec_front_layer": 0.0,
-						"sec_leaf_shape": 0.0,
-						"sec_light_and_shadow": 0.0,
-						"sec_middle_layer": 0.0,
-						"sec_painterly": 0.0,
-						"sec_placement": 0.0,
-						"sec_stalk": 0.0,
-						"sec_surface": 0.0,
-						"sec_veins": 0.0,
+						"sec_back_layer": 0,
+						"sec_base_layer_(fill_gaps)": 0,
+						"sec_colour": 0,
+						"sec_front_layer": 0,
+						"sec_leaf_shape": 0,
+						"sec_light_and_shadow": 0,
+						"sec_middle_layer": 0,
+						"sec_painterly": 0,
+						"sec_placement": 0,
+						"sec_stalk": 0,
+						"sec_surface": 0,
+						"sec_veins": 0,
 						"shang": 45.0,
 						"shape1": 1,
 						"shape2": 1,
@@ -1231,14 +1235,66 @@
 							"name": "rough",
 							"shortdesc": "Roughness",
 							"type": "linked_control"
+						},
+						{
+							"label": "Underside roughness",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "rund"
+								}
+							],
+							"longdesc": "Leaves seen from underneath are rougher",
+							"name": "rund",
+							"shortdesc": "Underside roughness",
+							"type": "linked_control"
+						},
+						{
+							"label": "Vein and stalk smoothness",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "rvs"
+								}
+							],
+							"longdesc": "Stalk, midrib and side veins are glossier than the leaf blade",
+							"name": "rvs",
+							"shortdesc": "Vein and stalk smoothness",
+							"type": "linked_control"
+						},
+						{
+							"label": "Roughness variation",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "rvar"
+								}
+							],
+							"longdesc": "Mottled patches of rougher and smoother surface on every leaf, so it does not look uniformly wet",
+							"name": "rvar",
+							"shortdesc": "Roughness variation",
+							"type": "linked_control"
+						},
+						{
+							"label": "Rough edges",
+							"linked_widgets": [
+								{
+									"node": "leaves",
+									"widget": "rdry"
+								}
+							],
+							"longdesc": "Leaf rims are rougher, as if dried",
+							"name": "rdry",
+							"shortdesc": "Rough edges",
+							"type": "linked_control"
 						}
 					]
 				},
 				{
 					"name": "leaves",
 					"node_position": {
-						"x": 0.0,
-						"y": 0.0
+						"x": 0,
+						"y": 0
 					},
 					"parameters": {
 						"altamt": 0.8,
@@ -1348,10 +1404,14 @@
 						"n2": 12.0,
 						"patch": 0.0,
 						"psc": 4.0,
+						"rdry": 0.4,
 						"relief": 0.5,
 						"rim": 0.31,
 						"rimw": 0.47,
 						"rough": 0.7,
+						"rund": 0.4,
+						"rvar": 0.4,
+						"rvs": 0.5,
 						"s0": 1.7,
 						"s1": 1.6,
 						"s2": 1.5,
@@ -1376,8 +1436,8 @@
 					},
 					"seed_int": 0,
 					"shader_model": {
-						"code": "\ng_seed = $seed; g_px = 1.0 / 512.0;\ng_n0 = $n0; g_n1 = $n1; g_n2 = $n2; g_s0 = $s0; g_s1 = $s1; g_s2 = $s2; g_d0 = $d0; g_d1 = $d1; g_d2 = $d2;\ng_shape1 = $shape1; g_shape2 = $shape2; g_mixs = $mixs; g_asp = $asp; g_szvar = $szvar; g_curl = $curl; g_fold = $fold;\ng_jit = $jit; g_ang = $ang; g_spr = $spr; g_patch = $patch; g_psc = $psc; g_fill = $fill ? 1.0 : 0.0; g_pos = $uv; g_cb1 = $cback.rgb; g_cb2 = $cback2.rgb; g_bn = $bnoise; g_bsc = $bsc;\ng_cdark = $cdark.rgb; g_cmid = $cmid.rgb; g_clight = $clight.rgb; g_calt = $calt.rgb; g_cvein = $cvein.rgb;\ng_altsh = $altsh; g_altamt = $altamt; g_tvar = $tvar; g_lcon = $lcon; g_split = $split; g_edge = $edge;\ng_margin = $margin; g_mamp = $mamp; g_mcnt = $mcnt; g_grad = $grad; g_core = $core; g_rim = $rim; g_rimw = $rimw; g_spl = $spl; g_splsz = $splsz; g_crim = $crim.rgb; g_csplot = $csplot.rgb;\ng_under0 = $under0; g_under1 = $under1; g_under2 = $under2; g_cunder = $cunder.rgb; g_irr = $irr; g_stalk = $stalk ? 1.0 : 0.0; g_stl = $stl; g_cstalk = $cstalk.rgb;\ng_veins = $veins; g_vn = $vn; g_mid = $mid; g_midw = $midw;\ng_shstr = $shstr; g_relief = $relief; g_lift = $lift; g_rough = $rough;\nvec2 $(name_uv)_sd = vec2(cos(radians($shang)), sin(radians($shang)));\ng_lv = -$(name_uv)_sd;\nLfH $(name_uv)_a; LfH $(name_uv)_a2;\nlf_scan2($uv, $(name_uv)_a, $(name_uv)_a2);\nfloat $(name_uv)_sh = 0.0; float $(name_uv)_sh2 = 0.0;\nif ($shstr > 0.001 && $shlen > 0.001) {\n\tLfH $(name_uv)_b = lf_scan($uv - $(name_uv)_sd * $shlen * 0.05);\n\tfloat $(name_uv)_sc = clamp($(name_uv)_b.ed / (1.4 * g_px) + 0.5, 0.0, 1.0);\n\t$(name_uv)_sh = ($(name_uv)_b.key > $(name_uv)_a.key + 0.0001) ? $(name_uv)_sc : 0.0;\n\t$(name_uv)_sh2 = ($(name_uv)_b.key > $(name_uv)_a2.key + 0.0001) ? $(name_uv)_sc : 0.0;\n}\nlf_shade($(name_uv)_a, $(name_uv)_sh);\nvec3 $(name_uv)_c = g_ocol; float $(name_uv)_h = g_oh; float $(name_uv)_r = g_orough; float $(name_uv)_o = g_oop;\nfloat $(name_uv)_cov = ($(name_uv)_a.key < 0.0) ? 1.0 : clamp($(name_uv)_a.ed / (1.4 * g_px) + 0.5, 0.0, 1.0);\nif ($(name_uv)_cov < 0.999) {\n\tlf_shade($(name_uv)_a2, $(name_uv)_sh2);\n\t$(name_uv)_c = mix(g_ocol, $(name_uv)_c, $(name_uv)_cov);\n\t$(name_uv)_h = mix(g_oh, $(name_uv)_h, $(name_uv)_cov);\n\t$(name_uv)_r = mix(g_orough, $(name_uv)_r, $(name_uv)_cov);\n\t$(name_uv)_o = mix(g_oop, $(name_uv)_o, $(name_uv)_cov);\n}\n",
-						"global": "\nstruct LfH { float key; float L; float u; float yn; float m; float len; float tone; float alt; vec2 nn; float st; float stk; float flip; float ed; };\nfloat g_seed;\nfloat g_n0; float g_n1; float g_n2; float g_s0; float g_s1; float g_s2; float g_d0; float g_d1; float g_d2;\nfloat g_shape1; float g_shape2; float g_mixs; float g_asp; float g_szvar; float g_curl; float g_serr; float g_fold;\nfloat g_jit; float g_ang; float g_spr; float g_patch; float g_psc; float g_fill;\nvec3 g_cdark; vec3 g_cmid; vec3 g_clight; vec3 g_calt; vec3 g_cvein;\nfloat g_altsh; float g_altamt; float g_tvar; float g_lcon; float g_split; float g_edge;\nfloat g_margin; float g_mamp; float g_mcnt; float g_grad; float g_core; float g_rim; float g_rimw; float g_spl; float g_splsz; vec3 g_crim; vec3 g_csplot;\nfloat g_px; vec2 g_pos; vec3 g_cb1; vec3 g_cb2; float g_bn; float g_bsc;\nfloat g_irr; float g_p1; float g_p2; float g_p3; float g_p4; float g_p5;\nfloat g_stalk; float g_stl; vec3 g_cstalk; float g_under0; float g_under1; float g_under2; vec3 g_cunder;\nfloat g_veins; float g_vn; float g_mid; float g_midw;\nfloat g_shstr; float g_relief; float g_lift; float g_rough;\nvec2 g_lv;\nvec3 g_ocol; float g_oh; float g_orough; float g_oop;\n\nfloat lf_hh(vec3 c, float s) {\n\treturn fract(sin(dot(c, vec3(127.1, 311.7, 74.7)) + s * 19.19 + g_seed * 3.7) * 43758.5453123);\n}\nfloat lf_vn(vec2 p, float per) {\n\tvec2 i = floor(p); vec2 f = fract(p);\n\tf = f * f * (3.0 - 2.0 * f);\n\tfloat a = lf_hh(vec3(mod(i, per), 5.0), 0.0);\n\tfloat b = lf_hh(vec3(mod(i + vec2(1.0, 0.0), per), 5.0), 0.0);\n\tfloat c = lf_hh(vec3(mod(i + vec2(0.0, 1.0), per), 5.0), 0.0);\n\tfloat d = lf_hh(vec3(mod(i + vec2(1.0, 1.0), per), 5.0), 0.0);\n\treturn mix(mix(a, b, f.x), mix(c, d, f.x), f.y);\n}\nfloat lf_prof(float u, float a, float b) {\n\tfloat us = a / (a + b);\n\tfloat mx = pow(us, a) * pow(1.0 - us, b);\n\treturn pow(max(u, 0.0), a) * pow(max(1.0 - u, 0.0), b) / mx;\n}\nfloat lf_edge(float typ, float x) {\n\tfloat f = fract(x);\n\tif (typ < 0.5) return 0.0;\n\tif (typ < 1.5) return f - 1.0;\n\tif (typ < 2.5) return -abs(f - 0.5) * 2.0;\n\tif (typ < 3.5) { float t = abs(f * 2.0 - 1.0); return -(1.0 - sqrt(max(1.0 - t * t, 0.0))); }\n\tif (typ < 4.5) return -0.5 + 0.5 * cos(6.2832 * x);\n\treturn 0.6 * (f - 1.0) + 0.4 * (fract(x * 3.0 + 0.3) - 1.0);\n}\nfloat lf_lobe(float at, float c, float w, float amp) {\n\treturn amp * pow(max(1.0 - abs(at - c) / w, 0.0), 1.6);\n}\n// inside metric: 0 at the edge, 1 on the midrib, negative outside\nfloat lf_shape(float sh, float u, float y, float len, out float yn, out float ed) {\n\tfloat hwb = len * 0.5 * g_asp;\n\tyn = 0.0; ed = -1.0;\n\tif (sh > 2.5 && (sh < 3.5 || sh > 4.5)) {\n\t\tbool ivy = sh < 3.5;\n\t\tfloat k = max(g_asp, 0.2) * (ivy ? 1.8 : 1.7);\n\t\tfloat xp = (u - 0.40) * len;\n\t\tfloat yp = y / k;\n\t\tfloat r = length(vec2(xp, yp));\n\t\tfloat at = abs(atan(yp, xp));\n\t\tfloat fl = ivy ? 0.42 : 0.14;\n\t\tfloat lb = lf_lobe(at, 0.0, 1.05, 1.0);\n\t\tlb = max(lb, lf_lobe(at, ivy ? 1.05 : 1.2, ivy ? 1.05 : 1.2, ivy ? 0.82 : 0.68));\n\t\tlb = max(lb, lf_lobe(at, ivy ? 2.30 : 2.4, 1.1, ivy ? 0.6 : 0.4));\n\t\tfloat R = fl + (1.0 - fl) * lb;\n\t\tfloat sd = (yp >= 0.0) ? 1.0 : -1.0;\n\t\tR *= 1.0 + g_irr * smoothstep(0.0, 0.35, at) * smoothstep(0.0, 0.35, 3.1416 - at) * (0.15 * (0.5 * sin(at * 6.0 + g_p1 + sd * g_p2 * 3.0) + 0.5 * sin(at * 11.0 + g_p3 + sd * g_p4 * 3.0)) + 0.4 * (g_p5 - 0.5) * sd * smoothstep(0.2, 1.0, at));\n\t\tR *= 1.0 + 0.30 * g_mamp * lf_edge(g_margin, at * g_mcnt / 3.1416 + g_p1 / 6.2832 + ((yp >= 0.0) ? 0.0 : 0.5));\n\t\tR *= len * 0.60;\n\t\tyn = y / max(len * 0.5 * g_asp * 1.5, 0.00001);\n\t\tfloat mp = 1.0 - r / R; ed = mp * R;\n\t\treturn mp;\n\t}\n\tif (u <= 0.0 || u >= 1.0) return -1.0;\n\tfloat w = 1.0; float wm = 1.0;\n\tif (sh < 0.5) { w = lf_prof(u, 0.6, 0.8); }\n\telse if (sh < 1.5) { w = lf_prof(u, 0.5, 0.45); wm = 1.12; }\n\telse if (sh < 2.5) { w = lf_prof(u, 0.75, 1.0); wm = 0.7; }\n\telse { w = lf_prof(u, 0.85, 0.75) * (0.42 + 0.58 * pow(abs(sin(3.14159 * (u * 3.5 + 0.35))), 0.4)); wm = 1.15; }\n\tfloat sd2 = (y >= 0.0) ? 1.0 : -1.0;\n\tfloat wob = 0.5 * sin(u * 8.0 + g_p1 + sd2 * g_p2 * 3.0) + 0.5 * sin(u * 17.0 + g_p3 + sd2 * g_p4 * 3.0);\n\tw *= max(1.0 + g_irr * (0.17 * wob + 0.4 * (g_p5 - 0.5) * sd2), 0.1);\n\tw *= 1.0 + 0.30 * g_mamp * lf_edge(g_margin, u * g_mcnt + g_p1 / 6.2832 + ((y >= 0.0) ? 0.0 : g_p2 / 6.2832));\n\tfloat hw = hwb * wm * w;\n\tyn = y / max(hwb * wm, 0.00001);\n\ted = hw - abs(y);\n\treturn 1.0 - abs(y) / max(hw, 0.00001);\n}\nfloat lf_stalk(float u, float y, float len, out float hwo) {\n\thwo = 1.0;\n\tif (u < -g_stl || u > 1.0) return -100.0;\n\tfloat hm = g_midw * len * 0.5 * g_asp * (1.0 - 0.6 * clamp(u, 0.0, 1.0));\n\thm = max(hm, len * 0.019 * (1.0 - clamp(u / 0.3, 0.0, 1.0)));\n\tfloat hw = hm;\n\tif (u < 0.0) {\n\t\tfloat t = clamp(-u / max(g_stl, 0.01), 0.0, 1.0);\n\t\thw = mix(hm, len * (0.019 + 0.012 * t), clamp(-u / 0.10, 0.0, 1.0));\n\t}\n\thwo = hw;\n\treturn 1.0 - abs(y) / max(hw, 0.00001);\n}\nvec3 lf_spine(float u, float stk) {\n\treturn mix(g_cstalk, g_cvein, smoothstep(0.0, 0.75, u)) * (0.85 + 0.2 * clamp(stk, 0.0, 1.0));\n}\nvoid lf_layer(vec2 p, float L, float cnt, float size, float den, inout LfH best, inout LfH sec) {\n\tif (den <= 0.001) return;\n\tfloat N = floor(cnt + 0.5);\n\tvec2 pc = floor(p * N);\n\tfloat per = floor(g_psc + 0.5);\n\tfor (int j = -2; j <= 2; j++) {\n\t\tfor (int i = -2; i <= 2; i++) {\n\t\t\tvec2 cell = pc + vec2(float(i), float(j));\n\t\t\tvec3 hk = vec3(mod(cell, N), L + 1.0);\n\t\t\tfloat h7 = lf_hh(hk, 8.0);\n\t\t\tfloat key = L + h7 * 0.95;\n\t\t\tif (key <= sec.key) continue;\n\t\t\tfloat h0 = lf_hh(hk, 1.0);\n\t\t\tfloat dl = den;\n\t\t\tif (g_patch > 0.001) dl = clamp(den + g_patch * (lf_vn(cell / N * per, per) - 0.5) * 2.0, 0.0, 1.0);\n\t\t\tif (h0 > dl) continue;\n\t\t\tfloat h1 = lf_hh(hk, 2.0); float h2 = lf_hh(hk, 3.0); float h3 = lf_hh(hk, 4.0);\n\t\t\tfloat h4 = lf_hh(hk, 5.0); float h5 = lf_hh(hk, 6.0); float h6 = lf_hh(hk, 7.0);\n\t\t\tfloat h8 = lf_hh(hk, 9.0); float h9 = lf_hh(hk, 10.0);\n\t\t\tvec2 cen = (cell + 0.5 + (vec2(h1, h2) - 0.5) * g_jit) / N;\n\t\t\tvec2 d = p - cen;\n\t\t\tfloat len = size / N * (1.0 + (h4 - 0.5) * g_szvar * 1.2);\n\t\t\tfloat a = radians(g_ang) + (h3 - 0.5) * g_spr * 6.2832;\n\t\t\tvec2 t = vec2(sin(a), cos(a));\n\t\t\tvec2 nn = vec2(t.y, -t.x);\n\t\t\tfloat x = dot(d, t); float y = dot(d, nn);\n\t\t\tfloat u = x / len + 0.5;\n\t\t\ty -= (h5 * 2.0 - 1.0) * g_curl * len * (u - 0.5) * (u - 0.5) * 1.6;\n\t\t\tfloat sh = (h6 < g_mixs) ? g_shape2 : g_shape1;\n\t\t\tg_p1 = lf_hh(hk, 11.0) * 6.2832; g_p2 = lf_hh(hk, 12.0) * 6.2832; g_p3 = lf_hh(hk, 13.0) * 6.2832; g_p4 = lf_hh(hk, 14.0) * 6.2832; g_p5 = lf_hh(hk, 15.0);\n\t\t\tfloat yn; float ed;\n\t\t\tfloat m = lf_shape(sh, u, y, len, yn, ed);\n\t\t\tfloat tol = 0.75 * g_px;\n\t\t\tfloat stf = 0.0; float stk = 0.0; float shw = 1.0; float stm = -100.0;\n\t\t\tif (g_stalk > 0.5) { stm = lf_stalk(u, y, len, shw); stk = max(stm, 0.0); }\n\t\t\tfloat eds = (stm > -50.0) ? stm * shw : -100.0;\n\t\t\tif (ed <= -tol) {\n\t\t\t\tif (eds <= -tol || u > 0.34) continue;\n\t\t\t\tm = stm; ed = eds; stf = 1.0;\n\t\t\t} else if (eds > ed) ed = eds;\n\t\t\tLfH c;\n\t\t\tc.key = key; c.L = L; c.u = u; c.yn = yn; c.m = m; c.len = len; c.tone = h8; c.alt = h9; c.nn = nn; c.st = stf; c.stk = stk;\n\t\t\tc.flip = (lf_hh(hk, 16.0) < ((L < 0.5) ? g_under0 : ((L < 1.5) ? g_under1 : g_under2))) ? 1.0 : 0.0; c.ed = ed;\n\t\t\tif (key > best.key) { sec = best; best = c; } else { sec = c; }\n\t\t}\n\t}\n}\nvoid lf_scan2(vec2 p, out LfH b, out LfH s2) {\n\tb.key = -1.0; b.L = 0.0; b.u = 0.0; b.yn = 0.0; b.m = 0.0; b.len = 0.1; b.tone = 0.5; b.alt = 1.0; b.nn = vec2(0.0, 1.0); b.st = 0.0; b.stk = 0.0; b.flip = 0.0; b.ed = -1.0;\n\ts2 = b;\n\tlf_layer(p, 0.0, g_n0, g_s0, g_d0, b, s2);\n\tlf_layer(p, 1.0, g_n1, g_s1, g_d1, b, s2);\n\tlf_layer(p, 2.0, g_n2, g_s2, g_d2, b, s2);\n}\nLfH lf_scan(vec2 p) {\n\tLfH b; LfH s2;\n\tlf_scan2(p, b, s2);\n\treturn b;\n}\nvoid lf_shade(LfH a, float sh) {\n\tfloat shk = sh * g_shstr;\n\tvec3 shc = vec3(0.50, 0.66, 0.62);\n\tif (a.key < 0.0) {\n\t\tfloat bper = floor(g_bsc + 0.5);\n\t\tfloat bn = 0.6 * lf_vn(g_pos * bper, bper) + 0.4 * lf_vn(g_pos * bper * 2.0 + 7.0, bper * 2.0);\n\t\tg_ocol = mix(g_cb1, g_cb2, smoothstep(0.25, 0.75, bn) * g_bn) * mix(vec3(1.0), shc, shk);\n\t\tg_oh = 0.0; g_orough = g_rough; g_oop = g_fill;\n\t\treturn;\n\t}\n\tfloat mm = clamp(a.m, 0.0, 1.0);\n\tif (a.st > 0.5) {\n\t\tg_ocol = lf_spine(a.u, mm) * mix(vec3(1.0), shc, shk);\n\t\tg_oh = clamp(0.05 + g_lift * 0.25 * a.key + g_relief * 0.07 * sqrt(mm), 0.0, 1.0);\n\t\tg_orough = g_rough;\n\t\tg_oop = 1.0;\n\t\treturn;\n\t}\n\tfloat hl = mix(pow(mm, 0.55), mm, g_fold);\n\tg_oh = clamp(0.05 + g_lift * 0.25 * a.key + g_relief * 0.18 * hl, 0.0, 1.0);\n\tfloat side = smoothstep(-0.10, 0.10, a.yn) * 2.0 - 1.0;\n\tfloat facing = dot(a.nn, g_lv);\n\tfloat lit = 0.5 + 0.5 * side * clamp(facing * 2.5, -1.0, 1.0);\n\tif (a.flip > 0.5) lit = 1.0 - lit;\n\tfloat t = 0.5 + g_lcon * (a.L / 2.0 - 0.5) * 0.9 + (a.tone - 0.5) * g_tvar * 0.7 + (a.u - 0.5) * g_grad * 0.5;\n\tt += (lit - 0.5) * g_split * 0.7;\n\tt -= g_core * 0.35 * pow(mm, 1.5);\n\tvec2 sq = vec2(a.u * g_splsz * 1.6, a.yn * g_splsz) + a.tone * 37.0;\n\tfloat sf = 0.6 * lf_vn(sq, 64.0) + 0.4 * lf_vn(sq * 2.3 + 11.0, 64.0);\n\tfloat sf2 = lf_vn(sq * 0.7 + 23.0, 64.0);\n\tt += g_spl * 0.5 * (smoothstep(0.38, 0.62, sf) - 0.5);\n\tt = clamp(t, 0.0, 1.0);\n\tvec3 col = (t < 0.5) ? mix(g_cdark, g_cmid, t * 2.0) : mix(g_cmid, g_clight, (t - 0.5) * 2.0);\n\tif (a.alt < g_altsh) col = mix(col, g_calt * (0.5 + 0.7 * t), g_altamt);\n\tcol = mix(col, g_csplot * (0.5 + 0.7 * t), smoothstep(0.56, 0.72, sf2) * g_spl * 0.7);\n\tfloat rimk = 1.0 - smoothstep(0.0, g_rimw, a.m);\n\tcol = mix(col, g_crim * (0.55 + 0.75 * t), rimk * g_rim);\n\tif (a.flip > 0.5) col = mix(col, g_cunder * (0.55 + 0.9 * t), 0.85);\n\tfloat vb = 1.0 + 0.8 * a.flip;\n\tfloat sv = a.u * g_vn - abs(a.yn) * g_vn * 0.28;\n\tfloat vl = smoothstep(0.35, 0.46, abs(fract(sv) - 0.5)) * smoothstep(0.03, 0.15, a.m) * smoothstep(0.05, 0.15, a.u);\n\tcol = mix(col, g_cvein, vl * g_veins * 0.55 * vb);\n\tfloat rw = g_midw * (1.0 - 0.6 * a.u);\n\tfloat rib = (1.0 - smoothstep(rw * 0.5, rw, abs(a.yn))) * smoothstep(0.0, 0.08, a.u);\n\tcol = mix(col, g_cvein, ((g_stalk < 0.5) ? rib : 0.0) * g_mid * 0.85 * min(vb, 1.2));\n\tcol *= 1.0 - g_edge * 0.35 * (1.0 - smoothstep(0.0, 0.12, a.m));\n\tfloat sp = smoothstep(0.0, mix(0.08, 0.35, smoothstep(0.0, 0.4, a.u)), a.stk);\n\tfloat swt = sp * mix(1.0, g_mid * 0.85, smoothstep(0.1, 0.75, a.u));\n\tcol = mix(col, lf_spine(a.u, a.stk), swt);\n\tfloat hs = 0.05 + g_lift * 0.25 * a.key + g_relief * 0.07 * sqrt(clamp(a.stk, 0.0, 1.0));\n\tg_oh = clamp(mix(g_oh, max(g_oh, hs), sp * (1.0 - smoothstep(0.1, 0.75, a.u))), 0.0, 1.0);\n\tcol *= mix(vec3(1.0), shc, shk);\n\tg_ocol = col;\n\tg_orough = clamp(g_rough - 0.2 * smoothstep(0.55, 1.0, t) + (a.tone - 0.5) * 0.1, 0.0, 1.0);\n\tg_oop = 1.0;\n}\n",
+						"code": "\ng_seed = $seed; g_px = 1.0 / 512.0;\ng_n0 = $n0; g_n1 = $n1; g_n2 = $n2; g_s0 = $s0; g_s1 = $s1; g_s2 = $s2; g_d0 = $d0; g_d1 = $d1; g_d2 = $d2;\ng_shape1 = $shape1; g_shape2 = $shape2; g_mixs = $mixs; g_asp = $asp; g_szvar = $szvar; g_curl = $curl; g_fold = $fold;\ng_jit = $jit; g_ang = $ang; g_spr = $spr; g_patch = $patch; g_psc = $psc; g_fill = $fill ? 1.0 : 0.0; g_pos = $uv; g_cb1 = $cback.rgb; g_cb2 = $cback2.rgb; g_bn = $bnoise; g_bsc = $bsc;\ng_cdark = $cdark.rgb; g_cmid = $cmid.rgb; g_clight = $clight.rgb; g_calt = $calt.rgb; g_cvein = $cvein.rgb;\ng_altsh = $altsh; g_altamt = $altamt; g_tvar = $tvar; g_lcon = $lcon; g_split = $split; g_edge = $edge;\ng_margin = $margin; g_mamp = $mamp; g_mcnt = $mcnt; g_grad = $grad; g_core = $core; g_rim = $rim; g_rimw = $rimw; g_spl = $spl; g_splsz = $splsz; g_crim = $crim.rgb; g_csplot = $csplot.rgb;\ng_under0 = $under0; g_under1 = $under1; g_under2 = $under2; g_cunder = $cunder.rgb; g_irr = $irr; g_stalk = $stalk ? 1.0 : 0.0; g_stl = $stl; g_cstalk = $cstalk.rgb;\ng_veins = $veins; g_vn = $vn; g_mid = $mid; g_midw = $midw;\ng_shstr = $shstr; g_relief = $relief; g_lift = $lift; g_rough = $rough; g_rund = $rund; g_rvs = $rvs; g_rvar = $rvar; g_rdry = $rdry;\nvec2 $(name_uv)_sd = vec2(cos(radians($shang)), sin(radians($shang)));\ng_lv = -$(name_uv)_sd;\nLfH $(name_uv)_a; LfH $(name_uv)_a2;\nlf_scan2($uv, $(name_uv)_a, $(name_uv)_a2);\nfloat $(name_uv)_sh = 0.0; float $(name_uv)_sh2 = 0.0;\nif ($shstr > 0.001 && $shlen > 0.001) {\n\tLfH $(name_uv)_b = lf_scan($uv - $(name_uv)_sd * $shlen * 0.05);\n\tfloat $(name_uv)_sc = clamp($(name_uv)_b.ed / (1.4 * g_px) + 0.5, 0.0, 1.0);\n\t$(name_uv)_sh = ($(name_uv)_b.key > $(name_uv)_a.key + 0.0001) ? $(name_uv)_sc : 0.0;\n\t$(name_uv)_sh2 = ($(name_uv)_b.key > $(name_uv)_a2.key + 0.0001) ? $(name_uv)_sc : 0.0;\n}\nlf_shade($(name_uv)_a, $(name_uv)_sh);\nvec3 $(name_uv)_c = g_ocol; float $(name_uv)_h = g_oh; float $(name_uv)_r = g_orough; float $(name_uv)_o = g_oop;\nfloat $(name_uv)_cov = ($(name_uv)_a.key < 0.0) ? 1.0 : clamp($(name_uv)_a.ed / (1.4 * g_px) + 0.5, 0.0, 1.0);\nif ($(name_uv)_cov < 0.999) {\n\tlf_shade($(name_uv)_a2, $(name_uv)_sh2);\n\t$(name_uv)_c = mix(g_ocol, $(name_uv)_c, $(name_uv)_cov);\n\t$(name_uv)_h = mix(g_oh, $(name_uv)_h, $(name_uv)_cov);\n\t$(name_uv)_r = mix(g_orough, $(name_uv)_r, $(name_uv)_cov);\n\t$(name_uv)_o = mix(g_oop, $(name_uv)_o, $(name_uv)_cov);\n}\n",
+						"global": "\nstruct LfH { float key; float L; float u; float yn; float m; float len; float tone; float alt; vec2 nn; float st; float stk; float flip; float ed; };\nfloat g_seed;\nfloat g_n0; float g_n1; float g_n2; float g_s0; float g_s1; float g_s2; float g_d0; float g_d1; float g_d2;\nfloat g_shape1; float g_shape2; float g_mixs; float g_asp; float g_szvar; float g_curl; float g_serr; float g_fold;\nfloat g_jit; float g_ang; float g_spr; float g_patch; float g_psc; float g_fill;\nvec3 g_cdark; vec3 g_cmid; vec3 g_clight; vec3 g_calt; vec3 g_cvein;\nfloat g_altsh; float g_altamt; float g_tvar; float g_lcon; float g_split; float g_edge;\nfloat g_margin; float g_mamp; float g_mcnt; float g_grad; float g_core; float g_rim; float g_rimw; float g_spl; float g_splsz; vec3 g_crim; vec3 g_csplot;\nfloat g_px; float g_rund; float g_rvs; float g_rvar; float g_rdry; vec2 g_pos; vec3 g_cb1; vec3 g_cb2; float g_bn; float g_bsc;\nfloat g_irr; float g_p1; float g_p2; float g_p3; float g_p4; float g_p5;\nfloat g_stalk; float g_stl; vec3 g_cstalk; float g_under0; float g_under1; float g_under2; vec3 g_cunder;\nfloat g_veins; float g_vn; float g_mid; float g_midw;\nfloat g_shstr; float g_relief; float g_lift; float g_rough;\nvec2 g_lv;\nvec3 g_ocol; float g_oh; float g_orough; float g_oop;\n\nfloat lf_hh(vec3 c, float s) {\n\treturn fract(sin(dot(c, vec3(127.1, 311.7, 74.7)) + s * 19.19 + g_seed * 3.7) * 43758.5453123);\n}\nfloat lf_vn(vec2 p, float per) {\n\tvec2 i = floor(p); vec2 f = fract(p);\n\tf = f * f * (3.0 - 2.0 * f);\n\tfloat a = lf_hh(vec3(mod(i, per), 5.0), 0.0);\n\tfloat b = lf_hh(vec3(mod(i + vec2(1.0, 0.0), per), 5.0), 0.0);\n\tfloat c = lf_hh(vec3(mod(i + vec2(0.0, 1.0), per), 5.0), 0.0);\n\tfloat d = lf_hh(vec3(mod(i + vec2(1.0, 1.0), per), 5.0), 0.0);\n\treturn mix(mix(a, b, f.x), mix(c, d, f.x), f.y);\n}\nfloat lf_prof(float u, float a, float b) {\n\tfloat us = a / (a + b);\n\tfloat mx = pow(us, a) * pow(1.0 - us, b);\n\treturn pow(max(u, 0.0), a) * pow(max(1.0 - u, 0.0), b) / mx;\n}\nfloat lf_edge(float typ, float x) {\n\tfloat f = fract(x);\n\tif (typ < 0.5) return 0.0;\n\tif (typ < 1.5) return f - 1.0;\n\tif (typ < 2.5) return -abs(f - 0.5) * 2.0;\n\tif (typ < 3.5) { float t = abs(f * 2.0 - 1.0); return -(1.0 - sqrt(max(1.0 - t * t, 0.0))); }\n\tif (typ < 4.5) return -0.5 + 0.5 * cos(6.2832 * x);\n\treturn 0.6 * (f - 1.0) + 0.4 * (fract(x * 3.0 + 0.3) - 1.0);\n}\nfloat lf_lobe(float at, float c, float w, float amp) {\n\treturn amp * pow(max(1.0 - abs(at - c) / w, 0.0), 1.6);\n}\n// inside metric: 0 at the edge, 1 on the midrib, negative outside\nfloat lf_shape(float sh, float u, float y, float len, out float yn, out float ed) {\n\tfloat hwb = len * 0.5 * g_asp;\n\tyn = 0.0; ed = -1.0;\n\tif (sh > 2.5 && (sh < 3.5 || sh > 4.5)) {\n\t\tbool ivy = sh < 3.5;\n\t\tfloat k = max(g_asp, 0.2) * (ivy ? 1.8 : 1.7);\n\t\tfloat xp = (u - 0.40) * len;\n\t\tfloat yp = y / k;\n\t\tfloat r = length(vec2(xp, yp));\n\t\tfloat at = abs(atan(yp, xp));\n\t\tfloat fl = ivy ? 0.42 : 0.14;\n\t\tfloat lb = lf_lobe(at, 0.0, 1.05, 1.0);\n\t\tlb = max(lb, lf_lobe(at, ivy ? 1.05 : 1.2, ivy ? 1.05 : 1.2, ivy ? 0.82 : 0.68));\n\t\tlb = max(lb, lf_lobe(at, ivy ? 2.30 : 2.4, 1.1, ivy ? 0.6 : 0.4));\n\t\tfloat R = fl + (1.0 - fl) * lb;\n\t\tfloat sd = (yp >= 0.0) ? 1.0 : -1.0;\n\t\tR *= 1.0 + g_irr * smoothstep(0.0, 0.35, at) * smoothstep(0.0, 0.35, 3.1416 - at) * (0.15 * (0.5 * sin(at * 6.0 + g_p1 + sd * g_p2 * 3.0) + 0.5 * sin(at * 11.0 + g_p3 + sd * g_p4 * 3.0)) + 0.4 * (g_p5 - 0.5) * sd * smoothstep(0.2, 1.0, at));\n\t\tR *= 1.0 + 0.30 * g_mamp * lf_edge(g_margin, at * g_mcnt / 3.1416 + g_p1 / 6.2832 + ((yp >= 0.0) ? 0.0 : 0.5));\n\t\tR *= len * 0.60;\n\t\tyn = y / max(len * 0.5 * g_asp * 1.5, 0.00001);\n\t\tfloat mp = 1.0 - r / R; ed = mp * R;\n\t\treturn mp;\n\t}\n\tif (u <= 0.0 || u >= 1.0) return -1.0;\n\tfloat w = 1.0; float wm = 1.0;\n\tif (sh < 0.5) { w = lf_prof(u, 0.6, 0.8); }\n\telse if (sh < 1.5) { w = lf_prof(u, 0.5, 0.45); wm = 1.12; }\n\telse if (sh < 2.5) { w = lf_prof(u, 0.75, 1.0); wm = 0.7; }\n\telse { w = lf_prof(u, 0.85, 0.75) * (0.42 + 0.58 * pow(abs(sin(3.14159 * (u * 3.5 + 0.35))), 0.4)); wm = 1.15; }\n\tfloat sd2 = (y >= 0.0) ? 1.0 : -1.0;\n\tfloat wob = 0.5 * sin(u * 8.0 + g_p1 + sd2 * g_p2 * 3.0) + 0.5 * sin(u * 17.0 + g_p3 + sd2 * g_p4 * 3.0);\n\tw *= max(1.0 + g_irr * (0.17 * wob + 0.4 * (g_p5 - 0.5) * sd2), 0.1);\n\tw *= 1.0 + 0.30 * g_mamp * lf_edge(g_margin, u * g_mcnt + g_p1 / 6.2832 + ((y >= 0.0) ? 0.0 : g_p2 / 6.2832));\n\tfloat hw = hwb * wm * w;\n\tyn = y / max(hwb * wm, 0.00001);\n\ted = hw - abs(y);\n\treturn 1.0 - abs(y) / max(hw, 0.00001);\n}\nfloat lf_stalk(float u, float y, float len, out float hwo) {\n\thwo = 1.0;\n\tif (u < -g_stl || u > 1.0) return -100.0;\n\tfloat hm = g_midw * len * 0.5 * g_asp * (1.0 - 0.6 * clamp(u, 0.0, 1.0));\n\thm = max(hm, len * 0.019 * (1.0 - clamp(u / 0.3, 0.0, 1.0)));\n\tfloat hw = hm;\n\tif (u < 0.0) {\n\t\tfloat t = clamp(-u / max(g_stl, 0.01), 0.0, 1.0);\n\t\thw = mix(hm, len * (0.019 + 0.012 * t), clamp(-u / 0.10, 0.0, 1.0));\n\t}\n\thwo = hw;\n\treturn 1.0 - abs(y) / max(hw, 0.00001);\n}\nvec3 lf_spine(float u, float stk) {\n\treturn mix(g_cstalk, g_cvein, smoothstep(0.0, 0.75, u)) * (0.85 + 0.2 * clamp(stk, 0.0, 1.0));\n}\nvoid lf_layer(vec2 p, float L, float cnt, float size, float den, inout LfH best, inout LfH sec) {\n\tif (den <= 0.001) return;\n\tfloat N = floor(cnt + 0.5);\n\tvec2 pc = floor(p * N);\n\tfloat per = floor(g_psc + 0.5);\n\tfor (int j = -2; j <= 2; j++) {\n\t\tfor (int i = -2; i <= 2; i++) {\n\t\t\tvec2 cell = pc + vec2(float(i), float(j));\n\t\t\tvec3 hk = vec3(mod(cell, N), L + 1.0);\n\t\t\tfloat h7 = lf_hh(hk, 8.0);\n\t\t\tfloat key = L + h7 * 0.95;\n\t\t\tif (key <= sec.key) continue;\n\t\t\tfloat h0 = lf_hh(hk, 1.0);\n\t\t\tfloat dl = den;\n\t\t\tif (g_patch > 0.001) dl = clamp(den + g_patch * (lf_vn(cell / N * per, per) - 0.5) * 2.0, 0.0, 1.0);\n\t\t\tif (h0 > dl) continue;\n\t\t\tfloat h1 = lf_hh(hk, 2.0); float h2 = lf_hh(hk, 3.0); float h3 = lf_hh(hk, 4.0);\n\t\t\tfloat h4 = lf_hh(hk, 5.0); float h5 = lf_hh(hk, 6.0); float h6 = lf_hh(hk, 7.0);\n\t\t\tfloat h8 = lf_hh(hk, 9.0); float h9 = lf_hh(hk, 10.0);\n\t\t\tvec2 cen = (cell + 0.5 + (vec2(h1, h2) - 0.5) * g_jit) / N;\n\t\t\tvec2 d = p - cen;\n\t\t\tfloat len = size / N * (1.0 + (h4 - 0.5) * g_szvar * 1.2);\n\t\t\tfloat a = radians(g_ang) + (h3 - 0.5) * g_spr * 6.2832;\n\t\t\tvec2 t = vec2(sin(a), cos(a));\n\t\t\tvec2 nn = vec2(t.y, -t.x);\n\t\t\tfloat x = dot(d, t); float y = dot(d, nn);\n\t\t\tfloat u = x / len + 0.5;\n\t\t\ty -= (h5 * 2.0 - 1.0) * g_curl * len * (u - 0.5) * (u - 0.5) * 1.6;\n\t\t\tfloat sh = (h6 < g_mixs) ? g_shape2 : g_shape1;\n\t\t\tg_p1 = lf_hh(hk, 11.0) * 6.2832; g_p2 = lf_hh(hk, 12.0) * 6.2832; g_p3 = lf_hh(hk, 13.0) * 6.2832; g_p4 = lf_hh(hk, 14.0) * 6.2832; g_p5 = lf_hh(hk, 15.0);\n\t\t\tfloat yn; float ed;\n\t\t\tfloat m = lf_shape(sh, u, y, len, yn, ed);\n\t\t\tfloat tol = 0.75 * g_px;\n\t\t\tfloat stf = 0.0; float stk = 0.0; float shw = 1.0; float stm = -100.0;\n\t\t\tif (g_stalk > 0.5) { stm = lf_stalk(u, y, len, shw); stk = max(stm, 0.0); }\n\t\t\tfloat eds = (stm > -50.0) ? stm * shw : -100.0;\n\t\t\tif (ed <= -tol) {\n\t\t\t\tif (eds <= -tol || u > 0.34) continue;\n\t\t\t\tm = stm; ed = eds; stf = 1.0;\n\t\t\t} else if (eds > ed) ed = eds;\n\t\t\tLfH c;\n\t\t\tc.key = key; c.L = L; c.u = u; c.yn = yn; c.m = m; c.len = len; c.tone = h8; c.alt = h9; c.nn = nn; c.st = stf; c.stk = stk;\n\t\t\tc.flip = (lf_hh(hk, 16.0) < ((L < 0.5) ? g_under0 : ((L < 1.5) ? g_under1 : g_under2))) ? 1.0 : 0.0; c.ed = ed;\n\t\t\tif (key > best.key) { sec = best; best = c; } else { sec = c; }\n\t\t}\n\t}\n}\nvoid lf_scan2(vec2 p, out LfH b, out LfH s2) {\n\tb.key = -1.0; b.L = 0.0; b.u = 0.0; b.yn = 0.0; b.m = 0.0; b.len = 0.1; b.tone = 0.5; b.alt = 1.0; b.nn = vec2(0.0, 1.0); b.st = 0.0; b.stk = 0.0; b.flip = 0.0; b.ed = -1.0;\n\ts2 = b;\n\tlf_layer(p, 0.0, g_n0, g_s0, g_d0, b, s2);\n\tlf_layer(p, 1.0, g_n1, g_s1, g_d1, b, s2);\n\tlf_layer(p, 2.0, g_n2, g_s2, g_d2, b, s2);\n}\nLfH lf_scan(vec2 p) {\n\tLfH b; LfH s2;\n\tlf_scan2(p, b, s2);\n\treturn b;\n}\nvoid lf_shade(LfH a, float sh) {\n\tfloat shk = sh * g_shstr;\n\tvec3 shc = vec3(0.50, 0.66, 0.62);\n\tif (a.key < 0.0) {\n\t\tfloat bper = floor(g_bsc + 0.5);\n\t\tfloat bn = 0.6 * lf_vn(g_pos * bper, bper) + 0.4 * lf_vn(g_pos * bper * 2.0 + 7.0, bper * 2.0);\n\t\tg_ocol = mix(g_cb1, g_cb2, smoothstep(0.25, 0.75, bn) * g_bn) * mix(vec3(1.0), shc, shk);\n\t\tg_oh = 0.0; g_orough = g_rough; g_oop = g_fill;\n\t\treturn;\n\t}\n\tfloat mm = clamp(a.m, 0.0, 1.0);\n\tif (a.st > 0.5) {\n\t\tg_ocol = lf_spine(a.u, mm) * mix(vec3(1.0), shc, shk);\n\t\tg_oh = clamp(0.05 + g_lift * 0.25 * a.key + g_relief * 0.07 * sqrt(mm), 0.0, 1.0);\n\t\tg_orough = clamp(g_rough - g_rvs * 0.3, 0.0, 1.0);\n\t\tg_oop = 1.0;\n\t\treturn;\n\t}\n\tfloat hl = mix(pow(mm, 0.55), mm, g_fold);\n\tg_oh = clamp(0.05 + g_lift * 0.25 * a.key + g_relief * 0.18 * hl, 0.0, 1.0);\n\tfloat side = smoothstep(-0.10, 0.10, a.yn) * 2.0 - 1.0;\n\tfloat facing = dot(a.nn, g_lv);\n\tfloat lit = 0.5 + 0.5 * side * clamp(facing * 2.5, -1.0, 1.0);\n\tif (a.flip > 0.5) lit = 1.0 - lit;\n\tfloat t = 0.5 + g_lcon * (a.L / 2.0 - 0.5) * 0.9 + (a.tone - 0.5) * g_tvar * 0.7 + (a.u - 0.5) * g_grad * 0.5;\n\tt += (lit - 0.5) * g_split * 0.7;\n\tt -= g_core * 0.35 * pow(mm, 1.5);\n\tvec2 sq = vec2(a.u * g_splsz * 1.6, a.yn * g_splsz) + a.tone * 37.0;\n\tfloat sf = 0.6 * lf_vn(sq, 64.0) + 0.4 * lf_vn(sq * 2.3 + 11.0, 64.0);\n\tfloat sf2 = lf_vn(sq * 0.7 + 23.0, 64.0);\n\tt += g_spl * 0.5 * (smoothstep(0.38, 0.62, sf) - 0.5);\n\tt = clamp(t, 0.0, 1.0);\n\tvec3 col = (t < 0.5) ? mix(g_cdark, g_cmid, t * 2.0) : mix(g_cmid, g_clight, (t - 0.5) * 2.0);\n\tif (a.alt < g_altsh) col = mix(col, g_calt * (0.5 + 0.7 * t), g_altamt);\n\tcol = mix(col, g_csplot * (0.5 + 0.7 * t), smoothstep(0.56, 0.72, sf2) * g_spl * 0.7);\n\tfloat rimk = 1.0 - smoothstep(0.0, g_rimw, a.m);\n\tcol = mix(col, g_crim * (0.55 + 0.75 * t), rimk * g_rim);\n\tif (a.flip > 0.5) col = mix(col, g_cunder * (0.55 + 0.9 * t), 0.85);\n\tfloat vb = 1.0 + 0.8 * a.flip;\n\tfloat sv = a.u * g_vn - abs(a.yn) * g_vn * 0.28;\n\tfloat vl = smoothstep(0.35, 0.46, abs(fract(sv) - 0.5)) * smoothstep(0.03, 0.15, a.m) * smoothstep(0.05, 0.15, a.u);\n\tcol = mix(col, g_cvein, vl * g_veins * 0.55 * vb);\n\tfloat rw = g_midw * (1.0 - 0.6 * a.u);\n\tfloat rib = (1.0 - smoothstep(rw * 0.5, rw, abs(a.yn))) * smoothstep(0.0, 0.08, a.u);\n\tcol = mix(col, g_cvein, ((g_stalk < 0.5) ? rib : 0.0) * g_mid * 0.85 * min(vb, 1.2));\n\tcol *= 1.0 - g_edge * 0.35 * (1.0 - smoothstep(0.0, 0.12, a.m));\n\tfloat sp = smoothstep(0.0, mix(0.08, 0.35, smoothstep(0.0, 0.4, a.u)), a.stk);\n\tfloat swt = sp * mix(1.0, g_mid * 0.85, smoothstep(0.1, 0.75, a.u));\n\tcol = mix(col, lf_spine(a.u, a.stk), swt);\n\tfloat hs = 0.05 + g_lift * 0.25 * a.key + g_relief * 0.07 * sqrt(clamp(a.stk, 0.0, 1.0));\n\tg_oh = clamp(mix(g_oh, max(g_oh, hs), sp * (1.0 - smoothstep(0.1, 0.75, a.u))), 0.0, 1.0);\n\tcol *= mix(vec3(1.0), shc, shk);\n\tg_ocol = col;\n\tfloat rr = g_rough - 0.2 * smoothstep(0.55, 1.0, t) + (a.tone - 0.5) * 0.1;\n\trr += g_rund * 0.5 * a.flip;\n\tfloat fine = lf_vn(vec2(a.u * 7.0, a.yn * 5.0) + a.tone * 91.0, 64.0);\n\trr += (fine - 0.5) * g_rvar * 0.3 + (sf - 0.5) * g_rvar * 0.3;\n\trr += g_rdry * 0.5 * (1.0 - smoothstep(0.0, 0.15, a.m));\n\trr -= g_rvs * 0.35 * max(vl * g_veins, swt);\n\tg_orough = clamp(rr, 0.0, 1.0);\n\tg_oop = 1.0;\n}\n",
 						"inputs": [],
 						"instance": "",
 						"longdesc": "Leaves scattered in three depth layers.",
@@ -1410,7 +1470,7 @@
 						],
 						"parameters": [
 							{
-								"default": 0.0,
+								"default": 1,
 								"label": "Leaf",
 								"longdesc": "Main leaf shape: ovate, round, narrow, heart (ivy), oak (wavy lobes) or maple (five pointed lobes)",
 								"name": "shape1",
@@ -1444,7 +1504,7 @@
 								]
 							},
 							{
-								"default": 3.0,
+								"default": 1,
 								"label": "Second leaf",
 								"longdesc": "Shape of the leaves picked by Share of second leaf",
 								"name": "shape2",
@@ -1515,7 +1575,7 @@
 							},
 							{
 								"control": "None",
-								"default": 0.35,
+								"default": 0.65,
 								"label": "Curl",
 								"longdesc": "Leaves bend sideways along their length, each its own way",
 								"max": 1.0,
@@ -1527,7 +1587,7 @@
 							},
 							{
 								"control": "None",
-								"default": 0.6,
+								"default": 0.3,
 								"label": "Irregularity",
 								"longdesc": "Natural, uneven outlines: wobbly edges and a bigger side on one half of each leaf (0 = perfectly symmetric and clean)",
 								"max": 1.0,
@@ -1573,7 +1633,7 @@
 							},
 							{
 								"control": "None",
-								"default": 0.6,
+								"default": 0.5,
 								"label": "Edge depth",
 								"longdesc": "How deep the teeth or waves cut into the leaf",
 								"max": 1.0,
@@ -1585,7 +1645,7 @@
 							},
 							{
 								"control": "None",
-								"default": 14.0,
+								"default": 12.0,
 								"label": "Edge teeth",
 								"longdesc": "Teeth or waves along each side of a leaf",
 								"max": 30.0,
@@ -1631,9 +1691,10 @@
 								"control": "None",
 								"default": {
 									"a": 1.0,
-									"b": 0.3,
-									"g": 0.74,
-									"r": 0.64
+									"b": 0.11651611328125,
+									"g": 0.6484375,
+									"r": 0.245112404227257,
+									"type": "Color"
 								},
 								"label": "Stalk colour",
 								"longdesc": "Colour of the stalk",
@@ -1713,9 +1774,10 @@
 								"control": "None",
 								"default": {
 									"a": 1.0,
-									"b": 0.075,
-									"g": 0.155,
-									"r": 0.05
+									"b": 0.102996781468391,
+									"g": 0.31640625,
+									"r": 0.042022705078125,
+									"type": "Color"
 								},
 								"label": "Base colour",
 								"longdesc": "Colour showing between the leaves when Fill gaps is on",
@@ -1727,9 +1789,10 @@
 								"control": "None",
 								"default": {
 									"a": 1.0,
-									"b": 0.12,
-									"g": 0.28,
-									"r": 0.12
+									"b": 0.0193634033203125,
+									"g": 0.10546875,
+									"r": 0.0193634033203125,
+									"type": "Color"
 								},
 								"label": "Second base colour",
 								"longdesc": "Colour of the lighter clouds in the base layer",
@@ -1739,7 +1802,7 @@
 							},
 							{
 								"control": "None",
-								"default": 0.5,
+								"default": 0.36,
 								"label": "Cloud amount",
 								"longdesc": "How much the second colour shows as soft clouds (0 = flat base colour)",
 								"max": 1.0,
@@ -1751,7 +1814,7 @@
 							},
 							{
 								"control": "None",
-								"default": 3.0,
+								"default": 2.0,
 								"label": "Cloud scale",
 								"longdesc": "Number of clouds across the texture",
 								"max": 12.0,
@@ -1859,7 +1922,7 @@
 							},
 							{
 								"control": "None",
-								"default": 0.5,
+								"default": 0.6,
 								"label": "Density",
 								"longdesc": "Share of grid cells that hold a leaf (0 = layer off)",
 								"max": 1.0,
@@ -1909,9 +1972,10 @@
 								"control": "None",
 								"default": {
 									"a": 1.0,
-									"b": 0.15,
-									"g": 0.31,
-									"r": 0.1
+									"b": 0.12932787835598,
+									"g": 0.48046875,
+									"r": 0.026275634765625,
+									"type": "Color"
 								},
 								"label": "Dark",
 								"longdesc": "Leaf colour in the shade and on the back layer",
@@ -1923,9 +1987,10 @@
 								"control": "None",
 								"default": {
 									"a": 1.0,
-									"b": 0.16,
-									"g": 0.58,
-									"r": 0.3
+									"b": 0.0969696044921875,
+									"g": 0.60546875,
+									"r": 0.113551124930382,
+									"type": "Color"
 								},
 								"label": "Mid",
 								"longdesc": "Main leaf colour",
@@ -1937,9 +2002,10 @@
 								"control": "None",
 								"default": {
 									"a": 1.0,
-									"b": 0.29,
-									"g": 0.89,
-									"r": 0.74
+									"b": 0.179199799895287,
+									"g": 0.70703125,
+									"r": 0.14361572265625,
+									"type": "Color"
 								},
 								"label": "Light",
 								"longdesc": "Leaf colour in the light and on the front layer",
@@ -1951,9 +2017,10 @@
 								"control": "None",
 								"default": {
 									"a": 1.0,
-									"b": 0.14,
-									"g": 0.62,
-									"r": 0.96
+									"b": 0.0243988037109375,
+									"g": 0.48046875,
+									"r": 0.0720479041337967,
+									"type": "Color"
 								},
 								"label": "Variation colour",
 								"longdesc": "Colour of the odd leaf (yellowing, autumn)",
@@ -1989,9 +2056,10 @@
 								"control": "None",
 								"default": {
 									"a": 1.0,
-									"b": 0.3,
-									"g": 0.7,
-									"r": 0.58
+									"b": 0.102386474609375,
+									"g": 0.4765625,
+									"r": 0.254395484924316,
+									"type": "Color"
 								},
 								"label": "Underside colour",
 								"longdesc": "Colour of leaves seen from underneath",
@@ -2049,7 +2117,7 @@
 							},
 							{
 								"control": "None",
-								"default": 0.5,
+								"default": 0.9,
 								"label": "Base to tip gradient",
 								"longdesc": "Leaf gets lighter from the stalk to the tip",
 								"max": 1.0,
@@ -2061,7 +2129,7 @@
 							},
 							{
 								"control": "None",
-								"default": 0.5,
+								"default": 0.54,
 								"label": "Dark centre",
 								"longdesc": "Leaf darker towards the middle, lighter towards the edge",
 								"max": 1.0,
@@ -2075,9 +2143,10 @@
 								"control": "None",
 								"default": {
 									"a": 1.0,
-									"b": 0.24,
-									"g": 0.86,
-									"r": 0.84
+									"b": 0.148123279213905,
+									"g": 0.7890625,
+									"r": 0.052398681640625,
+									"type": "Color"
 								},
 								"label": "Rim colour",
 								"longdesc": "Colour of the leaf edge",
@@ -2087,7 +2156,7 @@
 							},
 							{
 								"control": "None",
-								"default": 0.6,
+								"default": 0.31,
 								"label": "Rim tint",
 								"longdesc": "How strongly the edge takes the rim colour",
 								"max": 1.0,
@@ -2099,7 +2168,7 @@
 							},
 							{
 								"control": "None",
-								"default": 0.35,
+								"default": 0.47,
 								"label": "Rim width",
 								"longdesc": "How far the rim colour reaches into the leaf",
 								"max": 1.0,
@@ -2111,7 +2180,7 @@
 							},
 							{
 								"control": "None",
-								"default": 0.6,
+								"default": 0.45,
 								"label": "Splotches",
 								"longdesc": "Painted patches of lighter, darker and different-coloured green on every leaf",
 								"max": 1.0,
@@ -2123,7 +2192,7 @@
 							},
 							{
 								"control": "None",
-								"default": 4.0,
+								"default": 1.0,
 								"label": "Splotch size",
 								"longdesc": "Number of patches across a leaf (low = few big patches, high = many small ones)",
 								"max": 10.0,
@@ -2137,9 +2206,10 @@
 								"control": "None",
 								"default": {
 									"a": 1.0,
-									"b": 0.4,
-									"g": 0.52,
-									"r": 0.16
+									"b": 0.400000005960464,
+									"g": 0.519999980926514,
+									"r": 0.159999996423721,
+									"type": "Color"
 								},
 								"label": "Splotch colour",
 								"longdesc": "Colour of the odd patches (teal-green, yellow-green, brown...)",
@@ -2151,9 +2221,10 @@
 								"control": "None",
 								"default": {
 									"a": 1.0,
-									"b": 0.38,
-									"g": 0.92,
-									"r": 0.8
+									"b": 0.00518798828125,
+									"g": 0.6640625,
+									"r": 0.149316787719727,
+									"type": "Color"
 								},
 								"label": "Vein colour",
 								"longdesc": "Colour of the midrib and the side veins",
@@ -2187,7 +2258,7 @@
 							},
 							{
 								"control": "None",
-								"default": 0.5,
+								"default": 0.25,
 								"label": "Side veins",
 								"longdesc": "Strength of the side veins (0 = none)",
 								"max": 1.0,
@@ -2223,7 +2294,7 @@
 							},
 							{
 								"control": "None",
-								"default": 0.5,
+								"default": 0.12,
 								"label": "Shadow length",
 								"longdesc": "How far upper leaves throw their shadow on the ones below",
 								"max": 1.0,
@@ -2235,7 +2306,7 @@
 							},
 							{
 								"control": "None",
-								"default": 0.6,
+								"default": 0.11,
 								"label": "Shadow strength",
 								"longdesc": "How dark the shadow is",
 								"max": 1.0,
@@ -2278,6 +2349,54 @@
 								"min": 0.2,
 								"name": "rough",
 								"shortdesc": "Roughness",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.4,
+								"label": "Underside roughness",
+								"longdesc": "Leaves seen from underneath are rougher",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "rund",
+								"shortdesc": "Underside roughness",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.5,
+								"label": "Vein and stalk smoothness",
+								"longdesc": "Stalk, midrib and side veins are glossier than the leaf blade",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "rvs",
+								"shortdesc": "Vein and stalk smoothness",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.4,
+								"label": "Roughness variation",
+								"longdesc": "Mottled patches of rougher and smoother surface on every leaf, so it does not look uniformly wet",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "rvar",
+								"shortdesc": "Roughness variation",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.4,
+								"label": "Rough edges",
+								"longdesc": "Leaf rims are rougher, as if dried",
+								"max": 1.0,
+								"min": 0.0,
+								"name": "rdry",
+								"shortdesc": "Rough edges",
 								"step": 0.01,
 								"type": "float"
 							}
@@ -2395,25 +2514,29 @@
 				"n2": 12.0,
 				"patch": 0.0,
 				"psc": 4.0,
+				"rdry": 0.4,
 				"relief": 0.5,
 				"rim": 0.31,
 				"rimw": 0.47,
 				"rough": 0.7,
+				"rund": 0.4,
+				"rvar": 0.4,
+				"rvs": 0.5,
 				"s0": 1.7,
 				"s1": 1.6,
 				"s2": 1.5,
-				"sec_back_layer": 0.0,
-				"sec_base_layer_(fill_gaps)": 0.0,
-				"sec_colour": 0.0,
-				"sec_front_layer": 0.0,
-				"sec_leaf_shape": 0.0,
-				"sec_light_and_shadow": 0.0,
-				"sec_middle_layer": 0.0,
-				"sec_painterly": 0.0,
-				"sec_placement": 0.0,
-				"sec_stalk": 0.0,
-				"sec_surface": 0.0,
-				"sec_veins": 0.0,
+				"sec_back_layer": 0,
+				"sec_base_layer_(fill_gaps)": 0,
+				"sec_colour": 0,
+				"sec_front_layer": 0,
+				"sec_leaf_shape": 0,
+				"sec_light_and_shadow": 0,
+				"sec_middle_layer": 0,
+				"sec_painterly": 0,
+				"sec_placement": 0,
+				"sec_stalk": 0,
+				"sec_surface": 0,
+				"sec_veins": 0,
 				"shang": 45.0,
 				"shape1": 1,
 				"shape2": 1,
@@ -2433,7 +2556,11 @@
 				"veins": 0.25,
 				"vn": 6.0
 			},
-			"seed_int": 481988128,
+			"scroll_offset": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 0,
 			"shortdesc": "Leaves Layer",
 			"type": "graph"
 		},
