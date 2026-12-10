@@ -13918,6 +13918,18 @@
 					"from_port": 4,
 					"to": "gen_outputs",
 					"to_port": 4
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 11,
+					"to": "lay",
+					"to_port": 12
+				},
+				{
+					"from": "lay",
+					"from_port": 5,
+					"to": "gen_outputs",
+					"to_port": 5
 				}
 			],
 			"label": "Lay Over",
@@ -14001,6 +14013,12 @@
 							"name": "port10",
 							"shortdesc": "Layer emission",
 							"type": "rgb"
+						},
+						{
+							"longdesc": "",
+							"name": "port11",
+							"shortdesc": "Base opacity",
+							"type": "f"
 						}
 					],
 					"seed_int": 0,
@@ -14043,6 +14061,12 @@
 							"name": "out4",
 							"shortdesc": "Emission",
 							"type": "rgb"
+						},
+						{
+							"longdesc": "",
+							"name": "out5",
+							"shortdesc": "Opacity",
+							"type": "f"
 						}
 					],
 					"seed_int": 0,
@@ -14309,7 +14333,7 @@
 					},
 					"seed_int": 0,
 					"shader_model": {
-						"code": "float $(name_uv)_o = clamp($to($uv), 0.0, 1.0);\nfloat $(name_uv)_hb = $hb($uv);\nfloat $(name_uv)_sh = clamp($bl($uv - vec2($shx, $shy)) * 1.6, 0.0, 1.0) * (1.0 - $(name_uv)_o);",
+						"code": "float $(name_uv)_o = clamp($to($uv), 0.0, 1.0);\nfloat $(name_uv)_hb = $hb($uv);\nfloat $(name_uv)_sh = clamp($bl($uv - vec2($shx, $shy)) * 1.6, 0.0, 1.0) * (1.0 - $(name_uv)_o) * clamp($bo($uv), 0.0, 1.0);",
 						"global": "",
 						"inputs": [
 							{
@@ -14407,6 +14431,14 @@
 								"name": "et",
 								"shortdesc": "Top emission",
 								"type": "rgb"
+							},
+							{
+								"default": "1.0",
+								"label": "Base opacity",
+								"longdesc": "Opacity of the material underneath (leave unconnected = solid)",
+								"name": "bo",
+								"shortdesc": "Base opacity",
+								"type": "f"
 							}
 						],
 						"instance": "",
@@ -14442,6 +14474,12 @@
 								"rgb": "mix($eb($uv), $et($uv), $(name_uv)_o)",
 								"shortdesc": "Emission",
 								"type": "rgb"
+							},
+							{
+								"f": "1.0 - (1.0 - clamp($bo($uv), 0.0, 1.0)) * (1.0 - $(name_uv)_o)",
+								"longdesc": "Combined opacity: covered where either material covers (base opacity unconnected = solid)",
+								"shortdesc": "Opacity",
+								"type": "f"
 							}
 						],
 						"parameters": [
