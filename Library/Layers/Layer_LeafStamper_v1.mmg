@@ -220,6 +220,8 @@
 				"y": -300
 			},
 			"parameters": {
+				"edgein": 5.0,
+				"edgeout": 2.2,
 				"sec_st": 0,
 				"shstr": 0.5,
 				"step": 0.12
@@ -247,6 +249,32 @@
 					"type": "linked_control"
 				},
 				{
+					"label": "Sheet edge width (px)",
+					"linked_widgets": [
+						{
+							"node": "stamper",
+							"widget": "edgein"
+						}
+					],
+					"longdesc": "The edge fade width the leaf sheet was made with (its Edge softness setting)",
+					"name": "edgein",
+					"shortdesc": "Sheet edge width (px)",
+					"type": "linked_control"
+				},
+				{
+					"label": "Edge width (px)",
+					"linked_widgets": [
+						{
+							"node": "stamper",
+							"widget": "edgeout"
+						}
+					],
+					"longdesc": "Edge fade width on the finished texture, in pixels. Small leaves keep their sheet fade scaled down; large leaves are sharpened to this. 2 to 3 suits cutout shaders.",
+					"name": "edgeout",
+					"shortdesc": "Edge width (px)",
+					"type": "linked_control"
+				},
+				{
 					"label": "Leaf step",
 					"linked_widgets": [
 						{
@@ -268,12 +296,14 @@
 				"y": 0
 			},
 			"parameters": {
+				"edgein": 5.0,
+				"edgeout": 2.2,
 				"shstr": 0.5,
 				"step": 0.12
 			},
 			"seed_int": 0,
 			"shader_model": {
-				"code": "\nvec4 $(name_uv)_S = $ps($uv);\nfloat $(name_uv)_cs = $(name_uv)_S.z > 0.5 ? clamp($lfo($ps($uv).xy), 0.0, 1.0) : 0.0;\nvec3 $(name_uv)_col = vec3(0.0); float $(name_uv)_h = 0.0; float $(name_uv)_r = 0.5; float $(name_uv)_o = 0.0;\n{\n\tvec4 P = $pf($uv);\n\tfloat c = P.z > 0.5 ? clamp($lfo($pf($uv).xy), 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pf($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pf($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pf($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pe($uv);\n\tfloat c = P.z > 0.5 ? clamp($lfo($pe($uv).xy), 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pe($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pe($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pe($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pd($uv);\n\tfloat c = P.z > 0.5 ? clamp($lfo($pd($uv).xy), 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pd($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pd($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pd($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pc($uv);\n\tfloat c = P.z > 0.5 ? clamp($lfo($pc($uv).xy), 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pc($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pc($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pc($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pb($uv);\n\tfloat c = P.z > 0.5 ? clamp($lfo($pb($uv).xy), 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pb($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pb($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pb($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pa($uv);\n\tfloat c = P.z > 0.5 ? clamp($lfo($pa($uv).xy), 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pa($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pa($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pa($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n",
+				"code": "\nvec4 $(name_uv)_S = $ps($uv);\nfloat $(name_uv)_cs = $(name_uv)_S.z > 0.0 ? clamp($lfo($ps($uv).xy), 0.0, 1.0) : 0.0;\nvec3 $(name_uv)_col = vec3(0.0); float $(name_uv)_h = 0.0; float $(name_uv)_r = 0.5; float $(name_uv)_o = 0.0;\n{\n\tvec4 P = $pf($uv);\n\tfloat c = P.z > 0.0 ? clamp((clamp($lfo($pf($uv).xy), 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pf($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pf($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pf($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pe($uv);\n\tfloat c = P.z > 0.0 ? clamp((clamp($lfo($pe($uv).xy), 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pe($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pe($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pe($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pd($uv);\n\tfloat c = P.z > 0.0 ? clamp((clamp($lfo($pd($uv).xy), 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pd($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pd($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pd($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pc($uv);\n\tfloat c = P.z > 0.0 ? clamp((clamp($lfo($pc($uv).xy), 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pc($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pc($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pc($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pb($uv);\n\tfloat c = P.z > 0.0 ? clamp((clamp($lfo($pb($uv).xy), 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pb($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pb($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pb($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n{\n\tvec4 P = $pa($uv);\n\tfloat c = P.z > 0.0 ? clamp((clamp($lfo($pa($uv).xy), 0.0, 1.0) - 0.5) * max(1.0, $edgein * P.z / $edgeout) + 0.5, 0.0, 1.0) : 0.0;\n\tif (c > 0.002) {\n\t\tvec3 col = $lfc($pa($uv).xy).rgb;\n\t\tcol *= mix(1.0, 0.45, $(name_uv)_cs * $shstr * ($(name_uv)_S.w > P.w ? 1.0 : 0.0));\n\t\t$(name_uv)_col = mix($(name_uv)_col, col, c);\n\t\t$(name_uv)_h = mix($(name_uv)_h, $lfh($pa($uv).xy) + $step * P.w, c);\n\t\t$(name_uv)_r = mix($(name_uv)_r, $lfr($pa($uv).xy), c);\n\t\t$(name_uv)_o = 1.0 - (1.0 - $(name_uv)_o) * (1.0 - c);\n\t}\n}\n",
 				"global": "",
 				"inputs": [
 					{
@@ -409,6 +439,30 @@
 					},
 					{
 						"control": "None",
+						"default": 5.0,
+						"label": "Sheet edge width (px)",
+						"longdesc": "The edge fade width the leaf sheet was made with (its Edge softness setting)",
+						"max": 8.0,
+						"min": 1.0,
+						"name": "edgein",
+						"shortdesc": "Sheet edge width",
+						"step": 0.1,
+						"type": "float"
+					},
+					{
+						"control": "None",
+						"default": 2.2,
+						"label": "Edge width (px)",
+						"longdesc": "Edge fade width on the finished texture, in pixels. Small leaves keep their sheet fade scaled down; large leaves are sharpened to this. 2 to 3 suits cutout shaders.",
+						"max": 5.0,
+						"min": 1.0,
+						"name": "edgeout",
+						"shortdesc": "Edge width",
+						"step": 0.1,
+						"type": "float"
+					},
+					{
+						"control": "None",
 						"default": 0.12,
 						"label": "Leaf step",
 						"longdesc": "Height difference between stacked leaves",
@@ -426,6 +480,8 @@
 		}
 	],
 	"parameters": {
+		"edgein": 5.0,
+		"edgeout": 2.2,
 		"sec_st": 0,
 		"shstr": 0.5,
 		"step": 0.12
